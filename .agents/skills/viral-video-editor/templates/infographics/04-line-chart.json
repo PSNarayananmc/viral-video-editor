@@ -1,0 +1,155 @@
+{
+ "schema_version": 1,
+ "id": "in-04",
+ "name": "Line Chart",
+ "category": "infographics",
+ "version": "1.0.0",
+ "description": "Line draws left to right with an annotation at the peak",
+ "reference": {
+  "site": "MotionVid",
+  "titles": [
+   "Documentary Line Chart",
+   "Premium Line Chart"
+  ],
+  "urls": [
+   "https://motionvid.ai/templates/documentary-area-chart-animation-wkcIhV4lOcRcjbZERCnF",
+   "https://motionvid.ai/templates/revenue-line-chart-animation-NVWEbfNQKb77o9mLTLH5"
+  ],
+  "observations": "Paper; serif title and subtitle; a line chart draws with an area fill; a black 'Peak' tag; source line."
+ },
+ "research": {
+  "classification": "E",
+  "date": "2026-12-29"
+ },
+ "niches": [
+  "all short-form"
+ ],
+ "aspects": [
+  "9:16",
+  "16:9",
+  "1:1"
+ ],
+ "duration": {
+  "min": 3.0,
+  "default": 5.0,
+  "max": 15.0
+ },
+ "typography": {
+  "family": "Source Serif 4",
+  "weight": "semibold",
+  "case": "asis"
+ },
+ "palette": {
+  "text": "#111111",
+  "background": "#F7F3EA",
+  "line": "#C9712B",
+  "fill": "#E8B58A",
+  "dim": "#777777",
+  "tag": "#111111",
+  "tag_text": "#FFFFFF",
+  "axis": "#BBBBBB",
+  "grid": "#E3DCCB"
+ },
+ "animation": {
+  "portrait_scale": 1.8,
+  "font_start": 0.045,
+  "sub_size": 0.024,
+  "chart_h": 0.5,
+  "draw_dur": 2.0,
+  "tag_size": 0.024
+ },
+ "timing": {
+  "fps": 30,
+  "default_duration": 5.0
+ },
+ "easing": {
+  "default": "out_expo"
+ },
+ "transition": {
+  "in": "cut",
+  "out": "cut"
+ },
+ "layers": {
+  "graphics": "Pillow RGBA layer",
+  "ass": null,
+  "video": "none"
+ },
+ "sound_effects": [],
+ "rendering": {
+  "renderer": "in04_line_chart"
+ },
+ "customization": [
+  {
+   "slot": "text fields",
+   "type": "see content_schema",
+   "description": "words and numbers"
+  },
+  {
+   "slot": "colors.*",
+   "type": "colour",
+   "description": "override any palette key"
+  }
+ ],
+ "storyboard": [
+  {
+   "t": 0.0,
+   "beat": "background"
+  },
+  {
+   "t": 0.3,
+   "beat": "elements enter"
+  },
+  {
+   "t": 4.0,
+   "beat": "hold"
+  }
+ ],
+ "preview": {
+  "reference_preview": "https://motionvid.ai/templates/documentary-area-chart-animation-wkcIhV4lOcRcjbZERCnF"
+ },
+ "content_schema": {
+  "type": "object",
+  "properties": {
+   "template_id": {
+    "type": "string"
+   },
+   "topic": {
+    "type": "string"
+   },
+   "colors": {
+    "type": "object",
+    "additionalProperties": {
+     "type": "string",
+     "pattern": "^#[0-9A-Fa-f]{6}$"
+    }
+   },
+   "title": {
+    "type": "string"
+   },
+   "subtitle": {
+    "type": "string"
+   },
+   "points": {
+    "type": "array",
+    "items": {
+     "type": "number"
+    }
+   },
+   "years": {
+    "type": "array",
+    "items": {
+     "type": "string"
+    }
+   },
+   "tag": {
+    "type": "string"
+   },
+   "source": {
+    "type": "string"
+   }
+  },
+  "required": [
+   "title"
+  ]
+ }
+}

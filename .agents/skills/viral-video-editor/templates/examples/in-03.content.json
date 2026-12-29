@@ -1,0 +1,15 @@
+{
+ "title": "Which one do people pick?",
+ "options": [
+  {
+   "label": "OPTION A",
+   "value": 56
+  },
+  {
+   "label": "B",
+   "value": 23
+  }
+ ],
+ "tag": "A leads round",
+ "topic": "poll"
+}

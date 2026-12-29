@@ -1,0 +1,135 @@
+{
+ "schema_version": 1,
+ "id": "sm-02",
+ "name": "Subscribe Cta",
+ "category": "social-media",
+ "version": "1.0.0",
+ "description": "Subscribe bar and bell icon animate; the button depresses and changes colour",
+ "reference": {
+  "site": "MotionVid",
+  "titles": [
+   "Subscribe Bar Click",
+   "Link in Bio End Card"
+  ],
+  "urls": [
+   "https://motionvid.ai/templates/like-and-subscribe-animation-afMlXx591f2JywaFx5Qn",
+   "https://motionvid.ai/templates/link-in-bio-end-card-XeQNZrTxSSi1sdmy4cKo"
+  ],
+  "observations": "Footage; white pill '👍 Subscribe 🔔'; red bar slides in beneath; cursor click; pill turns red."
+ },
+ "research": {
+  "classification": "E",
+  "date": "2026-12-29"
+ },
+ "niches": [
+  "all short-form"
+ ],
+ "aspects": [
+  "9:16",
+  "16:9",
+  "1:1"
+ ],
+ "duration": {
+  "min": 2.4,
+  "default": 4.0,
+  "max": 12.0
+ },
+ "typography": {
+  "family": "Inter",
+  "weight": "semibold",
+  "case": "asis"
+ },
+ "palette": {
+  "text": "#FFFFFF",
+  "background": "#000000",
+  "pill": "#FFFFFF",
+  "pill_text": "#111111",
+  "bar": "#E03B2F",
+  "icon": "#111111"
+ },
+ "animation": {
+  "portrait_scale": 1.3,
+  "font_start": 0.038,
+  "pill_h": 0.08,
+  "pill_w": 0.5,
+  "bar_h": 0.05,
+  "y": 0.74,
+  "click_at": 1.8
+ },
+ "timing": {
+  "fps": 30,
+  "default_duration": 4.0
+ },
+ "easing": {
+  "default": "out_expo"
+ },
+ "transition": {
+  "in": "cut",
+  "out": "cut"
+ },
+ "layers": {
+  "graphics": "Pillow RGBA layer",
+  "ass": null,
+  "video": "none"
+ },
+ "sound_effects": [],
+ "rendering": {
+  "renderer": "sm02_subscribe_cta"
+ },
+ "customization": [
+  {
+   "slot": "text fields",
+   "type": "see content_schema",
+   "description": "words and numbers"
+  },
+  {
+   "slot": "colors.*",
+   "type": "colour",
+   "description": "override any palette key"
+  }
+ ],
+ "storyboard": [
+  {
+   "t": 0.0,
+   "beat": "background"
+  },
+  {
+   "t": 0.3,
+   "beat": "elements enter"
+  },
+  {
+   "t": 3.0,
+   "beat": "hold"
+  }
+ ],
+ "preview": {
+  "reference_preview": "https://motionvid.ai/templates/like-and-subscribe-animation-afMlXx591f2JywaFx5Qn"
+ },
+ "content_schema": {
+  "type": "object",
+  "properties": {
+   "template_id": {
+    "type": "string"
+   },
+   "topic": {
+    "type": "string"
+   },
+   "colors": {
+    "type": "object",
+    "additionalProperties": {
+     "type": "string",
+     "pattern": "^#[0-9A-Fa-f]{6}$"
+    }
+   },
+   "button": {
+    "type": "string"
+   },
+   "sub": {
+    "type": "string"
+   }
+  },
+  "required": [
+   "button"
+  ]
+ }
+}

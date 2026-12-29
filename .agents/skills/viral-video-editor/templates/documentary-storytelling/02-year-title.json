@@ -1,0 +1,149 @@
+{
+ "schema_version": 1,
+ "id": "st-02",
+ "name": "Year Title",
+ "category": "documentary-storytelling",
+ "version": "1.0.0",
+ "description": "Large year or number with a short caption, used as a story turning point",
+ "reference": {
+  "site": "MotionVid",
+  "titles": [
+   "Big Stat Story"
+  ],
+  "urls": [
+   "https://motionvid.ai/templates/big-stat-story-n9DcxVfeeGLivzAl83Os"
+  ],
+  "observations": "Dark navy; a sentence at the top; lime speedometer arc sweeps; the number counts up."
+ },
+ "research": {
+  "classification": "E",
+  "date": "2026-12-29"
+ },
+ "niches": [
+  "all short-form"
+ ],
+ "aspects": [
+  "9:16",
+  "16:9",
+  "1:1"
+ ],
+ "duration": {
+  "min": 2.4,
+  "default": 4.0,
+  "max": 12.0
+ },
+ "typography": {
+  "family": "Inter",
+  "weight": "medium",
+  "case": "asis"
+ },
+ "palette": {
+  "text": "#E8ECF5",
+  "background": "#10162E",
+  "needle": "#B7F23A",
+  "number": "#FFFFFF"
+ },
+ "animation": {
+  "portrait_scale": 1.3,
+  "font_start": 0.05,
+  "number_size": 0.22,
+  "gauge_w": 0.6,
+  "gauge_start": 0.5,
+  "gauge_dur": 1.4,
+  "count_dur": 1.2
+ },
+ "timing": {
+  "fps": 30,
+  "default_duration": 4.0
+ },
+ "easing": {
+  "default": "out_expo"
+ },
+ "transition": {
+  "in": "cut",
+  "out": "cut"
+ },
+ "layers": {
+  "graphics": "Pillow RGBA layer",
+  "ass": null,
+  "video": "none"
+ },
+ "sound_effects": [],
+ "rendering": {
+  "renderer": "st02_year_gauge"
+ },
+ "customization": [
+  {
+   "slot": "text fields",
+   "type": "see content_schema",
+   "description": "words and numbers"
+  },
+  {
+   "slot": "colors.*",
+   "type": "colour",
+   "description": "override any palette key"
+  }
+ ],
+ "storyboard": [
+  {
+   "t": 0.0,
+   "beat": "background"
+  },
+  {
+   "t": 0.3,
+   "beat": "elements enter"
+  },
+  {
+   "t": 3.0,
+   "beat": "hold"
+  }
+ ],
+ "preview": {
+  "reference_preview": "https://motionvid.ai/templates/big-stat-story-n9DcxVfeeGLivzAl83Os"
+ },
+ "content_schema": {
+  "type": "object",
+  "properties": {
+   "template_id": {
+    "type": "string"
+   },
+   "topic": {
+    "type": "string"
+   },
+   "colors": {
+    "type": "object",
+    "additionalProperties": {
+     "type": "string",
+     "pattern": "^#[0-9A-Fa-f]{6}$"
+    }
+   },
+   "value": {
+    "type": "number"
+   },
+   "start_value": {
+    "type": "number"
+   },
+   "prefix": {
+    "type": "string"
+   },
+   "suffix": {
+    "type": "string"
+   },
+   "decimals": {
+    "type": "integer"
+   },
+   "label": {
+    "type": "string"
+   },
+   "sublabel": {
+    "type": "string"
+   },
+   "note": {
+    "type": "string"
+   }
+  },
+  "required": [
+   "value"
+  ]
+ }
+}

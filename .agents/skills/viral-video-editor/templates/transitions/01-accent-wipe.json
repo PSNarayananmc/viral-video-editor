@@ -1,0 +1,122 @@
+{
+ "schema_version": 1,
+ "id": "tr-01",
+ "name": "Accent Wipe",
+ "category": "transitions",
+ "version": "1.0.0",
+ "description": "Accent-coloured band wipes across; outgoing and incoming shots slide with it",
+ "reference": {
+  "site": "independent",
+  "titles": [],
+  "urls": [],
+  "observations": "Accent-coloured band wipes across; outgoing and incoming shots slide with it. Apply at a cut (clip 0.6 s either side)."
+ },
+ "research": {
+  "classification": "E",
+  "date": "2026-12-29"
+ },
+ "niches": [
+  "all short-form"
+ ],
+ "aspects": [
+  "9:16",
+  "16:9",
+  "1:1"
+ ],
+ "duration": {
+  "min": 0.7,
+  "default": 1.2,
+  "max": 3.6
+ },
+ "typography": {
+  "family": "Inter",
+  "weight": "bold",
+  "case": "asis"
+ },
+ "palette": {
+  "background": "#F2D64B",
+  "accent": "#111111"
+ },
+ "animation": {
+  "wipe_dur": 0.45,
+  "band_w": 0.35,
+  "slide": 0.08
+ },
+ "timing": {
+  "fps": 30,
+  "default_duration": 1.2
+ },
+ "easing": {
+  "wipe": "in_out_cubic"
+ },
+ "transition": {
+  "in": "cut",
+  "out": "cut"
+ },
+ "layers": {
+  "graphics": "accent band",
+  "ass": null,
+  "video": "xflow slide (optional)"
+ },
+ "sound_effects": [],
+ "rendering": {
+  "renderer": "tr01_accent_wipe"
+ },
+ "customization": [
+  {
+   "slot": "text fields",
+   "type": "see content_schema",
+   "description": "words and numbers"
+  },
+  {
+   "slot": "colors.*",
+   "type": "colour",
+   "description": "override any palette key"
+  }
+ ],
+ "storyboard": [
+  {
+   "t": 0.0,
+   "beat": "background"
+  },
+  {
+   "t": 0.3,
+   "beat": "elements enter"
+  },
+  {
+   "t": 0.19999999999999996,
+   "beat": "hold"
+  }
+ ],
+ "preview": {
+  "reference_preview": null
+ },
+ "content_schema": {
+  "type": "object",
+  "properties": {
+   "template_id": {
+    "type": "string"
+   },
+   "topic": {
+    "type": "string"
+   },
+   "colors": {
+    "type": "object",
+    "additionalProperties": {
+     "type": "string",
+     "pattern": "^#[0-9A-Fa-f]{6}$"
+    }
+   },
+   "text": {
+    "type": "string",
+    "minLength": 1
+   },
+   "subtitle": {
+    "type": "string"
+   }
+  },
+  "required": [
+   "text"
+  ]
+ }
+}

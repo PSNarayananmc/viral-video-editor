@@ -1,0 +1,21 @@
+{
+ "title": "",
+ "steps": [
+  {
+   "label": "Research",
+   "sub": "01"
+  },
+  {
+   "label": "Strategy",
+   "sub": "02"
+  },
+  {
+   "label": "Execution",
+   "sub": "03"
+  },
+  {
+   "label": "Launch",
+   "sub": "04"
+  }
+ ]
+}

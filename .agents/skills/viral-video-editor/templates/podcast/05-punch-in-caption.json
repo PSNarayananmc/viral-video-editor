@@ -1,0 +1,154 @@
+{
+ "schema_version": 1,
+ "id": "pc-05",
+ "name": "Punch In Caption",
+ "category": "podcast",
+ "version": "1.0.0",
+ "description": "Punch-in zoom on key phrases with boxed-keyword captions",
+ "reference": {
+  "site": "independent",
+  "titles": [],
+  "urls": [],
+  "observations": "Independent: punchy two-word caption groups pop in time with speech."
+ },
+ "research": {
+  "classification": "T",
+  "date": "2026-12-29"
+ },
+ "niches": [
+  "all short-form"
+ ],
+ "aspects": [
+  "9:16",
+  "16:9",
+  "1:1"
+ ],
+ "duration": {
+  "min": 1.8,
+  "default": 3.0,
+  "max": 9.0
+ },
+ "typography": {
+  "family": "Poppins",
+  "weight": "bold",
+  "case": "asis"
+ },
+ "palette": {
+  "text": "#FFFFFF",
+  "background": "#000000",
+  "accent": "#F2D64B"
+ },
+ "animation": {
+  "font_start": 0.09,
+  "max_width": 0.82,
+  "pop_dur": 0.25
+ },
+ "timing": {
+  "fps": 30,
+  "default_duration": 3.0
+ },
+ "easing": {
+  "default": "out_expo"
+ },
+ "transition": {
+  "in": "cut",
+  "out": "cut"
+ },
+ "layers": {
+  "graphics": "Pillow RGBA layer",
+  "ass": null,
+  "video": "none"
+ },
+ "sound_effects": [],
+ "rendering": {
+  "renderer": "pc05_punch_in_caption"
+ },
+ "customization": [
+  {
+   "slot": "text fields",
+   "type": "see content_schema",
+   "description": "words and numbers"
+  },
+  {
+   "slot": "colors.*",
+   "type": "colour",
+   "description": "override any palette key"
+  }
+ ],
+ "storyboard": [
+  {
+   "t": 0.0,
+   "beat": "background"
+  },
+  {
+   "t": 0.3,
+   "beat": "elements enter"
+  },
+  {
+   "t": 2.0,
+   "beat": "hold"
+  }
+ ],
+ "preview": {
+  "reference_preview": null
+ },
+ "content_schema": {
+  "type": "object",
+  "properties": {
+   "template_id": {
+    "type": "string"
+   },
+   "topic": {
+    "type": "string"
+   },
+   "colors": {
+    "type": "object",
+    "additionalProperties": {
+     "type": "string",
+     "pattern": "^#[0-9A-Fa-f]{6}$"
+    }
+   },
+   "words": {
+    "type": "array",
+    "items": {
+     "type": "object",
+     "required": [
+      "text",
+      "start",
+      "end"
+     ],
+     "properties": {
+      "text": {
+       "type": "string"
+      },
+      "start": {
+       "type": "number"
+      },
+      "end": {
+       "type": "number"
+      },
+      "emphasis": {
+       "type": "string",
+       "enum": [
+        "accent",
+        "strong",
+        "box",
+        "cross",
+        "replace"
+       ]
+      }
+     }
+    }
+   },
+   "minItems": {
+    "type": "integer"
+   },
+   "max_per_chunk": {
+    "type": "integer"
+   }
+  },
+  "required": [
+   "words"
+  ]
+ }
+}

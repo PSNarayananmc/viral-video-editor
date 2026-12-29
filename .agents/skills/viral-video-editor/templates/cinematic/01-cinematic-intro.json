@@ -1,0 +1,135 @@
+{
+ "schema_version": 1,
+ "id": "ci-01",
+ "name": "Cinematic Intro",
+ "category": "cinematic",
+ "version": "1.0.0",
+ "description": "Letter-spaced serif title fades in over a darkened, slightly pushed-in frame; subtitle line follows",
+ "reference": {
+  "site": "MotionVid",
+  "titles": [
+   "Serif Chapter Title",
+   "Aura Cinematic Brand Reveal"
+  ],
+  "urls": [
+   "https://motionvid.ai/templates/cinematic-title-animation-j64X0kd8w030wrw5sCe0",
+   "https://motionvid.ai/templates/minimal-logo-animation-qBPCBJv4FWqVC6QZH868"
+  ],
+  "observations": "Dark teal footage; letter-spaced serif title appears letter by letter; a navy lower-third tag follows."
+ },
+ "research": {
+  "classification": "E",
+  "date": "2026-12-29"
+ },
+ "niches": [
+  "all short-form"
+ ],
+ "aspects": [
+  "9:16",
+  "16:9",
+  "1:1"
+ ],
+ "duration": {
+  "min": 2.7,
+  "default": 4.5,
+  "max": 13.5
+ },
+ "typography": {
+  "family": "Source Serif 4",
+  "weight": "regular",
+  "case": "upper"
+ },
+ "palette": {
+  "text": "#E8E8E4",
+  "background": "#06110F",
+  "accent": "#9FB4C7"
+ },
+ "animation": {
+  "portrait_scale": 1.3,
+  "font_start": 0.045,
+  "tracking": 0.5,
+  "letter_stagger": 0.08,
+  "line_w": 0.3,
+  "line_dur": 0.6,
+  "lower_start": 2.4
+ },
+ "timing": {
+  "fps": 30,
+  "default_duration": 4.5
+ },
+ "easing": {
+  "default": "out_expo"
+ },
+ "transition": {
+  "in": "cut",
+  "out": "cut"
+ },
+ "layers": {
+  "graphics": "Pillow RGBA layer",
+  "ass": null,
+  "video": "none"
+ },
+ "sound_effects": [],
+ "rendering": {
+  "renderer": "ci01_cinematic_intro"
+ },
+ "customization": [
+  {
+   "slot": "text fields",
+   "type": "see content_schema",
+   "description": "words and numbers"
+  },
+  {
+   "slot": "colors.*",
+   "type": "colour",
+   "description": "override any palette key"
+  }
+ ],
+ "storyboard": [
+  {
+   "t": 0.0,
+   "beat": "background"
+  },
+  {
+   "t": 0.3,
+   "beat": "elements enter"
+  },
+  {
+   "t": 3.5,
+   "beat": "hold"
+  }
+ ],
+ "preview": {
+  "reference_preview": "https://motionvid.ai/templates/cinematic-title-animation-j64X0kd8w030wrw5sCe0"
+ },
+ "content_schema": {
+  "type": "object",
+  "properties": {
+   "template_id": {
+    "type": "string"
+   },
+   "topic": {
+    "type": "string"
+   },
+   "colors": {
+    "type": "object",
+    "additionalProperties": {
+     "type": "string",
+     "pattern": "^#[0-9A-Fa-f]{6}$"
+    }
+   },
+   "name": {
+    "type": "string"
+   },
+   "role": {
+    "type": "string"
+   },
+   "tag": {
+    "type": "string"
+   }
+  },
+  "required": [
+   "name"
+  ]
+ }
+}

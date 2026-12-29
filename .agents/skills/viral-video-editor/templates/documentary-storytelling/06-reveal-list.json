@@ -1,0 +1,161 @@
+{
+ "schema_version": 1,
+ "id": "st-06",
+ "name": "Reveal List",
+ "category": "documentary-storytelling",
+ "version": "1.0.0",
+ "description": "Numbered list where items are hidden by black bars that slide away in turn",
+ "reference": {
+  "site": "MotionVid",
+  "titles": [
+   "Who Gets Rich Off the Poor"
+  ],
+  "urls": [
+   "https://motionvid.ai/templates/redacted-list-reveal-animation-Z2IWLuyMFXMITqG8GFgp"
+  ],
+  "observations": "Off-white paper; heavy condensed title; numbered list where black bars uncover each line progressively."
+ },
+ "research": {
+  "classification": "X",
+  "date": "2026-12-29"
+ },
+ "niches": [
+  "all short-form"
+ ],
+ "aspects": [
+  "9:16",
+  "16:9",
+  "1:1"
+ ],
+ "duration": {
+  "min": 3.0,
+  "default": 5.0,
+  "max": 15.0
+ },
+ "typography": {
+  "family": "Anton",
+  "weight": "regular",
+  "case": "upper"
+ },
+ "palette": {
+  "text": "#111111",
+  "background": "#F3EEE2",
+  "bar": "#111111"
+ },
+ "animation": {
+  "portrait_scale": 1.45,
+  "font_start": 0.065,
+  "title_size": 0.07,
+  "line_gap": 1.6,
+  "reveal_dur": 0.5,
+  "stagger": 0.45
+ },
+ "timing": {
+  "fps": 30,
+  "default_duration": 5.0
+ },
+ "easing": {
+  "default": "out_expo"
+ },
+ "transition": {
+  "in": "cut",
+  "out": "cut"
+ },
+ "layers": {
+  "graphics": "Pillow RGBA layer",
+  "ass": null,
+  "video": "none"
+ },
+ "sound_effects": [],
+ "rendering": {
+  "renderer": "st06_reveal_list"
+ },
+ "customization": [
+  {
+   "slot": "text fields",
+   "type": "see content_schema",
+   "description": "words and numbers"
+  },
+  {
+   "slot": "colors.*",
+   "type": "colour",
+   "description": "override any palette key"
+  }
+ ],
+ "storyboard": [
+  {
+   "t": 0.0,
+   "beat": "background"
+  },
+  {
+   "t": 0.3,
+   "beat": "elements enter"
+  },
+  {
+   "t": 4.0,
+   "beat": "hold"
+  }
+ ],
+ "preview": {
+  "reference_preview": "https://motionvid.ai/templates/redacted-list-reveal-animation-Z2IWLuyMFXMITqG8GFgp"
+ },
+ "content_schema": {
+  "type": "object",
+  "properties": {
+   "template_id": {
+    "type": "string"
+   },
+   "topic": {
+    "type": "string"
+   },
+   "colors": {
+    "type": "object",
+    "additionalProperties": {
+     "type": "string",
+     "pattern": "^#[0-9A-Fa-f]{6}$"
+    }
+   },
+   "title": {
+    "type": "string"
+   },
+   "subtitle": {
+    "type": "string"
+   },
+   "items": {
+    "type": "array",
+    "items": {
+     "type": "object",
+     "properties": {
+      "label": {
+       "type": "string"
+      },
+      "value": {
+       "type": "number"
+      },
+      "sub": {
+       "type": "string"
+      },
+      "note": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "label"
+     ]
+    }
+   },
+   "unit": {
+    "type": "string"
+   },
+   "left": {
+    "type": "string"
+   },
+   "right": {
+    "type": "string"
+   }
+  },
+  "required": [
+   "title"
+  ]
+ }
+}

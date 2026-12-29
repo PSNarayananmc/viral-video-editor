@@ -1,0 +1,32 @@
+{
+ "portrait_scale": 2.0,
+ "words": [
+  {
+   "text": "Nobody",
+   "start": 0.3,
+   "end": 0.6
+  },
+  {
+   "text": "cares",
+   "start": 0.6,
+   "end": 0.9
+  },
+  {
+   "text": "about",
+   "start": 1.2,
+   "end": 1.5
+  },
+  {
+   "text": "your",
+   "start": 1.5,
+   "end": 1.7
+  },
+  {
+   "text": "gear",
+   "start": 1.7,
+   "end": 2.1,
+   "emphasis": "accent"
+  }
+ ],
+ "max_per_chunk": 2
+}

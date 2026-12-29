@@ -1,0 +1,147 @@
+{
+ "schema_version": 1,
+ "id": "ci-04",
+ "name": "Documentary Quote",
+ "category": "cinematic",
+ "version": "1.0.0",
+ "description": "Cream paper card with a typewriter quote and attribution, slight paper shadow",
+ "reference": {
+  "site": "MotionVid",
+  "titles": [
+   "Documentary Quote",
+   "Quote Strike Panel"
+  ],
+  "urls": [
+   "https://motionvid.ai/templates/typewriter-effect-quote-jKkigFaQUjVEWNeCIi7M",
+   "https://motionvid.ai/templates/quote-text-animation-jrQF8owpYNrTJG8zp211"
+  ],
+  "observations": "Slightly rotated paper card on black; typewriter quote; large quote mark; attribution."
+ },
+ "research": {
+  "classification": "E",
+  "date": "2026-12-29"
+ },
+ "niches": [
+  "all short-form"
+ ],
+ "aspects": [
+  "9:16",
+  "16:9",
+  "1:1"
+ ],
+ "duration": {
+  "min": 3.0,
+  "default": 5.0,
+  "max": 15.0
+ },
+ "typography": {
+  "family": "Courier Prime",
+  "weight": "regular",
+  "case": "asis"
+ },
+ "palette": {
+  "text": "#1C1B19",
+  "background": "#0E0E0E",
+  "paper": "#F3EEE2",
+  "mark": "#2B2A27"
+ },
+ "animation": {
+  "portrait_scale": 1.35,
+  "font_start": 0.042,
+  "cps": 14,
+  "line_gap": 1.55,
+  "card_w": 0.78,
+  "author_size": 0.02
+ },
+ "timing": {
+  "fps": 30,
+  "default_duration": 5.0
+ },
+ "easing": {
+  "default": "out_expo"
+ },
+ "transition": {
+  "in": "cut",
+  "out": "cut"
+ },
+ "layers": {
+  "graphics": "Pillow RGBA layer",
+  "ass": null,
+  "video": "none"
+ },
+ "sound_effects": [],
+ "rendering": {
+  "renderer": "ci04_documentary_quote"
+ },
+ "customization": [
+  {
+   "slot": "text fields",
+   "type": "see content_schema",
+   "description": "words and numbers"
+  },
+  {
+   "slot": "colors.*",
+   "type": "colour",
+   "description": "override any palette key"
+  }
+ ],
+ "storyboard": [
+  {
+   "t": 0.0,
+   "beat": "background"
+  },
+  {
+   "t": 0.3,
+   "beat": "elements enter"
+  },
+  {
+   "t": 4.0,
+   "beat": "hold"
+  }
+ ],
+ "preview": {
+  "reference_preview": "https://motionvid.ai/templates/typewriter-effect-quote-jKkigFaQUjVEWNeCIi7M"
+ },
+ "content_schema": {
+  "type": "object",
+  "properties": {
+   "template_id": {
+    "type": "string"
+   },
+   "topic": {
+    "type": "string"
+   },
+   "colors": {
+    "type": "object",
+    "additionalProperties": {
+     "type": "string",
+     "pattern": "^#[0-9A-Fa-f]{6}$"
+    }
+   },
+   "quote": {
+    "type": "string"
+   },
+   "author": {
+    "type": "string"
+   },
+   "role": {
+    "type": "string"
+   },
+   "highlight": {
+    "type": "array",
+    "items": {
+     "type": "string"
+    }
+   },
+   "accent_words": {
+    "type": "array",
+    "items": {
+     "type": "string"
+    }
+   }
+  },
+  "required": [
+   "quote"
+  ]
+ }
+}

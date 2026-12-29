@@ -1,0 +1,145 @@
+{
+ "schema_version": 1,
+ "id": "dc-10",
+ "name": "Bilingual Captions",
+ "category": "dynamic-captions",
+ "version": "1.0.0",
+ "description": "Two-line captions: Hindi/Devanagari or Hinglish line over an English line, current word highlighted on both",
+ "reference": {
+  "site": "independent",
+  "titles": [],
+  "urls": [],
+  "observations": "Independent: two-line bilingual captions (original above, translation below on a translucent bar)."
+ },
+ "research": {
+  "classification": "X",
+  "date": "2026-12-29"
+ },
+ "niches": [
+  "all short-form"
+ ],
+ "aspects": [
+  "9:16",
+  "16:9",
+  "1:1"
+ ],
+ "duration": {
+  "min": 2.4,
+  "default": 4.0,
+  "max": 12.0
+ },
+ "typography": {
+  "family": "Inter",
+  "weight": "semibold",
+  "case": "asis"
+ },
+ "palette": {
+  "text": "#FFFFFF",
+  "background": "#000000",
+  "bar": "#000000",
+  "second": "#C9C9C9"
+ },
+ "animation": {
+  "portrait_scale": 2.0,
+  "font_start": 0.05,
+  "line_gap": 1.35,
+  "bar_alpha": 0.45,
+  "gap_em": 0.5
+ },
+ "timing": {
+  "fps": 30,
+  "default_duration": 4.0
+ },
+ "easing": {
+  "default": "out_expo"
+ },
+ "transition": {
+  "in": "cut",
+  "out": "cut"
+ },
+ "layers": {
+  "graphics": "Pillow RGBA layer",
+  "ass": null,
+  "video": "none"
+ },
+ "sound_effects": [],
+ "rendering": {
+  "renderer": "dc10_bilingual"
+ },
+ "customization": [
+  {
+   "slot": "text fields",
+   "type": "see content_schema",
+   "description": "words and numbers"
+  },
+  {
+   "slot": "colors.*",
+   "type": "colour",
+   "description": "override any palette key"
+  }
+ ],
+ "storyboard": [
+  {
+   "t": 0.0,
+   "beat": "background"
+  },
+  {
+   "t": 0.3,
+   "beat": "elements enter"
+  },
+  {
+   "t": 3.0,
+   "beat": "hold"
+  }
+ ],
+ "preview": {
+  "reference_preview": null
+ },
+ "content_schema": {
+  "type": "object",
+  "properties": {
+   "template_id": {
+    "type": "string"
+   },
+   "topic": {
+    "type": "string"
+   },
+   "colors": {
+    "type": "object",
+    "additionalProperties": {
+     "type": "string",
+     "pattern": "^#[0-9A-Fa-f]{6}$"
+    }
+   },
+   "lines": {
+    "type": "array",
+    "items": {
+     "type": "object",
+     "required": [
+      "text",
+      "translation",
+      "start",
+      "end"
+     ],
+     "properties": {
+      "text": {
+       "type": "string"
+      },
+      "translation": {
+       "type": "string"
+      },
+      "start": {
+       "type": "number"
+      },
+      "end": {
+       "type": "number"
+      }
+     }
+    }
+   }
+  },
+  "required": [
+   "lines"
+  ]
+ }
+}

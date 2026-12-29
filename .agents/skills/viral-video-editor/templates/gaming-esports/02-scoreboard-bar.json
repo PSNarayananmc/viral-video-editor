@@ -1,0 +1,143 @@
+{
+ "schema_version": 1,
+ "id": "gm-02",
+ "name": "Scoreboard Bar",
+ "category": "gaming-esports",
+ "version": "1.0.0",
+ "description": "Top bar with team names and scores that update at marked moments",
+ "reference": {
+  "site": "MotionVid",
+  "titles": [
+   "Flight Progress Card",
+   "Ranked List Highlight"
+  ],
+  "urls": [
+   "https://motionvid.ai/templates/flight-tracker-card-animation-A3O1JFL8DqiqohrJY41d",
+   "https://motionvid.ai/templates/ranking-video-Jugm2YvzBQ9pzIStqvIm"
+  ],
+  "observations": "Dark travel card: city codes either side, an arc draws between them, status tag, timecodes."
+ },
+ "research": {
+  "classification": "E",
+  "date": "2026-12-29"
+ },
+ "niches": [
+  "all short-form"
+ ],
+ "aspects": [
+  "9:16",
+  "16:9",
+  "1:1"
+ ],
+ "duration": {
+  "min": 2.4,
+  "default": 4.0,
+  "max": 12.0
+ },
+ "typography": {
+  "family": "JetBrains Mono",
+  "weight": "medium",
+  "case": "asis"
+ },
+ "palette": {
+  "text": "#F2F2F2",
+  "background": "#0D1524",
+  "card": "#111A2C",
+  "accent": "#F2C14E",
+  "dim": "#7E8AA0",
+  "ok": "#4BD37A"
+ },
+ "animation": {
+  "portrait_scale": 1.0,
+  "font_start": 0.06,
+  "card_w": 0.84,
+  "card_h": 0.42,
+  "arc_dur": 1.6,
+  "tag_size": 0.026
+ },
+ "timing": {
+  "fps": 30,
+  "default_duration": 4.0
+ },
+ "easing": {
+  "default": "out_expo"
+ },
+ "transition": {
+  "in": "cut",
+  "out": "cut"
+ },
+ "layers": {
+  "graphics": "Pillow RGBA layer",
+  "ass": null,
+  "video": "none"
+ },
+ "sound_effects": [],
+ "rendering": {
+  "renderer": "gm02_scoreboard_bar"
+ },
+ "customization": [
+  {
+   "slot": "text fields",
+   "type": "see content_schema",
+   "description": "words and numbers"
+  },
+  {
+   "slot": "colors.*",
+   "type": "colour",
+   "description": "override any palette key"
+  }
+ ],
+ "storyboard": [
+  {
+   "t": 0.0,
+   "beat": "background"
+  },
+  {
+   "t": 0.3,
+   "beat": "elements enter"
+  },
+  {
+   "t": 3.0,
+   "beat": "hold"
+  }
+ ],
+ "preview": {
+  "reference_preview": "https://motionvid.ai/templates/flight-tracker-card-animation-A3O1JFL8DqiqohrJY41d"
+ },
+ "content_schema": {
+  "type": "object",
+  "properties": {
+   "template_id": {
+    "type": "string"
+   },
+   "topic": {
+    "type": "string"
+   },
+   "colors": {
+    "type": "object",
+    "additionalProperties": {
+     "type": "string",
+     "pattern": "^#[0-9A-Fa-f]{6}$"
+    }
+   },
+   "a": {
+    "type": "string"
+   },
+   "b": {
+    "type": "string"
+   },
+   "status": {
+    "type": "string"
+   },
+   "ta": {
+    "type": "string"
+   },
+   "tb": {
+    "type": "string"
+   }
+  },
+  "required": [
+   "a"
+  ]
+ }
+}

@@ -1,0 +1,20 @@
+#!/usr/bin/env bash
+# Shared launcher for all viral-video-editor scripts.
+# Usage (from another script): source "$(dirname "$0")/_vve" <command> "$@"
+# Resolves the per-user environment and execs `python -m vve <command> ...`.
+set -euo pipefail
+HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+export VVE_HOME="${VVE_HOME:-$HOME/.local/share/viral-video-editor}"
+export VVE_SKILL_DIR="$(cd "$HERE/.." && pwd)"
+PY="$VVE_HOME/venv/bin/python"
+if [ ! -x "$PY" ]; then
+  echo "viral-video-editor is not installed for this user (missing $PY)." >&2
+  echo "Run:  $VVE_SKILL_DIR/install.sh" >&2
+  exit 3
+fi
+if [ -z "${VVE_FFMPEG:-}" ] && [ -x "$VVE_HOME/bin/ffmpeg" ]; then
+  export VVE_FFMPEG="$VVE_HOME/bin/ffmpeg" VVE_FFPROBE="$VVE_HOME/bin/ffprobe"
+fi
+export PYTHONPATH="$HERE${PYTHONPATH:+:$PYTHONPATH}"
+export PYTHONUNBUFFERED=1
+exec "$PY" -m vve "$@"

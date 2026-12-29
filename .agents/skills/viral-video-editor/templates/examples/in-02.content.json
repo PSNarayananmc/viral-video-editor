@@ -1,0 +1,23 @@
+{
+ "title": "Where our customers find us",
+ "subtitle": "Share of new customers by first touch · 2025",
+ "items": [
+  {
+   "label": "SEARCH",
+   "value": 64,
+   "note": "Most paid"
+  },
+  {
+   "label": "REFERRALS",
+   "value": 39
+  },
+  {
+   "label": "SOCIAL",
+   "value": 26
+  },
+  {
+   "label": "NEWSLETTERS",
+   "value": 14
+  }
+ ]
+}

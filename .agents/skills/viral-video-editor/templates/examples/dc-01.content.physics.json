@@ -1,0 +1,77 @@
+{
+ "template_id": "dc-01",
+ "topic": "Physics explainer",
+ "language": "en",
+ "words": [
+  {
+   "w": "force",
+   "start": 0.4,
+   "end": 0.8,
+   "emphasis": true
+  },
+  {
+   "w": "equals",
+   "start": 0.8,
+   "end": 1.1
+  },
+  {
+   "w": "mass",
+   "start": 1.1,
+   "end": 1.5,
+   "emphasis": true
+  },
+  {
+   "w": "times",
+   "start": 1.5,
+   "end": 1.75
+  },
+  {
+   "w": "acceleration",
+   "start": 1.75,
+   "end": 2.45,
+   "emphasis": true
+  },
+  {
+   "w": "double",
+   "start": 2.45,
+   "end": 3.05
+  },
+  {
+   "w": "the",
+   "start": 3.05,
+   "end": 3.2
+  },
+  {
+   "w": "mass",
+   "start": 3.2,
+   "end": 3.55,
+   "emphasis": true
+  },
+  {
+   "w": "and",
+   "start": 3.55,
+   "end": 3.7
+  },
+  {
+   "w": "you",
+   "start": 3.7,
+   "end": 3.85
+  },
+  {
+   "w": "double",
+   "start": 3.85,
+   "end": 4.15
+  },
+  {
+   "w": "the",
+   "start": 4.15,
+   "end": 4.3
+  },
+  {
+   "w": "force",
+   "start": 4.3,
+   "end": 4.75,
+   "emphasis": true
+  }
+ ]
+}

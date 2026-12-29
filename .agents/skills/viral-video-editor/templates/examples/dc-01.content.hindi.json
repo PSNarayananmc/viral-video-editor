@@ -1,0 +1,67 @@
+{
+ "template_id": "dc-01",
+ "topic": "Hindi explainer (Devanagari)",
+ "language": "hi",
+ "words": [
+  {
+   "w": "बल",
+   "start": 0.4,
+   "end": 0.8,
+   "emphasis": true
+  },
+  {
+   "w": "बराबर",
+   "start": 0.8,
+   "end": 1.15
+  },
+  {
+   "w": "द्रव्यमान",
+   "start": 1.15,
+   "end": 1.6,
+   "emphasis": true
+  },
+  {
+   "w": "गुणा",
+   "start": 1.6,
+   "end": 1.85
+  },
+  {
+   "w": "त्वरण",
+   "start": 1.85,
+   "end": 2.35,
+   "emphasis": true
+  },
+  {
+   "w": "यह",
+   "start": 2.35,
+   "end": 2.55
+  },
+  {
+   "w": "है",
+   "start": 2.55,
+   "end": 2.7
+  },
+  {
+   "w": "न्यूटन",
+   "start": 2.7,
+   "end": 3.05,
+   "emphasis": true
+  },
+  {
+   "w": "का",
+   "start": 3.05,
+   "end": 3.17
+  },
+  {
+   "w": "दूसरा",
+   "start": 3.17,
+   "end": 3.42
+  },
+  {
+   "w": "नियम",
+   "start": 3.42,
+   "end": 3.82,
+   "emphasis": true
+  }
+ ]
+}

@@ -1,0 +1,135 @@
+{
+ "schema_version": 1,
+ "id": "mi-01",
+ "name": "Centered Type",
+ "category": "minimalist",
+ "version": "1.0.0",
+ "description": "Centred type with hairline rules above and below, slow fade",
+ "reference": {
+  "site": "MotionVid",
+  "titles": [
+   "Simple Centered Lower Thirds",
+   "Serif Chapter Title"
+  ],
+  "urls": [
+   "https://motionvid.ai/templates/simple-centered-lower-thirds-FOhBpPd5jLm8GxzT0H3U",
+   "https://motionvid.ai/templates/cinematic-title-animation-j64X0kd8w030wrw5sCe0"
+  ],
+  "observations": "Black; serif name centred; thin rule under it; tiny letter-spaced role; slow fade."
+ },
+ "research": {
+  "classification": "E",
+  "date": "2026-12-29"
+ },
+ "niches": [
+  "all short-form"
+ ],
+ "aspects": [
+  "9:16",
+  "16:9",
+  "1:1"
+ ],
+ "duration": {
+  "min": 2.4,
+  "default": 4.0,
+  "max": 12.0
+ },
+ "typography": {
+  "family": "Source Serif 4",
+  "weight": "regular",
+  "case": "title"
+ },
+ "palette": {
+  "text": "#F2F2F2",
+  "background": "#050505",
+  "line": "#FFFFFF",
+  "sub": "#B8B8B8"
+ },
+ "animation": {
+  "portrait_scale": 1.4,
+  "font_start": 0.065,
+  "sub_size": 0.022,
+  "line_w": 0.14,
+  "line_dur": 0.6,
+  "tracking": 0.3
+ },
+ "timing": {
+  "fps": 30,
+  "default_duration": 4.0
+ },
+ "easing": {
+  "default": "out_expo"
+ },
+ "transition": {
+  "in": "cut",
+  "out": "cut"
+ },
+ "layers": {
+  "graphics": "Pillow RGBA layer",
+  "ass": null,
+  "video": "none"
+ },
+ "sound_effects": [],
+ "rendering": {
+  "renderer": "mi01_centered_type"
+ },
+ "customization": [
+  {
+   "slot": "text fields",
+   "type": "see content_schema",
+   "description": "words and numbers"
+  },
+  {
+   "slot": "colors.*",
+   "type": "colour",
+   "description": "override any palette key"
+  }
+ ],
+ "storyboard": [
+  {
+   "t": 0.0,
+   "beat": "background"
+  },
+  {
+   "t": 0.3,
+   "beat": "elements enter"
+  },
+  {
+   "t": 3.0,
+   "beat": "hold"
+  }
+ ],
+ "preview": {
+  "reference_preview": "https://motionvid.ai/templates/simple-centered-lower-thirds-FOhBpPd5jLm8GxzT0H3U"
+ },
+ "content_schema": {
+  "type": "object",
+  "properties": {
+   "template_id": {
+    "type": "string"
+   },
+   "topic": {
+    "type": "string"
+   },
+   "colors": {
+    "type": "object",
+    "additionalProperties": {
+     "type": "string",
+     "pattern": "^#[0-9A-Fa-f]{6}$"
+    }
+   },
+   "name": {
+    "type": "string"
+   },
+   "role": {
+    "type": "string"
+   },
+   "tag": {
+    "type": "string"
+   }
+  },
+  "required": [
+   "name"
+  ]
+ }
+}

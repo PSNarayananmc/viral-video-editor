@@ -1,0 +1,4 @@
+#!/usr/bin/env bash
+# refresh_templates — viral-video-editor pipeline command (see scripts/_vve --help).
+set -euo pipefail
+source "$(dirname "${BASH_SOURCE[0]}")/_vve" refresh-templates "$@"

@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "defaults": {
+    "aspect": "9:16",
+    "fps": 30,
+    "accent_color": "#F2D64B",
+    "font_pairs": {
+      "sans": "Inter",
+      "display": "Anton",
+      "caption": "Poppins",
+      "devanagari": "Noto Sans Devanagari"
+    },
+    "max_font_families": 2,
+    "audio": { "target_lufs": -14, "true_peak_dbtp": -1.0, "bitrate_kbps": 192 },
+    "encode": { "preset": "medium", "crf": 18 },
+    "preview": { "scale": 0.5, "preset": "ultrafast", "crf": 26 }
+  },
+  "aspects": {
+    "9:16": { "width": 1080, "height": 1920, "safe": { "top": 0.12, "bottom": 0.18, "left": 0.04, "right": 0.12 } },
+    "16:9": { "width": 1920, "height": 1080, "safe": { "top": 0.05, "bottom": 0.10, "left": 0.05, "right": 0.05 } },
+    "1:1":  { "width": 1080, "height": 1080, "safe": { "top": 0.08, "bottom": 0.14, "left": 0.05, "right": 0.05 } }
+  }
+}

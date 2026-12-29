@@ -1,0 +1,138 @@
+{
+ "schema_version": 1,
+ "id": "gm-06",
+ "name": "Meter Fill",
+ "category": "gaming-esports",
+ "version": "1.0.0",
+ "description": "Horizontal meter fills in steps with a level label",
+ "reference": {
+  "site": "MotionVid",
+  "titles": [
+   "Loading Progress Bar",
+   "Premium Gauge Progress"
+  ],
+  "urls": [
+   "https://motionvid.ai/templates/loading-progress-bar-animation-bgV2ZXAvCqhnjuOEtsVA",
+   "https://motionvid.ai/templates/fundraising-goal-gauge-animation-qSw9jHPEQ3mKRMaDg3aC"
+  ],
+  "observations": "White card; label and percentage; purple progress bar fills; 'Ready!' with a blue check."
+ },
+ "research": {
+  "classification": "E",
+  "date": "2026-12-29"
+ },
+ "niches": [
+  "all short-form"
+ ],
+ "aspects": [
+  "9:16",
+  "16:9",
+  "1:1"
+ ],
+ "duration": {
+  "min": 2.4,
+  "default": 4.0,
+  "max": 12.0
+ },
+ "typography": {
+  "family": "Inter",
+  "weight": "medium",
+  "case": "asis"
+ },
+ "palette": {
+  "text": "#222222",
+  "background": "#E9EBF2",
+  "card": "#FFFFFF",
+  "bar": "#7B5CF0",
+  "track": "#E3E6F0",
+  "dim": "#8A8FA3",
+  "check": "#4C7CF5"
+ },
+ "animation": {
+  "portrait_scale": 1.5,
+  "font_start": 0.032,
+  "card_w": 0.74,
+  "card_h": 0.2,
+  "load_dur": 2.6,
+  "bar_h": 0.012
+ },
+ "timing": {
+  "fps": 30,
+  "default_duration": 4.0
+ },
+ "easing": {
+  "default": "out_expo"
+ },
+ "transition": {
+  "in": "cut",
+  "out": "cut"
+ },
+ "layers": {
+  "graphics": "Pillow RGBA layer",
+  "ass": null,
+  "video": "none"
+ },
+ "sound_effects": [],
+ "rendering": {
+  "renderer": "gm06_upload_progress"
+ },
+ "customization": [
+  {
+   "slot": "text fields",
+   "type": "see content_schema",
+   "description": "words and numbers"
+  },
+  {
+   "slot": "colors.*",
+   "type": "colour",
+   "description": "override any palette key"
+  }
+ ],
+ "storyboard": [
+  {
+   "t": 0.0,
+   "beat": "background"
+  },
+  {
+   "t": 0.3,
+   "beat": "elements enter"
+  },
+  {
+   "t": 3.0,
+   "beat": "hold"
+  }
+ ],
+ "preview": {
+  "reference_preview": "https://motionvid.ai/templates/loading-progress-bar-animation-bgV2ZXAvCqhnjuOEtsVA"
+ },
+ "content_schema": {
+  "type": "object",
+  "properties": {
+   "template_id": {
+    "type": "string"
+   },
+   "topic": {
+    "type": "string"
+   },
+   "colors": {
+    "type": "object",
+    "additionalProperties": {
+     "type": "string",
+     "pattern": "^#[0-9A-Fa-f]{6}$"
+    }
+   },
+   "label": {
+    "type": "string"
+   },
+   "value": {
+    "type": "number"
+   },
+   "done": {
+    "type": "string"
+   }
+  },
+  "required": [
+   "label"
+  ]
+ }
+}

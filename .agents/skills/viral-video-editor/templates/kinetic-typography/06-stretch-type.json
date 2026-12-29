@@ -1,0 +1,136 @@
+{
+ "schema_version": 1,
+ "id": "kt-06",
+ "name": "Stretch Type",
+ "category": "kinetic-typography",
+ "version": "1.0.0",
+ "description": "Condensed uppercase words stretch vertically per syllable in time with speech",
+ "reference": {
+  "site": "MotionVid",
+  "titles": [
+   "Stretch Text"
+  ],
+  "urls": [
+   "https://motionvid.ai/templates/stretch-text-animation-gdy0uC146o3NtaBvOMjC"
+  ],
+  "observations": "Three stacked condensed words; letters stretch vertically and snap back with elastic motion; middle word lime."
+ },
+ "research": {
+  "classification": "E",
+  "date": "2026-12-29"
+ },
+ "niches": [
+  "all short-form"
+ ],
+ "aspects": [
+  "9:16",
+  "16:9",
+  "1:1"
+ ],
+ "duration": {
+  "min": 2.1,
+  "default": 3.5,
+  "max": 10.5
+ },
+ "typography": {
+  "family": "Anton",
+  "weight": "regular",
+  "case": "upper"
+ },
+ "palette": {
+  "text": "#FFFFFF",
+  "background": "#0B0B0B",
+  "accent": "#B9F227"
+ },
+ "animation": {
+  "portrait_scale": 1.25,
+  "font_start": 0.2,
+  "line_gap": 0.92,
+  "accent_index": 1,
+  "stretch_dur": 0.5,
+  "stagger": 0.12
+ },
+ "timing": {
+  "fps": 30,
+  "default_duration": 3.5
+ },
+ "easing": {
+  "default": "out_expo"
+ },
+ "transition": {
+  "in": "cut",
+  "out": "cut"
+ },
+ "layers": {
+  "graphics": "Pillow RGBA layer",
+  "ass": null,
+  "video": "none"
+ },
+ "sound_effects": [],
+ "rendering": {
+  "renderer": "kt06_stretch_type"
+ },
+ "customization": [
+  {
+   "slot": "text fields",
+   "type": "see content_schema",
+   "description": "words and numbers"
+  },
+  {
+   "slot": "colors.*",
+   "type": "colour",
+   "description": "override any palette key"
+  }
+ ],
+ "storyboard": [
+  {
+   "t": 0.0,
+   "beat": "background"
+  },
+  {
+   "t": 0.3,
+   "beat": "elements enter"
+  },
+  {
+   "t": 2.5,
+   "beat": "hold"
+  }
+ ],
+ "preview": {
+  "reference_preview": "https://motionvid.ai/templates/stretch-text-animation-gdy0uC146o3NtaBvOMjC"
+ },
+ "content_schema": {
+  "type": "object",
+  "properties": {
+   "template_id": {
+    "type": "string"
+   },
+   "topic": {
+    "type": "string"
+   },
+   "colors": {
+    "type": "object",
+    "additionalProperties": {
+     "type": "string",
+     "pattern": "^#[0-9A-Fa-f]{6}$"
+    }
+   },
+   "lines": {
+    "type": "array",
+    "items": {
+     "type": "string"
+    },
+    "minItems": 1
+   },
+   "title": {
+    "type": "string"
+   },
+   "subtitle": {
+    "type": "string"
+   }
+  },
+  "required": [
+   "lines"
+  ]
+ }
+}

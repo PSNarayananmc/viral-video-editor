@@ -1,0 +1,139 @@
+{
+ "schema_version": 1,
+ "id": "sm-01",
+ "name": "Hook Title",
+ "category": "social-media",
+ "version": "1.0.0",
+ "description": "Vertical title card: short hook line with one highlighted phrase over the first frame",
+ "reference": {
+  "site": "MotionVid",
+  "titles": [
+   "Hook Title Card"
+  ],
+  "urls": [
+   "https://motionvid.ai/templates/hook-title-card-Wlp3f81s0Z7QvpZWg0iz"
+  ],
+  "observations": "Black; thin red progress bar at the top; big bold lines slide up through the bottom edge."
+ },
+ "research": {
+  "classification": "T",
+  "date": "2026-12-29"
+ },
+ "niches": [
+  "all short-form"
+ ],
+ "aspects": [
+  "9:16",
+  "16:9",
+  "1:1"
+ ],
+ "duration": {
+  "min": 2.4,
+  "default": 4.0,
+  "max": 12.0
+ },
+ "typography": {
+  "family": "Inter",
+  "weight": "bold",
+  "case": "asis"
+ },
+ "palette": {
+  "text": "#FFFFFF",
+  "background": "#0A0A0A",
+  "bar": "#E03B2F",
+  "knob": "#FFFFFF",
+  "track": "#2A2A2A"
+ },
+ "animation": {
+  "portrait_scale": 1.4,
+  "font_start": 0.11,
+  "line_gap": 1.1,
+  "bar_y": 0.06,
+  "bar_h": 0.006,
+  "slide": 0.5,
+  "max_width": 0.88
+ },
+ "timing": {
+  "fps": 30,
+  "default_duration": 4.0
+ },
+ "easing": {
+  "default": "out_expo"
+ },
+ "transition": {
+  "in": "cut",
+  "out": "cut"
+ },
+ "layers": {
+  "graphics": "Pillow RGBA layer",
+  "ass": null,
+  "video": "none"
+ },
+ "sound_effects": [],
+ "rendering": {
+  "renderer": "sm01_hook_title"
+ },
+ "customization": [
+  {
+   "slot": "text fields",
+   "type": "see content_schema",
+   "description": "words and numbers"
+  },
+  {
+   "slot": "colors.*",
+   "type": "colour",
+   "description": "override any palette key"
+  }
+ ],
+ "storyboard": [
+  {
+   "t": 0.0,
+   "beat": "background"
+  },
+  {
+   "t": 0.3,
+   "beat": "elements enter"
+  },
+  {
+   "t": 3.0,
+   "beat": "hold"
+  }
+ ],
+ "preview": {
+  "reference_preview": "https://motionvid.ai/templates/hook-title-card-Wlp3f81s0Z7QvpZWg0iz"
+ },
+ "content_schema": {
+  "type": "object",
+  "properties": {
+   "template_id": {
+    "type": "string"
+   },
+   "topic": {
+    "type": "string"
+   },
+   "colors": {
+    "type": "object",
+    "additionalProperties": {
+     "type": "string",
+     "pattern": "^#[0-9A-Fa-f]{6}$"
+    }
+   },
+   "lines": {
+    "type": "array",
+    "items": {
+     "type": "string"
+    },
+    "minItems": 1
+   },
+   "title": {
+    "type": "string"
+   },
+   "subtitle": {
+    "type": "string"
+   }
+  },
+  "required": [
+   "lines"
+  ]
+ }
+}

@@ -1,0 +1,135 @@
+{
+ "schema_version": 1,
+ "id": "sm-04",
+ "name": "Poll Sticker",
+ "category": "social-media",
+ "version": "1.0.0",
+ "description": "Poll with two options and animated percentage bars",
+ "reference": {
+  "site": "MotionVid",
+  "titles": [
+   "Story Poll Sticker",
+   "Quiz Question Timer"
+  ],
+  "urls": [
+   "https://motionvid.ai/templates/story-poll-sticker-edUhALSOXc2yZnYZKTFK",
+   "https://motionvid.ai/templates/quiz-question-timer-xz0VIRodL42az7uzwQBs"
+  ],
+  "observations": "Purple poll sticker pops in at the bottom; two option pills follow."
+ },
+ "research": {
+  "classification": "E",
+  "date": "2026-12-29"
+ },
+ "niches": [
+  "all short-form"
+ ],
+ "aspects": [
+  "9:16",
+  "16:9",
+  "1:1"
+ ],
+ "duration": {
+  "min": 2.4,
+  "default": 4.0,
+  "max": 12.0
+ },
+ "typography": {
+  "family": "Inter",
+  "weight": "semibold",
+  "case": "asis"
+ },
+ "palette": {
+  "text": "#FFFFFF",
+  "background": "#000000",
+  "pill": "#7B5CF0",
+  "option": "#FFFFFF"
+ },
+ "animation": {
+  "portrait_scale": 1.8,
+  "font_start": 0.045,
+  "pill_h": 0.1,
+  "pill_w": 0.8,
+  "y": 0.78,
+  "pop_dur": 0.35
+ },
+ "timing": {
+  "fps": 30,
+  "default_duration": 4.0
+ },
+ "easing": {
+  "default": "out_expo"
+ },
+ "transition": {
+  "in": "cut",
+  "out": "cut"
+ },
+ "layers": {
+  "graphics": "Pillow RGBA layer",
+  "ass": null,
+  "video": "none"
+ },
+ "sound_effects": [],
+ "rendering": {
+  "renderer": "sm04_poll_sticker"
+ },
+ "customization": [
+  {
+   "slot": "text fields",
+   "type": "see content_schema",
+   "description": "words and numbers"
+  },
+  {
+   "slot": "colors.*",
+   "type": "colour",
+   "description": "override any palette key"
+  }
+ ],
+ "storyboard": [
+  {
+   "t": 0.0,
+   "beat": "background"
+  },
+  {
+   "t": 0.3,
+   "beat": "elements enter"
+  },
+  {
+   "t": 3.0,
+   "beat": "hold"
+  }
+ ],
+ "preview": {
+  "reference_preview": "https://motionvid.ai/templates/story-poll-sticker-edUhALSOXc2yZnYZKTFK"
+ },
+ "content_schema": {
+  "type": "object",
+  "properties": {
+   "template_id": {
+    "type": "string"
+   },
+   "topic": {
+    "type": "string"
+   },
+   "colors": {
+    "type": "object",
+    "additionalProperties": {
+     "type": "string",
+     "pattern": "^#[0-9A-Fa-f]{6}$"
+    }
+   },
+   "question": {
+    "type": "string"
+   },
+   "options": {
+    "type": "array",
+    "items": {
+     "type": "string"
+    }
+   }
+  },
+  "required": [
+   "question"
+  ]
+ }
+}

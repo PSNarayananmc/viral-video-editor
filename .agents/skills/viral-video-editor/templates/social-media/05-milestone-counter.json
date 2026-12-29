@@ -1,0 +1,141 @@
+{
+ "schema_version": 1,
+ "id": "sm-05",
+ "name": "Milestone Counter",
+ "category": "social-media",
+ "version": "1.0.0",
+ "description": "Card with a count-up to a round number and a confetti-free accent flash",
+ "reference": {
+  "site": "MotionVid",
+  "titles": [
+   "3D Milestone Card",
+   "Heart Like Burst"
+  ],
+  "urls": [
+   "https://motionvid.ai/templates/subscriber-count-milestone-Zal1zlp1lj2O6rLQlH1Y",
+   "https://motionvid.ai/templates/like-button-animation-9LfWoGjacvgSC7jFJL0y"
+  ],
+  "observations": "Dark card with purple glow; subscriber count climbs to a gold 1,000,000."
+ },
+ "research": {
+  "classification": "E",
+  "date": "2026-12-29"
+ },
+ "niches": [
+  "all short-form"
+ ],
+ "aspects": [
+  "9:16",
+  "16:9",
+  "1:1"
+ ],
+ "duration": {
+  "min": 2.7,
+  "default": 4.5,
+  "max": 13.5
+ },
+ "typography": {
+  "family": "Inter",
+  "weight": "bold",
+  "case": "asis"
+ },
+ "palette": {
+  "text": "#FFFFFF",
+  "background": "#0B0714",
+  "card": "#1A1430",
+  "glow": "#7B5CF0",
+  "gold": "#F2C14E",
+  "sub": "#B8B3CC"
+ },
+ "animation": {
+  "portrait_scale": 1.0,
+  "font_start": 0.12,
+  "card_w": 0.7,
+  "card_h": 0.52,
+  "count_dur": 2.6,
+  "tilt": 6,
+  "name_size": 0.03
+ },
+ "timing": {
+  "fps": 30,
+  "default_duration": 4.5
+ },
+ "easing": {
+  "default": "out_expo"
+ },
+ "transition": {
+  "in": "cut",
+  "out": "cut"
+ },
+ "layers": {
+  "graphics": "Pillow RGBA layer",
+  "ass": null,
+  "video": "none"
+ },
+ "sound_effects": [],
+ "rendering": {
+  "renderer": "sm05_milestone_counter"
+ },
+ "customization": [
+  {
+   "slot": "text fields",
+   "type": "see content_schema",
+   "description": "words and numbers"
+  },
+  {
+   "slot": "colors.*",
+   "type": "colour",
+   "description": "override any palette key"
+  }
+ ],
+ "storyboard": [
+  {
+   "t": 0.0,
+   "beat": "background"
+  },
+  {
+   "t": 0.3,
+   "beat": "elements enter"
+  },
+  {
+   "t": 3.5,
+   "beat": "hold"
+  }
+ ],
+ "preview": {
+  "reference_preview": "https://motionvid.ai/templates/subscriber-count-milestone-Zal1zlp1lj2O6rLQlH1Y"
+ },
+ "content_schema": {
+  "type": "object",
+  "properties": {
+   "template_id": {
+    "type": "string"
+   },
+   "topic": {
+    "type": "string"
+   },
+   "colors": {
+    "type": "object",
+    "additionalProperties": {
+     "type": "string",
+     "pattern": "^#[0-9A-Fa-f]{6}$"
+    }
+   },
+   "name": {
+    "type": "string"
+   },
+   "value": {
+    "type": "integer"
+   },
+   "start_value": {
+    "type": "integer"
+   },
+   "unit": {
+    "type": "string"
+   }
+  },
+  "required": [
+   "name"
+  ]
+ }
+}

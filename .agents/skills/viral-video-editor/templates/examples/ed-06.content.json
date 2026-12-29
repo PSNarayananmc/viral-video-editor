@@ -1,0 +1,25 @@
+{
+ "title": "Top 5 places to visit",
+ "items": [
+  {
+   "label": "Kyoto, Japan",
+   "sub": "1"
+  },
+  {
+   "label": "Lisbon, Portugal",
+   "sub": "2"
+  },
+  {
+   "label": "Cape Town, South Africa",
+   "sub": "3"
+  },
+  {
+   "label": "Banff, Canada",
+   "sub": "4"
+  },
+  {
+   "label": "Amalfi Coast, Italy",
+   "sub": "5"
+  }
+ ]
+}

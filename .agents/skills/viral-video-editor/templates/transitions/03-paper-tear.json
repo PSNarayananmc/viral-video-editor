@@ -1,0 +1,114 @@
+{
+ "schema_version": 1,
+ "id": "tr-03",
+ "name": "Paper Tear",
+ "category": "transitions",
+ "version": "1.0.0",
+ "description": "Torn-paper edge sweeps across with a paper shadow",
+ "reference": {
+  "site": "independent",
+  "titles": [],
+  "urls": [],
+  "observations": "Paper sheet tears along a jagged edge and slides away."
+ },
+ "research": {
+  "classification": "X",
+  "date": "2026-12-29"
+ },
+ "niches": [
+  "all short-form"
+ ],
+ "aspects": [
+  "9:16",
+  "16:9",
+  "1:1"
+ ],
+ "duration": {
+  "min": 0.7,
+  "default": 1.2,
+  "max": 3.6
+ },
+ "typography": {
+  "family": "Inter",
+  "weight": "bold",
+  "case": "asis"
+ },
+ "palette": {
+  "background": "#F3EEE2",
+  "accent": "#111111"
+ },
+ "animation": {
+  "tear_dur": 0.5,
+  "jag": 0.03
+ },
+ "timing": {
+  "fps": 30,
+  "default_duration": 1.2
+ },
+ "easing": {
+  "default": "out_expo"
+ },
+ "transition": {
+  "in": "cut",
+  "out": "cut"
+ },
+ "layers": {
+  "graphics": "Pillow RGBA layer",
+  "ass": null,
+  "video": "none"
+ },
+ "sound_effects": [],
+ "rendering": {
+  "renderer": "tr03_paper_tear"
+ },
+ "customization": [
+  {
+   "slot": "text fields",
+   "type": "see content_schema",
+   "description": "words and numbers"
+  },
+  {
+   "slot": "colors.*",
+   "type": "colour",
+   "description": "override any palette key"
+  }
+ ],
+ "storyboard": [
+  {
+   "t": 0.0,
+   "beat": "background"
+  },
+  {
+   "t": 0.3,
+   "beat": "elements enter"
+  },
+  {
+   "t": 0.19999999999999996,
+   "beat": "hold"
+  }
+ ],
+ "preview": {
+  "reference_preview": null
+ },
+ "content_schema": {
+  "type": "object",
+  "properties": {
+   "template_id": {
+    "type": "string"
+   },
+   "topic": {
+    "type": "string"
+   },
+   "colors": {
+    "type": "object",
+    "additionalProperties": {
+     "type": "string",
+     "pattern": "^#[0-9A-Fa-f]{6}$"
+    }
+   }
+  },
+  "required": [
+   "topic"
+  ]
+ }
+}

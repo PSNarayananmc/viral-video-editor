@@ -1,0 +1,143 @@
+{
+ "schema_version": 1,
+ "id": "gm-04",
+ "name": "Moment Zoom",
+ "category": "gaming-esports",
+ "version": "1.0.0",
+ "description": "Punch-in on the action with a ring highlight and a short label",
+ "reference": {
+  "site": "MotionVid",
+  "titles": [
+   "Stat Pop"
+  ],
+  "urls": [
+   "https://motionvid.ai/templates/percentage-counter-animation-rK6REYdJDoh3XkBcTqZU"
+  ],
+  "observations": "Footage; one huge white statistic pops to centre (Stat Pop)."
+ },
+ "research": {
+  "classification": "E",
+  "date": "2026-12-29"
+ },
+ "niches": [
+  "all short-form"
+ ],
+ "aspects": [
+  "9:16",
+  "16:9",
+  "1:1"
+ ],
+ "duration": {
+  "min": 1.8,
+  "default": 3.0,
+  "max": 9.0
+ },
+ "typography": {
+  "family": "Inter",
+  "weight": "bold",
+  "case": "asis"
+ },
+ "palette": {
+  "text": "#FFFFFF",
+  "background": "#000000"
+ },
+ "animation": {
+  "font_start": 0.26,
+  "pop_dur": 0.35,
+  "punch": 1.0
+ },
+ "timing": {
+  "fps": 30,
+  "default_duration": 3.0
+ },
+ "easing": {
+  "default": "out_expo"
+ },
+ "transition": {
+  "in": "cut",
+  "out": "cut"
+ },
+ "layers": {
+  "graphics": "Pillow RGBA layer",
+  "ass": null,
+  "video": "none"
+ },
+ "sound_effects": [],
+ "rendering": {
+  "renderer": "gm04_moment_zoom"
+ },
+ "customization": [
+  {
+   "slot": "text fields",
+   "type": "see content_schema",
+   "description": "words and numbers"
+  },
+  {
+   "slot": "colors.*",
+   "type": "colour",
+   "description": "override any palette key"
+  }
+ ],
+ "storyboard": [
+  {
+   "t": 0.0,
+   "beat": "background"
+  },
+  {
+   "t": 0.3,
+   "beat": "elements enter"
+  },
+  {
+   "t": 2.0,
+   "beat": "hold"
+  }
+ ],
+ "preview": {
+  "reference_preview": "https://motionvid.ai/templates/percentage-counter-animation-rK6REYdJDoh3XkBcTqZU"
+ },
+ "content_schema": {
+  "type": "object",
+  "properties": {
+   "template_id": {
+    "type": "string"
+   },
+   "topic": {
+    "type": "string"
+   },
+   "colors": {
+    "type": "object",
+    "additionalProperties": {
+     "type": "string",
+     "pattern": "^#[0-9A-Fa-f]{6}$"
+    }
+   },
+   "value": {
+    "type": "number"
+   },
+   "start_value": {
+    "type": "number"
+   },
+   "prefix": {
+    "type": "string"
+   },
+   "suffix": {
+    "type": "string"
+   },
+   "decimals": {
+    "type": "integer"
+   },
+   "label": {
+    "type": "string"
+   },
+   "sublabel": {
+    "type": "string"
+   },
+   "note": {
+    "type": "string"
+   }
+  },
+  "required": [
+   "value"
+  ]
+ }
+}

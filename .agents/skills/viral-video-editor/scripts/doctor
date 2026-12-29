@@ -1,0 +1,4 @@
+#!/usr/bin/env bash
+# doctor — check the environment for viral-video-editor (read-only).
+set -euo pipefail
+source "$(dirname "${BASH_SOURCE[0]}")/_vve" doctor "$@"

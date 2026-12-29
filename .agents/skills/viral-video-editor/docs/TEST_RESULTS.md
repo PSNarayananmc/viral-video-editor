@@ -1,0 +1,53 @@
+# Test results (2026-12-30)
+
+Environment: dev sandbox, Debian 13, 2 vCPU, 8 GB RAM, no GPU. Per-user install via `install.sh`
+(Python 3.11.18, Pillow 13, numpy 2.4.6, jsonschema, opencv-python-headless 4.14, faster-whisper
+1.2.1, ctranslate2, PyAV; static FFmpeg n9.1 with libass/HarfBuzz/libx264; 9 OFL font families;
+Natural Earth data; YuNet model). **Ubuntu 20.04 is the designed target and was not available.**
+
+Reproduce: `bash scripts/tests/run_all.sh <out-dir>` (≈ 5 min). Outputs in `download/phase3/`:
+`preview/<id>.mp4` (80), `final/<id>.mp4` (12), `stats/*.json`, `verify/*.json`,
+`review_<category>.jpg` (reference frames beside our frames, 12 sheets).
+
+## 1. Environment
+
+`doctor`: **PASS**, 0 failed, 0 warnings. `install.sh` ran from a clean sandbox twice (the sandbox
+was recycled mid-project) — idempotent, reuses downloads. No system packages changed.
+
+## 2. Template library (80 templates)
+
+| Check | Result |
+|---|---|
+| Design files validate against `schema.json` | 80 / 80 |
+| Renderer registered for every design | 80 / 80 |
+| Example content validates against each `content_schema` | 87 content files |
+| Preview render (540×960, 0.5 s / 1.5 s / 3.0 s inspected on review sheets) | **80 / 80 rendered, 0 failed** |
+| Preview wall time | median 1.8 s, max 5.5 s per clip; graphics median 15 ms/frame, max 46 ms/frame |
+| Final renders (1080×1920, H.264 CRF 18, AAC, loudness-normalised) — kt-03, dc-02, ci-07, st-06, gm-05, pc-03, ed-05, sm-05, in-04, mi-03, ex-01, tr-08 | 12 / 12; wall median 8.2 s, max 21.2 s; graphics median 59 ms/frame |
+| `verify` on the finals | 12 / 12 pass (h264, 1080×1920, 30 fps, AAC, drift < 100 ms, loudness within 1.5 LU of −14, true peak ≤ −1 dBTP + 0.3, no black segment ≥ 1 s) |
+| Aspects | 9:16 default for all; 16:9 and 1:1 exercised on kt-01 (Phase 2); `--aspect` accepted everywhere |
+| Devanagari | kt/dc bilingual and dc-01 Hindi render with correct shaping |
+
+## 3. Pipeline (synthetic 11 s clip + hand-timed transcript fixture)
+
+| Step | Result |
+|---|---|
+| `analyze` | pace 125 wpm, keywords, hook candidates written (`analysis.md`) |
+| `plan build` (dc-01 + kt-01 scenes) | storyboard JSON + markdown with per-scene caption anchor |
+| Final render **before** approval | refused, **exit 4** ("plan not approved") |
+| `plan approve` → final render | 2 scenes rendered over the source, concatenated, audio normalised: **−13.4 LUFS, −3.5 dBTP** (target −14 / −1), A/V drift −23 ms, verify all PASS |
+| Rebuilding the plan after approval | approval invalidated (hash) → deliver refused until re-approved — correct behaviour |
+| `deliver` | `output/speech/`: `speech.mp4`, `cover.jpg`, `edit-plan.json`, `suggestions.md` |
+| `faces` | YuNet loaded; 0 faces on the fixture (correct); Haar fallback path exercised earlier |
+| `refresh-templates` | public catalogue compared with the stored copy: 2 new templates reported (e.g. "Flip Clock Transition"); templates/ untouched |
+
+## 4. Not tested (honest list)
+
+- **Real speech transcription.** huggingface.co blocked model downloads from this sandbox (HTTP
+  429). `transcribe` is standard faster-whisper usage but ran only against a hand-timed fixture.
+  English, Hindi and Hinglish accuracy are therefore **unverified**.
+- Ubuntu 20.04; real user footage; 24/60 fps, mono, no-audio or rotated inputs; failure paths
+  (corrupted input, low disk, interrupted render).
+- Frame-by-frame fidelity for the 77 new templates (contact-sheet review only); see
+  `TEMPLATE_FIDELITY_REPORT.md`.
+- Face detection on footage that actually contains faces.

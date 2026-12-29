@@ -1,0 +1,114 @@
+{
+ "schema_version": 1,
+ "id": "tr-05",
+ "name": "Glitch Cut",
+ "category": "transitions",
+ "version": "1.0.0",
+ "description": "Short RGB-split and horizontal slice offsets bridging two shots",
+ "reference": {
+  "site": "independent",
+  "titles": [],
+  "urls": [],
+  "observations": "RGB-split glitch with horizontal slice offsets for 0.4 s across a cut."
+ },
+ "research": {
+  "classification": "X",
+  "date": "2026-12-29"
+ },
+ "niches": [
+  "all short-form"
+ ],
+ "aspects": [
+  "9:16",
+  "16:9",
+  "1:1"
+ ],
+ "duration": {
+  "min": 0.5,
+  "default": 0.9,
+  "max": 2.7
+ },
+ "typography": {
+  "family": "Anton",
+  "weight": "regular",
+  "case": "asis"
+ },
+ "palette": {
+  "background": "#000000",
+  "text": "#FFFFFF"
+ },
+ "animation": {
+  "glitch_dur": 0.4,
+  "slices": 12
+ },
+ "timing": {
+  "fps": 30,
+  "default_duration": 0.9
+ },
+ "easing": {
+  "default": "out_expo"
+ },
+ "transition": {
+  "in": "cut",
+  "out": "cut"
+ },
+ "layers": {
+  "graphics": "Pillow RGBA layer",
+  "ass": null,
+  "video": "none"
+ },
+ "sound_effects": [],
+ "rendering": {
+  "renderer": "tr05_glitch_cut"
+ },
+ "customization": [
+  {
+   "slot": "text fields",
+   "type": "see content_schema",
+   "description": "words and numbers"
+  },
+  {
+   "slot": "colors.*",
+   "type": "colour",
+   "description": "override any palette key"
+  }
+ ],
+ "storyboard": [
+  {
+   "t": 0.0,
+   "beat": "background"
+  },
+  {
+   "t": 0.3,
+   "beat": "elements enter"
+  },
+  {
+   "t": -0.09999999999999998,
+   "beat": "hold"
+  }
+ ],
+ "preview": {
+  "reference_preview": null
+ },
+ "content_schema": {
+  "type": "object",
+  "properties": {
+   "template_id": {
+    "type": "string"
+   },
+   "topic": {
+    "type": "string"
+   },
+   "colors": {
+    "type": "object",
+    "additionalProperties": {
+     "type": "string",
+     "pattern": "^#[0-9A-Fa-f]{6}$"
+    }
+   }
+  },
+  "required": [
+   "topic"
+  ]
+ }
+}

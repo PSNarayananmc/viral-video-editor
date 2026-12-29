@@ -1,0 +1,138 @@
+{
+ "schema_version": 1,
+ "id": "ci-05",
+ "name": "Headline Reveal",
+ "category": "cinematic",
+ "version": "1.0.0",
+ "description": "Serif headline on newsprint; key phrase receives a red highlight sweep; hairline rules",
+ "reference": {
+  "site": "MotionVid",
+  "titles": [
+   "Newspaper Headline Reveal",
+   "News Headline Announcement"
+  ],
+  "urls": [
+   "https://motionvid.ai/templates/newspaper-highlight-animation-CqiNtPOtLGaTH1DE6HUP",
+   "https://motionvid.ai/templates/news-headline-animation-ybXwfRHBl0Xr8qQCn4eN"
+  ],
+  "observations": "Sepia newspaper page zooming slowly; black text on yellow strips wipes in; second line smaller."
+ },
+ "research": {
+  "classification": "E",
+  "date": "2026-12-29"
+ },
+ "niches": [
+  "all short-form"
+ ],
+ "aspects": [
+  "9:16",
+  "16:9",
+  "1:1"
+ ],
+ "duration": {
+  "min": 2.4,
+  "default": 4.0,
+  "max": 12.0
+ },
+ "typography": {
+  "family": "Source Serif 4",
+  "weight": "bold",
+  "case": "asis"
+ },
+ "palette": {
+  "text": "#111111",
+  "background": "#D9C9A3",
+  "highlight": "#F2D64B"
+ },
+ "animation": {
+  "portrait_scale": 1.4,
+  "font_start": 0.075,
+  "strip_h": 1.75,
+  "wipe_dur": 0.5,
+  "line2_size": 0.045,
+  "zoom": 0.06
+ },
+ "timing": {
+  "fps": 30,
+  "default_duration": 4.0
+ },
+ "easing": {
+  "default": "out_expo"
+ },
+ "transition": {
+  "in": "cut",
+  "out": "cut"
+ },
+ "layers": {
+  "graphics": "Pillow RGBA layer",
+  "ass": null,
+  "video": "none"
+ },
+ "sound_effects": [],
+ "rendering": {
+  "renderer": "ci05_headline_reveal"
+ },
+ "customization": [
+  {
+   "slot": "text fields",
+   "type": "see content_schema",
+   "description": "words and numbers"
+  },
+  {
+   "slot": "colors.*",
+   "type": "colour",
+   "description": "override any palette key"
+  }
+ ],
+ "storyboard": [
+  {
+   "t": 0.0,
+   "beat": "background"
+  },
+  {
+   "t": 0.3,
+   "beat": "elements enter"
+  },
+  {
+   "t": 3.0,
+   "beat": "hold"
+  }
+ ],
+ "preview": {
+  "reference_preview": "https://motionvid.ai/templates/newspaper-highlight-animation-CqiNtPOtLGaTH1DE6HUP"
+ },
+ "content_schema": {
+  "type": "object",
+  "properties": {
+   "template_id": {
+    "type": "string"
+   },
+   "topic": {
+    "type": "string"
+   },
+   "colors": {
+    "type": "object",
+    "additionalProperties": {
+     "type": "string",
+     "pattern": "^#[0-9A-Fa-f]{6}$"
+    }
+   },
+   "lines": {
+    "type": "array",
+    "items": {
+     "type": "string"
+    },
+    "minItems": 1
+   },
+   "title": {
+    "type": "string"
+   },
+   "subtitle": {
+    "type": "string"
+   }
+  },
+  "required": [
+   "lines"
+  ]
+ }
+}

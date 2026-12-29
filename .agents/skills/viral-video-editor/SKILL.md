@@ -1,0 +1,103 @@
+---
+name: viral-video-editor
+description: >-
+  Edits an uploaded video into a viral-ready short using 80 motion-graphics templates modelled on
+  MotionVid — kinetic typography, word-timed dynamic captions (English, Hindi, Hinglish),
+  cinematic chapter cards and lower thirds, transitions, documentary lists and quotes, gaming HUD
+  overlays, podcast audiograms, educational explainers, social CTAs, charts, minimal titles and
+  experimental titles. Use when the user asks to "make this video viral", "add captions", "edit
+  this for Reels/Shorts", wants a MotionVid-style template applied, or asks for a storyboarded
+  edit plan. Fully local: FFmpeg + libass + Pillow + faster-whisper on Python 3.11; no external
+  AI APIs.
+---
+
+# Viral Video Editor
+
+**Status: complete library (2026-12-30).** All 80 templates render (`docs/TEMPLATE_CATALOG.md`),
+the pipeline (doctor → transcribe → faces → analyze → plan → approve → render → verify → deliver)
+works end to end, and `refresh-templates` reports catalogue changes without touching templates.
+Ubuntu 20.04 is the designed target but has only been tested on Debian 13 — see
+`docs/KNOWN_ISSUES.md` before promising anything about it.
+
+## Setup
+
+```bash
+bash .agents/skills/viral-video-editor/install.sh       # once: Python 3.11 (uv), static FFmpeg, OFL fonts, map + face data
+bash .agents/skills/viral-video-editor/scripts/doctor   # exit 0 = ready, 3 = environment not ready
+```
+
+## The ten-step workflow
+
+| Step | Command | Output |
+|---|---|---|
+| 1 Diagnose | `doctor`, `ffprobe` | environment + duration, resolution, fps, aspect, audio |
+| 2 Transcribe | `scripts/transcribe --input in.mp4 --out output/<name>/` | `transcript.json` (word timings, confidence, language), `transcript.txt`, `uncertain-words.md` |
+| 2b Faces (optional) | `scripts/faces --input in.mp4 --out output/<name>/faces.json` | where faces are over time → captions avoid them (experimental) |
+| 3 Analyse | `scripts/analyze --transcript … --out output/<name>/` | `analysis.md`: pace, pauses, silences, repeated words, keywords, hook candidates |
+| 4 Select templates | `scripts/plan --action recommend --niche gaming` | candidates with reference links; pick 1–3 per video and show the user the MotionVid reference pages |
+| 5 Storyboard | `scripts/plan --action build --input in.mp4 --transcript … --selections selections.json --out output/<name>/edit-plan.json [--faces …]` | `edit-plan.json` + `edit-plan.md` (table: time, template, layout, content, why) |
+| 6 **Approval** | show `edit-plan.md` and **stop** | the user's explicit approval (or changes) |
+| 7 Preview | `scripts/render --plan … --output preview.mp4 --preview` | half-resolution preview (allowed before approval) |
+| 8 Final render | `scripts/plan --action approve --plan …` then `scripts/render --plan … --output final.mp4` | refused with exit 4 until approved and unchanged; audio normalised to −14 LUFS / −1 dBTP |
+| 9 Verify | automatic after a plan render, or `scripts/verify --input final.mp4` | codec, resolution, drift, loudness, black segments |
+| 10 Deliver | `scripts/plan --action deliver --plan … --final final.mp4 --output output` | `output/<video-name>/` with `<name>.mp4`, `cover.jpg`, `edit-plan.json`, `suggestions.md` |
+
+Single template renders (for trying a template): `scripts/render --template <design.json>
+--content <content.json> --input <video> --output <mp4> [--preview] [--aspect 9:16|16:9|1:1]
+[--start S --end E]`. Example content: `templates/examples/<id>.content.json`.
+`scripts/_vve proof --output /tmp/render/proof.mp4` is the five-second pipeline self-test.
+
+`selections.json` = `[{"template": "dc-01", "start": 0.5, "end": 5.5, "reason": "…", "content": {…optional…}}]`.
+Caption templates get their words from the transcript automatically; text templates need `content`
+written by you from the user's material.
+
+## Hard rules
+
+- **Never modify or overwrite the original video.** Read-only input; outputs go to `output/<video-name>/`.
+- **No final render before storyboard approval.** Previews are fine; the plan renderer enforces exit 4.
+- **No external AI APIs** (no OpenAI, Gemini, Claude, NVIDIA NIM, API keys). Understanding and
+  content decisions are the agent's; rendering and transcription run locally.
+- **No Remotion, no web app, no desktop app.** Never replace system Python, glibc or FFmpeg —
+  everything lives under `~/.local/share/viral-video-editor`.
+- **Never invent facts.** Captions come from the transcript; names, numbers and uncertain words
+  (`uncertain-words.md`) are shown to the user, never rewritten automatically.
+- **Template fidelity:** reproduce the reference's composition, typography, colours, animation
+  order, timing and easing; adapt only the content (`references/template-fidelity.md`). Document
+  differences; never claim an exact match without a frame-by-frame comparison.
+- **Never ship MotionVid assets, paid templates, unlicensed fonts, music or logos.** Independent
+  implementations; SIL OFL fonts; licences in `docs/LICENSES.md`. Respect robots.txt: only public
+  catalogue pages and public previews are consulted; never bypass logins or paywalls.
+- **Templates change only through the user-approved refresh process:** `scripts/refresh_templates`
+  reports new/removed/renamed catalogue entries; a template is redesigned only when the user asks.
+- **Honesty:** never fabricate results or trend claims ("trending" needs two independent sources
+  dated within 30 days). Untested means untested.
+
+## Template fidelity in one paragraph
+
+Each template is a **design** file (`templates/<category>/NN-name.json`, validated against
+`templates/schema.json`), a **content** file (words/numbers, validated against the design's
+`content_schema`) and a **renderer** (`scripts/vve/renderers/*.py`). The design stores the ratios
+measured from the public preview; renderers read them by name; text is fitted at render time so
+nothing overflows. References are 16:9 and use unknown commercial fonts; our output adapts to 9:16
+with a per-template portrait scale and OFL stand-in fonts (Anton, Inter, Poppins, Source Serif 4,
+Courier Prime, VT323, Caveat, JetBrains Mono, Noto Sans Devanagari). Known differences per
+template are in `docs/TEMPLATE_FIDELITY_REPORT.md`.
+
+## Layout
+
+```
+install.sh · requirements.txt · config/settings.json · SKILL.md · README.md
+scripts/  _vve · doctor · render · proof · transcribe · analyze · faces · plan · verify · refresh_templates
+          tests/run_all.sh (80-template matrix) · dev/ (design generator, smoke sheets)
+scripts/vve/  env · easing · textlayout · graphics · shapes · sprites · asswriter · calib · templates · render
+              transcribe · analyze · faces · audio · verify · plan · refresh · geo · doctor · cli
+              renderers/ base · gfx · kt01 · ci02 · dc01 · kt_group · dc_group · ci_group · tr_group · st_group
+                         gm_group · ed_group · pc_sm_group · mi_ex_group
+templates/ schema.json · <12 categories>/ (80 designs) · examples/ (87 content files)
+references/ template-format · template-fidelity · rendering-guide · edit-plan-schema · troubleshooting
+docs/ PLAN · RESEARCH · MOTIONVID_RESEARCH · TEMPLATE_MAP · SYSTEM_COMPATIBILITY · TEMPLATE_CATALOG ·
+      TEMPLATE_FIDELITY_REPORT · TEST_RESULTS · LICENSES · KNOWN_ISSUES · PHASE2_READINESS
+```
+
+Companion skill: **motion-prompt-creator** writes MotionVid-style video briefs (prompt, scene
+table, API-shaped request, edit-plan selections) from any request.

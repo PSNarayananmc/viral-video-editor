@@ -1,0 +1,177 @@
+{
+ "schema_version": 1,
+ "id": "dc-01",
+ "name": "Highlight Captions",
+ "category": "dynamic-captions",
+ "version": "0.1.0",
+ "description": "Word-by-word captions in chunks of 2-4 words: each word enters scaled-up with blur on its own timestamp; the current word sits in a dark rounded box with a light outline and turns yellow; emphasis words are green.",
+ "reference": {
+  "site": "MotionVid",
+  "titles": [
+   "Word by Word Captions",
+   "Word Box Highlights",
+   "Typing Text with Highlight"
+  ],
+  "urls": [
+   "https://motionvid.ai/templates/word-by-word-captions-vRJYjvGRd2673fVx89Mz",
+   "https://motionvid.ai/templates/text-highlight-animation-S8X8wqFBII0NgmFaijKb",
+   "https://motionvid.ai/templates/typing-text-highlight-animation-DuLe0bpsDH48XpdHVU6a"
+  ],
+  "observations": "Measured 2026-12-28 from the public previews: 'Word by Word Captions' (404x720 vertical, 4.0 s): chunks 'in three seconds' / 'so your first' / 'line has to' / 'hit hard'; word events at 0.43, 0.90, 2.23, 3.57 s; palette black #000000, green #65EFAC, yellow accent, dark rounded box with light outline; rounded geometric sans."
+ },
+ "research": {
+  "classification": "T",
+  "date": "2026-12-28"
+ },
+ "niches": [
+  "talking head",
+  "podcast",
+  "educational",
+  "commentary",
+  "fitness",
+  "hindi",
+  "hinglish"
+ ],
+ "aspects": [
+  "9:16",
+  "16:9",
+  "1:1"
+ ],
+ "typography": {
+  "family": "Poppins",
+  "weight": "semibold",
+  "ass_name": "Poppins SemiBold",
+  "devanagari_family": "Noto Sans Devanagari",
+  "devanagari_ass_name": "Noto Sans Devanagari"
+ },
+ "palette": {
+  "text_color": "#FFFFFF",
+  "accent_color": "#F2D64B",
+  "emphasis_color": "#65EFAC",
+  "box_color": "#1B2024",
+  "box_border": "#B8AE96"
+ },
+ "animation": {
+  "chunk_words": 3,
+  "chunk_pause": 0.6,
+  "anchor_y": 0.66,
+  "max_width": 0.84,
+  "font_size": 0.13,
+  "font_min": 0.07,
+  "max_lines": 2,
+  "line_height": 1.25,
+  "enter_scale": 1.65,
+  "enter_blur": 8,
+  "enter_ms": 160,
+  "fade_ms": 60,
+  "color_return_ms": 120,
+  "chunk_tail": 0.35,
+  "box": 1,
+  "box_pad_x": 0.12,
+  "box_pad_y": 0.14,
+  "box_half_h": 0.52,
+  "box_grow_ms": 110,
+  "box_scale_y": 0.7,
+  "line_align": 0.0
+ },
+ "timing": {
+  "fps": 30,
+  "default_duration": 6.0
+ },
+ "easing": {
+  "word_enter": "out (libass \\t)",
+  "box_grow": "out (libass \\t)"
+ },
+ "transition": {
+  "in": "per-word",
+  "out": "per-chunk fade"
+ },
+ "layers": {
+  "graphics": null,
+  "ass": "per-word events with measured positions, current-word box as vector drawing",
+  "video": "none"
+ },
+ "sound_effects": [],
+ "rendering": {
+  "renderer": "dc01_highlight_captions"
+ },
+ "customization": [
+  {
+   "slot": "words",
+   "type": "array of {w,start,end,emphasis?}",
+   "required": true,
+   "description": "timed words from the transcript"
+  },
+  {
+   "slot": "colors.*",
+   "type": "colour",
+   "description": "override text_color, accent_color, emphasis_color, box_color, box_border"
+  }
+ ],
+ "storyboard": [
+  {
+   "t": "per word start",
+   "beat": "word enters scaled with blur; current-word box grows behind it"
+  },
+  {
+   "t": "next word",
+   "beat": "box moves, previous word returns to white/green"
+  }
+ ],
+ "preview": {
+  "reference_preview": "https://motionvid.ai/templates/word-by-word-captions-vRJYjvGRd2673fVx89Mz"
+ },
+ "content_schema": {
+  "type": "object",
+  "required": [
+   "words"
+  ],
+  "properties": {
+   "template_id": {
+    "type": "string"
+   },
+   "topic": {
+    "type": "string"
+   },
+   "language": {
+    "type": "string"
+   },
+   "words": {
+    "type": "array",
+    "minItems": 1,
+    "items": {
+     "type": "object",
+     "required": [
+      "w",
+      "start",
+      "end"
+     ],
+     "properties": {
+      "w": {
+       "type": "string",
+       "minLength": 1
+      },
+      "start": {
+       "type": "number",
+       "minimum": 0
+      },
+      "end": {
+       "type": "number",
+       "minimum": 0
+      },
+      "emphasis": {
+       "type": "boolean"
+      }
+     }
+    }
+   },
+   "colors": {
+    "type": "object",
+    "additionalProperties": {
+     "type": "string",
+     "pattern": "^#[0-9A-Fa-f]{6}$"
+    }
+   }
+  }
+ }
+}

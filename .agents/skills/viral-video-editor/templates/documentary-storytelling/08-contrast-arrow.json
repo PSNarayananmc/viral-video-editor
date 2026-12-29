@@ -1,0 +1,131 @@
+{
+ "schema_version": 1,
+ "id": "st-08",
+ "name": "Contrast Arrow",
+ "category": "documentary-storytelling",
+ "version": "1.0.0",
+ "description": "Two labels joined by a hand-drawn arrow that draws itself",
+ "reference": {
+  "site": "MotionVid",
+  "titles": [
+   "Contrast Arrow",
+   "Arrow Fan Checklist"
+  ],
+  "urls": [
+   "https://motionvid.ai/templates/arrow-text-animation-gyGbb0b4eSPzU4sAMFnm",
+   "https://motionvid.ai/templates/hand-drawn-arrow-animation-ZBqYy04CRHWhd133nBXe"
+  ],
+  "observations": "Blurred footage; 'Busy work' left, 'Deep work' right in colour; a hand-drawn white arrow arcs between them."
+ },
+ "research": {
+  "classification": "E",
+  "date": "2026-12-29"
+ },
+ "niches": [
+  "all short-form"
+ ],
+ "aspects": [
+  "9:16",
+  "16:9",
+  "1:1"
+ ],
+ "duration": {
+  "min": 2.4,
+  "default": 4.0,
+  "max": 12.0
+ },
+ "typography": {
+  "family": "Inter",
+  "weight": "semibold",
+  "case": "asis"
+ },
+ "palette": {
+  "text": "#FFFFFF",
+  "background": "#000000",
+  "accent": "#F2C14E",
+  "arrow": "#FFFFFF"
+ },
+ "animation": {
+  "portrait_scale": 1.4,
+  "font_start": 0.065,
+  "arrow_start": 0.8,
+  "arrow_dur": 0.9,
+  "right_start": 1.9
+ },
+ "timing": {
+  "fps": 30,
+  "default_duration": 4.0
+ },
+ "easing": {
+  "default": "out_expo"
+ },
+ "transition": {
+  "in": "cut",
+  "out": "cut"
+ },
+ "layers": {
+  "graphics": "labels + arrow",
+  "ass": null,
+  "video": "gblur on footage"
+ },
+ "sound_effects": [],
+ "rendering": {
+  "renderer": "st08_contrast_arrow"
+ },
+ "customization": [
+  {
+   "slot": "text fields",
+   "type": "see content_schema",
+   "description": "words and numbers"
+  },
+  {
+   "slot": "colors.*",
+   "type": "colour",
+   "description": "override any palette key"
+  }
+ ],
+ "storyboard": [
+  {
+   "t": 0.0,
+   "beat": "background"
+  },
+  {
+   "t": 0.3,
+   "beat": "elements enter"
+  },
+  {
+   "t": 3.0,
+   "beat": "hold"
+  }
+ ],
+ "preview": {
+  "reference_preview": "https://motionvid.ai/templates/arrow-text-animation-gyGbb0b4eSPzU4sAMFnm"
+ },
+ "content_schema": {
+  "type": "object",
+  "properties": {
+   "template_id": {
+    "type": "string"
+   },
+   "topic": {
+    "type": "string"
+   },
+   "colors": {
+    "type": "object",
+    "additionalProperties": {
+     "type": "string",
+     "pattern": "^#[0-9A-Fa-f]{6}$"
+    }
+   },
+   "left": {
+    "type": "string"
+   },
+   "right": {
+    "type": "string"
+   }
+  },
+  "required": [
+   "left"
+  ]
+ }
+}

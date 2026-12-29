@@ -1,0 +1,166 @@
+{
+ "schema_version": 1,
+ "id": "st-05",
+ "name": "Source Card",
+ "category": "documentary-storytelling",
+ "version": "1.0.0",
+ "description": "Frosted card citing the source of a claim, lower third position",
+ "reference": {
+  "site": "MotionVid",
+  "titles": [
+   "Frosted List Card",
+   "Glass Side Panel"
+  ],
+  "urls": [
+   "https://motionvid.ai/templates/to-do-list-animation-PAaDFUo9snLfMGGwVlTM",
+   "https://motionvid.ai/templates/glass-side-panel-text-box-4NyxtuscepWZcd1dYsRq"
+  ],
+  "observations": "Blurred footage; frosted-glass side panel titled TO FIX with a bullet list that reveals line by line."
+ },
+ "research": {
+  "classification": "E",
+  "date": "2026-12-29"
+ },
+ "niches": [
+  "all short-form"
+ ],
+ "aspects": [
+  "9:16",
+  "16:9",
+  "1:1"
+ ],
+ "duration": {
+  "min": 2.4,
+  "default": 4.0,
+  "max": 12.0
+ },
+ "typography": {
+  "family": "Inter",
+  "weight": "medium",
+  "case": "upper"
+ },
+ "palette": {
+  "text": "#111111",
+  "background": "#000000",
+  "panel": "#FFFFFF",
+  "sub": "#555555"
+ },
+ "animation": {
+  "portrait_scale": 1.5,
+  "font_start": 0.055,
+  "panel_w": 0.3,
+  "panel_x": 0.68,
+  "panel_y": 0.08,
+  "panel_h": 0.55,
+  "item_size": 0.028,
+  "stagger": 0.4
+ },
+ "timing": {
+  "fps": 30,
+  "default_duration": 4.0
+ },
+ "easing": {
+  "default": "out_expo"
+ },
+ "transition": {
+  "in": "cut",
+  "out": "cut"
+ },
+ "layers": {
+  "graphics": "frosted panel",
+  "ass": null,
+  "video": "gblur on footage"
+ },
+ "sound_effects": [],
+ "rendering": {
+  "renderer": "st05_source_card"
+ },
+ "customization": [
+  {
+   "slot": "text fields",
+   "type": "see content_schema",
+   "description": "words and numbers"
+  },
+  {
+   "slot": "colors.*",
+   "type": "colour",
+   "description": "override any palette key"
+  }
+ ],
+ "storyboard": [
+  {
+   "t": 0.0,
+   "beat": "background"
+  },
+  {
+   "t": 0.3,
+   "beat": "elements enter"
+  },
+  {
+   "t": 3.0,
+   "beat": "hold"
+  }
+ ],
+ "preview": {
+  "reference_preview": "https://motionvid.ai/templates/to-do-list-animation-PAaDFUo9snLfMGGwVlTM"
+ },
+ "content_schema": {
+  "type": "object",
+  "properties": {
+   "template_id": {
+    "type": "string"
+   },
+   "topic": {
+    "type": "string"
+   },
+   "colors": {
+    "type": "object",
+    "additionalProperties": {
+     "type": "string",
+     "pattern": "^#[0-9A-Fa-f]{6}$"
+    }
+   },
+   "title": {
+    "type": "string"
+   },
+   "subtitle": {
+    "type": "string"
+   },
+   "items": {
+    "type": "array",
+    "items": {
+     "type": "object",
+     "properties": {
+      "label": {
+       "type": "string"
+      },
+      "value": {
+       "type": "number"
+      },
+      "sub": {
+       "type": "string"
+      },
+      "note": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "label"
+     ]
+    }
+   },
+   "unit": {
+    "type": "string"
+   },
+   "left": {
+    "type": "string"
+   },
+   "right": {
+    "type": "string"
+   }
+  },
+  "required": [
+   "title"
+  ]
+ }
+}

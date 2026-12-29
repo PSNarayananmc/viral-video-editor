@@ -1,0 +1,25 @@
+{
+ "title": "DEPARTURES",
+ "items": [
+  {
+   "label": "09:40  TOKYO",
+   "sub": "ON TIME",
+   "value": 1
+  },
+  {
+   "label": "10:15  LISBON",
+   "sub": "BOARDING",
+   "value": 2
+  },
+  {
+   "label": "10:55  NEW YORK",
+   "sub": "ON TIME",
+   "value": 1
+  },
+  {
+   "label": "11:20  SEOUL",
+   "sub": "DELAYED",
+   "value": 3
+  }
+ ]
+}

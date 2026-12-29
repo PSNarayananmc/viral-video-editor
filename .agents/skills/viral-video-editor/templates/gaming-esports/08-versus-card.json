@@ -1,0 +1,147 @@
+{
+ "schema_version": 1,
+ "id": "gm-08",
+ "name": "Versus Card",
+ "category": "gaming-esports",
+ "version": "1.0.0",
+ "description": "Split screen with two names sliding in and a centre \"VS\" badge",
+ "reference": {
+  "site": "MotionVid",
+  "titles": [
+   "Versus Sticker Lists",
+   "Butterfly Compare Bars"
+  ],
+  "urls": [
+   "https://motionvid.ai/templates/this-vs-that-comparison-tiba4e6t9yoV0NXnxpps",
+   "https://motionvid.ai/templates/butterfly-chart-animation-iPQYgQBFMllFmDonB49Q"
+  ],
+  "observations": "Two sticker strips ('Wasters 🚫' / 'Savers ✅') over footage; items stack under each side."
+ },
+ "research": {
+  "classification": "E",
+  "date": "2026-12-29"
+ },
+ "niches": [
+  "all short-form"
+ ],
+ "aspects": [
+  "9:16",
+  "16:9",
+  "1:1"
+ ],
+ "duration": {
+  "min": 2.7,
+  "default": 4.5,
+  "max": 13.5
+ },
+ "typography": {
+  "family": "Inter",
+  "weight": "bold",
+  "case": "asis"
+ },
+ "palette": {
+  "text": "#111111",
+  "background": "#000000",
+  "strip": "#F7F5EF",
+  "no": "#E24A3B",
+  "yes": "#3CB95D",
+  "red": "#E24A3B",
+  "green": "#3CB95D"
+ },
+ "animation": {
+  "font_start": 0.038,
+  "strip_h": 0.06,
+  "stagger": 0.5,
+  "left_x": 0.28,
+  "right_x": 0.72,
+  "y": 0.16
+ },
+ "timing": {
+  "fps": 30,
+  "default_duration": 4.5
+ },
+ "easing": {
+  "default": "out_expo"
+ },
+ "transition": {
+  "in": "cut",
+  "out": "cut"
+ },
+ "layers": {
+  "graphics": "Pillow RGBA layer",
+  "ass": null,
+  "video": "none"
+ },
+ "sound_effects": [],
+ "rendering": {
+  "renderer": "ed04_versus_lists"
+ },
+ "customization": [
+  {
+   "slot": "text fields",
+   "type": "see content_schema",
+   "description": "words and numbers"
+  },
+  {
+   "slot": "colors.*",
+   "type": "colour",
+   "description": "override any palette key"
+  }
+ ],
+ "storyboard": [
+  {
+   "t": 0.0,
+   "beat": "background"
+  },
+  {
+   "t": 0.3,
+   "beat": "elements enter"
+  },
+  {
+   "t": 3.5,
+   "beat": "hold"
+  }
+ ],
+ "preview": {
+  "reference_preview": "https://motionvid.ai/templates/this-vs-that-comparison-tiba4e6t9yoV0NXnxpps"
+ },
+ "content_schema": {
+  "type": "object",
+  "properties": {
+   "template_id": {
+    "type": "string"
+   },
+   "topic": {
+    "type": "string"
+   },
+   "colors": {
+    "type": "object",
+    "additionalProperties": {
+     "type": "string",
+     "pattern": "^#[0-9A-Fa-f]{6}$"
+    }
+   },
+   "left": {
+    "type": "string"
+   },
+   "right": {
+    "type": "string"
+   },
+   "left_items": {
+    "type": "array",
+    "items": {
+     "type": "string"
+    }
+   },
+   "right_items": {
+    "type": "array",
+    "items": {
+     "type": "string"
+    }
+   }
+  },
+  "required": [
+   "left"
+  ]
+ }
+}

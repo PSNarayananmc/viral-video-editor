@@ -1,0 +1,110 @@
+# Template fidelity report — Phase 2 prototypes (2026-12-29)
+
+Evidence: `download/phase2/comparison_<id>.jpg` (MotionVid public preview on top, our 16:9
+render at the same timestamps below it, our default 9:16 render at the bottom), the MP4s in
+`download/phase2/`, and the frame strips in `download/phase2/frames/`. Reference frames are for
+evaluation only and are not part of the skill. Reference previews were measured on 2026-12-28
+(1280×720, 30 fps, ~4 s).
+
+No template is an exact match: the original fonts are unknown and not licensed to us, the
+references are 16:9 while the default output is 9:16, and the references show pure graphics
+while our templates overlay the user's footage.
+
+---
+
+## kt-01 Word Impact — reference: "Kinetic Quote" (+ "Stat Pop" for the rule)
+
+| Aspect | Reference (measured) | Our render | Verdict |
+|---|---|---|---|
+| Backdrop | near-black crumpled paper with faint creases, slight vignette | procedural paper texture, base `#141210`, vignette, 94 % opaque over footage | matches character; creases are procedural, not the same texture |
+| Typography | very bold condensed uppercase, white, tight tracking, two lines centred | Anton (OFL) uppercase, tracking 0.01 em, two lines centred, max width 0.70 W | close; Anton is slightly narrower than the original |
+| Line 1 entry | words snap in from a thin vertical sliver, overshooting to ~1.5× then settling (out-expo feel), by ~0.8 s | squash-in from `sx 0.3 / sy 2.8` with `out_expo`, 0.35 s per word, staggered | matches |
+| Line 2 entry | drops in at ~1.5× as a large grey ghost that falls and turns white by ~1.9 s | drop from above at 1.5× with `out_cubic`, grey → white | matches (visible at t = 1.4 s in the sheet) |
+| Shrink | whole block scales ~1.5 → 1 around 1.9–2.1 s | 1.5 → 1 between 1.45 s and 1.85 s, `in_out_cubic` | ~0.2 s earlier than the reference |
+| Rule | thin dark-red horizontal line behind the second line, appears with the shrink | dark-red rule draws behind line 2 from 1.8 s to 2.35 s | matches; ours is fainter at 16:9 |
+| Resting size (16:9) | line 1 ≈ 0.59 of frame width | ≈ 0.62 of frame width | matches |
+
+Known differences: font substitution (Anton vs unknown original); 9:16 adaptation keeps the
+0.70 W cap so the block looks smaller in a portrait frame (no portrait reference exists);
+shrink timing ~0.2 s early (retunable via `shrink_start`/`shrink_end`); the footage shows
+through the paper at 6 % (set `backdrop_alpha` to 1.0 for a solid card).
+
+---
+
+## ci-02 Chapter Card — reference: "Chapter Ribbon" (+ "Serif Chapter Title" for the label idea)
+
+| Aspect | Reference (measured) | Our render | Verdict |
+|---|---|---|---|
+| Backdrop | lavender graph paper, rounded-square soft icon with a ring, slightly rotated | lavender `#D7DFF0` tint, grid (steps ~0.035 W), soft rounded-square icon rotating 1.5°/s at 34 % alpha | matches; icon slightly fainter than the reference |
+| Band | black horizontal band at ~0.55 H, sweeps in as a blurred tilted stroke within ~0.3 s, then two thin white segments and a tiny "CHAPTER 1" label | `sweep_band` (thickness 2.6× → 1×, blur → 0, tilt → 0, out_expo 0–0.3 s), white segments, letter-spaced label inside the band | matches |
+| Title | geometric sans, regular weight, types on from ~1.0 s, left-aligned above the band, bottom line resting on it | Inter Medium (OFL), size 0.072 × unit, ≤ 2 lines, typing from 0.9 s over 1.2 s, left edge 0.035 W | matches; Inter is a stand-in |
+| Footage | none (pure card) | footage blurred (`gblur 28`) and desaturated under an 86 % tint — moving objects remain faintly visible | intentional: the card sits on the user's video; `tint_alpha` 1.0 gives a solid card |
+| Timing | band in by 0.8 s, title complete by ~2.0 s | band by 0.3 s, title complete by ~2.1 s | band arrives slightly earlier |
+
+Known differences: font substitution; portrait adaptation places the band at 0.52 H with
+`portrait_scale` 1.15 so the icon and title keep their proportion; faint footage show-through;
+the reference's title is a single short line, our test titles wrap to two lines (content-driven).
+
+---
+
+## dc-01 Highlight Captions — reference: "Word by Word Captions" (+ "Word Box Highlights", "Typing Text with Highlight")
+
+| Aspect | Reference (measured) | Our render | Verdict |
+|---|---|---|---|
+| Behaviour | 2–3 words appear as a group; the current word is highlighted with a dark rounded box and a light border; some words are green | chunks of up to 3 words (break on pauses > 0.6 s); current word yellow `#F2D64B` in a dark box `#1B2024` with a light border; `emphasis` words green `#65EFAC`; plain words white | matches |
+| Typography | rounded geometric sans, semibold | Poppins SemiBold (OFL) — the closest bundled face | very close |
+| Size | cap height ≈ 0.17 of frame height (16:9) | `font_size` 0.13 W, minimum 0.07 W, ≤ 2 lines | close at 16:9 |
+| Placement | centred, lower third | centred block, anchor 0.66 H, inside the 9:16 safe area | matches |
+| Box | generous padding, clearly rounded, light grey outline | padding 0.12 em × 0.14 em, radius 0.22 em, border `#B8AE96` | ours hugs tighter than the reference |
+| Word entry | words pop in | 165 % → 100 % scale with blur → sharp over 160 ms, 60 ms fade | matches; ours scales from the top-left anchor so entering words grow downward |
+| Alignment | box around the glyphs | box from Pillow glyph bbox + libass calibration (`vve/calib.py`): Latin and Devanagari boxes sit on their words (`frames/caption_crops.jpg`) | verified visually; one crop caught "यह" 50 ms into its 160 ms entrance (box rests, word still scaling) |
+
+Known differences: font substitution; box padding tighter than the reference (retunable via
+`box_pad_x/y`); reference shows no footage; chunking is fixed at 3 words whereas the reference
+varies 2–3; Hinglish (mixed script) is shaped per word with the Devanagari face for Devanagari
+words and Poppins for Latin — measured in `dc01_hindi_9x16.mp4`, mixed-script content not yet
+tested with a real transcript (Phase 4).
+
+---
+
+## Method
+
+Design files store ratios measured from the previews; renderers read them by name. Each
+prototype was rendered at 16:9 for a like-for-like comparison and at 9:16 as shipped; frames at
+0.2 / 0.8 / 1.4 / 2.0 / 2.6 / 3.4 s were stacked reference-over-render and inspected. Every
+retune changed a design parameter, never the content. The procedure is written up for Phase 3
+in `references/template-fidelity.md`.
+
+---
+
+## Phase 3 — the remaining 77 templates (2026-12-30)
+
+**Method.** All 92 reference previews referenced by `TEMPLATE_MAP.md` were downloaded from the
+public catalogue and measured automatically (`docs/research/preview_measurements.json`: duration,
+border colour, light/dark, ink extent per 0.1 s) and reviewed on per-category contact sheets
+(`scripts/research/batch_probe.py`). Each design file stores the measured ratios; each renderer
+was smoke-tested at four timestamps in 9:16 and inspected on review sheets. This is a **visual
+review from contact sheets, not a frame-by-frame comparison** for these 77 — only kt-01, ci-02 and
+dc-01 have the full reference-over-render comparison. No template is claimed to be an exact match.
+
+**Shared differences.** OFL stand-in fonts for unknown originals (Anton/Inter/Poppins/Source Serif
+4/Courier Prime/VT323/Caveat/JetBrains Mono); 9:16 adaptation with per-template portrait scale;
+graphics overlay the user's footage where the reference shows a plain card.
+
+| Group | Reproduced | Known differences to tune in production |
+|---|---|---|
+| kt-02 blur wheel · kt-03 marquee rows · kt-04 gradient reveal · kt-05 magnifier · kt-06 stretch · kt-07 gravity quote · kt-08 scattered letters · kt-09 split-flap · kt-10 pixel type | all core mechanics (blur/dim stack with arrow; scrolling rows condensing into a giant word; gradient sweep; lens revealing sharp text; elastic letter stretch; accent word dropping with gravity; letter scatter with red underline; flipping status blocks; pixel font with glow/glitch and stars) | kt-03 scroll speed; kt-06 stretch is elastic rather than the reference's snappy bounce; kt-10 glitch has RGB offset but no horizontal slice tearing |
+| dc-02 boxed keywords · dc-03 typed highlight · dc-04 word pop · dc-05 marker list · dc-06 circled quote · dc-07 cross-out · dc-08 stack · dc-09 sentiment · dc-10 bilingual | blue keyword boxes + yellow underline; typing with final-word highlight; pop-and-exit; boxed-then-highlighted list; typed serif quote with hand circle/underline; red strike + circled replacement; pushing stack; colour-coded words; bilingual lines with Devanagari shaping | dc-02 box padding; dc-05/06 type size in 16:9; dc-06 circles only on single-line phrases |
+| ci-01 cinematic intro · ci-03 lower third · ci-04 documentary quote · ci-05 headline reveal · ci-06 paper strips · ci-07 glitch card · ci-08 day counter | letter-by-letter serif title + tag; gold-bordered lower third; rotated typewriter paper card; sepia newspaper with yellow strips; torn-paper strips with highlight; RGB-split glitch headline with mono status; film-strip day counter with handwriting and timecode | ci-01 background is a tint over footage (reference is water footage); ci-05 newspaper is procedural; ci-06 strips have straight rather than torn edges |
+| tr-01…tr-08 | accent wipe, split panels, paper tear, flap rows, glitch bars, zoom rays, whip streaks, light-streak logo reveal | all independent designs except tr-08; overlays only — footage slide/blur is only approximated (tr-07 adds horizontal blur) |
+| st-02 gauge · st-03 map · st-04 chevrons · st-05 source card · st-06 reveal list · st-07 clipping · st-08 contrast arrow | speedometer count-up; real country outline (Natural Earth) with glow, fill, pin and label; numbered chevrons; frosted side panel; bar-revealed list; sepia clipping with red arrow/circle; two labels with hand arrow | st-02 number formatting; st-03 satellite texture replaced by flat sea/land; st-07 procedural paper |
+| gm-01 kill feed · gm-02 scoreboard · gm-04 stat pop · gm-05 round timer · gm-06 upload card · gm-08 versus | HUD rows fading after `life`; travel card with arc; huge stat pop; ring countdown; progress card with Ready check; sticker lists | independent HUD designs (no reference) except shared renderers (gm-03/in-01, gm-07/kt-10, gm-08/ed-04) |
+| pc-01 speaker pill · pc-02 handle pill · pc-03 audiogram · pc-04 quote card · pc-05 punch caption · pc-06 progress | avatar pill; expanding glass pill with Follow; purple-pink waveform with title/timecode; white quote card with avatar/stars; punchy caption groups; thin progress bar | pc-03 waveform is a synthetic envelope, not the real audio (planned: analyse the audio track) |
+| ed-01 steps · ed-02 definition · ed-03 checklist · ed-05 sticky notes · ed-06 top list | numbered steps on a line; grid-paper definition card with typed definition and highlight; checklist with Later strike; cork board with sticky notes; ranked list with orange top row | ed-05 handwriting uses Caveat |
+| sm-01 hook title · sm-02 subscribe · sm-03 comment · sm-04 poll · sm-05 milestone · sm-06 panels | progress bar + sliding lines; pill + red bar + cursor click; chat bubble with likes and reply; poll sticker; glowing count-up card; sliding panels | sm-03 "bold words" are underlined (reference bolds them) |
+| in-01 count-up · in-02 bars · in-03 rings · in-04 line chart | dark stat card; brown bars with note; white rings with leads tag; line chart with area fill, peak tag and source | charts are procedural (no axis ticks beyond 4 gridlines) |
+| mi-01/02/03 · ex-01/02/03 | centred serif title with rule; line lower third; terracotta quote with circled word; neon flicker; morphing blobs with text swap; rotating text cylinder settling flat | ex-03 cylinder uses scaled sprites rather than true 3D |
+
+**Evidence:** `download/phase3/preview/*.mp4` (80 preview renders), `download/phase3/final/*.mp4`
+(13 final renders), review sheets `/tmp/smoke/*.jpg` during development, reference sheets via
+`scripts/research/batch_probe.py`. Reference frames are for evaluation only.

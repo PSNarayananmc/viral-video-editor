@@ -1,0 +1,27 @@
+{
+ "words": [
+  {
+   "text": "STOP",
+   "start": 0.3,
+   "end": 0.8,
+   "emphasis": "accent"
+  },
+  {
+   "text": "SCROLLING",
+   "start": 0.9,
+   "end": 1.6
+  },
+  {
+   "text": "START",
+   "start": 1.9,
+   "end": 2.3,
+   "emphasis": "accent"
+  },
+  {
+   "text": "CREATING",
+   "start": 2.4,
+   "end": 3.2
+  }
+ ],
+ "max_per_chunk": 1
+}

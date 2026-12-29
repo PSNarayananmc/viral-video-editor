@@ -1,0 +1,133 @@
+{
+ "schema_version": 1,
+ "id": "tr-08",
+ "name": "Light Streak",
+ "category": "transitions",
+ "version": "1.0.0",
+ "description": "A light streak crosses the frame and flashes into the next shot",
+ "reference": {
+  "site": "MotionVid",
+  "titles": [
+   "Logo Streak Reveal"
+  ],
+  "urls": [
+   "https://motionvid.ai/templates/light-streak-logo-animation-uLK9ZbSuF1eZFFu8VduF"
+  ],
+  "observations": "Light streaks draw toward the centre; glowing circle; icon and wordmark appear."
+ },
+ "research": {
+  "classification": "E",
+  "date": "2026-12-29"
+ },
+ "niches": [
+  "all short-form"
+ ],
+ "aspects": [
+  "9:16",
+  "16:9",
+  "1:1"
+ ],
+ "duration": {
+  "min": 1.5,
+  "default": 2.5,
+  "max": 7.5
+ },
+ "typography": {
+  "family": "Inter",
+  "weight": "semibold",
+  "case": "asis"
+ },
+ "palette": {
+  "background": "#000000",
+  "streak": "#F2C8A0",
+  "glow": "#FFFFFF",
+  "icon": "#6D4BD6",
+  "text": "#FFFFFF"
+ },
+ "animation": {
+  "portrait_scale": 1.2,
+  "streak_dur": 0.6,
+  "glow_start": 0.5,
+  "text_start": 1.0,
+  "icon_r": 0.05
+ },
+ "timing": {
+  "fps": 30,
+  "default_duration": 2.5
+ },
+ "easing": {
+  "default": "out_expo"
+ },
+ "transition": {
+  "in": "cut",
+  "out": "cut"
+ },
+ "layers": {
+  "graphics": "Pillow RGBA layer",
+  "ass": null,
+  "video": "none"
+ },
+ "sound_effects": [],
+ "rendering": {
+  "renderer": "tr08_light_streak"
+ },
+ "customization": [
+  {
+   "slot": "text fields",
+   "type": "see content_schema",
+   "description": "words and numbers"
+  },
+  {
+   "slot": "colors.*",
+   "type": "colour",
+   "description": "override any palette key"
+  }
+ ],
+ "storyboard": [
+  {
+   "t": 0.0,
+   "beat": "background"
+  },
+  {
+   "t": 0.3,
+   "beat": "elements enter"
+  },
+  {
+   "t": 1.5,
+   "beat": "hold"
+  }
+ ],
+ "preview": {
+  "reference_preview": "https://motionvid.ai/templates/light-streak-logo-animation-uLK9ZbSuF1eZFFu8VduF"
+ },
+ "content_schema": {
+  "type": "object",
+  "properties": {
+   "template_id": {
+    "type": "string"
+   },
+   "topic": {
+    "type": "string"
+   },
+   "colors": {
+    "type": "object",
+    "additionalProperties": {
+     "type": "string",
+     "pattern": "^#[0-9A-Fa-f]{6}$"
+    }
+   },
+   "name": {
+    "type": "string"
+   },
+   "role": {
+    "type": "string"
+   },
+   "tag": {
+    "type": "string"
+   }
+  },
+  "required": [
+   "name"
+  ]
+ }
+}

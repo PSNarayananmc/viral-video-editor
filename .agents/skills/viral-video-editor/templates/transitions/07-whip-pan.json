@@ -1,0 +1,113 @@
+{
+ "schema_version": 1,
+ "id": "tr-07",
+ "name": "Whip Pan",
+ "category": "transitions",
+ "version": "1.0.0",
+ "description": "Horizontal motion blur wipe in the cut direction",
+ "reference": {
+  "site": "independent",
+  "titles": [],
+  "urls": [],
+  "observations": "Fast horizontal whip with motion blur between shots."
+ },
+ "research": {
+  "classification": "E",
+  "date": "2026-12-29"
+ },
+ "niches": [
+  "all short-form"
+ ],
+ "aspects": [
+  "9:16",
+  "16:9",
+  "1:1"
+ ],
+ "duration": {
+  "min": 0.6,
+  "default": 1.0,
+  "max": 3.0
+ },
+ "typography": {
+  "family": "Inter",
+  "weight": "bold",
+  "case": "asis"
+ },
+ "palette": {
+  "background": "#000000"
+ },
+ "animation": {
+  "pan_dur": 0.35,
+  "blur": 20
+ },
+ "timing": {
+  "fps": 30,
+  "default_duration": 1.0
+ },
+ "easing": {
+  "default": "out_expo"
+ },
+ "transition": {
+  "in": "cut",
+  "out": "cut"
+ },
+ "layers": {
+  "graphics": "motion streaks",
+  "ass": null,
+  "video": "horizontal motion blur"
+ },
+ "sound_effects": [],
+ "rendering": {
+  "renderer": "tr07_whip_pan"
+ },
+ "customization": [
+  {
+   "slot": "text fields",
+   "type": "see content_schema",
+   "description": "words and numbers"
+  },
+  {
+   "slot": "colors.*",
+   "type": "colour",
+   "description": "override any palette key"
+  }
+ ],
+ "storyboard": [
+  {
+   "t": 0.0,
+   "beat": "background"
+  },
+  {
+   "t": 0.3,
+   "beat": "elements enter"
+  },
+  {
+   "t": 0.0,
+   "beat": "hold"
+  }
+ ],
+ "preview": {
+  "reference_preview": null
+ },
+ "content_schema": {
+  "type": "object",
+  "properties": {
+   "template_id": {
+    "type": "string"
+   },
+   "topic": {
+    "type": "string"
+   },
+   "colors": {
+    "type": "object",
+    "additionalProperties": {
+     "type": "string",
+     "pattern": "^#[0-9A-Fa-f]{6}$"
+    }
+   }
+  },
+  "required": [
+   "topic"
+  ]
+ }
+}

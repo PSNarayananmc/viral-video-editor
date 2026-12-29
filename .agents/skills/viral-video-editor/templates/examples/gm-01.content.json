@@ -1,0 +1,16 @@
+{
+ "events": [
+  {
+   "text": "PLAYER_ONE",
+   "tag": "ELIMINATED"
+  },
+  {
+   "text": "NOVA_7",
+   "tag": "ELIMINATED"
+  },
+  {
+   "text": "HEADSHOT",
+   "tag": "TRIPLE"
+  }
+ ]
+}

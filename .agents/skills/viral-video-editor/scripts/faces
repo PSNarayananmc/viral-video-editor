@@ -1,0 +1,4 @@
+#!/usr/bin/env bash
+# faces — detect faces over time for caption placement (experimental).
+set -euo pipefail
+source "$(dirname "${BASH_SOURCE[0]}")/_vve" faces "$@"

@@ -1,0 +1,160 @@
+{
+ "schema_version": 1,
+ "id": "dc-07",
+ "name": "Crossout Replace Captions",
+ "category": "dynamic-captions",
+ "version": "1.0.0",
+ "description": "A spoken \"wrong\" word is struck through with a red X and replaced above by the corrected word",
+ "reference": {
+  "site": "MotionVid",
+  "titles": [
+   "Marker Cross-Out",
+   "Who Gets Rich Off the Poor"
+  ],
+  "urls": [
+   "https://motionvid.ai/templates/cross-out-text-animation-aZ3AR36JPyBr016mM7ZQ",
+   "https://motionvid.ai/templates/redacted-list-reveal-animation-Z2IWLuyMFXMITqG8GFgp"
+  ],
+  "observations": "Footage; stacked bold white words at centre-left; one word gets a red strike and scribble, then a circled replacement."
+ },
+ "research": {
+  "classification": "X",
+  "date": "2026-12-29"
+ },
+ "niches": [
+  "all short-form"
+ ],
+ "aspects": [
+  "9:16"
+ ],
+ "duration": {
+  "min": 2.4,
+  "default": 4.0,
+  "max": 12.0
+ },
+ "typography": {
+  "family": "Poppins",
+  "weight": "bold",
+  "case": "asis"
+ },
+ "palette": {
+  "text": "#FFFFFF",
+  "background": "#000000",
+  "mark": "#FF4B3A"
+ },
+ "animation": {
+  "portrait_scale": 1.8,
+  "font_start": 0.09,
+  "line_gap": 1.15,
+  "cross_dur": 0.4,
+  "replace_delay": 0.5
+ },
+ "timing": {
+  "fps": 30,
+  "default_duration": 4.0
+ },
+ "easing": {
+  "default": "out_expo"
+ },
+ "transition": {
+  "in": "cut",
+  "out": "cut"
+ },
+ "layers": {
+  "graphics": "Pillow RGBA layer",
+  "ass": null,
+  "video": "none"
+ },
+ "sound_effects": [],
+ "rendering": {
+  "renderer": "dc07_crossout_replace"
+ },
+ "customization": [
+  {
+   "slot": "text fields",
+   "type": "see content_schema",
+   "description": "words and numbers"
+  },
+  {
+   "slot": "colors.*",
+   "type": "colour",
+   "description": "override any palette key"
+  }
+ ],
+ "storyboard": [
+  {
+   "t": 0.0,
+   "beat": "background"
+  },
+  {
+   "t": 0.3,
+   "beat": "elements enter"
+  },
+  {
+   "t": 3.0,
+   "beat": "hold"
+  }
+ ],
+ "preview": {
+  "reference_preview": "https://motionvid.ai/templates/cross-out-text-animation-aZ3AR36JPyBr016mM7ZQ"
+ },
+ "content_schema": {
+  "type": "object",
+  "properties": {
+   "template_id": {
+    "type": "string"
+   },
+   "topic": {
+    "type": "string"
+   },
+   "colors": {
+    "type": "object",
+    "additionalProperties": {
+     "type": "string",
+     "pattern": "^#[0-9A-Fa-f]{6}$"
+    }
+   },
+   "title": {
+    "type": "string"
+   },
+   "subtitle": {
+    "type": "string"
+   },
+   "items": {
+    "type": "array",
+    "items": {
+     "type": "object",
+     "properties": {
+      "label": {
+       "type": "string"
+      },
+      "value": {
+       "type": "number"
+      },
+      "sub": {
+       "type": "string"
+      },
+      "note": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "label"
+     ]
+    }
+   },
+   "unit": {
+    "type": "string"
+   },
+   "left": {
+    "type": "string"
+   },
+   "right": {
+    "type": "string"
+   }
+  },
+  "required": [
+   "title"
+  ]
+ }
+}

@@ -1,0 +1,167 @@
+{
+ "schema_version": 1,
+ "id": "ed-06",
+ "name": "Top List",
+ "category": "educational",
+ "version": "1.0.0",
+ "description": "Numbered list where a highlight bar moves to each entry in turn",
+ "reference": {
+  "site": "MotionVid",
+  "titles": [
+   "Top 5 Countdown List",
+   "Quick Tips List"
+  ],
+  "urls": [
+   "https://motionvid.ai/templates/top-5-countdown-list-u3xZ7e0JPVDUnoNkPTuY",
+   "https://motionvid.ai/templates/quick-tips-list-1I11TOLgL2HO4JVP2Yac"
+  ],
+  "observations": "Off-white; title left; ranked rows slide in one by one; the first row turns orange with a pin icon."
+ },
+ "research": {
+  "classification": "E",
+  "date": "2026-12-29"
+ },
+ "niches": [
+  "all short-form"
+ ],
+ "aspects": [
+  "9:16",
+  "16:9",
+  "1:1"
+ ],
+ "duration": {
+  "min": 2.4,
+  "default": 4.0,
+  "max": 12.0
+ },
+ "typography": {
+  "family": "Inter",
+  "weight": "semibold",
+  "case": "asis"
+ },
+ "palette": {
+  "text": "#111111",
+  "background": "#F7F6F2",
+  "row": "#FFFFFF",
+  "top": "#F0663A",
+  "top_text": "#FFFFFF",
+  "num": "#F0663A",
+  "dim": "#666666"
+ },
+ "animation": {
+  "portrait_scale": 1.4,
+  "font_start": 0.036,
+  "title_size": 0.055,
+  "row_h": 0.075,
+  "stagger": 0.35,
+  "slide": 0.3
+ },
+ "timing": {
+  "fps": 30,
+  "default_duration": 4.0
+ },
+ "easing": {
+  "default": "out_expo"
+ },
+ "transition": {
+  "in": "cut",
+  "out": "cut"
+ },
+ "layers": {
+  "graphics": "Pillow RGBA layer",
+  "ass": null,
+  "video": "none"
+ },
+ "sound_effects": [],
+ "rendering": {
+  "renderer": "ed06_top_list"
+ },
+ "customization": [
+  {
+   "slot": "text fields",
+   "type": "see content_schema",
+   "description": "words and numbers"
+  },
+  {
+   "slot": "colors.*",
+   "type": "colour",
+   "description": "override any palette key"
+  }
+ ],
+ "storyboard": [
+  {
+   "t": 0.0,
+   "beat": "background"
+  },
+  {
+   "t": 0.3,
+   "beat": "elements enter"
+  },
+  {
+   "t": 3.0,
+   "beat": "hold"
+  }
+ ],
+ "preview": {
+  "reference_preview": "https://motionvid.ai/templates/top-5-countdown-list-u3xZ7e0JPVDUnoNkPTuY"
+ },
+ "content_schema": {
+  "type": "object",
+  "properties": {
+   "template_id": {
+    "type": "string"
+   },
+   "topic": {
+    "type": "string"
+   },
+   "colors": {
+    "type": "object",
+    "additionalProperties": {
+     "type": "string",
+     "pattern": "^#[0-9A-Fa-f]{6}$"
+    }
+   },
+   "title": {
+    "type": "string"
+   },
+   "subtitle": {
+    "type": "string"
+   },
+   "items": {
+    "type": "array",
+    "items": {
+     "type": "object",
+     "properties": {
+      "label": {
+       "type": "string"
+      },
+      "value": {
+       "type": "number"
+      },
+      "sub": {
+       "type": "string"
+      },
+      "note": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "label"
+     ]
+    }
+   },
+   "unit": {
+    "type": "string"
+   },
+   "left": {
+    "type": "string"
+   },
+   "right": {
+    "type": "string"
+   }
+  },
+  "required": [
+   "title"
+  ]
+ }
+}

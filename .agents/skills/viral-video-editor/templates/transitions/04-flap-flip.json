@@ -1,0 +1,116 @@
+{
+ "schema_version": 1,
+ "id": "tr-04",
+ "name": "Flap Flip",
+ "category": "transitions",
+ "version": "1.0.0",
+ "description": "Rows of split-flap tiles flip to reveal the next shot",
+ "reference": {
+  "site": "independent",
+  "titles": [],
+  "urls": [],
+  "observations": "Split-flap rows flip over to reveal the next shot between the panels."
+ },
+ "research": {
+  "classification": "X",
+  "date": "2026-12-29"
+ },
+ "niches": [
+  "all short-form"
+ ],
+ "aspects": [
+  "9:16",
+  "16:9",
+  "1:1"
+ ],
+ "duration": {
+  "min": 0.8,
+  "default": 1.4,
+  "max": 4.2
+ },
+ "typography": {
+  "family": "JetBrains Mono",
+  "weight": "medium",
+  "case": "asis"
+ },
+ "palette": {
+  "background": "#0F1114",
+  "panel": "#1A1D22",
+  "text": "#F2F2F2"
+ },
+ "animation": {
+  "rows": 6,
+  "row_h": 0.11,
+  "flip_dur": 0.6
+ },
+ "timing": {
+  "fps": 30,
+  "default_duration": 1.4
+ },
+ "easing": {
+  "default": "out_expo"
+ },
+ "transition": {
+  "in": "cut",
+  "out": "cut"
+ },
+ "layers": {
+  "graphics": "Pillow RGBA layer",
+  "ass": null,
+  "video": "none"
+ },
+ "sound_effects": [],
+ "rendering": {
+  "renderer": "tr04_flap_flip"
+ },
+ "customization": [
+  {
+   "slot": "text fields",
+   "type": "see content_schema",
+   "description": "words and numbers"
+  },
+  {
+   "slot": "colors.*",
+   "type": "colour",
+   "description": "override any palette key"
+  }
+ ],
+ "storyboard": [
+  {
+   "t": 0.0,
+   "beat": "background"
+  },
+  {
+   "t": 0.3,
+   "beat": "elements enter"
+  },
+  {
+   "t": 0.3999999999999999,
+   "beat": "hold"
+  }
+ ],
+ "preview": {
+  "reference_preview": null
+ },
+ "content_schema": {
+  "type": "object",
+  "properties": {
+   "template_id": {
+    "type": "string"
+   },
+   "topic": {
+    "type": "string"
+   },
+   "colors": {
+    "type": "object",
+    "additionalProperties": {
+     "type": "string",
+     "pattern": "^#[0-9A-Fa-f]{6}$"
+    }
+   }
+  },
+  "required": [
+   "topic"
+  ]
+ }
+}

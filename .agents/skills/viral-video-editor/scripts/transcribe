@@ -1,0 +1,4 @@
+#!/usr/bin/env bash
+# transcribe — viral-video-editor pipeline command (see scripts/_vve --help).
+set -euo pipefail
+source "$(dirname "${BASH_SOURCE[0]}")/_vve" transcribe "$@"

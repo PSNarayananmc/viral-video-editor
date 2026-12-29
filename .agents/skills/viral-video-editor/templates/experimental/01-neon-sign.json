@@ -1,0 +1,134 @@
+{
+ "schema_version": 1,
+ "id": "ex-01",
+ "name": "Neon Sign",
+ "category": "experimental",
+ "version": "1.0.0",
+ "description": "Neon tube letters flicker on with a soft glow, dark brick backdrop",
+ "reference": {
+  "site": "MotionVid",
+  "titles": [
+   "Neon Sign"
+  ],
+  "urls": [
+   "https://motionvid.ai/templates/neon-sign-animation-a2Rxi8650k7NcPngpVFu"
+  ],
+  "observations": "Dark brick wall; cyan script 'welcome to the'; pink neon tube letters inside a rounded frame flicker on with glow."
+ },
+ "research": {
+  "classification": "X",
+  "date": "2026-12-29"
+ },
+ "niches": [
+  "all short-form"
+ ],
+ "aspects": [
+  "9:16",
+  "16:9",
+  "1:1"
+ ],
+ "duration": {
+  "min": 2.4,
+  "default": 4.0,
+  "max": 12.0
+ },
+ "typography": {
+  "family": "Inter",
+  "weight": "bold",
+  "case": "upper"
+ },
+ "palette": {
+  "text": "#FF7AB6",
+  "background": "#0E0E12",
+  "glow": "#FF4FA8",
+  "cyan": "#4EE6F0",
+  "frame": "#FF7AB6",
+  "brick": "#141418"
+ },
+ "animation": {
+  "portrait_scale": 1.3,
+  "font_start": 0.16,
+  "frame_pad": 0.08,
+  "frame_r": 0.02,
+  "flicker_dur": 1.2,
+  "script_size": 0.045,
+  "glow": 18
+ },
+ "timing": {
+  "fps": 30,
+  "default_duration": 4.0
+ },
+ "easing": {
+  "default": "out_expo"
+ },
+ "transition": {
+  "in": "cut",
+  "out": "cut"
+ },
+ "layers": {
+  "graphics": "Pillow RGBA layer",
+  "ass": null,
+  "video": "none"
+ },
+ "sound_effects": [],
+ "rendering": {
+  "renderer": "ex01_neon_sign"
+ },
+ "customization": [
+  {
+   "slot": "text fields",
+   "type": "see content_schema",
+   "description": "words and numbers"
+  },
+  {
+   "slot": "colors.*",
+   "type": "colour",
+   "description": "override any palette key"
+  }
+ ],
+ "storyboard": [
+  {
+   "t": 0.0,
+   "beat": "background"
+  },
+  {
+   "t": 0.3,
+   "beat": "elements enter"
+  },
+  {
+   "t": 3.0,
+   "beat": "hold"
+  }
+ ],
+ "preview": {
+  "reference_preview": "https://motionvid.ai/templates/neon-sign-animation-a2Rxi8650k7NcPngpVFu"
+ },
+ "content_schema": {
+  "type": "object",
+  "properties": {
+   "template_id": {
+    "type": "string"
+   },
+   "topic": {
+    "type": "string"
+   },
+   "colors": {
+    "type": "object",
+    "additionalProperties": {
+     "type": "string",
+     "pattern": "^#[0-9A-Fa-f]{6}$"
+    }
+   },
+   "text": {
+    "type": "string",
+    "minLength": 1
+   },
+   "subtitle": {
+    "type": "string"
+   }
+  },
+  "required": [
+   "text"
+  ]
+ }
+}

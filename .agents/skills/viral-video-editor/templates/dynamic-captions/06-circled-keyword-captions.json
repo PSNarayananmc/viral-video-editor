@@ -1,0 +1,147 @@
+{
+ "schema_version": 1,
+ "id": "dc-06",
+ "name": "Circled Keyword Captions",
+ "category": "dynamic-captions",
+ "version": "1.0.0",
+ "description": "Hand-drawn circle/underline is drawn around the key word in the caption",
+ "reference": {
+  "site": "MotionVid",
+  "titles": [
+   "Circled Key Words",
+   "Documentary Highlight Text"
+  ],
+  "urls": [
+   "https://motionvid.ai/templates/quote-hand-drawn-circles-L9ezVNnktUbDrEIcvFBO",
+   "https://motionvid.ai/templates/hand-drawn-circle-text-highlight-c28UkTBHjNd89F7McUlN"
+  ],
+  "observations": "Aged paper; serif paragraph typed on; phrases get a hand-drawn red circle / underline; small attribution."
+ },
+ "research": {
+  "classification": "E",
+  "date": "2026-12-29"
+ },
+ "niches": [
+  "all short-form"
+ ],
+ "aspects": [
+  "9:16",
+  "16:9",
+  "1:1"
+ ],
+ "duration": {
+  "min": 3.0,
+  "default": 5.0,
+  "max": 15.0
+ },
+ "typography": {
+  "family": "Source Serif 4",
+  "weight": "semibold",
+  "case": "asis"
+ },
+ "palette": {
+  "text": "#2A2A2A",
+  "background": "#F4EFE5",
+  "dim": "#B9B3A8",
+  "mark": "#D23B2F"
+ },
+ "animation": {
+  "portrait_scale": 1.9,
+  "font_start": 0.045,
+  "line_gap": 1.5,
+  "type_dur": 2.4,
+  "author_size": 0.02,
+  "circle_width": 4
+ },
+ "timing": {
+  "fps": 30,
+  "default_duration": 5.0
+ },
+ "easing": {
+  "default": "out_expo"
+ },
+ "transition": {
+  "in": "cut",
+  "out": "cut"
+ },
+ "layers": {
+  "graphics": "Pillow RGBA layer",
+  "ass": null,
+  "video": "none"
+ },
+ "sound_effects": [],
+ "rendering": {
+  "renderer": "dc06_circled_quote"
+ },
+ "customization": [
+  {
+   "slot": "text fields",
+   "type": "see content_schema",
+   "description": "words and numbers"
+  },
+  {
+   "slot": "colors.*",
+   "type": "colour",
+   "description": "override any palette key"
+  }
+ ],
+ "storyboard": [
+  {
+   "t": 0.0,
+   "beat": "background"
+  },
+  {
+   "t": 0.3,
+   "beat": "elements enter"
+  },
+  {
+   "t": 4.0,
+   "beat": "hold"
+  }
+ ],
+ "preview": {
+  "reference_preview": "https://motionvid.ai/templates/quote-hand-drawn-circles-L9ezVNnktUbDrEIcvFBO"
+ },
+ "content_schema": {
+  "type": "object",
+  "properties": {
+   "template_id": {
+    "type": "string"
+   },
+   "topic": {
+    "type": "string"
+   },
+   "colors": {
+    "type": "object",
+    "additionalProperties": {
+     "type": "string",
+     "pattern": "^#[0-9A-Fa-f]{6}$"
+    }
+   },
+   "quote": {
+    "type": "string"
+   },
+   "author": {
+    "type": "string"
+   },
+   "role": {
+    "type": "string"
+   },
+   "highlight": {
+    "type": "array",
+    "items": {
+     "type": "string"
+    }
+   },
+   "accent_words": {
+    "type": "array",
+    "items": {
+     "type": "string"
+    }
+   }
+  },
+  "required": [
+   "quote"
+  ]
+ }
+}

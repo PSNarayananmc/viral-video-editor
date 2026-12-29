@@ -1,0 +1,146 @@
+{
+ "schema_version": 1,
+ "id": "kt-07",
+ "name": "Gravity Quote",
+ "category": "kinetic-typography",
+ "version": "1.0.0",
+ "description": "Words fall into place from above; the emphasis word drops out and lands in the accent colour",
+ "reference": {
+  "site": "MotionVid",
+  "titles": [
+   "Gravity Quote"
+  ],
+  "urls": [
+   "https://motionvid.ai/templates/gravity-text-quote-animation-4QxHzN9RloBIuRIHDyns"
+  ],
+  "observations": "Dark paper; serif quote centred; one word falls in with gravity and turns orange; gold quote mark and small attribution."
+ },
+ "research": {
+  "classification": "E",
+  "date": "2026-12-29"
+ },
+ "niches": [
+  "all short-form"
+ ],
+ "aspects": [
+  "9:16",
+  "16:9",
+  "1:1"
+ ],
+ "duration": {
+  "min": 2.4,
+  "default": 4.0,
+  "max": 12.0
+ },
+ "typography": {
+  "family": "Source Serif 4",
+  "weight": "regular",
+  "case": "asis"
+ },
+ "palette": {
+  "text": "#F2EADF",
+  "background": "#171311",
+  "accent": "#E0913A",
+  "quote_mark": "#D9B36B"
+ },
+ "animation": {
+  "portrait_scale": 1.6,
+  "font_start": 0.058,
+  "line_gap": 1.35,
+  "max_width": 0.8,
+  "drop_word": 1,
+  "drop_start": 1.6,
+  "attribution_size": 0.022
+ },
+ "timing": {
+  "fps": 30,
+  "default_duration": 4.0
+ },
+ "easing": {
+  "default": "out_expo"
+ },
+ "transition": {
+  "in": "cut",
+  "out": "cut"
+ },
+ "layers": {
+  "graphics": "Pillow RGBA layer",
+  "ass": null,
+  "video": "none"
+ },
+ "sound_effects": [],
+ "rendering": {
+  "renderer": "kt07_gravity_quote"
+ },
+ "customization": [
+  {
+   "slot": "text fields",
+   "type": "see content_schema",
+   "description": "words and numbers"
+  },
+  {
+   "slot": "colors.*",
+   "type": "colour",
+   "description": "override any palette key"
+  }
+ ],
+ "storyboard": [
+  {
+   "t": 0.0,
+   "beat": "background"
+  },
+  {
+   "t": 0.3,
+   "beat": "elements enter"
+  },
+  {
+   "t": 3.0,
+   "beat": "hold"
+  }
+ ],
+ "preview": {
+  "reference_preview": "https://motionvid.ai/templates/gravity-text-quote-animation-4QxHzN9RloBIuRIHDyns"
+ },
+ "content_schema": {
+  "type": "object",
+  "properties": {
+   "template_id": {
+    "type": "string"
+   },
+   "topic": {
+    "type": "string"
+   },
+   "colors": {
+    "type": "object",
+    "additionalProperties": {
+     "type": "string",
+     "pattern": "^#[0-9A-Fa-f]{6}$"
+    }
+   },
+   "quote": {
+    "type": "string"
+   },
+   "author": {
+    "type": "string"
+   },
+   "role": {
+    "type": "string"
+   },
+   "highlight": {
+    "type": "array",
+    "items": {
+     "type": "string"
+    }
+   },
+   "accent_words": {
+    "type": "array",
+    "items": {
+     "type": "string"
+    }
+   }
+  },
+  "required": [
+   "quote"
+  ]
+ }
+}

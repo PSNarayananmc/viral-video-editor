@@ -1,0 +1,74 @@
+{
+ "words": [
+  {
+   "text": "SMALL",
+   "start": 0.3,
+   "end": 0.6,
+   "emphasis": "box"
+  },
+  {
+   "text": "TEAMS",
+   "start": 0.6,
+   "end": 0.9,
+   "emphasis": "box"
+  },
+  {
+   "text": "SHIP",
+   "start": 0.9,
+   "end": 1.2
+  },
+  {
+   "text": "FASTER",
+   "start": 1.5,
+   "end": 1.8
+  },
+  {
+   "text": "WHEN",
+   "start": 1.8,
+   "end": 2.0
+  },
+  {
+   "text": "THEY",
+   "start": 2.0,
+   "end": 2.3
+  },
+  {
+   "text": "FOCUS",
+   "start": 2.6,
+   "end": 2.9
+  },
+  {
+   "text": "ON",
+   "start": 2.9,
+   "end": 3.0
+  },
+  {
+   "text": "ONE",
+   "start": 3.0,
+   "end": 3.3,
+   "emphasis": "accent"
+  },
+  {
+   "text": "PROBLEM",
+   "start": 3.6,
+   "end": 3.95
+  },
+  {
+   "text": "AT",
+   "start": 3.95,
+   "end": 4.1
+  },
+  {
+   "text": "A",
+   "start": 4.1,
+   "end": 4.2
+  },
+  {
+   "text": "TIME.",
+   "start": 4.2,
+   "end": 4.6,
+   "emphasis": "accent"
+  }
+ ],
+ "max_per_chunk": 14
+}

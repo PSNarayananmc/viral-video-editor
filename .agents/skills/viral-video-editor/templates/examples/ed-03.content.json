@@ -1,0 +1,21 @@
+{
+ "title": "Launch prep",
+ "items": [
+  {
+   "label": "Draft the announcement",
+   "state": "done"
+  },
+  {
+   "label": "Record the demo video",
+   "state": "done"
+  },
+  {
+   "label": "Schedule social posts",
+   "state": "done"
+  },
+  {
+   "label": "Ship it",
+   "state": "later"
+  }
+ ]
+}

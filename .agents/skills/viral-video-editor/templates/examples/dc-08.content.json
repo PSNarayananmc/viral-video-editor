@@ -1,0 +1,57 @@
+{
+ "words": [
+  {
+   "text": "Three",
+   "start": 0.3,
+   "end": 0.6
+  },
+  {
+   "text": "lines",
+   "start": 0.6,
+   "end": 0.9
+  },
+  {
+   "text": "stay",
+   "start": 0.9,
+   "end": 1.2
+  },
+  {
+   "text": "on",
+   "start": 1.2,
+   "end": 1.35
+  },
+  {
+   "text": "screen",
+   "start": 1.35,
+   "end": 1.8
+  },
+  {
+   "text": "while",
+   "start": 2.1,
+   "end": 2.4
+  },
+  {
+   "text": "new",
+   "start": 2.4,
+   "end": 2.6,
+   "emphasis": "accent"
+  },
+  {
+   "text": "ones",
+   "start": 2.6,
+   "end": 2.9
+  },
+  {
+   "text": "push",
+   "start": 2.9,
+   "end": 3.1
+  },
+  {
+   "text": "up",
+   "start": 3.1,
+   "end": 3.3,
+   "emphasis": "accent"
+  }
+ ],
+ "max_per_chunk": 5
+}

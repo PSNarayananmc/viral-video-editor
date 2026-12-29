@@ -1,0 +1,140 @@
+{
+ "schema_version": 1,
+ "id": "pc-02",
+ "name": "Handle Pill",
+ "category": "podcast",
+ "version": "1.0.0",
+ "description": "Glass pill with the speaker's handle and a follow chip",
+ "reference": {
+  "site": "MotionVid",
+  "titles": [
+   "Glass Follow Pill",
+   "Simple Handle Lower Thirds"
+  ],
+  "urls": [
+   "https://motionvid.ai/templates/instagram-lower-third-cOhZSmVN95U8klY02L97",
+   "https://motionvid.ai/templates/simple-handle-lower-thirds-udmRpYi0gSbTjvwj4lH4"
+  ],
+  "observations": "Footage; glass pill starts as an icon and expands to handle + name + Follow button."
+ },
+ "research": {
+  "classification": "E",
+  "date": "2026-12-29"
+ },
+ "niches": [
+  "all short-form"
+ ],
+ "aspects": [
+  "9:16",
+  "16:9",
+  "1:1"
+ ],
+ "duration": {
+  "min": 2.4,
+  "default": 4.0,
+  "max": 12.0
+ },
+ "typography": {
+  "family": "Inter",
+  "weight": "semibold",
+  "case": "asis"
+ },
+ "palette": {
+  "text": "#FFFFFF",
+  "background": "#000000",
+  "glass": "#FFFFFF",
+  "icon": "#E1306C",
+  "button": "#FFFFFF",
+  "button_text": "#111111"
+ },
+ "animation": {
+  "portrait_scale": 1.4,
+  "font_start": 0.045,
+  "pill_h": 0.095,
+  "expand_dur": 0.6,
+  "icon_r": 0.03,
+  "button_w": 0.14
+ },
+ "timing": {
+  "fps": 30,
+  "default_duration": 4.0
+ },
+ "easing": {
+  "default": "out_expo"
+ },
+ "transition": {
+  "in": "cut",
+  "out": "cut"
+ },
+ "layers": {
+  "graphics": "Pillow RGBA layer",
+  "ass": null,
+  "video": "none"
+ },
+ "sound_effects": [],
+ "rendering": {
+  "renderer": "pc02_handle_pill"
+ },
+ "customization": [
+  {
+   "slot": "text fields",
+   "type": "see content_schema",
+   "description": "words and numbers"
+  },
+  {
+   "slot": "colors.*",
+   "type": "colour",
+   "description": "override any palette key"
+  }
+ ],
+ "storyboard": [
+  {
+   "t": 0.0,
+   "beat": "background"
+  },
+  {
+   "t": 0.3,
+   "beat": "elements enter"
+  },
+  {
+   "t": 3.0,
+   "beat": "hold"
+  }
+ ],
+ "preview": {
+  "reference_preview": "https://motionvid.ai/templates/instagram-lower-third-cOhZSmVN95U8klY02L97"
+ },
+ "content_schema": {
+  "type": "object",
+  "properties": {
+   "template_id": {
+    "type": "string"
+   },
+   "topic": {
+    "type": "string"
+   },
+   "colors": {
+    "type": "object",
+    "additionalProperties": {
+     "type": "string",
+     "pattern": "^#[0-9A-Fa-f]{6}$"
+    }
+   },
+   "handle": {
+    "type": "string"
+   },
+   "name": {
+    "type": "string"
+   },
+   "sub": {
+    "type": "string"
+   },
+   "button": {
+    "type": "string"
+   }
+  },
+  "required": [
+   "handle"
+  ]
+ }
+}

@@ -1,0 +1,132 @@
+{
+ "schema_version": 1,
+ "id": "kt-03",
+ "name": "Marquee Rows",
+ "category": "kinetic-typography",
+ "version": "1.0.0",
+ "description": "Rows of scrolling words; one row stops and enlarges its key word in the accent colour",
+ "reference": {
+  "site": "MotionVid",
+  "titles": [
+   "Marquee Word Rows"
+  ],
+  "urls": [
+   "https://motionvid.ai/templates/marquee-text-animation-eXkkLf0AatEGg5ikAjSZ"
+  ],
+  "observations": "Six rows of repeated words in mixed weights/colours scroll in alternating directions, then condense into one giant lime word."
+ },
+ "research": {
+  "classification": "E",
+  "date": "2026-12-29"
+ },
+ "niches": [
+  "all short-form"
+ ],
+ "aspects": [
+  "9:16",
+  "16:9",
+  "1:1"
+ ],
+ "duration": {
+  "min": 2.4,
+  "default": 4.0,
+  "max": 12.0
+ },
+ "typography": {
+  "family": "Anton",
+  "weight": "regular",
+  "case": "upper"
+ },
+ "palette": {
+  "text": "#FFFFFF",
+  "background": "#0A0A0A",
+  "accent": "#C9F227",
+  "dim": "#3A3A3A"
+ },
+ "animation": {
+  "portrait_scale": 1.0,
+  "rows": 6,
+  "row_h": 0.09,
+  "speed": 0.22,
+  "word_gap": 0.25,
+  "final_start": 2.3,
+  "final_size": 0.26
+ },
+ "timing": {
+  "fps": 30,
+  "default_duration": 4.0
+ },
+ "easing": {
+  "default": "out_expo"
+ },
+ "transition": {
+  "in": "cut",
+  "out": "cut"
+ },
+ "layers": {
+  "graphics": "Pillow RGBA layer",
+  "ass": null,
+  "video": "none"
+ },
+ "sound_effects": [],
+ "rendering": {
+  "renderer": "kt03_marquee_rows"
+ },
+ "customization": [
+  {
+   "slot": "text fields",
+   "type": "see content_schema",
+   "description": "words and numbers"
+  },
+  {
+   "slot": "colors.*",
+   "type": "colour",
+   "description": "override any palette key"
+  }
+ ],
+ "storyboard": [
+  {
+   "t": 0.0,
+   "beat": "background"
+  },
+  {
+   "t": 0.3,
+   "beat": "elements enter"
+  },
+  {
+   "t": 3.0,
+   "beat": "hold"
+  }
+ ],
+ "preview": {
+  "reference_preview": "https://motionvid.ai/templates/marquee-text-animation-eXkkLf0AatEGg5ikAjSZ"
+ },
+ "content_schema": {
+  "type": "object",
+  "properties": {
+   "template_id": {
+    "type": "string"
+   },
+   "topic": {
+    "type": "string"
+   },
+   "colors": {
+    "type": "object",
+    "additionalProperties": {
+     "type": "string",
+     "pattern": "^#[0-9A-Fa-f]{6}$"
+    }
+   },
+   "text": {
+    "type": "string",
+    "minLength": 1
+   },
+   "subtitle": {
+    "type": "string"
+   }
+  },
+  "required": [
+   "text"
+  ]
+ }
+}

@@ -1,0 +1,211 @@
+{
+ "schema_version": 1,
+ "id": "kt-01",
+ "name": "Word Impact",
+ "category": "kinetic-typography",
+ "version": "0.1.0",
+ "description": "Two-line kinetic headline: line one punches in word by word from tall grey slivers, line two drops in large and settles, the block shrinks to centre while a thin dark-red rule draws behind line two. Near-black crumpled-paper backdrop.",
+ "reference": {
+  "site": "MotionVid",
+  "titles": [
+   "Kinetic Quote",
+   "Stat Pop"
+  ],
+  "urls": [
+   "https://motionvid.ai/templates/kinetic-typography-quote-vWBgEFbRBLLp0nnWk8JE",
+   "https://motionvid.ai/templates/percentage-counter-animation-rK6REYdJDoh3XkBcTqZU"
+  ],
+  "observations": "Measured 2026-12-28 from the public preview (1280x720, 4.0 s): punch-in 0.27-0.70 s; second line 1.0-2.1 s; block shrink ~1.45-1.85 s; rule draws from centre ~1.8-2.35 s; palette #060606 background, white text, dark red rule."
+ },
+ "research": {
+  "classification": "E",
+  "date": "2026-12-28"
+ },
+ "niches": [
+  "all short-form",
+  "hooks",
+  "gaming",
+  "educational",
+  "podcast"
+ ],
+ "aspects": [
+  "9:16",
+  "16:9",
+  "1:1"
+ ],
+ "typography": {
+  "family": "Anton",
+  "weight": "regular",
+  "case": "upper",
+  "tracking_em": -0.012,
+  "line_gap_em": 0.08
+ },
+ "palette": {
+  "text": "#FFFFFF",
+  "background": "#060606",
+  "entrance_color": "#9A9A9A",
+  "rule_color": "#3A0A0E"
+ },
+ "animation": {
+  "font_start": 0.17,
+  "font_min": 0.06,
+  "max_width": 0.7,
+  "tracking": -0.012,
+  "line_gap": 0.08,
+  "center_y": 0.5,
+  "large_scale": 1.5,
+  "line1_start": 0.27,
+  "word_stagger": 0.11,
+  "word_entrance": 0.42,
+  "enter_sx": 0.3,
+  "enter_sy": 2.8,
+  "line2_start": 1.0,
+  "line2_stagger": 0.36,
+  "line2_entrance": 0.5,
+  "line2_enter_scale": 1.5,
+  "shrink_start": 1.45,
+  "shrink_end": 1.85,
+  "rule_start": 1.8,
+  "rule_end": 2.35,
+  "rule_width": 1.9,
+  "rule_thickness": 0.022,
+  "backdrop_alpha": 0.94,
+  "space_scale": 1.0
+ },
+ "timing": {
+  "fps": 30,
+  "default_duration": 4.0
+ },
+ "easing": {
+  "word_entrance": "out_expo",
+  "line2": "out_cubic",
+  "shrink": "in_out_cubic",
+  "rule": "out_cubic"
+ },
+ "transition": {
+  "in": "cut",
+  "out": "cut"
+ },
+ "layers": {
+  "graphics": "full-frame paper card + rule + words (Pillow RGBA)",
+  "ass": null,
+  "video": "none (backdrop_alpha < 1 lets footage show faintly)"
+ },
+ "sound_effects": [
+  "single deep impact on first word (name suggestion only)",
+  "soft whoosh on block shrink (name suggestion only)"
+ ],
+ "rendering": {
+  "renderer": "kt01_word_impact"
+ },
+ "customization": [
+  {
+   "slot": "text",
+   "type": "string",
+   "description": "headline; split automatically into two balanced lines"
+  },
+  {
+   "slot": "line1 / line2",
+   "type": "string",
+   "description": "explicit two-line headline"
+  },
+  {
+   "slot": "backdrop_alpha",
+   "type": "number 0-1",
+   "default": 0.94,
+   "description": "1.0 = solid paper card, lower = more footage visible"
+  },
+  {
+   "slot": "colors.*",
+   "type": "colour",
+   "description": "override text, entrance_color, rule_color, background"
+  }
+ ],
+ "storyboard": [
+  {
+   "t": 0.0,
+   "beat": "paper card"
+  },
+  {
+   "t": 0.27,
+   "beat": "line 1 words punch in"
+  },
+  {
+   "t": 1.0,
+   "beat": "line 2 drops in"
+  },
+  {
+   "t": 1.45,
+   "beat": "block shrinks to centre"
+  },
+  {
+   "t": 1.8,
+   "beat": "rule draws behind line 2"
+  },
+  {
+   "t": 2.35,
+   "beat": "hold"
+  }
+ ],
+ "preview": {
+  "reference_preview": "https://motionvid.ai/templates/kinetic-typography-quote-vWBgEFbRBLLp0nnWk8JE"
+ },
+ "content_schema": {
+  "type": "object",
+  "properties": {
+   "template_id": {
+    "type": "string"
+   },
+   "topic": {
+    "type": "string"
+   },
+   "text": {
+    "type": "string"
+   },
+   "line1": {
+    "type": "string"
+   },
+   "line2": {
+    "type": "string"
+   },
+   "backdrop_alpha": {
+    "type": "number",
+    "minimum": 0,
+    "maximum": 1
+   },
+   "colors": {
+    "type": "object",
+    "additionalProperties": {
+     "type": "string",
+     "pattern": "^#[0-9A-Fa-f]{6}$"
+    }
+   }
+  },
+  "anyOf": [
+   {
+    "required": [
+     "text"
+    ],
+    "properties": {
+     "text": {
+      "minLength": 2
+     }
+    }
+   },
+   {
+    "required": [
+     "line1",
+     "line2"
+    ],
+    "properties": {
+     "line1": {
+      "minLength": 1
+     },
+     "line2": {
+      "minLength": 1
+     }
+    }
+   }
+  ]
+ }
+}

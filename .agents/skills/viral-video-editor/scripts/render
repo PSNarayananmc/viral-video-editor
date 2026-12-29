@@ -1,0 +1,4 @@
+#!/usr/bin/env bash
+# render — render a template (design + dynamic content) over a video.
+set -euo pipefail
+source "$(dirname "${BASH_SOURCE[0]}")/_vve" render "$@"
