@@ -220,9 +220,10 @@ class SubscribeCta(Gfx):
     def setup(self):
         c, p = self.c, self.p
         self.txt = str(c.content.get("button", "Subscribe"))
-        fnt, self.size = self.fit_font("👍  " + self.txt + "  🔔", p["font_start"], 0.6 * self.w, 0.02, "Inter", "semibold")
-        self.spr = self.sprite("👍  " + self.txt + "  🔔", fnt, self.pal("pill_text"))
-        self.spr_red = self.sprite("👍  " + self.txt + "  🔔", fnt, (255, 255, 255))
+        fnt, self.size = self.fit_font(self.txt, p["font_start"], 0.6 * self.w, 0.02, "Inter", "semibold")
+        self.spr = self.sprite(self.txt, fnt, self.pal("pill_text"))
+        self.spr_red = self.sprite(self.txt, fnt, (255, 255, 255))
+        self.icon_w = self.size * 1.6  # room for the drawn like/bell icons
         self.sub = self.sprite(str(c.content.get("sub", "")), self.font(self.size * 0.7, "Inter", "semibold"), (255, 255, 255)) if c.content.get("sub") else None
         self.ph = self.px(p["pill_h"]) * 1.3
         self.pw = self.px(p["pill_w"]) * 1.3
@@ -234,7 +235,19 @@ class SubscribeCta(Gfx):
         a = S.anim(t, 0.2, "pop", 0.4)
         w = self.pw
         G.over(img, SH.pill(int(w), int(self.ph), (self.pal("pill") if not clicked else self.pal("bar")) + (int(255 * a.get("alpha", 1)),)), (int(self.w / 2 - w / 2), int(y - self.ph / 2)))
-        self.put(img, self.spr_red if clicked else self.spr, self.w / 2, y, alpha=a.get("alpha", 1))
+        self.put(img, self.spr_red if clicked else self.spr, self.w / 2 + self.icon_w * 0.15, y, alpha=a.get("alpha", 1))
+        ic = G.canvas(self.w, self.h); dr = ImageDraw.Draw(ic)
+        col = (255, 255, 255, 255) if clicked else tuple(self.pal("pill_text")) + (255,)
+        s_ = self.size * 0.55
+        bx, by = self.w / 2 - self.spr.w / 2 - s_ * 0.9, y  # thumbs-up: rounded bar + raised thumb
+        dr.rounded_rectangle([bx - s_ * 0.9, by - s_ * 0.1, bx - s_ * 0.1, by + s_ * 0.8], radius=int(s_ * 0.15), fill=col)
+        dr.polygon([(bx - s_ * 0.1, by + s_ * 0.8), (bx + s_ * 0.9, by + s_ * 0.8), (bx + s_ * 1.0, by - s_ * 0.1), (bx + s_ * 0.4, by - s_ * 0.1), (bx + s_ * 0.5, by - s_ * 0.9), (bx + s_ * 0.1, by - s_ * 0.9)], fill=col)
+        nx, ny = self.w / 2 + self.spr.w / 2 + s_ * 1.0, y  # bell: dome + clapper
+        dr.pieslice([nx - s_ * 0.6, ny - s_ * 0.9, nx + s_ * 0.6, ny + s_ * 0.3], 180, 360, fill=col)
+        dr.rectangle([nx - s_ * 0.6, ny - s_ * 0.3, nx + s_ * 0.6, ny + s_ * 0.3], fill=col)
+        dr.rounded_rectangle([nx - s_ * 0.8, ny + s_ * 0.2, nx + s_ * 0.8, ny + s_ * 0.45], radius=int(s_ * 0.12), fill=col)
+        dr.ellipse([nx - s_ * 0.2, ny + s_ * 0.5, nx + s_ * 0.2, ny + s_ * 0.9], fill=col)
+        G.over(img, ic)
         k = E.out_expo(E.progress(t, 0.6, 1.1))
         if k > 0:
             bw = self.pw * 0.9 * k
@@ -296,8 +309,8 @@ class CommentReply(Gfx):
             for w in row:
                 sp = self.sprite(w, self.bf, self.pal("text"))
                 S.place(img, _left(sp), x, y, alpha=a.get("alpha", 1))
-                if w in self.bold:
-                    SH.strikethrough(img, x, x + sp.w, y - self.size * 0.1, self.pal("text") + (int(255 * a.get("alpha", 1)),), max(2, int(self.size * 0.04)), 1.0)
+                if w in self.bold:  # bold key words: heavy weight sprite over the regular one
+                    S.place(img, _left(self.sprite(w, self.font(self.size, "Inter", "bold"), self.pal("text"))), x, y, alpha=a.get("alpha", 1))
                 x += sp.w + space
             y += self.size * 1.4
         G.over(img, SH.circle(int(self.ar * 2), self.pal("avatar") + (int(255 * a.get("alpha", 1)),)), (int(x0), int(y0 - self.ar)))
