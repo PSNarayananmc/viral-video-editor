@@ -1,22 +1,24 @@
 ---
 name: viral-video-editor
 description: >-
-  Edits an uploaded video into a viral-ready short using 91 motion-graphics templates — 80 modelled on
+  Edits an uploaded video into a viral-ready short using 94 motion-graphics templates — 80 modelled on
   MotionVid, six long-form intros + AM subtitles from the owner's Alight Motion pack, and the
   owner's Creator Edit Kit as the default look: kit captions (lowercase Inter Display Black with
   one italic serif accent word, per-character slide + fade + blur), white-flash/sheet cut
   transitions, face-centred zoom punch, LUT grade, and kit SFX + music. Also kinetic typography,
   word-timed dynamic captions (English, Hindi, Hinglish), cinematic chapter cards and lower
   thirds, transitions, documentary lists and quotes, gaming HUD overlays, podcast audiograms,
-  educational explainers, social CTAs, charts, minimal titles and experimental titles. Use when
-  the user asks to "make this video viral", "add captions", "edit this for Reels/Shorts", wants a
+  educational explainers, social CTAs, charts, minimal titles and experimental titles, plus the
+  owner's Edit Kit as 11 style presets (Gadzhi, Vox, Bold Impact, Real Estate, Construction, …)
+  with a footage-based theme designer and client brand kits. Use when the user asks to "make
+  this video viral", "add captions", "edit this for Reels/Shorts", wants a
   MotionVid-style template applied, or asks for a storyboarded edit plan. Fully local: FFmpeg +
   libass + Pillow + faster-whisper on Python 3.11; no external AI APIs.
 ---
 
 # Viral Video Editor
 
-**Status: complete library (2026-12-31, updated with the Creator Edit Kit).** All 91 templates
+**Status: complete library (2026-12-31, updated with the Creator Edit Kit + Edit Kit styles).** All 94 templates
 render (`docs/TEMPLATE_CATALOG.md`), the pipeline (doctor → transcribe → faces → analyze → plan →
 approve → render → verify → deliver) works end to end, and `refresh-templates` reports catalogue
 changes without touching templates. Ubuntu 20.04 is the designed target but has only been tested on
@@ -44,6 +46,25 @@ bash .agents/skills/viral-video-editor/scripts/doctor   # exit 0 = ready, 3 = en
 | 8 Final render | `scripts/plan --action approve --plan …` then `scripts/render --plan … --output final.mp4` | refused with exit 4 until approved and unchanged; audio normalised to −14 LUFS / −1 dBTP |
 | 9 Verify | automatic after a plan render, or `scripts/verify --input final.mp4` | codec, resolution, drift, loudness, black segments |
 | 10 Deliver | `scripts/plan --action deliver --plan … --final final.mp4 --output output` | `output/<video-name>/` with `<name>.mp4`, `cover.jpg`, `edit-plan.json`, `suggestions.md` |
+
+### Edit Kit styles, theme and brands
+
+The owner's **Edit Kit** (MIT, vendored at `third-party/edit-kit/`) contributes 11 named style
+presets and three workflow pieces (`docs/EDIT_KIT.md`):
+
+- `plan --action build --style gadzhi|vox|bold-impact|real-estate|construction|…` — the style
+  sets palette, grade, zoom amount, cut-flash policy, SFX density and pacing on top of the kit
+  treatment (styles whose rule is "smooth zooms, no flash cuts" drop the white flash);
+- `scripts/theme --input <video> --style <id>` — colours and fonts designed from the footage
+  (light, temperature, dominant hues, emptiest regions; the accent contrasts the frame);
+- `plan --action build --brand <client>` — a client brand kit (`references/brand-template.json`
+  in `$VVE_HOME/brands/<client>/brand.json`) overrides every preset colour: one video = one brand;
+- the Edit Kit sound doctrine: each SFX cue peaks at −17 dBFS under the voice, generic cue names
+  (`pop`, `whoosh`, `hit`, `shimmer`…) resolve to kit sounds (`vve/sound.py`).
+
+New looks ported from its style presets: **kt-11 Backdrop Word** (giant word placed away from
+the face), **tr-12 Before/After Wipe** (yellow handle + hazard stripes), **ed-09 Measurement
+Lines** (dimension callouts in the mono face).
 
 ### The Creator Edit Kit — use this first
 
@@ -130,18 +151,18 @@ template are in `docs/TEMPLATE_FIDELITY_REPORT.md`.
 ## Layout
 
 ```
-install.sh · requirements.txt · config/settings.json · SKILL.md · README.md
-scripts/  _vve · doctor · render · proof · transcribe · analyze · faces · plan · verify · refresh_templates · amxml
+install.sh · requirements.txt · config/settings.json · styles.json (the 11 Edit Kit styles) · SKILL.md · README.md
+scripts/  _vve · doctor · render · proof · transcribe · analyze · faces · theme · plan · verify · refresh_templates · amxml
           tests/run_all.sh (91-template matrix) · dev/ (design generators, smoke sheets)
 scripts/vve/  env · easing · textlayout · graphics · shapes · sprites · asswriter · calib · templates · render · captions · amxml
-              kit · zoom · sound (Creator Edit Kit) · transcribe · analyze · faces · audio · verify · plan · refresh · geo · doctor · cli
+              kit · zoom · sound · theme · styles (Creator Kit + Edit Kit) · transcribe · analyze · faces · audio · verify · plan · refresh · geo · doctor · cli
               renderers/ base · gfx · kt01 · ci02 · dc01 · dc12 (kit captions) · kt_group · dc_group · ci_group · tr_group (tr-01…tr-11)
                          st_group · gm_group · ed_group · pc_sm_group · mi_ex_group · li_group · amlook
-templates/ schema.json · <13 categories>/ (91 designs) · examples/ (98 content files)
+templates/ schema.json · <13 categories>/ (94 designs) · examples/ (101 content files)
 references/ template-format · template-fidelity · rendering-guide · edit-plan-schema · caption-styles · troubleshooting
 kit/  the Creator Edit Kit (SFX, music, fonts, LUTs, white overlays, code) — vendored, drives the defaults
-docs/ CREATOR_KIT.md (the kit guide) · OTHER_REFERENCES.md (ghost-editor, easymotion, lottielab, uppbeat — studied, nothing copied)
-templates/ index.json · previews/ (<id>.jpg + <id>.gif for all 91) — what the agent looks at when it picks
+docs/ CREATOR_KIT.md (the kit guide) · EDIT_KIT.md (styles, theme, brands) · OTHER_REFERENCES.md (ghost-editor, easymotion, lottielab, uppbeat — studied, nothing copied)
+templates/ index.json · previews/ (<id>.jpg + <id>.gif for all 94) — what the agent looks at when it picks
 docs/ PLAN · RESEARCH · MOTIONVID_RESEARCH · TEMPLATE_MAP · SYSTEM_COMPATIBILITY · TEMPLATE_CATALOG ·
       TEMPLATE_FIDELITY_REPORT · TEST_RESULTS · LICENSES · KNOWN_ISSUES · PHASE2_READINESS
 ```

@@ -1,7 +1,7 @@
 <h1 align="center">Viral Video Editor</h1>
-<p align="center"><b>91 motion-graphics templates — 80 modelled on the public MotionVid catalogue, 7 on the owner's Alight Motion preset pack, 4 on the owner's Creator Edit Kit — that an agent applies to your video. Fully local.</b></p>
+<p align="center"><b>94 motion-graphics templates — 80 modelled on the public MotionVid catalogue, 7 from the owner's Alight Motion preset pack, 4 from the Creator Edit Kit, 3 from the owner's Edit Kit styles — that an agent applies to your video. Fully local.</b></p>
 
-![Viral Video Editor — 91 motion-graphics templates](assets/hero.png)
+![Viral Video Editor — 94 motion-graphics templates](assets/hero.png)
 
 Two agent skills. **viral-video-editor** edits an uploaded video into a viral-ready short:
 transcribe → analyse → storyboard → **your approval** → render → verify → deliver.
@@ -10,17 +10,6 @@ Everything runs on your machine (Python 3.11, static FFmpeg + libass, Pillow, fa
 no web app, no external AI APIs, no system packages replaced, the original video is never touched.
 
 <p align="center"><sub>Antigravity · Claude Code · Codex — skills live in <code>.agents/skills/</code></sub></p>
-
-## DEMO VIDEO
-
-https://github.com/user-attachments/assets/ad5498a7-d8a7-451a-aec0-ad2bd7b4de43
-
-*THE VIDEO CLIPS WERE CUT BY ME NOT THE AGENT*
-
-
-https://github.com/user-attachments/assets/f13ff207-74cb-41b9-91e3-c4e53a0918d1
-
-#here i have only gave it the voice over
 
 ## How it works
 
@@ -71,18 +60,18 @@ Exit codes: `0` ok · `1` runtime failure · `2` invalid arguments · `3` enviro
 
 | Skill | Path | What it does |
 |---|---|---|
-| **viral-video-editor** | [`.agents/skills/viral-video-editor/`](.agents/skills/viral-video-editor/SKILL.md) | the 91-template library + the editing pipeline |
+| **viral-video-editor** | [`.agents/skills/viral-video-editor/`](.agents/skills/viral-video-editor/SKILL.md) | the 94-template library + the editing pipeline |
 | **motion-prompt-creator** | [`.agents/skills/motion-prompt-creator/`](.agents/skills/motion-prompt-creator/SKILL.md) | a designer-style video brief (scene table, narration, on-screen text, API-shaped request, edit-plan selections) from any request |
 
 ## The template library
 
-![All 91 templates](assets/gallery-all.jpg)
+![All 94 templates](assets/gallery-all.jpg)
 
 Click a thumbnail to see the animation. Each preview was rendered with the example content in
 `templates/examples/<id>.content.json`.
 
 
-### Kinetic typography (10)
+### Kinetic typography (11)
 
 Big words that move: impacts, marquees, magnifiers, split-flap boards. [Category sheet](assets/gallery-kinetic-typography.jpg)
 
@@ -99,6 +88,7 @@ Big words that move: impacts, marquees, magnifiers, split-flap boards. [Category
 </tr><tr>
 <td width="25%" align="center"><a href=".agents/skills/viral-video-editor/templates/previews/kt-09.gif"><img src=".agents/skills/viral-video-editor/templates/previews/kt-09.jpg" alt="kt-09 Split Flap" width="180"></a><br/><sub><b>kt-09</b> Split Flap<br/>modelled on: Split-Flap Departure Board</sub></td>
 <td width="25%" align="center"><a href=".agents/skills/viral-video-editor/templates/previews/kt-10.gif"><img src=".agents/skills/viral-video-editor/templates/previews/kt-10.jpg" alt="kt-10 Pixel Type" width="180"></a><br/><sub><b>kt-10</b> Pixel Type<br/>modelled on: Pixel Type, Retro Error Popups</sub></td>
+<td width="25%" align="center"><a href=".agents/skills/viral-video-editor/templates/previews/kt-11.gif"><img src=".agents/skills/viral-video-editor/templates/previews/kt-11.jpg" alt="kt-11 Backdrop Word" width="180"></a><br/><sub><b>kt-11</b> Backdrop Word<br/>modelled on: independent design</sub></td>
 </tr></table>
 
 
@@ -141,7 +131,7 @@ Chapter cards, lower thirds, documentary quotes, headlines, day counters. [Categ
 </tr></table>
 
 
-### Transitions (11)
+### Transitions (12)
 
 Kit white flashes, sheets and dips (the plan default on cuts), plus wipes, tears, flaps, glitch cuts, zooms, whip pans, light streaks. [Category sheet](assets/gallery-transitions.jpg)
 
@@ -159,22 +149,25 @@ Kit white flashes, sheets and dips (the plan default on cuts), plus wipes, tears
 <td width="25%" align="center"><a href=".agents/skills/viral-video-editor/templates/previews/tr-09.gif"><img src=".agents/skills/viral-video-editor/templates/previews/tr-09.jpg" alt="tr-09 White Flash" width="180"></a><br/><sub><b>tr-09</b> White Flash<br/>modelled on: independent design</sub></td>
 <td width="25%" align="center"><a href=".agents/skills/viral-video-editor/templates/previews/tr-10.gif"><img src=".agents/skills/viral-video-editor/templates/previews/tr-10.jpg" alt="tr-10 White Sheet Pass" width="180"></a><br/><sub><b>tr-10</b> White Sheet Pass<br/>modelled on: independent design</sub></td>
 <td width="25%" align="center"><a href=".agents/skills/viral-video-editor/templates/previews/tr-11.gif"><img src=".agents/skills/viral-video-editor/templates/previews/tr-11.jpg" alt="tr-11 White Dip / Rise" width="180"></a><br/><sub><b>tr-11</b> White Dip / Rise<br/>modelled on: independent design</sub></td>
+<td width="25%" align="center"><a href=".agents/skills/viral-video-editor/templates/previews/tr-12.gif"><img src=".agents/skills/viral-video-editor/templates/previews/tr-12.jpg" alt="tr-12 Before/After Wipe" width="180"></a><br/><sub><b>tr-12</b> Before/After Wipe<br/>modelled on: independent design</sub></td>
 </tr></table>
 
 
-### Documentary & storytelling (8)
+### Documentary & storytelling (9)
 
 Chapter lists, gauges, map spotlights, timelines, clippings, contrast arrows. [Category sheet](assets/gallery-documentary-storytelling.jpg)
 
 <table><tr>
+<td width="25%" align="center"><a href=".agents/skills/viral-video-editor/templates/previews/ed-09.gif"><img src=".agents/skills/viral-video-editor/templates/previews/ed-09.jpg" alt="ed-09 Measurement Lines" width="180"></a><br/><sub><b>ed-09</b> Measurement Lines<br/>modelled on: independent design</sub></td>
 <td width="25%" align="center"><a href=".agents/skills/viral-video-editor/templates/previews/st-01.gif"><img src=".agents/skills/viral-video-editor/templates/previews/st-01.jpg" alt="st-01 Chapter List" width="180"></a><br/><sub><b>st-01</b> Chapter List<br/>modelled on: Chapter List Highlight</sub></td>
 <td width="25%" align="center"><a href=".agents/skills/viral-video-editor/templates/previews/st-02.gif"><img src=".agents/skills/viral-video-editor/templates/previews/st-02.jpg" alt="st-02 Year Title" width="180"></a><br/><sub><b>st-02</b> Year Title<br/>modelled on: Big Stat Story</sub></td>
 <td width="25%" align="center"><a href=".agents/skills/viral-video-editor/templates/previews/st-03.gif"><img src=".agents/skills/viral-video-editor/templates/previews/st-03.jpg" alt="st-03 Map Spotlight" width="180"></a><br/><sub><b>st-03</b> Map Spotlight<br/>modelled on: Map Spotlight, Location Pin, Country Highlight Map</sub></td>
-<td width="25%" align="center"><a href=".agents/skills/viral-video-editor/templates/previews/st-04.gif"><img src=".agents/skills/viral-video-editor/templates/previews/st-04.jpg" alt="st-04 Timeline Marker" width="180"></a><br/><sub><b>st-04</b> Timeline Marker<br/>modelled on: Arrow Timeline</sub></td>
 </tr><tr>
+<td width="25%" align="center"><a href=".agents/skills/viral-video-editor/templates/previews/st-04.gif"><img src=".agents/skills/viral-video-editor/templates/previews/st-04.jpg" alt="st-04 Timeline Marker" width="180"></a><br/><sub><b>st-04</b> Timeline Marker<br/>modelled on: Arrow Timeline</sub></td>
 <td width="25%" align="center"><a href=".agents/skills/viral-video-editor/templates/previews/st-05.gif"><img src=".agents/skills/viral-video-editor/templates/previews/st-05.jpg" alt="st-05 Source Card" width="180"></a><br/><sub><b>st-05</b> Source Card<br/>modelled on: Frosted List Card, Glass Side Panel</sub></td>
 <td width="25%" align="center"><a href=".agents/skills/viral-video-editor/templates/previews/st-06.gif"><img src=".agents/skills/viral-video-editor/templates/previews/st-06.jpg" alt="st-06 Reveal List" width="180"></a><br/><sub><b>st-06</b> Reveal List<br/>modelled on: Who Gets Rich Off the Poor</sub></td>
 <td width="25%" align="center"><a href=".agents/skills/viral-video-editor/templates/previews/st-07.gif"><img src=".agents/skills/viral-video-editor/templates/previews/st-07.jpg" alt="st-07 Clipping Zoom" width="180"></a><br/><sub><b>st-07</b> Clipping Zoom<br/>modelled on: Marker Callouts, Breaking News Story</sub></td>
+</tr><tr>
 <td width="25%" align="center"><a href=".agents/skills/viral-video-editor/templates/previews/st-08.gif"><img src=".agents/skills/viral-video-editor/templates/previews/st-08.jpg" alt="st-08 Contrast Arrow" width="180"></a><br/><sub><b>st-08</b> Contrast Arrow<br/>modelled on: Contrast Arrow, Arrow Fan Checklist</sub></td>
 </tr></table>
 
@@ -290,6 +283,14 @@ Neon signs, blob titles, text cylinders. [Category sheet](assets/gallery-experim
 </tr></table>
 
 
+### Edit Kit styles
+
+The owner's Edit Kit (MIT) adds 11 named style presets — Gadzhi, Vox, Bold Impact, Real Estate,
+Construction, Podcast, Finance, SaaS, Ali Abdaal Clean, Creator Explainer, Motion Graphics —
+applied with `plan --style <id>`: palette, grade, zoom and cut policy per style, plus a
+footage-based theme designer (`scripts/theme`) and client brand kits (`plan --brand`).
+Details: [`docs/EDIT_KIT.md`](.agents/skills/viral-video-editor/docs/EDIT_KIT.md).
+
 ### The Creator Edit Kit — used first
 
 The owner's Creator Edit Kit is vendored inside the skill and drives the defaults:
@@ -311,7 +312,7 @@ they sit under the chin, else above the head, else as low as the platform safe z
 
 ## Documentation
 
-[Template catalogue (91)](.agents/skills/viral-video-editor/docs/TEMPLATE_CATALOG.md) ·
+[Template catalogue (94)](.agents/skills/viral-video-editor/docs/TEMPLATE_CATALOG.md) ·
 [Template fidelity report](.agents/skills/viral-video-editor/docs/TEMPLATE_FIDELITY_REPORT.md) ·
 [Caption styles](.agents/skills/viral-video-editor/references/caption-styles.md) ·
 [Template format](.agents/skills/viral-video-editor/references/template-format.md) ·

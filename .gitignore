@@ -7,3 +7,4 @@ output/
 # third-party packs are added verbatim (force-added), see THIRD_PARTY.md
 # the Creator Edit Kit ships inside the skill — its overlay videos are .mp4 on purpose
 !.agents/skills/viral-video-editor/kit/**/*.mp4
+!third-party/edit-kit/**/*.mp4

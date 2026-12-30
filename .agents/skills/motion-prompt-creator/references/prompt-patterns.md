@@ -42,5 +42,8 @@ and map colours/fonts into `brand_settings`; do not claim affiliation with any c
 Pick templates by content type, then let `viral-video-editor plan --action build` fill captions
 from the transcript. Captions default to dc-12 (the Creator Edit Kit look) and plans get the kit
 grade, zoom punch, white-flash cuts and music automatically (`--no-kit` to opt out; see the
-viral-video-editor's `docs/CREATOR_KIT.md`). Text templates (kt-*, ci-*, st-*, ed-*, in-*) need `content` written by the
+viral-video-editor's `docs/CREATOR_KIT.md`). Name a style when the brief implies one — Gadzhi
+(luxury/business), Vox (explainer), Bold Impact (motivation), Real Estate, Construction,
+Podcast, Finance, SaaS, Ali Abdaal Clean — and the edit applies it via `plan --style`; client
+work says the client's name and uses `plan --brand` (`docs/EDIT_KIT.md`). Text templates (kt-*, ci-*, st-*, ed-*, in-*) need `content` written by the
 agent from the brief — never invented facts; use `[placeholder]` until the user confirms.

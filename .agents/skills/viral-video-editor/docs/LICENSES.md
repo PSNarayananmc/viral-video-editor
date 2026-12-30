@@ -69,3 +69,12 @@ of its public API documentation; it claims no affiliation.
 
 `Get These Too.txt` lists third-party songs/packs that are **not** part of the kit and must never
 be added to this repository or to renders.
+
+## The Edit Kit (vendored at `third-party/edit-kit/` in the repository, not inside the skill)
+
+Core (`edit`, `director`, `reels`, `youtube`, `saas`, `fx`, `theme`, `sound`, `qa`,
+installers, self-test, theme/scripts/analyze.py) — MIT, Sahil Sharma (`LICENSE`). The extra
+skills keep their original licences (`licenses/` folder: HyperFrames Apache-2.0, ReelMimic MIT,
+webgl-animation-skills MIT, claude-code-video-toolkit MIT, frontend-design Apache-2.0,
+painted-animation MIT, video-shotcraft Apache-2.0, vox-director MIT). Adapted code in this
+skill: `vve/theme.py` (from the MIT `theme/scripts/analyze.py`). Nothing from the pack executes.

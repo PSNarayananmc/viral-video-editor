@@ -1,0 +1,146 @@
+{
+ "schema_version": 1,
+ "id": "ed-09",
+ "name": "Measurement Lines",
+ "category": "documentary-storytelling",
+ "version": "1.0.0",
+ "description": "Construction callouts: an arrowed measure line draws on, end ticks snap in, and the measurement chip pops in the mono face \u2014 '24 ft' snapping onto walls. One or two measures, stacked with a stagger. Safety-yellow accents on a dark chip.",
+ "reference": {
+  "site": "Edit Kit (Sahil Sharma, MIT)",
+  "titles": [],
+  "urls": [],
+  "observations": "Construction preset: 'measurement lines with dimensions snapping onto walls' in JetBrains Mono."
+ },
+ "research": {
+  "classification": "E",
+  "date": "2026-12-31",
+  "source": "third-party/edit-kit \u2014 skills/{reels,youtube}/references/presets.md"
+ },
+ "niches": [
+  "construction",
+  "renovation",
+  "real estate",
+  "documentary",
+  "diy"
+ ],
+ "aspects": [
+  "9:16",
+  "16:9",
+  "1:1"
+ ],
+ "typography": {
+  "family": "JetBrains Mono",
+  "weight": "medium",
+  "case": "asis"
+ },
+ "palette": {
+  "line": "#F2F0EA",
+  "accent": "#FFC400",
+  "chip": "#141414",
+  "dim": "#9A9AA6"
+ },
+ "animation": {
+  "line_len": 0.72,
+  "line_alpha": 0.95,
+  "draw": 0.55,
+  "stagger": 0.75,
+  "row_gap": 0.16
+ },
+ "timing": {
+  "fps": 30,
+  "default_duration": 4.0
+ },
+ "easing": {
+  "entry": "out_cubic with blur-in (the Edit Kit's smooth-zoom feel)",
+  "exit": "in_quad fade"
+ },
+ "transition": {
+  "in": "cut",
+  "out": "cut"
+ },
+ "layers": {
+  "graphics": "arrowed measure line + end ticks + mono measurement chip",
+  "ass": null,
+  "video": "none (over footage)"
+ },
+ "sound_effects": [
+  "kit SFX: 'hit' or 'pop' when the word lands (see vve/sound.py CUE_MAP)"
+ ],
+ "rendering": {
+  "renderer": "ed09_measurement_lines"
+ },
+ "customization": [
+  {
+   "slot": "measures[]",
+   "type": "value + label",
+   "description": "1-2 measurement callouts"
+  }
+ ],
+ "storyboard": [
+  {
+   "t": 0.1,
+   "beat": "first line draws on left -> right"
+  },
+  {
+   "t": 0.5,
+   "beat": "ticks snap, chip pops"
+  },
+  {
+   "t": 0.85,
+   "beat": "second measure, staggered"
+  }
+ ],
+ "preview": {
+  "reference_preview": null
+ },
+ "content_schema": {
+  "type": "object",
+  "required": [
+   "measures"
+  ],
+  "properties": {
+   "template_id": {
+    "type": "string"
+   },
+   "topic": {
+    "type": "string"
+   },
+   "colors": {
+    "type": "object",
+    "additionalProperties": {
+     "type": "string",
+     "pattern": "^#[0-9A-Fa-f]{6}$"
+    }
+   },
+   "measures": {
+    "type": "array",
+    "minItems": 1,
+    "maxItems": 2,
+    "items": {
+     "type": "object",
+     "required": [
+      "value"
+     ],
+     "properties": {
+      "value": {
+       "type": "string",
+       "minLength": 1,
+       "maxLength": 14
+      },
+      "label": {
+       "type": "string",
+       "maxLength": 18
+      }
+     }
+    }
+   },
+   "value": {
+    "type": "string",
+    "description": "single-measure shorthand (used when measures is absent)"
+   },
+   "label": {
+    "type": "string"
+   }
+  }
+ }
+}

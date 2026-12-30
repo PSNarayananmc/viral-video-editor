@@ -1,0 +1,35 @@
+{
+  "name": "Client name",
+  "owner": "client",
+  "colors": {
+    "bg": "#0b0d12",
+    "text": "#ffffff",
+    "accent": "#3ee0ff",
+    "accent2": "",
+    "negative": "#ff4a5a"
+  },
+  "fonts": {
+    "display": "Inter",
+    "serif": "Instrument Serif",
+    "body": "Inter"
+  },
+  "logo": {
+    "primary": "logo.png",
+    "on_dark": "logo-white.png",
+    "placement": "end card only"
+  },
+  "cards": {
+    "style": "dark glass",
+    "radius": 24
+  },
+  "captions": {
+    "style": "kinetic",
+    "case": "upper key word",
+    "highlight": "accent"
+  },
+  "rules": [
+    "Example: logo only on the end card",
+    "Example: key words in the accent colour, everything else white",
+    "Example: never use the competitor's colour (red)"
+  ]
+}

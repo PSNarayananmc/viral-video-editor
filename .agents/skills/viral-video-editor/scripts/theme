@@ -1,0 +1,4 @@
+#!/usr/bin/env bash
+# theme — design colours/fonts from the footage for an Edit Kit style (docs/EDIT_KIT.md).
+set -euo pipefail
+source "$(dirname "${BASH_SOURCE[0]}")/_vve" theme "$@"

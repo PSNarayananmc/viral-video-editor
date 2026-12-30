@@ -51,6 +51,8 @@ def _parser() -> argparse.ArgumentParser:
     f.add_argument("--start", type=float, default=0.0)
     f.add_argument("--end", type=float)
     f.add_argument("--step", type=float, default=0.5)
+    from .plan import styles as _plan_styles  # noqa: E402  (ids listed for --style/--theme help)
+    plan_styles = _plan_styles()
     pl = sub.add_parser("plan", help="storyboard: recommend, build, approve, render, deliver")
     pl.add_argument("--action", choices=["recommend", "build", "approve", "render", "deliver"], required=True)
     pl.add_argument("--niche", help="recommend: niche keywords (e.g. gaming, fitness, education)")
@@ -61,6 +63,8 @@ def _parser() -> argparse.ArgumentParser:
     pl.add_argument("--aspect", default="9:16", choices=["9:16", "16:9", "1:1"])
     pl.add_argument("--platform", default="all", choices=["all", "instagram", "tiktok", "shorts"], help="build: keep captions inside this platform's safe zone")
     pl.add_argument("--no-kit", action="store_true", help="build: skip the Creator Edit Kit treatment (grade, zoom punch, white-flash cuts, kit music)")
+    pl.add_argument("--style", help="build: an Edit Kit style id from config/styles.json (gadzhi, bold-impact, vox, real-estate, …) — palette, grade, zoom and cut policy")
+    pl.add_argument("--brand", help="build: a client brand kit name (brands/<name>/brand.json in VVE_HOME) or a path to brand.json — overrides the style colours")
     pl.add_argument("--plan", help="approve/render/deliver: edit-plan JSON")
     pl.add_argument("--out", help="build: edit-plan path · render/deliver: output MP4 (deliver: output directory)")
     pl.add_argument("--final", help="deliver: final MP4 to package")
@@ -69,6 +73,11 @@ def _parser() -> argparse.ArgumentParser:
     ve = sub.add_parser("verify", help="verify an output video")
     ve.add_argument("--input", required=True)
     ve.add_argument("--out", help="report JSON")
+    th = sub.add_parser("theme", help="design colours/fonts from the footage for an Edit Kit style")
+    th.add_argument("--input", required=True)
+    th.add_argument("--style", default="talking-head", help=f"style id: {', '.join(plan_styles)}")
+    th.add_argument("--accent", help="force this accent colour instead of measuring one")
+    th.add_argument("--out", default="theme.json")
     sub.add_parser("refresh-templates", help="compare the public MotionVid catalogue with the stored research copy (report only)")
     return p
 
@@ -153,7 +162,7 @@ def main(argv=None) -> int:
             if args.action == "build":
                 sels = json.load(open(args.selections, encoding="utf-8"))
                 plan.build(args.input, args.transcript, sels, args.out or "edit-plan.json", args.aspect, 30, args.faces, args.platform,
-                           kit=not args.no_kit)
+                           kit=not args.no_kit, style=args.style, brand=args.brand)
                 return env.EXIT_OK
             if args.action == "approve":
                 plan.approve(args.plan)
@@ -171,6 +180,14 @@ def main(argv=None) -> int:
             if args.out:
                 verify.save(rep, args.out)
             return env.EXIT_OK if rep["ok"] else env.EXIT_FAIL
+        if args.cmd == "theme":
+            from . import theme
+            t = theme.analyze(args.input, args.style, args.accent)
+            theme.save(t, args.out)
+            print(f"[theme] {t['theme']['serif']} + {t['theme']['sans']} · accent {t['theme']['accent']} "
+                  f"({t['footage']['light']}/{t['footage']['temperature']} footage) -> {args.out}")
+            print("[theme] " + "\n[theme] ".join(t["notes"]))
+            return env.EXIT_OK
         if args.cmd == "refresh-templates":
             from . import refresh
             refresh.refresh()

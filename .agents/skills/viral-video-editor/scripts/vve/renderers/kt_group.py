@@ -371,3 +371,46 @@ class PixelType(Gfx):
             self.put(frame, sp, self.w / 2 + dx, y, **a)
         if self.sub:
             self.put(frame, self.sub, self.w / 2, self.h / 2 + (len(self.spr) - 1) / 2 * lh + self.size * 0.75, **S.anim(t, 0.8, "fade", 0.4))
+
+
+@register("kt11_backdrop_word")
+class BackdropWord(Gfx):
+    """A giant condensed word slams in and sits like a backdrop behind the speaker — placed AWAY
+    from the face when the plan knows one (Edit Kit Real Estate: "giant word behind the agent",
+    HOPE / SOLD / DONE). Dark ink by default, accent ink for dark footage."""
+
+    def setup(self):
+        c, p = self.c, self.p
+        self.word = str(c.content.get("word", "SOLD")).upper()
+        self.label = str(c.content.get("label", ""))[:26]
+        self.col = self.pal("accent") if str(c.content.get("variant", "ink")).lower() == "accent" else self.pal("ink")
+        fnt, self.size = self.fit_width(self.word, "Anton", "regular", p["word_w"] * self.w, 0.06)
+        self.spr = self.sprite(self.word, fnt, self.col)
+        self.lab = self.sprite(self.label, self.font(self.size * p["label_scale"], "JetBrains Mono", "medium"), self.pal("accent")) if self.label else None
+
+    def draw(self, t, frame):
+        p, c = self.p, self.c
+        anchor = c.content.get("anchor_y")  # face centre from the plan -> word goes to the other end
+        if anchor is None:
+            y = self.h * p["y_default"]
+        else:
+            y = self.h * (p["y_low"] if float(anchor) < 0.5 else p["y_high"])
+        k = E.out_cubic(E.progress(t, p["enter_delay"], p["enter_delay"] + p["enter"]))
+        if k <= 0:
+            return
+        out = E.progress(t, self.dur - p["exit"], self.dur)
+        a = min(1.0, k * 1.6) * (1 - E.in_quad(out))
+        if a <= 0.01:
+            return
+        scale = E.mix(p["enter_scale"], 1.0, k) * E.mix(1.0, p["exit_scale"], E.in_quad(out))
+        blur = p["blur_em"] * self.size * (1 - k) + p["blur_em"] * self.size * 0.7 * E.in_quad(out)
+        self.put(frame, self.spr, self.w / 2, y, scale=scale, alpha=a * p["ink_alpha"], blur=blur)
+        if self.lab is not None:
+            lk = E.out_back(E.progress(t, p["enter_delay"] + p["label_gap"], p["enter_delay"] + p["label_gap"] + 0.35), 1.4)
+            if lk > 0:
+                pad = self.size * 0.16
+                chip_w = self.lab.w + pad * 2
+                y0 = y + self.spr.h * 0.62
+                G.over(frame, G.rounded_box([self.w / 2 - chip_w / 2, y0, self.w / 2 + chip_w / 2, y0 + self.size * 0.42],
+                                            self.size * 0.1, fill=self.pal("chip") + (int(255 * a),), ss=2), )
+                self.put(frame, self.lab, self.w / 2, y0 + self.size * 0.21, alpha=a * min(1.0, lk * 2), scale=max(0.01, lk))

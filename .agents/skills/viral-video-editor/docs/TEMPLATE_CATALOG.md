@@ -1,8 +1,8 @@
-# Template catalogue — 91 templates (2026-12-31)
+# Template catalogue — 94 templates (2026-12-31)
 
 Every template = validated design file + example content + renderer. 'Reference' links the public MotionVid page(s) it was modelled on; 'independent' designs have none. li-01…li-06 and dc-11 are rebuilt from the owner's Alight Motion preset pack (`third-party/alight-motion-pack/`). Classification: E evergreen · X experimental · T trend-based.
 
-## Kinetic Typography (10)
+## Kinetic Typography (11)
 
 | ID | Name | Class | Reference | What it does | File |
 |---|---|---|---|---|---|
@@ -31,6 +31,7 @@ Every template = validated design file + example content + renderer. 'Reference'
 | dc-08 | Caption Stack | E | independent | Last three caption lines stacked; the newest line is largest, older lines shrink and dim | `templates/dynamic-captions/08-caption-stack.json` |
 | dc-09 | Sentiment Colour Captions | X | independent | Word colour follows a per-word emphasis score (no emojis): calm white, important accent, emotional warm | `templates/dynamic-captions/09-sentiment-colour-captions.json` |
 | dc-10 | Bilingual Captions | X | independent | Two-line captions: Hindi/Devanagari or Hinglish line over an English line, current word highlighted on both | `templates/dynamic-captions/10-bilingual-captions.json` |
+| kt-11 | Backdrop Word | E | Edit Kit (Sahil Sharma, MIT) — Real Estate preset | A giant condensed word slams in behind the speaker, placed AWAY from the face, with a small mono label chip; dark ink or accent | `templates/kinetic-typography/11-backdrop-word.json` |
 
 ## Cinematic (8)
 
@@ -47,7 +48,7 @@ Every template = validated design file + example content + renderer. 'Reference'
 
 | dc-12 | Creator Kit Captions | E | Creator Edit Kit (owner-provided) — kit/03 Fonts & Captions | THE kit caption look and the default: lowercase Inter Display Black with one italic Instrument Serif accent word, per-character slide + fade + blur 0.3 em → sharp (28 frames each, 1.8 frames apart, gentle ease), the kit's 4-stop gradient ink, drop shadow and a soft black scrim | `templates/dynamic-captions/12-kit-captions.json` |
 
-## Transitions (11)
+## Transitions (12)
 
 | ID | Name | Class | Reference | What it does | File |
 |---|---|---|---|---|---|
@@ -62,8 +63,9 @@ Every template = validated design file + example content + renderer. 'Reference'
 | tr-09 | White Flash | E | Creator Edit Kit (owner-provided) — kit/05 Transitions | The kit's white flash across a cut, screen-blended: quick (0.5 s) or soft (1 s) | `templates/transitions/09-white-flash.json` |
 | tr-10 | White Sheet Pass | E | Creator Edit Kit (owner-provided) — kit/05 Transitions | The kit's white sheet sweeps across the frame (up/down/left/right), covering the cut and passing on | `templates/transitions/10-white-sheet-pass.json` |
 | tr-11 | White Dip / Rise | E | Creator Edit Kit (owner-provided) — kit/05 Transitions | Held white moments: a 1.5 s white dip or the sheet rise + hold for full-screen graphics | `templates/transitions/11-white-dip.json` |
+| tr-12 | Before/After Wipe | E | Edit Kit (Sahil Sharma, MIT) — Construction preset | Off-white panel with a safety-yellow handle and hazard-stripe edge sweeps across the cut, BEFORE / AFTER labels riding it | `templates/transitions/12-before-after-wipe.json` |
 
-## Documentary Storytelling (8)
+## Documentary Storytelling (9)
 
 | ID | Name | Class | Reference | What it does | File |
 |---|---|---|---|---|---|
@@ -75,6 +77,7 @@ Every template = validated design file + example content + renderer. 'Reference'
 | st-06 | Reveal List | X | [Who Gets Rich Off the Poor](https://motionvid.ai/templates/redacted-list-reveal-animation-Z2IWLuyMFXMITqG8GFgp) | Numbered list where items are hidden by black bars that slide away in turn | `templates/documentary-storytelling/06-reveal-list.json` |
 | st-07 | Clipping Zoom | E | [Marker Callouts](https://motionvid.ai/templates/newspaper-clipping-red-circle-callout-Ll6no8E0Xp1jlZjfu2Mw); [Breaking News Story](https://motionvid.ai/templates/breaking-news-article-card-BJ2Ot7tUd1Wrz3zvC6pc) | Newspaper clipping pushes in while hand-drawn circles mark key phrases | `templates/documentary-storytelling/07-clipping-zoom.json` |
 | st-08 | Contrast Arrow | E | [Contrast Arrow](https://motionvid.ai/templates/arrow-text-animation-gyGbb0b4eSPzU4sAMFnm); [Arrow Fan Checklist](https://motionvid.ai/templates/hand-drawn-arrow-animation-ZBqYy04CRHWhd133nBXe) | Two labels joined by a hand-drawn arrow that draws itself | `templates/documentary-storytelling/08-contrast-arrow.json` |
+| ed-09 | Measurement Lines | E | Edit Kit (Sahil Sharma, MIT) — Construction preset | Arrowed measure line draws on, end ticks snap, the measurement chip pops in the mono face ('24 ft'); one or two stacked | `templates/documentary-storytelling/09-measurement-lines.json` |
 
 ## Gaming Esports (8)
 
@@ -168,4 +171,7 @@ drop) · `zoom` (rise + zoom) · `popup` (overshoot popup) · `wave` (per-charac
 
 dc-12, tr-09…tr-11 and the plan-level kit treatment (LUT grade on every scene, a face-centred
 zoom punch on the hook, white-flash cuts, kit music + SFX) come from the owner's Creator Edit
-Kit, vendored at `kit/`. **Use the kit first** — see `docs/CREATOR_KIT.md`.
+Kit, vendored at `kit/`. **Use the kit first** — see `docs/CREATOR_KIT.md`. kt-11, tr-12 and
+ed-09 come from the owner's Edit Kit style presets, and the 11 style presets themselves
+(`plan --style`), the footage theme designer and client brand kits are ported from it too —
+see `docs/EDIT_KIT.md` (the pack is vendored at `third-party/edit-kit/` in the repository).

@@ -1,0 +1,152 @@
+{
+ "schema_version": 1,
+ "id": "kt-11",
+ "name": "Backdrop Word",
+ "category": "kinetic-typography",
+ "version": "1.0.0",
+ "description": "A giant condensed word slams in behind the speaker \u2014 HOPE, SOLD, DONE \u2014 and sits like a backdrop placed AWAY from the face, with a small mono label chip. Dark ink over footage by default; accent ink for dark backgrounds. Real Estate / Gadzhi look.",
+ "reference": {
+  "site": "Edit Kit (Sahil Sharma, MIT)",
+  "titles": [],
+  "urls": [],
+  "observations": "Real Estate preset: 'giant word behind the agent (HOPE, SOLD)' + big condensed numbers; placed away from the face."
+ },
+ "research": {
+  "classification": "E",
+  "date": "2026-12-31",
+  "source": "third-party/edit-kit \u2014 skills/{reels,youtube}/references/presets.md"
+ },
+ "niches": [
+  "real estate",
+  "construction",
+  "business",
+  "luxury",
+  "gadzhi"
+ ],
+ "aspects": [
+  "9:16",
+  "16:9",
+  "1:1"
+ ],
+ "typography": {
+  "family": "Anton",
+  "weight": "regular",
+  "case": "upper"
+ },
+ "palette": {
+  "ink": "#0A0A0C",
+  "accent": "#C9A24B",
+  "chip": "#0A0A0C"
+ },
+ "animation": {
+  "word_w": 0.94,
+  "enter_scale": 1.14,
+  "enter": 0.5,
+  "enter_delay": 0.12,
+  "exit": 0.35,
+  "exit_scale": 1.06,
+  "blur_em": 0.3,
+  "ink_alpha": 0.85,
+  "label_scale": 0.14,
+  "label_gap": 0.38,
+  "y_default": 0.42,
+  "y_low": 0.7,
+  "y_high": 0.26
+ },
+ "timing": {
+  "fps": 30,
+  "default_duration": 4.0
+ },
+ "easing": {
+  "entry": "out_cubic with blur-in (the Edit Kit's smooth-zoom feel)",
+  "exit": "in_quad fade"
+ },
+ "transition": {
+  "in": "cut",
+  "out": "cut"
+ },
+ "layers": {
+  "graphics": "giant Anton word at ~94 % width, drawn over the footage at 85 % alpha, scale-punch entry",
+  "ass": null,
+  "video": "none (over footage)"
+ },
+ "sound_effects": [
+  "kit SFX: 'hit' or 'pop' when the word lands (see vve/sound.py CUE_MAP)"
+ ],
+ "rendering": {
+  "renderer": "kt11_backdrop_word"
+ },
+ "customization": [
+  {
+   "slot": "word / label",
+   "type": "text",
+   "description": "the giant word + optional chip"
+  },
+  {
+   "slot": "variant",
+   "type": "ink|accent",
+   "description": "word colour mode"
+  }
+ ],
+ "storyboard": [
+  {
+   "t": 0.0,
+   "beat": "word slams in, blurred, scaled 1.14 -> 1.0"
+  },
+  {
+   "t": 0.6,
+   "beat": "label chip pops"
+  },
+  {
+   "t": 3.6,
+   "beat": "fade + blur out"
+  }
+ ],
+ "preview": {
+  "reference_preview": null
+ },
+ "content_schema": {
+  "type": "object",
+  "required": [
+   "word"
+  ],
+  "properties": {
+   "template_id": {
+    "type": "string"
+   },
+   "topic": {
+    "type": "string"
+   },
+   "colors": {
+    "type": "object",
+    "additionalProperties": {
+     "type": "string",
+     "pattern": "^#[0-9A-Fa-f]{6}$"
+    }
+   },
+   "word": {
+    "type": "string",
+    "minLength": 1,
+    "maxLength": 14
+   },
+   "label": {
+    "type": "string",
+    "description": "small mono chip under the word (optional)"
+   },
+   "variant": {
+    "type": "string",
+    "enum": [
+     "ink",
+     "accent"
+    ],
+    "description": "ink = dark word over footage (default); accent = accent colour for dark footage"
+   },
+   "anchor_y": {
+    "type": "number",
+    "minimum": 0.1,
+    "maximum": 0.9,
+    "description": "the face centre (set by the plan from face detection); the word goes to the opposite end"
+   }
+  }
+ }
+}

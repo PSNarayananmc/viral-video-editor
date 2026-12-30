@@ -15,6 +15,20 @@ files in `kit/03 Fonts & Captions/Fonts/`). `kit/Get These Too.txt` lists third-
 that are **not** part of the kit and must never be added to this repository. The kit drives the
 skill's defaults — see `.agents/skills/viral-video-editor/docs/CREATOR_KIT.md`.
 
+## The Edit Kit (Sahil Sharma, MIT; Drive, 2026-12-31)
+
+`third-party/edit-kit/` (124 MB, 2 205 files): a Claude-Code skills collection built on
+HyperFrames — 41 skills (`edit`, `director`, `reels`, `youtube`, `saas`, `fx`, `theme`, `sound`,
+`qa`, plus extra skills by other authors under their original licences, kept in `licenses/`),
+the 11 editing-style presets, the footage theme designer, client brand kits and the
+installers/self-test. The core is MIT (Sahil Sharma); the extra skills are open-source work by
+other creators (HeyGen's HyperFrames, ReelMimic, iart.ai, Digital Samba, Anthropic, …) under
+Apache-2.0/MIT. Vendored as reference — nothing from it executes in this repository. The
+viral-video-editor skill ports from it: the 11 style presets (`config/styles.json`), the theme
+designer (`vve/theme.py`, adapted from its MIT `analyze.py`), brand kits, the sound doctrine and
+three looks (kt-11, tr-12, ed-09) — see
+`.agents/skills/viral-video-editor/docs/EDIT_KIT.md`.
+
 ## Owner's shared folder (2026-12-30)
 
 | Folder | What it is | Licence |

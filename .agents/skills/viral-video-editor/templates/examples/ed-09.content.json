@@ -1,0 +1,14 @@
+{
+ "template_id": "ed-09",
+ "topic": "site measurements",
+ "measures": [
+  {
+   "value": "24 ft",
+   "label": "SPAN"
+  },
+  {
+   "value": "11 ft",
+   "label": "CLEAR HEIGHT"
+  }
+ ]
+}

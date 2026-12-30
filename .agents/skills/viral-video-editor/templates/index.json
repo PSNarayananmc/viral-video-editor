@@ -340,6 +340,40 @@
   }
  },
  {
+  "id": "kt-11",
+  "name": "Backdrop Word",
+  "category": "kinetic-typography",
+  "description": "A giant condensed word slams in behind the speaker — HOPE, SOLD, DONE — and sits like a backdrop placed AWAY from the face, with a small mono label chip. Dark ink over footage by default; accent ink for dark backgrounds. Real Estate / Gadzhi look.",
+  "niches": [
+   "real estate",
+   "construction",
+   "business",
+   "luxury",
+   "gadzhi"
+  ],
+  "aspects": [
+   "9:16",
+   "16:9",
+   "1:1"
+  ],
+  "preview_aspect": "16:9",
+  "still": "templates/previews/kt-11.jpg",
+  "gif": "templates/previews/kt-11.gif",
+  "design": "templates/kinetic-typography/11-backdrop-word.json",
+  "content_fields": [
+   "word",
+   "label",
+   "variant",
+   "anchor_y"
+  ],
+  "reference": {
+   "site": "Edit Kit (Sahil Sharma, MIT)",
+   "titles": [],
+   "urls": [],
+   "observations": "Real Estate preset: 'giant word behind the agent (HOPE, SOLD)' + big condensed numbers; placed away from the face."
+  }
+ },
+ {
   "id": "dc-01",
   "name": "Highlight Captions",
   "category": "dynamic-captions",
@@ -1331,6 +1365,71 @@
    "titles": [],
    "urls": [],
    "observations": "Kit asset 05 Transitions: 'White Dip - Hold (1.5s).mp4' / 'White Sheet Rise + Hold (for full-screen graphics).mp4'."
+  }
+ },
+ {
+  "id": "tr-12",
+  "name": "Before/After Wipe",
+  "category": "transitions",
+  "description": "The construction before/after slider: an off-white panel with a safety-yellow handle and a hazard-stripe leading edge sweeps across the cut, BEFORE / AFTER labels riding the handle.",
+  "niches": [
+   "transitions",
+   "construction",
+   "real estate",
+   "renovation",
+   "all short-form"
+  ],
+  "aspects": [
+   "9:16",
+   "16:9",
+   "1:1"
+  ],
+  "preview_aspect": "16:9",
+  "still": "templates/previews/tr-12.jpg",
+  "gif": "templates/previews/tr-12.gif",
+  "design": "templates/transitions/12-before-after-wipe.json",
+  "content_fields": [
+   "before",
+   "after"
+  ],
+  "reference": {
+   "site": "Edit Kit (Sahil Sharma, MIT)",
+   "titles": [],
+   "urls": [],
+   "observations": "Construction preset: 'before/after wipe slider with a yellow handle' + 'hazard-stripe diagonal wipe transitions'."
+  }
+ },
+ {
+  "id": "ed-09",
+  "name": "Measurement Lines",
+  "category": "documentary-storytelling",
+  "description": "Construction callouts: an arrowed measure line draws on, end ticks snap in, and the measurement chip pops in the mono face — '24 ft' snapping onto walls. One or two measures, stacked with a stagger. Safety-yellow accents on a dark chip.",
+  "niches": [
+   "construction",
+   "renovation",
+   "real estate",
+   "documentary",
+   "diy"
+  ],
+  "aspects": [
+   "9:16",
+   "16:9",
+   "1:1"
+  ],
+  "preview_aspect": "16:9",
+  "still": "templates/previews/ed-09.jpg",
+  "gif": "templates/previews/ed-09.gif",
+  "design": "templates/documentary-storytelling/09-measurement-lines.json",
+  "content_fields": [
+   "measures",
+   "value",
+   "label"
+  ],
+  "reference": {
+   "site": "Edit Kit (Sahil Sharma, MIT)",
+   "titles": [],
+   "urls": [],
+   "observations": "Construction preset: 'measurement lines with dimensions snapping onto walls' in JetBrains Mono."
   }
  },
  {

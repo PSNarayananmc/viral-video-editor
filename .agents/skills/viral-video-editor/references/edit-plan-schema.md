@@ -24,9 +24,10 @@ The storyboard the user approves before any final render.
     }
   ],
   "audio": {                               // Creator Edit Kit sound (optional, final renders only)
-    "music": { "track": "late-night-build", "gain": 0.55, "duck_to": 0.18, "fade_in": 0.8, "fade_out": 1.2 },
-    "sfx": [ { "at": 0.0, "name": "whoosh fast", "gain": 0.8 } ]
+    "music": { "track": "late-night-build", "gain": 0.35, "duck_to": 0.18, "fade_in": 0.8, "fade_out": 1.2 },
+    "sfx": [ { "at": 0.0, "name": "whoosh", "gain": 0.8 } ]   // each cue peaks at -17 dBFS; names may be kit files or generic cues
   },
+  "style": { "id": "gadzhi", "name": "Gadzhi Cinematic", "brand": null },   // set by --style / --brand
   "approval": { "approved": false, "hash": "<sha256 of scenes>" }
 }
 ```
@@ -38,6 +39,12 @@ The storyboard the user approves before any final render.
   `quote`/`author`, `title`/`items`, `name`/`role`, `value`/`label`, etc. The builder fills what
   it can from the transcript and refuses templates whose content cannot be derived (it never
   invents text) — supply `content` for those in `selections.json`.
+- **Style / brand** (`docs/EDIT_KIT.md`): `--style <id>` applies one of the 11 Edit Kit style
+  presets (palette into scene `content.colors` for templates with semantic palette keys, grade,
+  zoom amount, cut-flash policy, SFX density, pacing notes); `--brand <name>` loads a client
+  brand kit from `$VVE_HOME/brands/<name>/brand.json` (template: `references/brand-template.json`)
+  and its colours override the style. Generic SFX cue names (`pop click tick counter whoosh swipe
+  wipe hit impact rise riser shimmer swell bell thump clap kick drop`) resolve to kit sounds.
 - **Kit treatment** (`docs/CREATOR_KIT.md`): `plan --action build` adds `grade` to every scene, a
   face-centred `zoom` punch on the first scene, a `flash-quick` `transition` on every cut, and the
   `audio` music bed + opening whoosh. `--no-kit` skips all of it; selections may set `grade`,

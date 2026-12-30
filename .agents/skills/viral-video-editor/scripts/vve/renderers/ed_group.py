@@ -276,3 +276,52 @@ class TopList(Gfx):
 
 def th_h(sprites):
     return sum(sp.h * 0.8 * 1.15 for sp in sprites)
+
+
+@register("ed09_measurement_lines")
+class MeasurementLines(Gfx):
+    """Construction-style dimension callouts: an arrowed measure line draws on, end ticks snap in,
+    then the measurement chip pops in the mono face ("24 ft") — the Edit Kit's measurement lines
+    snapping onto walls. One or two measures, stacked with a stagger."""
+
+    def setup(self):
+        c, p = self.c, self.p
+        rows = list(c.content.get("measures") or [])
+        if not rows:
+            rows = [{"value": str(c.content.get("value", "24 ft")), "label": str(c.content.get("label", "SPAN"))}]
+        self.rows = [r for r in rows if r.get("value")][:2]
+        self.chip_font = self.font(self.px(0.028), "JetBrains Mono", "medium")
+        self.chips = [(self.sprite(f"{r['value']}", self.chip_font, self.pal("accent")),
+                       self.sprite(str(r.get("label", ""))[:18], self.font(self.px(0.014), "JetBrains Mono", "medium"), self.pal("dim")))
+                      for r in self.rows]
+
+    def draw(self, t, frame):
+        p = self.p
+        n = len(self.rows)
+        for i, (chip, lab) in enumerate(self.chips):
+            t0 = i * p["stagger"]
+            y = self.h * (0.5 + (i - (n - 1) / 2) * p["row_gap"])
+            half = self.w * p["line_len"] / 2
+            x0, x1 = self.w / 2 - half, self.w / 2 + half
+            k = E.out_cubic(E.progress(t, t0, t0 + p["draw"]))   # line draws on, left -> right
+            if k <= 0:
+                continue
+            SH.line_at(frame, [(x0, y), (x0 + (x1 - x0) * k, y)], self.pal("line") + (int(255 * p["line_alpha"]),), max(3, int(self.h * 0.0035)))
+            # end ticks snap when the line reaches them
+            for tx, kk in ((x0, 0.05), (x1, 1.0)):
+                if k >= kk:
+                    tk = E.out_back(E.progress(t, t0 + p["draw"] * kk, t0 + p["draw"] * kk + 0.18), 1.6)
+                    th = self.h * 0.02 * tk
+                    G.over(frame, SH.rect([tx - self.w * 0.001, y - th / 2, self.w * 0.002, y + th / 2],
+                                           self.pal("line") + (255,), 0), (0, 0))
+            # measurement chip + label pop after the line lands
+            ck = E.out_back(E.progress(t, t0 + p["draw"] * 0.55, t0 + p["draw"] * 0.55 + 0.3), 1.5)
+            if ck > 0:
+                pad = chip.h * 0.5
+                bw = chip.w + pad * 2
+                G.over(frame, G.rounded_box([self.w / 2 - bw / 2, y - chip.h * 0.62, self.w / 2 + bw / 2, y + chip.h * 0.62],
+                                             chip.h * 0.3, fill=self.pal("chip") + (int(255 * min(1, ck * 2)),), ss=2))
+                self.put(frame, chip, self.w / 2, y - chip.h * 0.02, scale=max(0.01, ck))
+                if lab is not None and lab.w > 2:
+                    lk = E.out_cubic(E.progress(t, t0 + p["draw"] * 0.55 + 0.22, t0 + p["draw"] * 0.55 + 0.5))
+                    self.put(frame, lab, self.w / 2, y - chip.h * 0.62 - lab.h * 0.8, alpha=lk * 0.9)

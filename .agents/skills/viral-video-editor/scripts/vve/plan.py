@@ -30,6 +30,47 @@ def _all_templates() -> dict:
     return out
 
 
+def styles() -> dict:
+    """The Edit Kit style presets (config/styles.json) — see docs/EDIT_KIT.md."""
+    from . import env as _env
+    return json.load(open(_env.skill_dir() / "config" / "styles.json", encoding="utf-8"))
+
+
+def load_brand(brand: str) -> dict:
+    """A client brand kit: ~/.local/share/viral-video-editor/brands/<name>/brand.json
+    (template: references/brand-template.json), or a direct path to brand.json."""
+    from . import env as _env
+    p = Path(brand)
+    if not p.is_file():
+        p = _env.home() / "brands" / brand / "brand.json"
+    if not p.is_file():
+        raise ValueError(f"no brand kit '{brand}' (looked in {_env.home() / 'brands'}); "
+                         "copy references/brand-template.json and fill it in")
+    b = json.load(open(p, encoding="utf-8"))
+    b["_path"] = str(p)
+    return b
+
+
+# design palette key -> semantic colour in a style / brand palette
+_SEMANTIC = {"text": "text", "text_color": "text", "ink": "text", "ink_color": "text",
+             "accent": "accent", "accent_color": "accent", "highlight": "accent", "glow_rgb": "accent",
+             "background": "bg", "bg": "bg", "panel": "bg"}
+
+
+def _apply_palette(content: dict, design: dict, palette: dict, log=print) -> None:
+    """Override a scene's template colours with the style/brand palette (never dc-12's kit ink,
+    never keys the user already set; only keys the design itself defines)."""
+    if design["id"] == "dc-12" or "colors" in content:
+        return
+    over = {}
+    for key in design.get("palette", {}):
+        sem = _SEMANTIC.get(key)
+        if sem and sem in palette:
+            over[key] = palette[sem]
+    if over:
+        content.setdefault("colors", {}).update(over)
+
+
 def recommend(niche: str = "", log=print) -> list[dict]:
     log("  kit-first: captions default to dc-12 (Creator Kit Captions); plans get the kit grade, a face-centred\n"
         "  zoom punch on the hook, tr-09 white flashes on the cuts and a kit music bed — `plan build` adds them\n"
@@ -89,7 +130,8 @@ def _auto_content(design: dict, words: list[dict], provided: dict, t0: float, t1
 
 
 def build(source: str, transcript_path: str, selections: list[dict], out: str, aspect: str = "9:16", fps: float = 30,
-          faces_path: str | None = None, platform: str = "all", kit: bool = True, log=print) -> dict:
+          faces_path: str | None = None, platform: str = "all", kit: bool = True, style: str | None = None,
+          brand: str | None = None, log=print) -> dict:
     tr = json.load(open(transcript_path, encoding="utf-8"))
     words = tr.get("words", [])
     from . import analyze
@@ -112,20 +154,42 @@ def build(source: str, transcript_path: str, selections: list[dict], out: str, a
                        "content": content, "reason": sel.get("reason", ""), "caption_anchor": anchor})
     plan = {"version": 1, "source": str(source), "aspect": aspect, "fps": fps, "scenes": scenes,
             "approval": {"approved": False, "hash": _hash(scenes)}}
-    if kit:  # the Creator Edit Kit treatment — use this first; selections may override any part
+    st = styles().get(style) if style else None
+    if style and not st:
+        raise ValueError(f"unknown style '{style}' (see config/styles.json: {', '.join(styles())})")
+    bd = load_brand(brand) if brand else None
+    palette = dict((st or {}).get("palette", {}))
+    if bd:  # the client's brand overrides every preset colour (Edit Kit rule: one video = one brand)
+        palette.update({k: v for k, v in (bd.get("colors") or {}).items() if v})
+    if st or bd:
+        plan["style"] = {"id": style, "name": (st or {}).get("name", bd.get("name", brand)),
+                         "brand": bd.get("name") if bd else None}
+    if kit:  # the Creator Edit Kit treatment — use this first; style/brand and selections override any part
+        grade_default = (st or {}).get("grade") or "clean-natural"
+        transition_default = (st or {}).get("transition", "flash-quick")  # None style -> no flash (smooth zooms instead)
+        zoom_amount = float((st or {}).get("zoom", {}).get("amount", 0.08))
+        sfx_policy = (st or {}).get("sfx", "sparse")
         for i, s in enumerate(scenes):
-            s["grade"] = selections[i].get("grade") or "clean-natural"
+            s["grade"] = selections[i].get("grade") or grade_default
+            if palette:
+                _apply_palette(s["content"], tpl[s["template"]][1], palette, log=log)
             if selections[i].get("zoom"):
                 s["zoom"] = selections[i]["zoom"]
             elif i == 0:  # kit zoom punch on the hook, centred on the face when we know one
                 in0 = [b for b in fc.get("boxes", []) if s["start"] <= b["t"] <= min(s["end"], s["start"] + 2.5)]
                 cx = sum((b["x0"] + b["x1"]) / 2 for b in in0) / len(in0) if in0 else 0.5
                 cy = sum((b["y0"] + b["y1"]) / 2 for b in in0) / len(in0) if in0 else 0.42
-                s["zoom"] = {"t0": 0.0, "amount": 0.08, "cx": round(cx, 3), "cy": round(cy, 3)}
+                s["zoom"] = {"t0": 0.0, "amount": zoom_amount, "cx": round(cx, 3), "cy": round(cy, 3)}
             if i > 0:
-                s["transition"] = selections[i].get("transition") or "flash-quick"  # kit white flash across every cut
-        plan["audio"] = {"music": {"track": "late-night-build", "gain": 0.55, "duck_to": 0.18},
-                         "sfx": [{"at": 0.0, "name": "whoosh fast", "gain": 0.8}]}
+                s["transition"] = selections[i].get("transition") or transition_default
+        music_gain = 0.35  # Edit Kit doctrine: the bed sits far under the voice; the duck takes the rest
+        sfx = [{"at": 0.0, "name": "whoosh fast", "gain": 0.8}]
+        if sfx_policy == "dense":  # vertical looks: a whoosh on every cut, at the cut frame
+            t_out = 0.0
+            for s in scenes[:-1]:
+                t_out += s["end"] - s["start"]
+                sfx.append({"at": round(t_out, 2), "name": "whoosh fast", "gain": 0.7})
+        plan["audio"] = {"music": {"track": "late-night-build", "gain": music_gain, "duck_to": 0.18}, "sfx": sfx}
     os.makedirs(os.path.dirname(os.path.abspath(out)), exist_ok=True)
     json.dump(plan, open(out, "w", encoding="utf-8"), indent=1, ensure_ascii=False)
     _markdown(plan, out[:-5] + ".md")
@@ -139,7 +203,11 @@ def _hash(scenes) -> str:
 
 def _markdown(plan: dict, path: str) -> None:
     with open(path, "w", encoding="utf-8") as f:
-        f.write(f"# Storyboard — {os.path.basename(plan['source'])} ({plan['aspect']})\n\n| # | Time | Template | Layout | Kit treatment | Content | Why |\n|---|---|---|---|---|---|---|\n")
+        f.write(f"# Storyboard — {os.path.basename(plan['source'])} ({plan['aspect']})\n\n")
+        if plan.get("style"):
+            s = plan["style"]
+            f.write(f"**Style: {s['name']}**" + (f" · brand: **{s['brand']}**" if s.get("brand") else "") + "\n\n")
+        f.write("| # | Time | Template | Layout | Kit treatment | Content | Why |\n|---|---|---|---|---|---|---|\n")
         for s in plan["scenes"]:
             c = s["content"]
             shown = " ".join(w.get("text", w.get("w", "")) for w in c.get("words", []))[:80] if "words" in c else " / ".join(str(v) for v in list(c.values())[:2])[:80]

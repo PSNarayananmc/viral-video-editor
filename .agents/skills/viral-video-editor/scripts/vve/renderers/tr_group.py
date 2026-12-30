@@ -214,3 +214,43 @@ class WhiteDip(WhiteOverlay):
     """The kit's held white moments: a 1.5 s white dip or the sheet rise + hold for full-screen graphics."""
     DEFAULT = "dip-hold"
     CHOICES = {"dip-hold": "dip-hold", "dip": "dip-hold", "rise-hold": "sheet-rise-hold", "rise": "sheet-rise-hold"}
+
+
+@register("tr12_before_after_wipe")
+class BeforeAfterWipe(Gfx):
+    """The Edit Kit Construction before/after slider: an off-white panel with a safety-yellow
+    handle and a hazard-stripe leading edge sweeps across the cut, BEFORE / AFTER labels riding
+    on either side of the handle."""
+
+    def setup(self):
+        self.before = str(self.c.content.get("before", "BEFORE")).upper()[:12]
+        self.after = str(self.c.content.get("after", "AFTER")).upper()[:12]
+        self.f_before = self.sprite(self.before, self.font(self.px(0.022), "Anton", "regular"), self.pal("label_ink"))
+        self.f_after = self.sprite(self.after, self.font(self.px(0.022), "Anton", "regular"), self.pal("label_ink"))
+
+    def draw(self, t, img):
+        p = self.p
+        k = E.in_out_cubic(E.progress(t, 0, self.dur))
+        if k >= 1:
+            return
+        pw = self.w * p["panel_w"]
+        x0 = E.mix(-pw, self.w, k)            # panel left edge sweeps across the frame
+        hx = x0 + pw                            # the handle rides the leading edge
+        # panel
+        G.over(img, SH.rect([0, 0, pw, self.h], self.pal("panel") + (int(255 * p["panel_alpha"]),), 0), (int(x0), 0))
+        # hazard-stripe band on the leading edge (diagonal yellow stripes, drawn inside the band)
+        band = pw * p["stripe_band"]
+        dr = ImageDraw.Draw(img)
+        step = self.h * p["stripe_step"]
+        for y in range(-int(step), self.h + int(step), int(step)):
+            dr.polygon([(hx - band, y), (hx, y + band), (hx, y + band + step * 0.55), (hx - band, y - step * 0.45)],
+                       fill=self.pal("hazard") + (255,))
+        # yellow handle bar + knob
+        hw = self.w * p["handle_w"]
+        G.over(img, SH.rect([0, 0, hw, self.h], self.pal("handle") + (255,), 0), (int(hx - hw), 0))
+        r = self.h * p["knob_r"]
+        G.over(img, SH.circle(int(r * 2), self.pal("knob") + (255,), ss=3), (int(hx - hw - r), int(self.h / 2 - r)))
+        # labels: BEFORE on the covered side, AFTER ahead of the handle
+        a = int(255 * min(1, E.progress(t, 0.02, 0.12) * 2))
+        self.put(img, self.f_before, hx - hw * 0.5 - pw * 0.16, self.h * 0.5, alpha=a / 255.0)
+        self.put(img, self.f_after, hx - hw * 0.5 + pw * 0.16, self.h * 0.5, alpha=a / 255.0)

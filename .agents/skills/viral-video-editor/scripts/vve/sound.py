@@ -15,12 +15,24 @@ loudness target afterwards (plan.render_plan already runs audio.normalize).
 """
 from __future__ import annotations
 
+import math
 import os
 import subprocess
 import tempfile
 from pathlib import Path
 
 from . import env, kit
+
+# Edit Kit sound doctrine: each SFX peaks at −17 dBFS under the voice (docs/EDIT_KIT.md).
+SFX_PEAK_DBFS = -17.0
+# generic cue name -> kit SFX (so a cue sheet can say "pop"/"hit" like the Edit Kit does)
+CUE_MAP = {
+    "pop": "pop soft", "click": "key tick 1", "tick": "key tick 2", "counter": "counter ticks",
+    "whoosh": "whoosh fast", "swipe": "whoosh medium", "wipe": "whoosh medium",
+    "hit": "white flash hit", "impact": "cinematic impact", "rise": "riser 2s", "riser": "riser 2s",
+    "shimmer": "air swell airy high", "swell": "air swell medium", "bell": "notification bell",
+    "thump": "sub thump", "clap": "clap", "kick": "kick", "drop": "drop hit",
+}
 
 
 def _run(cmd: list[str]) -> None:
@@ -70,9 +82,12 @@ def mix(output: str, audio: dict, log=print) -> str:
             log(f"[sound] skip: {e}")
             continue
         at, gain = max(0.0, float(cue.get("at", 0.0))), float(cue.get("gain", 1.0))
+        peak = _peak_db(spath)
+        trim_db = 20 * math.log10(gain) if gain > 0 else -120.0
+        vdb = SFX_PEAK_DBFS - peak + trim_db  # each cue peaks at −17 dBFS, scaled by its trim
         inputs += ["-i", spath]
-        graph.append(f"[{ai}:a]aformat=sample_rates=48000:channel_layouts=stereo,volume={gain:.2f},"
-                     f"adelay={int(at * 1000)}:all=1[sfx{ai}]")
+        graph.append(f"[{ai}:a]aformat=sample_rates=48000:channel_layouts=stereo,"
+                     f"volume={vdb:+.2f}dB,adelay={int(at * 1000)}:all=1[sfx{ai}]")
         parts.append(f"[sfx{ai}]")
         ai += 1
     if len(parts) < 2:
@@ -92,7 +107,8 @@ def mix(output: str, audio: dict, log=print) -> str:
 
 
 def _sfx_path(cue: dict) -> str:
-    """Resolve a cue to a kit SFX file: explicit `file`, a UI sound `ui`+`name`, or a synth SFX `name`."""
+    """Resolve a cue to a kit SFX file: explicit `file`, a UI sound `ui`+`name`, a generic
+    cue name (pop/click/whoosh/swipe/hit/shimmer/… via CUE_MAP), or a synth SFX name."""
     if cue.get("file"):
         p = Path(cue["file"])
         if not p.is_file():
@@ -100,7 +116,17 @@ def _sfx_path(cue: dict) -> str:
         return str(p)
     if cue.get("ui"):
         return str(kit.ui_sfx(str(cue["ui"]), str(cue.get("name", "tap"))))
-    return str(kit.sfx(str(cue.get("name", "whoosh bright"))))
+    name = str(cue.get("name", "whoosh bright"))
+    return str(kit.sfx(CUE_MAP.get(name.lower(), name)))
+
+
+def _peak_db(path: str) -> float:
+    """Sample peak of an audio file in dBFS (astats), 0.0 when it can't be measured."""
+    r = subprocess.run([env.ffmpeg(), "-v", "info", "-i", path, "-af", "astats=metadata=0", "-f", "null", "-"],
+                       capture_output=True, text=True, env=env.subprocess_env())
+    import re
+    m = re.findall(r"Peak level dB:\s+(-?[\d.]+)", r.stderr)
+    return float(m[-1]) if m else 0.0
 
 
 def _duration(path: str) -> float:

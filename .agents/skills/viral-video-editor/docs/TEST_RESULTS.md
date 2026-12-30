@@ -1,5 +1,20 @@
 # Test results
 
+## With the Edit Kit styles (2026-12-31, evening)
+
+The library is now **94 templates** (91 + kt-11 Backdrop Word, tr-12 Before/After Wipe,
+ed-09 Measurement Lines — looks ported from the owner's Edit Kit style presets, MIT).
+
+| Check | Result |
+|---|---|
+| Full library test `scripts/tests/run_all.sh` — previews of all 94 templates | **94 / 94 rendered, 0 failed** |
+| Final renders — kt-03, dc-02, dc-11, dc-12, **kt-11**, ci-07, st-06, gm-05, pc-03, ed-05, **ed-09**, sm-05, in-04, mi-03, ex-01, tr-08, tr-09, li-01 | **18 / 18**; `verify` all PASS |
+| Both aspects for all 94 (`scripts/research/render_all.py`, 16:9 + 9:16) | **188 / 188 rendered** |
+| `scripts/theme` (footage theme designer) | measured the navy fixture as dark/cool, picked a warm gold accent at 6.0:1 (need ≥ 3), correct empty regions; all 11 style ids run |
+| `plan --style gadzhi --brand acme` | style + brand palette applied to kt-11/ed-09 scene colours (dc-12 ink untouched), gadzhi policy (no cut flash, zoom 0.10, sparse SFX) honoured; 3-scene plan preview renders and verifies |
+| Sound doctrine (`vve/sound.py`) | generic cue names (`pop`/`hit`/`shimmer`) resolve to kit sounds via CUE_MAP; every cue is peak-normalised to −17 dBFS (measured per file) before its trim; music bed at 0.35 under the sidechain duck |
+| kt-11 / tr-12 / ed-09 | numerically checked: the giant word renders and holds; the wipe panel covers 0 % → 48 % → 0 % across the cut with the yellow handle visible; the measure line + ticks + mono chip land |
+
 ## With the Creator Edit Kit (2026-12-31)
 
 Same temporary environment (system Python 3.12, Pillow, FFmpeg 7.1.6; fonts in `/tmp/vve-home`,

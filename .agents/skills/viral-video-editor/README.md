@@ -1,11 +1,13 @@
 # Viral Video Editor — Antigravity skill
 
-Turns an uploaded video into a viral-ready short with 91 motion-graphics templates, using only
+Turns an uploaded video into a viral-ready short with 94 motion-graphics templates, using only
 local tooling (Python 3.11 via uv, static FFmpeg with libass, Pillow, faster-whisper, OpenCV) —
 80 modelled on the public MotionVid catalogue, six long-form intro templates and six AM subtitle
 styles rebuilt from the owner's Alight Motion preset pack, and the owner's **Creator Edit Kit as
 the default look**: kit captions (dc-12), white-flash/sheet cut transitions, face-centred zoom
-punch, LUT grade, kit SFX + music. No web app, no external AI APIs, no changes to system packages.
+punch, LUT grade, kit SFX + music — plus the owner's Edit Kit as 11 style presets (Gadzhi, Vox,
+Bold Impact, Real Estate, Construction, …) with a footage-based theme designer and client brand
+kits. No web app, no external AI APIs, no changes to system packages.
 
 ```
 bash install.sh                         # per-user install into ~/.local/share/viral-video-editor
@@ -28,6 +30,6 @@ GIF in `templates/previews/<id>.jpg|gif` (never from memory). Use the Creator Ed
 white-flash cuts and music automatically. dc-01 captions have five looks
 (`caption_style`: box · karaoke · highlighter · neo-minimal · line-focus, see `references/caption-styles.md`).
 
-Docs: `SKILL.md` (workflow and rules) · `docs/CREATOR_KIT.md` (the Creator Edit Kit — used first) · `docs/TEMPLATE_CATALOG.md` (all 91 templates with reference
+Docs: `SKILL.md` (workflow and rules) · `docs/CREATOR_KIT.md` (the Creator Edit Kit — used first) · `docs/EDIT_KIT.md` (11 styles, theme, brands) · `docs/TEMPLATE_CATALOG.md` (all 94 templates with reference
 links), `docs/OTHER_REFERENCES.md` (the AM pack, ghost-editor and other catalogues studied) · `docs/TEMPLATE_FIDELITY_REPORT.md` · `docs/TEST_RESULTS.md` · `docs/KNOWN_ISSUES.md` ·
 `docs/LICENSES.md`. Companion skill: `motion-prompt-creator` (MotionVid-style video briefs).

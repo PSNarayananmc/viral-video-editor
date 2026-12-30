@@ -1,0 +1,126 @@
+{
+ "schema_version": 1,
+ "id": "tr-12",
+ "name": "Before/After Wipe",
+ "category": "transitions",
+ "version": "1.0.0",
+ "description": "The construction before/after slider: an off-white panel with a safety-yellow handle and a hazard-stripe leading edge sweeps across the cut, BEFORE / AFTER labels riding the handle.",
+ "reference": {
+  "site": "Edit Kit (Sahil Sharma, MIT)",
+  "titles": [],
+  "urls": [],
+  "observations": "Construction preset: 'before/after wipe slider with a yellow handle' + 'hazard-stripe diagonal wipe transitions'."
+ },
+ "research": {
+  "classification": "E",
+  "date": "2026-12-31",
+  "source": "third-party/edit-kit \u2014 skills/{reels,youtube}/references/presets.md"
+ },
+ "niches": [
+  "transitions",
+  "construction",
+  "real estate",
+  "renovation",
+  "all short-form"
+ ],
+ "aspects": [
+  "9:16",
+  "16:9",
+  "1:1"
+ ],
+ "typography": {
+  "family": "Anton",
+  "weight": "regular",
+  "case": "upper"
+ },
+ "palette": {
+  "panel": "#F2F0EA",
+  "hazard": "#FFC400",
+  "handle": "#FFC400",
+  "knob": "#141414",
+  "label_ink": "#141414"
+ },
+ "animation": {
+  "panel_w": 0.52,
+  "panel_alpha": 0.96,
+  "stripe_band": 0.14,
+  "stripe_step": 0.055,
+  "handle_w": 0.018,
+  "knob_r": 0.028
+ },
+ "timing": {
+  "fps": 30,
+  "default_duration": 1.2
+ },
+ "easing": {
+  "entry": "out_cubic with blur-in (the Edit Kit's smooth-zoom feel)",
+  "exit": "in_quad fade"
+ },
+ "transition": {
+  "in": "cut",
+  "out": "cut"
+ },
+ "layers": {
+  "graphics": "off-white panel + hazard stripes + yellow handle, Anton labels",
+  "ass": null,
+  "video": "none (over footage)"
+ },
+ "sound_effects": [
+  "kit SFX: 'hit' or 'pop' when the word lands (see vve/sound.py CUE_MAP)"
+ ],
+ "rendering": {
+  "renderer": "tr12_before_after_wipe"
+ },
+ "customization": [
+  {
+   "slot": "before / after",
+   "type": "text",
+   "description": "the two labels"
+  }
+ ],
+ "storyboard": [
+  {
+   "t": 0.0,
+   "beat": "panel enters from the left"
+  },
+  {
+   "t": 0.6,
+   "beat": "full cover, handle at centre"
+  },
+  {
+   "t": 1.1,
+   "beat": "panel exits right, revealing the next shot"
+  }
+ ],
+ "preview": {
+  "reference_preview": null
+ },
+ "content_schema": {
+  "type": "object",
+  "properties": {
+   "template_id": {
+    "type": "string"
+   },
+   "topic": {
+    "type": "string"
+   },
+   "colors": {
+    "type": "object",
+    "additionalProperties": {
+     "type": "string",
+     "pattern": "^#[0-9A-Fa-f]{6}$"
+    }
+   },
+   "before": {
+    "type": "string",
+    "maxLength": 12,
+    "description": "label on the covered side (default BEFORE)"
+   },
+   "after": {
+    "type": "string",
+    "maxLength": 12,
+    "description": "label ahead of the handle (default AFTER)"
+   }
+  }
+ }
+}
