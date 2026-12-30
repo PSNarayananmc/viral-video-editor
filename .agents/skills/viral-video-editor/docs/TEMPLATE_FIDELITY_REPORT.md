@@ -195,3 +195,24 @@ Comic, Wicked Mouse, Dinosaur, Minecraft) are not bundled — OFL stand-ins are 
 ExtraBold, VT323). AM's ~1 s keyframe patterns are re-timed onto each template's duration; motion
 blur is approximated (no per-frame multi-sampling); wavewarp/shake are simplified to per-character
 sine and rotation jitter. Each dc-11 word runs the pattern on its transcript timestamp.
+
+---
+
+## The Creator Edit Kit (2026-12-31) — dc-12, tr-09…tr-11, plan treatment
+
+The owner's Creator Edit Kit is vendored at `kit/` and drives the defaults. Its four template
+builds are not re-interpretations — they run the kit's own numbers:
+
+| Kit source | Template / feature | What was taken verbatim |
+|---|---|---|
+| `typo.css` + `caption-studio.src.html` | **dc-12** | type scale 112 px @1080, line-height .83, letter-spacing −.025em, lowercase; serif accent 1.21 em (Instrument Serif Italic) with −.03 em margin; numerals 1.62 em; the 4-stop gradients (#FFFFFF→#F3F3F1→#DCDCD9→#CFCFCC and #09090A→#45454C); drop shadow 0 .03em .12em @32 %; 28 frames per character, 1.8 frames apart, 0.3 em start blur, gentle ease cubic-bezier(.333,0,.35,1); line-motion patterns 1–7; the 7-pattern table; safe area x 136–920 y 226–1460; block 40 px above the safe bottom; the soft black scrim (bottom 900 px → 55 %) |
+| `05 Transitions` MP4s | **tr-09…tr-11** | the kit's own white-overlay videos, decoded and screen-blended (white with the video's luminance as alpha — exact for pure-white-on-black sources) |
+| `06 Code/zoom/zoom-punch.js` | plan `zoom` | smootherstep in 0.9 s → hold 1 s → ease out 2 s, amount 8 % (kit range 6–10 %), centred on the detected face |
+| `04 LUTs` | plan `grade` | the kit's .cube files applied with `lut3d` (Clean Natural default; Film 500T / Apple-Log conversion for Apple Log footage) |
+| `01 SFX` + `02 Music` | plan `audio` | the kit's own WAVs/MP3s, mixed with a sidechain-ducked music bed |
+
+**Differences:** the Caption Studio animates a whole title at once; dc-12 drives the same
+per-character motion from transcript word timings (each word's characters start as it is spoken).
+The studio's per-line start offsets (patterns' frame numbers) are replaced by the word timing.
+Overlapping zoom punches blend with a p-norm in the kit's JS; the FFmpeg zoompan path renders one
+punch per scene, supersampled 2× for smoothness. dc-12 is Latin-script only.

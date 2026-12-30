@@ -1,0 +1,16 @@
+{
+  "name": "10k-followers-fx",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "talk": "node prep-talk.mjs",
+    "audio": "node audio/mix.mjs",
+    "sheet": "node render.mjs --sheet",
+    "render": "node render.mjs"
+  },
+  "dependencies": {
+    "@fontsource/instrument-serif": "^5.2.0",
+    "@fontsource/playfair-display": "^5.3.0",
+    "puppeteer-core": "^25.12.0"
+  }
+}

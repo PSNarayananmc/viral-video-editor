@@ -1,0 +1,636 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Mist Reel</title>
+<link rel="stylesheet" href="typo.css">
+<style>
+/* Mist Reel: a fast cinematic B-roll cut to "mist audio", after the Mist Reference reels.
+   16:9 picture letterboxed in a 9:16 Reel (black bars above and below, user's call). The footage is iPhone Apple Log,
+   graded per clip into the plates (grade/). Grid-effect intro on the opening stabs; cuts on the track's measured onsets;
+   white masks (white silhouette / white room / bright-key), B&W + invert block glitches, RGB split + slice glitches on the
+   dropouts, the x-ray skull inside the silhouette (Skull.png), a silent beat on black, then the final impact.
+   Titles: Ref Typo with the slow blur motion, in the top bar. */
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#000}
+#stage{position:relative;width:1080px;height:1920px;overflow:hidden;background:#000}
+.layer{position:absolute;left:0;top:0;width:1080px;height:1920px}
+.title{position:absolute;left:0;top:0}
+.ts-c{display:inline-block;padding:.2em .1em .3em;margin:-.2em -.1em -.3em;
+  background:var(--ts-fill);-webkit-background-clip:text;background-clip:text;color:transparent}
+.ts .wd{white-space:nowrap}
+.ts .ts-serif{margin-right:.07em}
+.ts .ts-serif.last{margin-right:0}
+.ts.center{text-align:center}
+#safe{display:none;pointer-events:none}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute">
+  <!-- mask luminance -> white with that alpha -->
+  <filter id="lumA" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0.3 0.59 0.11 0 0"/></filter>
+  <!-- dark pixels -> opaque (the silhouette against the light), bright -> clear -->
+  <!-- alpha threshold (mask opening: after a blur, thin structures fall below 0.5 and vanish) -->
+  <filter id="thrA" color-interpolation-filters="sRGB"><feComponentTransfer><feFuncA type="linear" slope="10" intercept="-6.2"/></feComponentTransfer></filter>
+  <!-- grow / shrink a blurred mask (a closing: blur + low threshold, then blur + high threshold) -->
+  <filter id="dilA" color-interpolation-filters="sRGB"><feComponentTransfer><feFuncA type="linear" slope="10" intercept="-2"/></feComponentTransfer></filter>
+  <filter id="eroA" color-interpolation-filters="sRGB"><feComponentTransfer><feFuncA type="linear" slope="10" intercept="-8"/></feComponentTransfer></filter>
+  <!-- firm up a soft mask: faint values (halo, noise) drop out, the body goes solid, a short soft edge stays -->
+  <filter id="firmA" color-interpolation-filters="sRGB"><feComponentTransfer><feFuncA type="linear" slope="4" intercept="-1.4"/></feComponentTransfer></filter>
+  <filter id="darkA" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  -0.3 -0.59 -0.11 0 1"/>
+    <feComponentTransfer><feFuncA type="linear" slope="6" intercept="-3.4"/></feComponentTransfer></filter>
+</svg>
+<div id="stage">
+  <canvas id="cv" class="layer"></canvas>
+  <div id="front" class="layer"></div>
+  <svg id="safe" class="layer" viewBox="0 0 1080 1920"><rect x="0" y="0" width="1080" height="226" fill="#f00" fill-opacity=".28"/><rect x="0" y="1460" width="1080" height="460" fill="#f00" fill-opacity=".28"/>
+    <rect x="0" y="0" width="136" height="1920" fill="#f80" fill-opacity=".3"/><rect x="920" y="0" width="160" height="1920" fill="#f80" fill-opacity=".3"/></svg>
+</div>
+
+<script type="module">
+// ---------------------------------------------------------------------------
+// Render contract: window.seek(t) paints frame t as a pure function of t. No timers, no rAF, no state between frames; seeded noise only.
+// Plates: assets/plate/<shot>/NNNN.jpg (graded, 60 fps on the shot's own timeline, `pre` handle frames first). shots.json = timeline.
+// ---------------------------------------------------------------------------
+const $ = id => document.getElementById(id);
+const cl = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+const P = (t, a, d) => cl((t - a) / d);
+const L = (a, b, x) => a + (b - a) * x;
+const eo = x => 1 - Math.pow(1 - x, 4);
+const ei = x => x * x * x;
+const sine = x => 0.5 - 0.5 * Math.cos(Math.PI * cl(x));
+const smoother = x => { x = cl(x); return x * x * x * (x * (6 * x - 15) + 10); };
+function mulberry32(a) { return function () { a |= 0; a = (a + 0x6d2b79f5) | 0; let t = Math.imul(a ^ (a >>> 15), 1 | a); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; }
+function bez(x1, y1, x2, y2) {
+  const cx = 3 * x1, bx = 3 * (x2 - x1) - cx, ax = 1 - cx - bx, cy = 3 * y1, by = 3 * (y2 - y1) - cy, ay = 1 - cy - by;
+  const X = u => ((ax * u + bx) * u + cx) * u, Y = u => ((ay * u + by) * u + cy) * u, dX = u => (3 * ax * u + 2 * bx) * u + cx;
+  return x => { if (x <= 0) return 0; if (x >= 1) return 1; let u = x; for (let i = 0; i < 8; i++) { const d = dX(u); if (Math.abs(d) < 1e-6) break; u -= (X(u) - x) / d; } return Y(cl(u)); };
+}
+const gentle = bez(0.3, 0, 0.2, 1);
+const W1 = 1080, H1 = 1920;
+const PX = 0, PY = 656, PW = 1080, PH = 608;          // the 16:9 picture inside the 9:16 frame
+const FPS = 60;
+const fOf = t => Math.floor(t * FPS + 1e-6);
+
+let SH, SHOTS, pending = [];
+const IMG = new Map();
+function img(src) {
+  let e = IMG.get(src);
+  if (!e) { e = new Image(); e.src = src; e._p = e.decode().then(() => { e._ok = true; }).catch(() => { e._ok = true; e._bad = true; console.warn('missing ' + src); }); IMG.set(src, e); while (IMG.size > 26) IMG.delete(IMG.keys().next().value); }
+  else { IMG.delete(src); IMG.set(src, e); }
+  if (!e._ok) pending.push(e._p);
+  return e;
+}
+const pad = (n, k = 4) => String(n).padStart(k, '0');
+const ok = e => e && e._ok && !e._bad && e.naturalWidth > 0;
+const S = id => SHOTS.find(s => s.id === id);
+const idx = (s, lf) => cl(s.pre + lf + 1, 1, s.total);      // plate number for a local film frame (handles included)
+const plate = (s, lf) => img(`assets/plate/${s.id}/${pad(idx(s, lf))}.jpg`);
+const maskImg = (s, lf) => img(`assets/mask/${s.id}/${pad(idx(s, lf))}.png`);
+
+// ---------------- canvases ----------------
+// 4K (user, 2026-10-04): K = 2 gives every buffer twice the pixels (2160x3840 out) while all the layout stays in 1080-space units.
+// render.mjs passes ?k=2 with SCALE=2. Full-buffer copies always name their size (PW, PH); blur and shadow radii are multiplied by K.
+const K = Math.max(1, +(new URLSearchParams(location.search).get('k') || 1));
+const cv = $('cv'); cv.width = W1 * K; cv.height = H1 * K; const X = cv.getContext('2d');
+const mkc = (w = PW, h = PH) => { const c = document.createElement('canvas'); c.width = w * K; c.height = h * K; const x = c.getContext('2d'); x.setTransform(K, 0, 0, K, 0, 0); return x; };
+const rawc = (w, h) => { const c = document.createElement('canvas'); c.width = w; c.height = h; return c.getContext('2d'); };   // plain pixels (pixel reads, noise)
+const PB = mkc(), PB2 = mkc(), MK = mkc(), TM = mkc(), CH = [mkc(), mkc(), mkc()];
+function reset(x) { x.setTransform(K, 0, 0, K, 0, 0); x.globalAlpha = 1; x.globalCompositeOperation = 'source-over'; x.filter = 'none'; x.imageSmoothingEnabled = true; x.imageSmoothingQuality = 'high'; }
+function clear(x, col) { reset(x); if (col) { x.fillStyle = col; x.fillRect(0, 0, x.canvas.width, x.canvas.height); } else x.clearRect(0, 0, x.canvas.width, x.canvas.height); }
+
+// ---------------- timeline ----------------
+const MAIN = () => SHOTS.filter(s => !s.id.startsWith('g'));
+function shotAt(t) { const f = fOf(t); for (const s of MAIN()) if (f >= s.f0 && f < s.f1) return s; return null; }
+// kicks (low-band onsets) get a punch-in; cuts are the shot edges
+const KICKS = [];   // no zoom punches (user: straight cuts, no zoom in/out)
+
+// camera: a push through each shot (big on the keyboard close-ups), plus a smooth punch on the kicks (blended, never snapped)
+const PUSH = { eye: 0.16, k1: 0.1 };   // slow push only inside these shots (ref A's slow zoom). The keyboard (C141) slides on its own.
+// one continuous move across shots that are the same take split by a white frame
+const SPAN = {};
+// a slide in px/s (none: the keyboard clip is a real dolly)
+const PAN = {};
+// zoom centre per shot (fractions of the picture); k1 pushes in toward the hand on the space bar
+const ZC = { k1: [0.24, 0.8] };
+// the dark screen macros get a lift in the film (they sit next to bright book/laptop shots)
+const BRIGHT = { i1: 1.4, i2: 1.4, c0: 1.25, c2: 1.25, v1: 1.15, v2: 1.05, v3: 1.15 };
+// colour variants of the desk shot (ref A: the same shot in green, B&W, warm, one white frame between)
+const LOOK = { v1: 'sepia(0.35) hue-rotate(95deg) saturate(1.9) brightness(1.08)', v3: 'sepia(0.6) saturate(1.5) hue-rotate(-14deg) brightness(1.12)' };
+function zoomOf(s, t) {
+  const k = (t - s.t0) / (s.t1 - s.t0);
+  const sp = SPAN[s.id], kk = sp ? P(t, sp[0], sp[1] - sp[0]) : k;
+  let z = 1.0 + (PUSH[s.id] ?? 0) * (s.id === 'k1' ? smoother(P(t, s.t0, 17.06 - s.t0)) : sp ? kk : smoother(k));
+  let pn = 0;
+  for (const kt of KICKS) { if (t < kt - 0.06 || t > kt + 1.0) continue; const a = sine(P(t, kt - 0.06, 0.12)), r = 1 - smoother(P(t, kt + 0.08, 0.9)); pn += Math.pow(0.04 * a * r, 3); }
+  z += Math.cbrt(pn);
+  return z;
+}
+// where a shot's plate lands in the picture at zoom z
+function rectOf(s, z, dx = 0) {
+  const [cx, cy] = ZC[s.id] || [0.5, 0.5], w = PW * z, h = PH * z;
+  const pan = PAN[s.id] ? PAN[s.id] * (TNOW - (SPAN[s.id] ? SPAN[s.id][0] : s.t0)) : 0;
+  const xs = PAN[s.id] ? Math.max(-(w - PW), Math.min(0, cx * PW * (1 - z) + (w - PW) * 0.42 + pan)) : cx * PW * (1 - z);
+  return { x0: xs + dx, y0: cy * PH * (1 - z), w, h, z };
+}
+
+// a little handheld shake, as if the camera moved (user, 2026-10-04: the book text close-up at 11.5 s and the Sony camera in the hand):
+// three seeded sine wobbles per axis + a slight roll, inside a 5% overscan so no edge shows. Pure function of t.
+const SHAKE = { bk2: 1, sl: 1 };   // the book text and the Sony camera in the hand (not the SD card)
+function shakeOf(s, t) {
+  const a = SHAKE[s.id]; if (!a) return null;
+  const R = mulberry32(7919 * (s.clip.charCodeAt(1) + s.clip.length)), ph = Array.from({ length: 7 }, () => R() * 2 * Math.PI), w = f => 2 * Math.PI * f * t;
+  return { x: a * (6 * Math.sin(w(1.7) + ph[0]) + 3.5 * Math.sin(w(3.1) + ph[1]) + 1.5 * Math.sin(w(5.3) + ph[2])),
+    y: a * (5 * Math.sin(w(1.4) + ph[3]) + 3 * Math.sin(w(2.7) + ph[4]) + 1.2 * Math.sin(w(4.9) + ph[5])),
+    r: a * 0.35 * Math.sin(w(1.1) + ph[6]) * Math.PI / 180 };
+}
+function shakeXf(x, s, t) { const sh = shakeOf(s, t); if (sh) { x.translate(PW / 2 + sh.x, PH / 2 + sh.y); x.rotate(sh.r); x.scale(1.05, 1.05); x.translate(-PW / 2, -PH / 2); } }
+// ---------------- drawing a shot into the picture buffer ----------------
+function drawShot(x, s, t, { dx = 0, smear = 0, zsmear = 0, filter = 'none', z } = {}) {
+  const lf = fOf(t) - s.f0, im = plate(s, lf);
+  if (!ok(im)) return;
+  const { x0, y0, w, h } = rectOf(s, z ?? zoomOf(s, t), dx);
+  x.save(); x.filter = filter !== 'none' ? filter : [BRIGHT[s.id] ? `brightness(${BRIGHT[s.id]})` : '', LOOK[s.id] || ''].join(' ').trim() || 'none';
+  shakeXf(x, s, t);
+  if (Math.abs(smear) > 2) {                                   // motion blur: running average of samples along the move
+    const n = 10;
+    for (let i = 0; i < n; i++) { x.globalAlpha = 1 / (i + 1); x.drawImage(im, x0 + smear * (i / (n - 1) - 0.5), y0, w, h); }
+  } else if (zsmear > 0.004) {                                 // zoom blur (radial): samples scaled about the centre
+    const n = 10;
+    for (let i = 0; i < n; i++) { const k = 1 + zsmear * i / (n - 1), ww = w * k, hh = h * k; x.globalAlpha = 1 / (i + 1); x.drawImage(im, x0 - (ww - w) / 2, y0 - (hh - h) / 2, ww, hh); }
+  } else x.drawImage(im, x0, y0, w, h);
+  x.restore();
+}
+// under-eye retouch (user, 2026-10-03: "if you see any dark circles... adjust a little"): a feathered lift under the lower lid and
+// at the outer corner of the close-up, following the eye (measured on the plates, 960x540 units; plate index -> eye centre)
+const EYEPOS = [[24, 330, 350], [54, 320, 300], [84, 344, 300], [114, 340, 300], [132, 336, 310]];
+function underEye(x, s, t) {
+  const pi = idx(s, fOf(t) - s.f0);
+  let a = EYEPOS[0], b = EYEPOS[EYEPOS.length - 1];
+  for (let i = 0; i < EYEPOS.length - 1; i++) if (pi >= EYEPOS[i][0] && pi <= EYEPOS[i + 1][0]) { a = EYEPOS[i]; b = EYEPOS[i + 1]; }
+  const k = cl((pi - a[0]) / Math.max(1, b[0] - a[0])), ex = L(a[1], b[1], k) / 960, ey = L(a[2], b[2], k) / 540;
+  const R0 = rectOf(s, zoomOf(s, t)), mx = f => R0.x0 + f * R0.w, my = f => R0.y0 + f * R0.h, sc = R0.w / 960;
+  TM.canvas.width = PW * K; reset(TM);
+  TM.filter = 'brightness(1.22) contrast(0.9)'; TM.drawImage(x.canvas, 0, 0, PW, PH); reset(TM);
+  const G2 = mkc(); G2.fillStyle = '#000';
+  const blob = (cx, cy, rx, ry, al) => { G2.save(); G2.translate(cx, cy); G2.scale(rx, ry); const g = G2.createRadialGradient(0, 0, 0, 0, 0, 1);
+    g.addColorStop(0, `rgba(0,0,0,${al})`); g.addColorStop(0.55, `rgba(0,0,0,${al * 0.6})`); g.addColorStop(1, 'rgba(0,0,0,0)'); G2.fillStyle = g; G2.beginPath(); G2.arc(0, 0, 1, 0, 7); G2.fill(); G2.restore(); };
+  blob(mx(ex + 28 / 960), my(ey + 95 / 540), 180 * sc, 57 * sc, 0.6);     // under the lower lid
+  blob(mx(ex + 165 / 960), my(ey + 33 / 540), 77 * sc, 93 * sc, 0.4);     // outer corner
+  TM.globalCompositeOperation = 'destination-in'; TM.drawImage(G2.canvas, 0, 0, PW, PH); reset(TM);
+  x.drawImage(TM.canvas, 0, 0, PW, PH);
+}
+// the from-behind desk take (C112, locked camera): the person and the chair stay inside this band of the plate (fractions of the width)
+const C112_ZONE = [0.22, 0.65];
+// person mask (white, alpha) for the shot at t, same framing as drawShot: Vision mask ∩ dark pixels
+function personMask(s, t) {
+  clear(MK);
+  const lf = fOf(t) - s.f0, m = maskImg(s, lf), im = plate(s, lf);
+  if (!ok(m) || !ok(im)) return false;
+  const { x0, y0, w, h } = rectOf(s, zoomOf(s, t));
+  if (s.clip === 'C152') {   // the Sony in the hand: Vision's shape (camera + strap + hand + sleeve + a bit of chair) fenced by the user's
+    // outline (SONY): cut along the lens and the body, so the chair stays out. Picture px; the plate fills the picture here.
+    MK.save(); shakeXf(MK, s, t);
+    MK.filter = 'url(#lumA) url(#firmA)'; MK.drawImage(m, x0, y0, w, h); MK.filter = 'none';
+    MK.globalCompositeOperation = 'destination-in'; MK.fillStyle = '#fff'; MK.beginPath();
+    SONY.forEach(([px, py], i) => i ? MK.lineTo(x0 + px / 1080 * w, y0 + py / 608 * h) : MK.moveTo(x0 + px / 1080 * w, y0 + py / 608 * h));
+    MK.closePath(); MK.fill(); MK.restore(); reset(MK);
+    return true;
+  }
+  if (s.clip === 'C112') {   // Vision's subject mask alone (the rim-lit shoulder is the person too), firmed so no faint halo lands on the light, fenced to the chair
+    MK.filter = 'url(#lumA) url(#firmA)'; MK.drawImage(m, x0, y0, w, h); reset(MK);
+    MK.globalCompositeOperation = 'destination-in'; MK.fillStyle = '#fff'; MK.fillRect(x0 + C112_ZONE[0] * w, 0, (C112_ZONE[1] - C112_ZONE[0]) * w, PH); reset(MK);
+    return true;
+  }
+  MK.filter = 'url(#lumA)'; MK.drawImage(m, x0, y0, w, h);
+  MK.globalCompositeOperation = 'destination-in'; MK.filter = 'url(#darkA)'; MK.drawImage(im, x0, y0, w, h);
+  reset(MK);
+  if (s.clip === 'C124') {   // the softbox rim is dark too: inside a band around the light circle keep only an opened mask (thin rim gone, body kept)
+    const R0 = rectOf(s, zoomOf(s, t)), cx = R0.x0 + CIRC.cx * R0.w, cy = R0.y0 + CIRC.cy * R0.h, rx = CIRC.rx * R0.w, ry = CIRC.ry * R0.h;
+    const band = c => { c.beginPath(); c.ellipse(cx, cy, rx * 1.14, ry * 1.12, 0, 0, 7); c.ellipse(cx, cy, rx * 0.9, ry * 0.9, 0, 0, 7, true); };
+    const KEEP = mkc(); KEEP.filter = `blur(${9 * K}px) url(#thrA)`; KEEP.drawImage(MK.canvas, 0, 0, PW, PH); reset(KEEP);   // opened: the thin rim drops out, the body stays
+    MK.save(); band(MK); MK.clip(); MK.clearRect(0, 0, PW, PH);
+    MK.beginPath(); MK.moveTo(cx, cy); MK.arc(cx, cy, Math.max(rx, ry) * 1.3, 15 * Math.PI / 180, 115 * Math.PI / 180); MK.closePath(); MK.clip();
+    MK.drawImage(KEEP.canvas, 0, 0, PW, PH); MK.restore();
+  }
+  return true;
+}
+// bright-key: bright parts (light, screens, fan rings) -> solid white, the rest black
+function brightKey(x, thr = 0.42, soft = 9) { TM.canvas.width = PW * K; reset(TM); TM.drawImage(x.canvas, 0, 0, PW, PH); clear(x, '#000'); x.filter = `grayscale(1) brightness(${(0.5 / thr).toFixed(3)}) contrast(${soft})`; x.drawImage(TM.canvas, 0, 0, PW, PH); reset(x); }
+
+// ---------------- effects (all keyed to film time, seeded; every one sits on a hit of the track) ----------------
+// white-mask modes:  pw = white silhouette on black · bw = black silhouette on a white room · key = bright-key (light, screens,
+// fan rings solid white) · inv = negative.  None on the C124 silhouette except the one masking beat before the skull (user wants the skull there).
+const WM = [   // kept minimal (user): a few glitches on the skull beat, the okay beat, the slam
+  { t: 5.68, d: 4, m: 'bw', s: 'sk' }, { t: 6.46, d: 3, m: 'bw', s: 'sk' },
+  { t: 9.82, d: 6, m: 'bw', s: 'dk', flick: 0.6 },
+  // the last clip: very little white (user, 2026-10-04): two 4-frame flicks on its hits, no negative (it turned the dark room near-white)
+  { t: 16.28, d: 4, m: 'key' },
+  { t: 17.07, d: 4, m: 'key' },
+];
+// the second-last beat (user's screenshot shot, C112 from behind): a white mask on each object ONE BY ONE (user, 2026-10-04; ref A's end
+// masks single objects in turn with the picture normal in between): the light, the monitors, the PC, then the person, each on a click
+// (audio/mix.sh). Only the objects, never the room. Outlines traced on the plate in plate px (1920x1080, camera locked):
+// the softbox = an ellipse fitted to its edge (+ the rim); the screen as a quad (the person is put back in front of it);
+// the PC case as a straight-edged box.
+const OBJ = {
+  light: { e: [224.6, 202.9, 205, 257, -145.2] },
+  mon: { p: [[[605, 338], [1213, 326], [1214, 699], [606, 711]]] },   // one wide screen (two windows), behind the head
+  pc: { p: [[[1266, 318], [1528, 314], [1528, 812], [1266, 808]]] },   // straight edges, right through the water bottle (user)
+};
+const OBJFLASH = [{ s: 'sl', t: 13.27, d: 6 }];
+// the Sony camera's outline in the sl shot, from the user's own reference drawing (2026-10-04, "camera mask ref"): strap, fingers on the lens,
+// the lens hood, the right side of the body, closing along the sleeve (arm, hand, strap and camera go white; the chair stays out).
+// Read off their full frame and mapped through the shot's 1.3x crop into picture px (1080x608).
+const SONY = [[-162, 521], [-120, 486], [-71, 444], [-22, 401], [21, 366], [38, 349], [49, 328], [38, 314], [52, 289], [63, 261], [91, 257], [101, 240], [108, 211], [103, 190], [115, 162], [133, 127], [143, 102], [164, 93], [189, 97], [231, 104], [259, 97], [287, 88], [329, 83], [372, 76], [400, 81], [421, 57], [449, 28], [484, 7], [526, -3], [568, -1], [610, 18], [645, 46], [680, 92], [705, 141], [708, 183], [698, 226], [677, 261], [652, 285], [630, 304], [649, 317], [663, 331], [666, 366], [670, 416], [677, 472], [680, 542], [684, 613], [683, 699], [683, 700], [-220, 700]];
+const DTSEQ = [[14.28, 'light'], [14.74, 'mon'], [15.20, 'pc'], [15.66, 'me']], DT_HOLD = 0.1;   // on the track's dotted-eighth grid; the 2nd is the kick. Each a quick flash (6 frames; user, 2026-10-04)
+// block glitches: little rectangles (colour inside the B&W shots, B&W / negative / white inside the colour ones). Softer (user, 2026-10-04):
+// the white ones are half see-through, the outlines faint, fewer big blocks.
+const BLK = [   // fewer, small
+  { t: 3.99, d: 3, n: 1 }, { t: 6.17, d: 2, n: 1 }, { t: 7.50, d: 3, n: 1 },
+  { t: 10.48, d: 3, n: 1 }, { t: 11.50, d: 3, n: 1 }, { t: 12.45, d: 5, n: 1 }, { t: 12.75, d: 4, n: 1 }, { t: 13.40, d: 4, n: 1 }, { t: 17.20, d: 3, n: 1 },
+];
+// RGB split + slice displacement: the dropouts and a few hits
+const GL = [];   // no glitch (user, 2026-10-04: "avoid the glitch effect, make a white flash"): those hits are white flashes now (FLASH)
+// white flashes (full picture): [t, hold frames, fade s]. The strobe section (9.92-11.36) flashes on every cut, like the reference.
+// one white frame between shots in the fast runs (ref A), and white -> black at the end
+const FLASH = [[9.92, 2, 0], [10.23, 2, 0], [10.43, 2, 0], [10.56, 2, 0], [11.04, 2, 0], [11.74, 2, 0], [13.54, 2, 0],
+  [13.82, 2, 0], [17.06, 2, 0], [17.40, 2, 0],   // none into the last clip (user: let it breathe)
+  [7.22, 2, 0], [9.66, 2, 0], [12.11, 2, 0]];      // where the RGB glitches were
+// negative frames (ref A's flash cuts): 2 frames at 60 fps = ref A's one frame at 30 fps
+const NEG1 = [2.34, 8.52, 11.36, 12.28, 12.85];
+const END_BLACK = 17.42;
+// overlays from the project kit (user): Film Burns pack plates (9 frames at 25 fps, screen blend) on four cuts, and the pack's dust/scratch
+// frames as a faint texture over the footage (a little stronger on the B&W shots). assets/fx, copied from ../10k-followers-fx.
+const BURNS = [[7.36, 'burn13', 0.85], [13.76, 'burn16', 0.8]];   // no burn on the last clip (user, 2026-10-04)
+// film grain on the eye close-up (user, 2026-10-04: "add filmy grain"): 8 seeded noise plates made at load at half size (so the grain is
+// ~2 px), a different plate and offset every frame, overlay blend.
+const GRAIN = [], GRAIN_SHOTS = { eye: 0.6 };
+function makeGrain() {
+  const R = mulberry32(4242);
+  for (let k = 0; k < 8; k++) {
+    const g = rawc(600, 340), id = g.createImageData(600, 340), d = id.data;
+    for (let i = 0; i < d.length; i += 4) { d[i] = d[i + 1] = d[i + 2] = 128 + (R() + R() + R() - 1.5) * 80; d[i + 3] = 255; }
+    g.putImageData(id, 0, 0); GRAIN.push(g.canvas);
+  }
+}
+function overlays(x, t) {
+  const sg = t >= GRID_END ? shotAt(t) : null, ga = sg && GRAIN_SHOTS[sg.id];
+  if (ga && GRAIN.length) {
+    const f = fOf(t), R = mulberry32(f * 31 + 7);
+    x.save(); x.globalCompositeOperation = 'overlay'; x.globalAlpha = ga; x.drawImage(GRAIN[f % GRAIN.length], -R() * 120, -R() * 68, PW * 1.12, PH * 1.12); x.restore();
+  }
+  for (const [bt, set, a] of BURNS) {
+    const i = Math.floor((t - bt) * 25); if (i < 0 || i > 8) continue;
+    const im = img(`assets/fx/${set}/${pad(i + 1, 2)}.jpg`); if (!ok(im)) continue;
+    x.save(); x.globalCompositeOperation = 'screen'; x.globalAlpha = a * (i > 6 ? (9 - i) / 3 : 1); x.drawImage(im, 0, 0, PW, PH); x.restore();
+  }
+  if (t >= GRID_END && t < END_BLACK) {
+    const im = img(`assets/fx/dust/${pad((Math.floor(t * 12) % 50) + 1, 2)}.jpg`);
+    if (ok(im)) { x.save(); x.globalCompositeOperation = 'screen'; x.globalAlpha = isBW(t) ? 0.32 : 0.16; x.drawImage(im, 0, (im.naturalHeight * PW / im.naturalWidth - PH) / -2, PW, im.naturalHeight * PW / im.naturalWidth); x.restore(); }
+  }
+}
+// half-frame white flashes (ref B): [t, frames, side]
+const HALF = [];   // ref A has none
+// zoom-blur in on the fast insert cuts (radial blur match cuts, ref A): [t, frames]
+const ZIN = [];    // no zoom-blur transitions (user)
+// push transitions with motion blur: the outgoing shot slides out left, the incoming one in from the right
+const PUSHES = [];   // glitch cuts only (user: no smooth transitions)
+// black & white in between (the film is colour-graded; these shots drop to B&W). Inside them the block glitches show the colour.
+const BW = new Set(['eye', 'kcB', 'sdA', 'bk1', 'bk2', 'sl']);
+const PB3 = mkc();   // the picture before the captions (for putting the person back in front of them)
+const isBW = t => { const s = t >= GRID_END ? shotAt(t) : null; return !!s && BW.has(s.id); };
+function toBW(x) { reset(PB2); PB2.drawImage(x.canvas, 0, 0, PW, PH); TM.canvas.width = PW * K; reset(TM); TM.filter = 'grayscale(1) contrast(1.22) brightness(0.98)'; TM.drawImage(x.canvas, 0, 0, PW, PH); reset(TM); clear(x, '#000'); x.drawImage(TM.canvas, 0, 0, PW, PH); }
+// the skull shot whips out left into the drop (the white flash catches it)
+const WHIP = { t0: 99, t1: 99 };
+// the x-ray skull inside the silhouette: lands on 'consciousness' (onset 6.70), flickers, holds; again on sk2
+const SKULL = { sk: [[5.74, 5.78], [5.81, 5.84], [5.88, 6.46], [6.50, 6.53], [6.57, 7.27]] };
+// tiled colour + zoom (ref A timeline): the frame tiles 3x3 and zooms back to one on the kick
+const TILE = { t: 99, d: 0 };   // no tiled zoom (user: no zoom transitions)
+// ref A's end of the skull beat: negative / normal every frame, then one black frame with only the red word
+const NEG = { t0: 7.10, t1: 7.29 }, WORD = { t0: 7.29, t1: 7.36 };
+
+const inF = (t, e, df = 0) => { const f = fOf(t), f0 = fOf(e.t); if (!(f >= f0 && f < f0 + (e.d ?? df))) return false;
+  // flicker bursts: the effect chops on/off (seeded runs of 2 or 4 frames, so a 30 fps playback keeps them), first frame always on
+  if (!e.flick || f === f0) return true;
+  const R = mulberry32(Math.round(e.t * 997)); let g = f0, on = true;
+  while (g <= f) { const run = 2 * (1 + Math.floor(R() * 2)); if (f < g + run) return on; g += run; on = R() < e.flick; }
+  return on;
+};
+const inS = (t, e) => t >= e.t && t < e.t + e.d;
+
+function blocks(x, t, e, bw) {
+  const R = mulberry32(Math.round(e.t * 1000) * 31 + ((fOf(t) - fOf(e.t)) >> 1) * 7);
+  TM.canvas.width = PW * K; reset(TM); TM.drawImage(x.canvas, 0, 0, PW, PH);
+  for (let i = 0; i < e.n; i++) {
+    const big = R() < 0.15, w = big ? L(100, 200, R()) : L(34, 110, R()), h = (big ? L(50, 120, R()) : L(22, 70, R())) * (R() < 0.3 ? 0.4 : 1), bx = R() * (PW - w), by = R() * (PH - h), mode = Math.floor(R() * 4);
+    x.save(); x.beginPath(); x.rect(bx, by, w, h); x.clip();
+    if (bw) {                                   // B&W scene: the square is the colour picture (sometimes white, sometimes nudged)
+      if (mode === 2) { x.fillStyle = 'rgba(255,255,255,.5)'; x.fillRect(bx, by, w, h); }
+      else x.drawImage(PB2.canvas, mode === 3 ? L(-40, 40, R()) : 0, 0, PW, PH);
+    } else if (mode === 0) { x.filter = 'grayscale(1) contrast(1.8)'; x.drawImage(TM.canvas, 0, 0, PW, PH); }
+    else if (mode === 1) { x.filter = 'grayscale(1) invert(1) contrast(1.4)'; x.drawImage(TM.canvas, 0, 0, PW, PH); }
+    else if (mode === 2) { x.fillStyle = 'rgba(255,255,255,.5)'; x.fillRect(bx, by, w, h); }
+    else { x.filter = 'grayscale(1) contrast(1.5)'; x.drawImage(TM.canvas, L(-60, 60, R()), L(-20, 20, R()), PW, PH); }
+    x.restore();
+    if (R() < 0.35) { x.save(); x.strokeStyle = 'rgba(255,255,255,.4)'; x.lineWidth = 1.5; x.strokeRect(bx + 0.5, by + 0.5, w, h); x.restore(); }
+  }
+}
+function rgbSplit(x, t, a) {
+  const R = mulberry32(fOf(t) * 13 + 5);
+  const off = (8 + 22 * R()) * a;
+  for (let c = 0; c < 3; c++) { const q = CH[c]; reset(q); q.drawImage(x.canvas, 0, 0, PW, PH); q.globalCompositeOperation = 'multiply'; q.fillStyle = ['#f00', '#0f0', '#00f'][c]; q.fillRect(0, 0, PW, PH); reset(q); }
+  clear(x, '#000'); x.globalCompositeOperation = 'lighter';
+  x.drawImage(CH[0].canvas, off, 0, PW, PH); x.drawImage(CH[1].canvas, 0, 0, PW, PH); x.drawImage(CH[2].canvas, -off, 0, PW, PH); reset(x);
+  // slices
+  TM.canvas.width = PW * K; reset(TM); TM.drawImage(x.canvas, 0, 0, PW, PH);
+  const n = 3 + Math.floor(R() * 5);
+  for (let i = 0; i < n; i++) { const y = R() * PH, h = L(8, 70, R()), d = (R() - 0.5) * 160 * a; x.drawImage(TM.canvas, 0, y * K, PW * K, h * K, d, y, PW, h); }
+}
+
+// ---------------- grid intro (0 - 2.32): a 3x3 grid on the stabs, cells flip to new shots, white cells blink ----------------
+// cell order r*3+c; each entry: [time, cells, source shot or 'w' (white blink, 2 frames)]
+// the grid is there from the first frame: mixed pieces that combine into the silhouette on the stabs (user: no line draw-in, no white pops)
+const GRID = [
+  [0.00, [0, 5], 'g0'], [0.00, [1, 8], 'g2'], [0.00, [2, 6], 'g1'], [0.00, [3, 7], 'g3'], [0.00, [4], 'g4'],
+  [0.38, [2], 'g4'], [0.38, [1], 'g3'],
+  [0.54, [6], 'g4'], [0.54, [8], 'g0'],
+  [0.84, [0, 8], 'g4'], [0.84, [7], 'g1'],
+  [1.31, [3, 5], 'g4'], [1.31, [1], 'g0'],
+  [1.61, [1], 'g4'],
+  [1.77, [7], 'g4'],
+  [2.07, [0, 1, 2, 3, 4, 5, 6, 7, 8], 'g4'],
+];
+const GRID_END = 2.32;
+function gridIntro(t) {
+  const f = fOf(t), cw = PW / 3, ch = PH / 3;
+  const src = Array(9).fill('g0'), white = Array(9).fill(false), age = Array(9).fill(99);
+  for (const [gt, cells, s] of GRID) { if (f < fOf(gt)) continue; for (const c of cells) { if (s === 'w') { if (f - fOf(gt) < 3) white[c] = true; } else { src[c] = s; age[c] = (f - fOf(gt)) / FPS; } } }
+  clear(PB, '#000');
+  const zAll = 1.0;
+  for (let c = 0; c < 9; c++) {
+    const cx = (c % 3) * cw, cy = Math.floor(c / 3) * ch, s = S(src[c]);
+    PB.save(); PB.beginPath(); PB.rect(cx, cy, cw, ch); PB.clip();
+    // a freshly flipped cell lands with a small push (8 frames)
+    const zc = zAll;
+    const ccx = cx + cw / 2, ccy = cy + ch / 2;
+    PB.translate(ccx, ccy); PB.scale(zc / zAll, zc / zAll); PB.translate(-ccx, -ccy);
+    drawShot(PB, s, t, { z: zAll });
+    PB.restore();
+    if (white[c]) { PB.fillStyle = '#fff'; PB.fillRect(cx, cy, cw, ch); }
+  }
+  // grid lines: draw in from the centre on the first stab, fade out after the last
+  const kin = 1, kout = fOf(t) < fOf(2.07) ? 1 : 0;   // static lines from frame 0, gone when the pieces have combined
+  if (kin * kout > 0.01) {
+    PB.save(); PB.strokeStyle = `rgba(255,255,255,${(0.55 * kout).toFixed(3)})`; PB.lineWidth = 2;
+    for (let i = 1; i < 3; i++) {
+      const x = i * cw, y = i * ch, hx = PW / 2 * kin, hy = PH / 2 * kin;
+      PB.beginPath(); PB.moveTo(x, PH / 2 - hy); PB.lineTo(x, PH / 2 + hy); PB.stroke();
+      PB.beginPath(); PB.moveTo(PW / 2 - hx, y); PB.lineTo(PW / 2 + hx, y); PB.stroke();
+    }
+    PB.restore();
+  }
+}
+
+// ---------------- skull ----------------
+let SK;
+const SKROT = 16, DEG = Math.PI / 180;
+// the C124 light circle (fractions of the plate; the camera is locked) - the softbox rim is excluded when finding the head
+const CIRC = { cx: 0.49, cy: 0.44, rx: 0.24, ry: 0.43 };
+function headOf(s, t) {
+  const R0 = rectOf(s, zoomOf(s, t)), q = rawc(240, 135); q.drawImage(MK.canvas, 0, 0, 240, 135);
+  const d = q.getImageData(0, 0, 240, 135).data, sx = 240 / PW, sy = 135 / PH;
+  const ccx = (R0.x0 + CIRC.cx * R0.w) * sx, ccy = (R0.y0 + CIRC.cy * R0.h) * sy, rx = CIRC.rx * R0.w * sx * 0.9, ry = CIRC.ry * R0.h * sy * 0.9;
+  const inside = (x, y) => ((x - ccx) / rx) ** 2 + ((y - ccy) / ry) ** 2 < 1;
+  const on = (x, y) => d[(y * 240 + x) * 4 + 3] > 140 && inside(x, y);
+  let top = -1;
+  for (let y = 0; y < 135 && top < 0; y++) { let n = 0; for (let x = 0; x < 240; x++) if (on(x, y)) n++; if (n >= 2) top = y; }
+  if (top < 0) return null;
+  const hP = R0.h * sy; let front = 240;
+  for (let y = Math.round(top + 0.08 * hP); y < Math.min(135, Math.round(top + 0.3 * hP)); y++) for (let x = 0; x < 240; x++) if (on(x, y)) { front = Math.min(front, x); break; }
+  return { top: top / sy, front: front / sx, H: R0.h, W: R0.w };
+}
+function skull(x, s, t) {
+  if (!ok(SK) || !personMask(s, t)) return;
+  const h = headOf(s, t); if (!h) return;
+  // Skull.png (1402x1122): bone crown ~1% from the top, chin ~69% down, front of the face bones ~23.5% from the left.
+  // On the person (crown to chin ~0.39 of the plate height) the bone sits under the hair (+3.5%) and inside the beard (-2%);
+  // the face bone sits 2.5% of the width behind the nose tip.
+  // The skull is turned SKROT clockwise about the ear so the spine runs down the neck into the body and the face lifts with the
+  // head (the PNG's spine leans back ~45 deg; the neck in these shots is near-vertical). Crown and face front are then pinned.
+  const sc = 0.9 * (0.334 * h.H) / (0.68 * 1122), W = 1402 * sc, Hh = 1122 * sc, th = SKROT * DEG, px = 0.5 * W, py = 0.42 * Hh;
+  const rot = (fx, fy) => { const x = fx * W - px, y = fy * Hh - py; return [x * Math.cos(th) - y * Math.sin(th), x * Math.sin(th) + y * Math.cos(th)]; };
+  const crown = rot(0.56, 0.012), face = rot(0.235, 0.42);
+  const tx = h.front + 0.034 * h.W - face[0], ty = h.top + 0.05 * h.H - crown[1];
+  TM.canvas.width = PW * K; reset(TM);
+  TM.translate(tx, ty); TM.rotate(th); TM.drawImage(SK, -px, -py, W, Hh); reset(TM);
+  TM.globalCompositeOperation = 'destination-in'; TM.drawImage(MK.canvas, 0, 0, PW, PH); reset(TM);
+  const fl = 0.88 + 0.12 * mulberry32(fOf(t))();
+  x.save(); x.globalCompositeOperation = 'screen'; x.globalAlpha = fl; x.drawImage(TM.canvas, 0, 0, PW, PH);
+  x.globalAlpha = 0.4 * fl; x.filter = `blur(${7 * K}px)`; x.drawImage(TM.canvas, 0, 0, PW, PH); x.restore();
+}
+
+// ---------------- one frame ----------------
+let TNOW = 0;
+function render(t) {
+  TNOW = t;
+  clear(X, '#000');
+  clear(PB, '#000');
+  if (t < GRID_END) gridIntro(t);
+  else {
+    const s = shotAt(t);
+    const pu = PUSHES.find(p => t >= p.t - p.d / 2 && t < p.t + p.d / 2);
+    if (pu) {
+      const a = shotAt(pu.t - 0.01), b = shotAt(pu.t + 0.01), k = (t - (pu.t - pu.d / 2)) / pu.d, e = sine(k), v = Math.PI / 2 * Math.sin(Math.PI * k) * PW / pu.d / FPS * 2.2;
+      drawShot(PB, a, t, { dx: -e * PW, smear: -v });
+      drawShot(PB, b, t, { dx: (1 - e) * PW, smear: -v });
+    } else if (s && t >= WHIP.t0 && t < WHIP.t1) {
+      const k = P(t, WHIP.t0, WHIP.t1 - WHIP.t0), e = ei(k);
+      drawShot(PB, s, t, { dx: -e * PW * 0.9, smear: -(40 + 260 * k) });
+    } else if (s) {
+      const zi = ZIN.find(([zt, n]) => fOf(t) >= fOf(zt) && fOf(t) < fOf(zt) + n);
+      drawShot(PB, s, t, zi ? { zsmear: 0.22 * (1 - (fOf(t) - fOf(zi[0])) / zi[1]), z: zoomOf(s, t) * (1 + 0.12 * (1 - (fOf(t) - fOf(zi[0])) / zi[1])) } : {});
+      if (s.id === 'eye') underEye(PB, s, t);
+    }
+    // black & white in between (keeps the colour copy in PB2 for the colour squares)
+    if (isBW(t)) toBW(PB); else { reset(PB2); PB2.drawImage(PB.canvas, 0, 0, PW, PH); }
+    // white masks
+    const wm = WM.find(e => inF(t, e));
+    if (s && wm) {
+      if (wm.m === 'key') brightKey(PB);
+      else if (wm.m === 'inv') { TM.canvas.width = PW * K; reset(TM); TM.drawImage(PB.canvas, 0, 0, PW, PH); clear(PB, '#000'); PB.filter = 'grayscale(1) invert(1) contrast(1.3)'; PB.drawImage(TM.canvas, 0, 0, PW, PH); reset(PB); }
+      else if ((wm.m === 'pw' || wm.m === 'bw') && personMask(S(wm.s), t)) {
+        if (wm.m === 'pw') { clear(PB, '#000'); PB.drawImage(MK.canvas, 0, 0, PW, PH); }
+        else {
+          clear(PB, '#fff'); PB.filter = 'brightness(0)'; PB.drawImage(MK.canvas, 0, 0, PW, PH); reset(PB);
+          const S0 = S(wm.s);
+          if (S0.clip === 'C124') {   // keep the light: the softbox rim stays drawn on the white room
+            const R0 = rectOf(S0, zoomOf(S0, t)), cx = R0.x0 + CIRC.cx * R0.w, cy = R0.y0 + CIRC.cy * R0.h, rx = CIRC.rx * R0.w, ry = CIRC.ry * R0.h;
+            PB.save(); PB.beginPath(); PB.ellipse(cx, cy, rx * 1.05, ry * 1.04, 0, 0, 7); PB.ellipse(cx, cy, rx * 0.94, ry * 0.95, 0, 0, 7, true); PB.clip();
+            PB.globalCompositeOperation = 'multiply'; PB.drawImage(PB3SRC(S0, t), 0, 0, PW, PH); PB.restore(); reset(PB);
+          }
+        }
+      }
+    }
+    // the second-last beat: one object at a time goes white (the rest of the picture stays as it is)
+    if (s && s.id === 'dt') {
+      const step = DTSEQ.find(([st]) => t >= st && t < st + DT_HOLD);
+      if (step) {
+        const k = step[1], o = OBJ[k], R0 = rectOf(s, zoomOf(s, t)), sx = R0.w / 1920, sy = R0.h / 1080;
+        const poly = (c, pts) => { c.moveTo(R0.x0 + pts[0][0] * sx, R0.y0 + pts[0][1] * sy); for (const [x, y] of pts.slice(1)) c.lineTo(R0.x0 + x * sx, R0.y0 + y * sy); c.closePath(); };
+        const me = personMask(s, t);
+        if (k === 'me') { if (me) PB.drawImage(MK.canvas, 0, 0, PW, PH); }
+        else {
+          TM.canvas.width = PW * K; reset(TM); TM.drawImage(PB.canvas, 0, 0, PW, PH);     // the shot, to put the person / the bottle back in front
+          const Wt = mkc(); Wt.fillStyle = '#fff'; Wt.beginPath();
+          if (o.e) Wt.ellipse(R0.x0 + o.e[0] * sx, R0.y0 + o.e[1] * sy, o.e[2] * sx, o.e[3] * sy, o.e[4] * DEG, 0, 7);
+          else for (const pts of o.p) poly(Wt, pts);
+          Wt.fill();
+          if (o.cut) { Wt.globalCompositeOperation = 'destination-out'; Wt.beginPath(); poly(Wt, o.cut); Wt.fill(); }
+          PB.drawImage(Wt.canvas, 0, 0, PW, PH);
+          if (k === 'mon' && me) { const Q = mkc(); Q.drawImage(TM.canvas, 0, 0, PW, PH); Q.globalCompositeOperation = 'destination-in'; Q.drawImage(MK.canvas, 0, 0, PW, PH); PB.drawImage(Q.canvas, 0, 0, PW, PH); }
+        }
+      }
+    }
+    // a quick white flash mask on one object (user, 2026-10-04: the Sony camera in the hand, on the 13.27 hit)
+    const OF = OBJFLASH.find(e => s && s.id === e.s && inF(t, e));
+    if (OF && personMask(s, t)) PB.drawImage(MK.canvas, 0, 0, PW, PH);
+    // captions inside the picture; on masked shots the person goes back in front of them
+    WHITEROOM = !!(wm && wm.m === 'bw');
+    if (s && s.clip === 'C124') { const R0 = rectOf(s, zoomOf(s, t)); REG = { cx: R0.x0 + CIRC.cx * R0.w, cy: R0.y0 + CIRC.cy * R0.h, rx: CIRC.rx * R0.w, ry: CIRC.ry * R0.h }; if (WHITEROOM) REG = { cx: PW / 2, cy: PH / 2, rx: PW * 2, ry: PH * 2 }; }
+    reset(PB3); PB3.drawImage(PB.canvas, 0, 0, PW, PH);
+    if (drawCaps(PB, t) && s && s.mask && !(wm && wm.m === 'pw') && personMask(s, t)) {
+      TM.canvas.width = PW * K; reset(TM); TM.drawImage(PB3.canvas, 0, 0, PW, PH);
+      TM.globalCompositeOperation = 'destination-in'; TM.drawImage(MK.canvas, 0, 0, PW, PH); reset(TM);
+      PB.drawImage(TM.canvas, 0, 0, PW, PH);
+      drawCaps(PB, t, 'accent');
+    }
+    // skull
+    if (s && SKULL[s.id] && SKULL[s.id].some(([a, b]) => t >= a && t < b) && (!wm || wm.m === 'bw')) skull(PB, s, t);
+    // negative / normal every frame, then the black word frame
+    if (t >= NEG.t0 && t < NEG.t1 && Math.floor((fOf(t) - fOf(NEG.t0)) / 2) % 2 === 0) { TM.canvas.width = PW * K; reset(TM); TM.drawImage(PB.canvas, 0, 0, PW, PH); clear(PB, '#000'); PB.filter = 'grayscale(1) invert(1) contrast(1.15)'; PB.drawImage(TM.canvas, 0, 0, PW, PH); reset(PB); }
+    if (t >= WORD.t0 && t < WORD.t1) {
+      clear(PB, '#000'); PB.save(); PB.font = `italic 400 ${Math.round(46 * 1.25 * 1.21)}px "Instrument Serif"`; PB.textAlign = 'center'; PB.textBaseline = 'middle';
+      PB.fillStyle = shadeFill(PB, PH / 2 + 20, 70, HOT); PB.fillText('consciousness', PW / 2, PH / 2); PB.restore();
+    }
+    // tiled colour + zoom
+    if (t >= TILE.t && t < TILE.t + TILE.d) {
+      const e = smoother(P(t, TILE.t, TILE.d)), sc = L(1 / 3, 1, e), w = PW * sc, h = PH * sc;
+      TM.canvas.width = PW * K; reset(TM); TM.drawImage(PB.canvas, 0, 0, PW, PH); clear(PB, '#000');
+      for (let i = -3; i <= 3; i++) for (let j = -3; j <= 3; j++) PB.drawImage(TM.canvas, PW / 2 - w / 2 + i * w, PH / 2 - h / 2 + j * h, w, h);
+    }
+  }
+  const bwNow = isBW(t);
+  overlays(PB, t);
+  for (const e of BLK) if (inF(t, e)) blocks(PB, t, e, bwNow);
+  for (const g of GL) if (inS(t, g)) rgbSplit(PB, t, g.a);
+  for (const [ht, n, side] of HALF) {
+    const f = fOf(t) - fOf(ht); if (f < 0 || f >= n) continue;
+    PB.fillStyle = '#fff';
+    if (side === 'top') PB.fillRect(0, 0, PW, PH / 2); else if (side === 'bottom') PB.fillRect(0, PH / 2, PW, PH / 2);
+    else if (side === 'left') PB.fillRect(0, 0, PW / 2, PH); else PB.fillRect(PW / 2, 0, PW / 2, PH);
+  }
+  for (const [ft, hold, fade] of FLASH) {
+    const f = fOf(t) - fOf(ft); if (f < 0) continue;
+    const a = f < hold ? 1 : fade > 0 ? 1 - sine((t - ft - hold / FPS) / fade) : 0; if (a <= 0) continue;
+    PB.fillStyle = `rgba(255,255,255,${a.toFixed(3)})`; PB.fillRect(0, 0, PW, PH);
+  }
+  if (NEG1.some(nt => fOf(t) - fOf(nt) >= 0 && fOf(t) - fOf(nt) < 2)) { TM.canvas.width = PW * K; reset(TM); TM.drawImage(PB.canvas, 0, 0, PW, PH); clear(PB, '#000'); PB.filter = 'invert(1)'; PB.drawImage(TM.canvas, 0, 0, PW, PH); reset(PB); }
+  if (t >= END_BLACK) clear(PB, '#000');
+  X.drawImage(PB.canvas, PX, PY, PW, PH);
+}
+
+// ================= captions: the track's dialogue, inside the picture, behind the subject (ref A) =================
+// No reveal animation (user): each word is simply there from its beat. Word times read off the music (spectrogram), not whisper.
+// Ref Typo: Inter Display Black lowercase + Instrument Serif Italic accent; accents in hot red (user). Positions in picture px.
+// Where the shot has a person mask, the person is put back in front of the words.
+const HOT = ['#FF3340', '#FF1F30', '#D90F1E'];
+const SHADE = ['#FFFFFF', '#F3F3F1', '#CFCFCC'], INKS = ['#0A0A0B', '#16161A', '#3A3A40'];
+// x = left edge (align 'l') or right edge (align 'r') or centre ('c'); y = baseline of the first line; lh = line height
+const CAPS = [
+  { out: 3.78, x: 930, y: 250, align: 'r', size: 62, lines: [[['what', 3.00], ['do', 3.18], ['you', 3.30]], [['*plan*', 3.44], ['to', 3.60], ['do', 3.68]]] },
+  { out: 5.66, x: 930, y: 200, align: 'r', size: 54, lines: [[['if', 3.80], ['this', 3.97], ['whole', 4.12]], [['*dream*', 4.36]], [['of', 4.56], ['yours', 4.68]], [["doesn't", 5.00]], [['work', 5.24], ['out?', 5.38]]] },
+  { out: 7.29, x: 520, y: 300, align: 'r', size: 46, serif: 1.25, ink: true, regions: true, lines: [[['that', 5.60], ["doesn't", 5.74], ['even', 5.99]], [['enter', 6.13], ['my', 6.38]], [['*consciousness*', 6.46]]] },
+];
+// "okay, okay" in the track (ref A's OK beat): big hot red at forehead height, in front of the face (seen from behind), so the head
+// masks it (user, 2026-10-04; ref A puts its giant "OK" across the head the same way). Flickering. Head here: x 418-558, top 94 (picture px).
+// Big enough that each letter is wider than the head: the head sits on the k|a join, so every letter still shows a part.
+const OKAY = [{ t: 9.45, out: 9.80, size: 330 }, { t: 9.82, out: 9.92, size: 340 }];
+const OK_X = 488, OK_BASE = 252;   // OK_X = the head's centre (the k|a join lands there); baseline: the x-height band spans the head
+function fontOf(serif, px) { return serif ? `italic 400 ${Math.round(px * 1.21)}px "Instrument Serif"` : `900 ${px}px "Inter Display"`; }
+function shadeFill(x, y0, px, cols) { const g = x.createLinearGradient(0, y0 - px * 0.78, 0, y0 + px * 0.2); g.addColorStop(0, cols[0]); g.addColorStop(0.45, cols[1]); g.addColorStop(1, cols[2]); return g; }
+let WHITEROOM = false, REG = { cx: 0, cy: 0, rx: 1, ry: 1 };
+// the shot's own picture (graded, framed) for re-use inside an effect
+function PB3SRC(s0, t) { const q = mkc(); drawShot(q, s0, t); return q.canvas; }
+function drawCaps(x, t, phase = 'plain') {
+  let any = false;
+  for (const C of CAPS) {
+    if (t < C.lines[0][0][1] || t >= C.out) continue;
+    if (phase === 'accent' && !C.regions) continue;
+    any = true;
+    const lh = C.size * 0.92;
+    let y = C.y;
+    for (const ln of C.lines) {
+      const ws = ln.map(([w, wt]) => { const serif = w.startsWith('*'), q = serif ? w.slice(1, -1) : w, px = serif ? C.size * (C.serif ?? 1.5) : C.size;
+        x.font = fontOf(serif, px); x.letterSpacing = serif ? '0px' : `${(-0.025 * px).toFixed(1)}px`; return { q, serif, px, wt, w: x.measureText(q).width }; });
+      const big = Math.max(...ws.map(w => w.serif ? 1.25 : 1));
+      y += (big - 1) * lh * 0.9;
+      const total = ws.reduce((a, w) => a + w.w, 0) + 0.24 * C.size * (ws.length - 1);
+      let cx = C.align === 'l' ? C.x : C.align === 'r' ? C.x - total : C.x - total / 2;
+      cx = Math.max(136, Math.min(cx, 930 - total));
+      for (const w of ws) {
+        const want = !C.regions ? phase === 'plain' : (w.serif ? phase === 'accent' : phase === 'plain');
+        if (t >= w.wt && want) {
+          x.save(); x.font = fontOf(w.serif, w.px); x.letterSpacing = w.serif ? '0px' : `${(-0.025 * w.px).toFixed(1)}px`; x.textBaseline = 'alphabetic';
+          if (!C.ink) { x.shadowColor = 'rgba(0,0,0,.45)'; x.shadowBlur = 18 * K; x.shadowOffsetY = 3 * K; }
+          const inkNow = C.ink && WHITEROOM;
+          if (C.ink && !inkNow) { x.shadowColor = 'rgba(0,0,0,.5)'; x.shadowBlur = 14 * K; x.shadowOffsetY = 2 * K; }
+          x.fillStyle = shadeFill(x, y, w.px, w.serif ? HOT : inkNow ? INKS : SHADE);
+          if (C.regions && !w.serif) {          // ink inside the light circle, white outside it
+            const R0 = REG; x.shadowColor = 'transparent';
+            x.save(); x.beginPath(); x.ellipse(R0.cx, R0.cy, R0.rx, R0.ry, 0, 0, 7); x.clip(); x.fillStyle = shadeFill(x, y, w.px, INKS); x.fillText(w.q, cx, y); x.restore();
+            x.save(); x.beginPath(); x.rect(0, 0, PW, PH); x.ellipse(R0.cx, R0.cy, R0.rx, R0.ry, 0, 0, 7); x.clip('evenodd'); x.fillStyle = shadeFill(x, y, w.px, SHADE); x.fillText(w.q, cx, y); x.restore();
+          } else if (C.regions && w.serif) {    // red, turning white where it crosses the head
+            x.fillText(w.q, cx, y);
+            const T2 = mkc(); T2.font = x.font; T2.letterSpacing = x.letterSpacing; T2.fillStyle = '#fff'; T2.fillText(w.q, cx, y);
+            T2.globalCompositeOperation = 'destination-in'; T2.drawImage(MK.canvas, 0, 0, PW, PH); x.shadowColor = 'transparent'; x.drawImage(T2.canvas, 0, 0, PW, PH);
+          } else x.fillText(w.q, cx, y);
+          x.restore();
+        }
+        cx += w.w + 0.24 * C.size;
+      }
+      y += lh * big;
+    }
+  }
+  for (const O of OKAY) {
+    if (phase !== 'plain' || t < O.t || t >= O.out) continue;      // drawn once, before the head goes back in front of it
+    const f = fOf(t) - fOf(O.t);
+    const f2 = f >> 1; if (f2 % 9 === 4 || f2 % 13 === 8) continue;           // flicker: a few frames drop out
+    any = true;
+    x.save(); x.font = `italic 400 ${O.size}px "Instrument Serif"`; x.textAlign = 'left'; x.textBaseline = 'alphabetic';
+    const j = (mulberry32(f * 7 + 3)() - 0.5) * 10, x0 = Math.max(136, OK_X - x.measureText('ok').width) + j;
+    x.fillStyle = shadeFill(x, OK_BASE, O.size, HOT); x.fillText('okay', x0, OK_BASE); x.restore();
+  }
+  return any;
+}
+
+// ---------------- entry ----------------
+window.seek = async t => {
+  pending = [];
+  render(t);
+  for (let i = 0; i < 3 && pending.length; i++) { const p = pending; pending = []; await Promise.all(p); render(t); }
+};
+window.ready = (async () => {
+  SH = await (await fetch('shots.json')).json(); SHOTS = SH.shots;
+  window.DUR = SH.duration;
+  SK = img('assets/skull.png'); await SK._p;
+  makeGrain();
+  await document.fonts.load('900 100px "Inter Display"'); await document.fonts.load('italic 400 100px "Instrument Serif"');
+  await document.fonts.ready;
+  if (location.search.includes('safe')) $('safe').style.display = 'block';
+  await window.seek(0);
+  return true;
+})();
+</script>
+</body>
+</html>

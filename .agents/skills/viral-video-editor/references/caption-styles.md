@@ -52,3 +52,25 @@ Colours come from the design palette (`text_color`, `accent_color`, `emphasis_co
 Safe zones (fractions of a 1080×1920 frame kept clear of platform UI): Instagram top 220 px /
 bottom 420 px / right 130 px; TikTok 160/480/150; Shorts 140/380/140. Without face data the block
 sits at the design's `anchor_y` (0.66). The plan's markdown shows the chosen zone per scene.
+
+## 4. dc-12 Creator Kit Captions — the kit's own look (the default)
+
+`dc-12` is the **default** caption template: the Creator Edit Kit's recipe (`docs/CREATOR_KIT.md`),
+rendered per character in Pillow (not libass). Grouping is the same as §1 (max 3 words / 18
+chars). On top of that:
+
+- lowercase Inter Display Black; line-height .83; letter-spacing −.025em;
+- **one accent word per group** — `emphasis: true`, `*stars*` in the transcript, or auto-picked
+  (§1) — set in Instrument Serif Italic at 1.21 em;
+- a group that starts with a number renders it as the kit's big numeral (1.62 em);
+- ink is the kit's 4-stop shade `#FFFFFF→#F3F3F1→#DCDCD9→#CFCFCC` (dark variant
+  `#09090A→#45454C`), with drop shadow `0 .03em .12em rgba(0,0,0,.32)`;
+- each character slides in from its line's direction + fades + blurs 0.3 em → sharp as its word
+  is spoken (28 frames to settle, 1.8 frames apart, gentle ease); exit is a soft blur-fade,
+  line by line;
+- a soft black gradient (bottom 900 px, alpha → .55) sits under the captions on footage;
+- text stays inside the kit's safe area x 136–920, y 226–1460 of 1080×1920, scaled per aspect.
+
+Content options: `variant light|dark`, `align left|center|right`, `pattern 1–7` (the Caption
+Studio's line-motion patterns; default 2), `scrim true|false`, `anchor_y` (§3). Latin script
+only — Devanagari raises a clear error; use dc-01 for Hindi.

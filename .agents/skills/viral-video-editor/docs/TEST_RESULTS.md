@@ -1,5 +1,24 @@
 # Test results
 
+## With the Creator Edit Kit (2026-12-31)
+
+Same temporary environment (system Python 3.12, Pillow, FFmpeg 7.1.6; fonts in `/tmp/vve-home`,
+kit fonts copied from the skill's `fonts/`). The library is now **91 templates** (80
+MotionVid-modelled + li-01…li-06 + dc-11 from the AM pack + dc-12/tr-09…tr-11 from the owner's
+Creator Edit Kit).
+
+| Check | Result |
+|---|---|
+| Full library test `scripts/tests/run_all.sh` — previews of all 91 templates | **91 / 91 rendered, 0 failed** |
+| Final renders — kt-03, dc-02, dc-11, **dc-12**, ci-07, st-06, gm-05, pc-03, ed-05, sm-05, in-04, mi-03, ex-01, tr-08, **tr-09**, li-01 | **16 / 16**; `verify` all PASS |
+| Both aspects for all 91 (`scripts/research/render_all.py`, 16:9 + 9:16) | **182 / 182 rendered** |
+| Kit template sources | vendored at `kit/` (the kit's own files: typo.css + Caption Studio numbers for dc-12, the white-overlay MP4s for tr-09…tr-11, zoom-punch.js for `vve/zoom.py`, LUTs, SFX/music) |
+| dc-12 kit captions | rendered 9:16/16:9 + dark/center/anchor variants and numerically checked: ink present in the safe band, entry staggered (bright-pixel count grows as characters settle), exit blur-fade |
+| tr-09…tr-11 white overlays | frame-by-frame luminance profile matches the kit's own MP4s (flash: 0 % → 100 % white in 2 frames, gone by 0.5 s; sheet: symmetric cover at 0.27 s; dip: hold 1.5 s); 16:9/1:1 renders cover-crop correctly |
+| Kit plan treatment end-to-end | `plan build` (grade + face-centred zoom + flash on cut + music/whoosh) → approval gate holds (exit 4) → final render → **verify ok** (−14.1 LUFS, −1.6 dBTP, drift −55 ms) → deliver package |
+| Kit sound | music bed ducked under the voice (sidechain), SFX cue at 0 s, mix limited at −1.5 dBTP before the −14 LUFS normalisation; `audio.normalize` now falls back to dynamic loudnorm when the linear gain would exceed peak headroom |
+| Comparison sheets | `download/fidelity/compare_1…10.jpg` (MotionVid-modelled templates vs references; the AM and kit templates have no MotionVid reference) |
+
 ## With the Alight Motion pack (2026-12-30, evening run)
 
 Same temporary environment as below (system Python 3.12, Pillow 11.3, FFmpeg 7.1.6; fonts in

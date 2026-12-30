@@ -11,15 +11,22 @@ The storyboard the user approves before any final render.
   "scenes": [
     {
       "id": "s1",
-      "template": "dc-01",                 // a template id from templates/ (docs/TEMPLATE_CATALOG.md)
-      "template_name": "Highlight Captions",
+      "template": "dc-12",                 // a template id from templates/ (docs/TEMPLATE_CATALOG.md)
+      "template_name": "Creator Kit Captions",
       "start": 0.5,                        // source seconds
       "end": 5.5,
       "content": { "words": [ { "w": "And", "start": 0.0, "end": 0.2 } ] },   // validated against the design's content_schema
-      "reason": "word-timed captions on the opening line",                  // shown to the user
-      "caption_anchor": { "anchor_y": 0.66, "reason": "no faces detected in this scene" }
+      "reason": "kit captions on the opening line",                          // shown to the user
+      "caption_anchor": { "anchor_y": 0.66, "reason": "no faces detected in this scene" },
+      "grade": "clean-natural",            // Creator Edit Kit LUT (clean-natural · film-500t · apple-log-rec709)
+      "zoom": { "t0": 0.0, "amount": 0.08, "cx": 0.5, "cy": 0.42 },           // kit zoom punch (optional, scene-local t0)
+      "transition": "flash-quick"           // kit white overlay drawn over the scene start = the cut before it (optional)
     }
   ],
+  "audio": {                               // Creator Edit Kit sound (optional, final renders only)
+    "music": { "track": "late-night-build", "gain": 0.55, "duck_to": 0.18, "fade_in": 0.8, "fade_out": 1.2 },
+    "sfx": [ { "at": 0.0, "name": "whoosh fast", "gain": 0.8 } ]
+  },
   "approval": { "approved": false, "hash": "<sha256 of scenes>" }
 }
 ```
@@ -31,10 +38,17 @@ The storyboard the user approves before any final render.
   `quote`/`author`, `title`/`items`, `name`/`role`, `value`/`label`, etc. The builder fills what
   it can from the transcript and refuses templates whose content cannot be derived (it never
   invents text) — supply `content` for those in `selections.json`.
+- **Kit treatment** (`docs/CREATOR_KIT.md`): `plan --action build` adds `grade` to every scene, a
+  face-centred `zoom` punch on the first scene, a `flash-quick` `transition` on every cut, and the
+  `audio` music bed + opening whoosh. `--no-kit` skips all of it; selections may set `grade`,
+  `zoom` and `transition` per scene. `transition` names: `flash-quick` `flash-soft`
+  `sheet-up|down|left|right` `dip-hold` `sheet-rise-hold`. The overlay covers the first moments
+  of the scene it belongs to (the cut sits at the scene boundary).
 - **Approval:** `plan --action approve` sets `approved: true` and the scene hash. Any change to
   the scenes invalidates the approval (`hash` mismatch → exit 4). `render --plan --preview` works
   without approval.
-- Output of `render --plan`: one clip per scene rendered over the source, concatenated in order
-  with hard cuts, audio normalised once (−14 LUFS / −1 dBTP), then verified. Transitions (tr-*)
-  are standalone overlays: render one over the join with `--start join-0.6 --end join+0.6` when a
-  scene pair needs one, and tell the user that plan renders use cuts by default.
+- Output of `render --plan`: one clip per scene rendered over the source (grade → zoom → template
+  filters, then the template's graphics + a kit white overlay when `transition` is set),
+  concatenated in order, then the kit music/SFX mix (final renders only) and one audio
+  normalisation (−14 LUFS / −1 dBTP), then verified. Standalone tr-* templates can still be
+  rendered over a join with `--start/--end` for any non-plan case.

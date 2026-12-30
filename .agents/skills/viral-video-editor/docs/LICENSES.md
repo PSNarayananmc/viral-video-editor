@@ -16,6 +16,8 @@ contains **no** MotionVid assets, previews, fonts, music or logos.
 | VT323 | VT323-Regular.ttf | google/fonts (ofl/vt323) |
 | Caveat (variable) | Caveat-VF.ttf | google/fonts (ofl/caveat) |
 | JetBrains Mono (variable) | JetBrainsMono-VF.ttf | google/fonts (ofl/jetbrainsmono) |
+| Inter Display | Black · ExtraBold · Bold · Medium | **Creator Edit Kit** (bundled in the skill at `fonts/`, SIL OFL 1.1 — `InterDisplay-OFL.txt`) |
+| Instrument Serif | Italic | **Creator Edit Kit** (bundled in the skill at `fonts/`, SIL OFL 1.1 — `InstrumentSerif-OFL.txt`) |
 
 OFL permits bundling and redistribution with software; fonts are not sold on their own and the
 reserved font names are not reused for modified versions. Licence texts: the `OFL.txt` in each
@@ -56,3 +58,14 @@ of its public API documentation; it claims no affiliation.
 - `third-party/alight-motion-pack/` — twelve Alight Motion XML exports provided by the repository
   owner (not an open-source licence). Design reference only; never executed. The fonts referenced
   inside them are **not** redistributed; the templates use the OFL stand-ins listed above.
+
+## The Creator Edit Kit (bundled at `kit/`, owner-provided)
+
+| Asset | Licence |
+|---|---|
+| Original Synth SFX (63 WAVs), Music (2 tracks), LUTs (3 .cube), white-overlay transitions (8 MP4s), code in `06 Code` | the kit's readme: original, free to use in your videos; **do not resell the kit** |
+| UI SFX (936 sounds, 12 styles) | CC0 (`kit/01 SFX/UI SFX (CC0)/LICENSE (CC0).txt`) |
+| Inter Display + Instrument Serif | SIL Open Font License 1.1 (files in `kit/03 Fonts & Captions/Fonts/`) |
+
+`Get These Too.txt` lists third-party songs/packs that are **not** part of the kit and must never
+be added to this repository or to renders.

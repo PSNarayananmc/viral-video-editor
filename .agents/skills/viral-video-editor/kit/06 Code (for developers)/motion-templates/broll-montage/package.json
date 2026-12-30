@@ -1,0 +1,11 @@
+{
+  "name": "mist-reel",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "prep": "node prep.mjs",
+    "audio": "node audio/mix.mjs",
+    "sheet": "node render.mjs --sheet",
+    "render": "node render.mjs"
+  }
+}

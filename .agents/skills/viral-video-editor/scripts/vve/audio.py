@@ -41,8 +41,17 @@ def normalize(path: str, target_lufs: float | None = None, target_tp: float | No
     js = re.search(r"\{[^{}]*\}", r.stderr[r.stderr.rfind("{"):])
     meas = json.loads(js.group(0)) if js else {}
     tmp = path + ".norm.mp4"
-    af = (f"loudnorm=I={target_lufs}:TP={target_tp}:LRA=11:measured_I={meas['input_i']}:measured_TP={meas['input_tp']}:"
-          f"measured_LRA={meas['input_lra']}:measured_thresh={meas['input_thresh']}:offset={meas['target_offset']}:linear=true") if meas else f"loudnorm=I={target_lufs}:TP={target_tp}"
+    af = f"loudnorm=I={target_lufs}:TP={target_tp}"
+    if meas:
+        # linear (transparent) scaling only when the needed gain also fits under the true-peak
+        # target; otherwise dynamic loudnorm, which reshapes to respect TP.
+        tp_room = (target_tp - 12.0 if m0["true_peak_dbtp"] is None else target_tp - m0["true_peak_dbtp"])
+        linear = (target_lufs - m0["integrated_lufs"]) <= tp_room
+        af = (f"loudnorm=I={target_lufs}:TP={target_tp}:LRA=11:measured_I={meas['input_i']}:measured_TP={meas['input_tp']}:"
+              f"measured_LRA={meas['input_lra']}:measured_thresh={meas['input_thresh']}:offset={meas['target_offset']}:"
+              f"linear={'true' if linear else 'false'}")
+    # guard: a lookahead limiter a little under the target catches any residual overshoot
+    af += f",alimiter=limit={10 ** ((target_tp - 1.2) / 20):.4f}:attack=5:release=60:level=0"
     r2 = subprocess.run([env.ffmpeg(), "-v", "error", "-y", "-i", path, "-c:v", "copy", "-af", af, "-c:a", "aac", "-b:a", f"{audio['bitrate_kbps']}k", "-ac", "2", "-movflags", "+faststart", tmp],
                         capture_output=True, text=True, env=env.subprocess_env())
     if r2.returncode != 0:

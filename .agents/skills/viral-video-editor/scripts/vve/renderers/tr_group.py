@@ -1,12 +1,17 @@
-"""Transitions tr-01 … tr-08: short overlays placed across a cut (clip start ≈ cut − duration/2)."""
+"""Transitions tr-01 … tr-08: short overlays placed across a cut (clip start ≈ cut − duration/2).
+
+tr-09 … tr-11 are the Creator Edit Kit's white overlays (kit/05 Transitions), screen-blended:
+the kit MP4s are pure white on black, so Screen ≡ compositing white with the video's luminance
+as alpha — decoded once in setup() and drawn as the graphics layer.
+"""
 from __future__ import annotations
 
 import math
 import random
 
-from PIL import ImageDraw
+from PIL import Image, ImageDraw
 
-from .. import easing as E, graphics as G, shapes as SH, sprites as S
+from .. import easing as E, graphics as G, kit as KIT, shapes as SH, sprites as S
 from .base import register
 from .gfx import Gfx
 from .dc_group import _left
@@ -164,3 +169,48 @@ class LightStreak(Gfx):
                 dr.line([(ax, ay), (ax + math.cos(a) * r, ay + math.sin(a) * r)], fill=(255, 255, 255, int(255 * g)), width=max(3, int(self.icon_r * 0.3)))
             G.over(img, d)
         self.put(img, self.word, cx + self.icon_r * 0.4, cy, **S.anim(t, p["text_start"], "slide_r", 0.5, dist=self.w * 0.15))
+
+
+class WhiteOverlay(Gfx):
+    """Base for the kit's white overlays (screen blend = white with the video's luminance as alpha)."""
+
+    DEFAULT = "flash-quick"
+    KEY = "overlay"
+    CHOICES = {}
+
+    def setup(self):
+        name = self.DEFAULT
+        if self.CHOICES:
+            want = str(self.c.content.get(self.KEY, self.DEFAULT)).lower()
+            name = self.CHOICES.get(want, self.DEFAULT)
+        self.frames = KIT.decode_overlay(name, self.w, self.h)
+        self.strength = float(self.p.get("strength", 1.0))
+
+    def draw(self, t, img):
+        i = int(round(t * 30))
+        if i >= len(self.frames):
+            return
+        white = self.frames[i].point(lambda v: min(255, int(v * self.strength)))
+        G.over(img, Image.merge("RGBA", (white, white, white, white)))
+
+
+@register("tr09_white_flash")
+class WhiteFlash(WhiteOverlay):
+    """The kit's white flash on a hard cut — quick (0.5 s) or soft (1 s)."""
+    DEFAULT = "flash-quick"
+    CHOICES = {"flash-quick": "flash-quick", "quick": "flash-quick", "flash-soft": "flash-soft", "soft": "flash-soft"}
+
+
+@register("tr10_white_sheet")
+class WhiteSheet(WhiteOverlay):
+    """The kit's white sheet passing up / down / left / right across the cut."""
+    DEFAULT = "up"
+    KEY = "direction"
+    CHOICES = {"up": "sheet-up", "down": "sheet-down", "left": "sheet-left", "right": "sheet-right"}
+
+
+@register("tr11_white_dip")
+class WhiteDip(WhiteOverlay):
+    """The kit's held white moments: a 1.5 s white dip or the sheet rise + hold for full-screen graphics."""
+    DEFAULT = "dip-hold"
+    CHOICES = {"dip-hold": "dip-hold", "dip": "dip-hold", "rise-hold": "sheet-rise-hold", "rise": "sheet-rise-hold"}

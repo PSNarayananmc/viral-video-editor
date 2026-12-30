@@ -1,0 +1,643 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>10K Followers PNG Reel</title>
+<link rel="stylesheet" href="typo.css">
+<style>
+/* PNG-motion cut of the Oct 1 reel.
+   Footage beats: Reel Reference/Reel Ref 1.mov (3 black frames, tight pull-back, PNG props rising into the shot or swinging in behind the head).
+   Graphic beats: Reel Reference/Motion Reference with png.mov (grey sheet, ink petal blobs, cursor-dragged dashed boxes, props tilting in
+   over a fading grid, a sweeping ink band, fast push slides, a scrolling word line). Props from PNG ASSET/.
+   Captions on footage: Ref Typo with our blur animation. Labels on the sheet: Ref Typo type at the reference's reveal speed. */
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#000}
+#stage{position:relative;width:1080px;height:1920px;overflow:hidden;background:#E6E6E4}
+.layer{position:absolute;left:0;top:0;width:1080px;height:1920px}
+#safe{display:none;pointer-events:none}
+.title{position:absolute;left:0;top:0}
+.ts-c{display:inline-block;padding:.2em .1em .3em;margin:-.2em -.1em -.3em;
+  background:var(--ts-fill);-webkit-background-clip:text;background-clip:text;color:transparent}
+.ts .wd{white-space:nowrap}
+.ts .ts-serif{margin-right:.07em}
+.ts .ts-serif.last{margin-right:0}
+#capgrad{position:absolute;left:0;right:0;bottom:0;height:1150px;opacity:0;
+  background:linear-gradient(to top,rgba(0,0,0,.62) 0%,rgba(0,0,0,.42) 38%,rgba(0,0,0,.14) 70%,rgba(0,0,0,0) 100%)}
+</style>
+</head>
+<body>
+<div id="stage">
+  <canvas id="bg" class="layer"></canvas>
+  <div id="behind" class="layer"></div>
+  <canvas id="subj" class="layer"></canvas>
+  <div id="front" class="layer"><div id="capgrad"></div></div>
+  <canvas id="top" class="layer"></canvas>
+  <svg id="safe" class="layer" viewBox="0 0 1080 1920"><rect x="0" y="0" width="1080" height="226" fill="#f00" fill-opacity=".28"/><rect x="0" y="1460" width="1080" height="460" fill="#f00" fill-opacity=".28"/>
+    <rect x="0" y="0" width="136" height="1920" fill="#f80" fill-opacity=".3"/><rect x="920" y="0" width="160" height="1920" fill="#f80" fill-opacity=".3"/></svg>
+</div>
+
+<script type="module">
+// ---------------------------------------------------------------------------
+// Render contract: window.seek(t) paints frame t as a pure function of t.
+// No CSS transitions, timers or rAF in render mode; no state between frames; seeded noise only.
+// Plates: assets/talk-graded (30 fps, 2160x3840) + assets/mask (person alpha), shared with ../10k-followers-fx.
+// ---------------------------------------------------------------------------
+const $ = id => document.getElementById(id);
+const cl = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+const P = (t, a, d) => cl((t - a) / d);
+const L = (a, b, x) => a + (b - a) * x;
+const eo = x => 1 - Math.pow(1 - x, 4);
+const eo3 = x => 1 - Math.pow(1 - x, 3);
+const ei = x => x * x * x;
+const eio = x => (x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2);
+const sio = x => x * x * (3 - 2 * x);
+const sine = x => 0.5 - 0.5 * Math.cos(Math.PI * x);
+const back = (x, s = 1.5) => { if (x <= 0) return 0; if (x >= 1) return 1; const u = x - 1; return 1 + (s + 1) * u * u * u + s * u * u; };
+const DEG = Math.PI / 180;
+function mulberry32(a) { return function () { a |= 0; a = (a + 0x6d2b79f5) | 0; let t = Math.imul(a ^ (a >>> 15), 1 | a); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; }
+const hash = i => mulberry32(i * 7919 + 13)();
+const vnoise = x => { const i = Math.floor(x), f = x - i, s = f * f * (3 - 2 * f); return L(hash(i), hash(i + 1), s) * 2 - 1; };
+function bez(x1, y1, x2, y2) {
+  const cx = 3 * x1, bx = 3 * (x2 - x1) - cx, ax = 1 - cx - bx, cy = 3 * y1, by = 3 * (y2 - y1) - cy, ay = 1 - cy - by;
+  const X = u => ((ax * u + bx) * u + cx) * u, Y = u => ((ay * u + by) * u + cy) * u, dX = u => (3 * ax * u + 2 * bx) * u + cx;
+  return x => { if (x <= 0) return 0; if (x >= 1) return 1; let u = x; for (let i = 0; i < 8; i++) { const d = dX(u); if (Math.abs(d) < 1e-6) break; u -= (X(u) - x) / d; } return Y(cl(u)); };
+}
+const fus = bez(0.333, 0, 0.35, 1);   // Trendy Titles keyframe handles
+const gentle = bez(0.45, 0, 0.3, 1);  // softer landing for the slow captions
+const DPR = window.devicePixelRatio || 1;
+const W1 = 1080, H1 = 1920;
+const SHEET = '#E6E6E4', INK = '#0E0E10', NAVY = '#001960', MUTE = '#76767E';
+
+let TL, TK, T, SEG, W, pending = [];
+
+// ---------------- image cache ----------------
+const IMG = new Map();
+function img(src, keep = false) {
+  let e = IMG.get(src);
+  if (!e) { e = new Image(); e.src = src; e._p = e.decode().then(() => { e._ok = true; }).catch(() => { e._ok = true; e._bad = true; console.warn('missing ' + src); }); IMG.set(src, e);
+    if (!keep) while (IMG.size > 16) { const k = [...IMG.keys()].find(k => k.includes('assets/talk') || k.includes('assets/mask')); if (!k) break; IMG.delete(k); } }
+  else if (!keep) { IMG.delete(src); IMG.set(src, e); }
+  if (!e._ok) pending.push(e._p);
+  return e;
+}
+const pad = (n, k = 4) => String(n).padStart(k, '0');
+const ok = e => e._ok && !e._bad && e.naturalWidth > 0;
+CanvasRenderingContext2D.prototype.di = function (e, ...a) { if (!(e instanceof HTMLImageElement) || ok(e)) this.drawImage(e, ...a); };
+const plate = f => img(`assets/talk-graded/${pad(f + 1)}.jpg`);
+const mask = f => img(`assets/mask/${pad(f + 1)}.png`);
+
+// ---------------- canvases ----------------
+let BG, SB, TOP, O1, O2, O3, O4, O5;
+function mk(c) { c.width = W1 * DPR; c.height = H1 * DPR; return c.getContext('2d'); }
+const offscreen = () => mk(document.createElement('canvas'));
+function reset(x) { x.setTransform(DPR, 0, 0, DPR, 0, 0); x.globalAlpha = 1; x.globalCompositeOperation = 'source-over'; x.filter = 'none'; x.shadowColor = 'transparent'; x.shadowBlur = 0; x.shadowOffsetX = 0; x.shadowOffsetY = 0; x.setLineDash([]); }
+function clear(x) { x.setTransform(1, 0, 0, 1, 0, 0); x.clearRect(0, 0, x.canvas.width, x.canvas.height); reset(x); }
+function blit(dst, src, dx = 0, dy = 0, alpha = 1) { dst.save(); dst.setTransform(1, 0, 0, 1, 0, 0); dst.globalAlpha = alpha; dst.drawImage(src.canvas || src, dx * DPR, dy * DPR); dst.restore(); }
+function applyXf(x, f) { x.translate(f.cx + (f.dx || 0), f.cy + (f.dy || 0)); x.scale(f.z, f.z); x.translate(-f.cx, -f.cy); }
+const mapXf = (f, px, py) => [f.cx + (f.dx || 0) + (px - f.cx) * f.z, f.cy + (f.dy || 0) + (py - f.cy) * f.z];
+
+// ---------------- segments / plates ----------------
+const fOf = t => Math.floor(t * TK.fps + 1e-6);
+function frameOf(t, i) { const C = TL.cutFrames; return cl(fOf(t), C[i], C[i + 1] - 1); }
+// masks are a trailing 3-frame tmix: plate f uses mask f+1, kept inside its own take
+const maskOf = (f, i) => { const C = TL.cutFrames; return cl(f + 1, C[i] + 2, C[i + 1] - 1); };
+
+// ---------------- Zoom Controller (slowed): smootherstep in ~0.9 s, hold, ease out; overlapping punches blend ----------------
+let PUNCH;
+const smoother = x => x * x * x * (x * (x * 6 - 15) + 10);
+function zc(t, [, a, amt, hold, out]) {
+  const din = 0.9;
+  if (t < a) return 0; if (t < a + din) return amt * smoother((t - a) / din); if (t < a + din + hold) return amt;
+  if (t < a + din + hold + out) return amt * (1 - sine((t - a - din - hold) / out)); return 0;
+}
+const shake = (t, t0, amp, dur, freq = 5) => { const k = 1 - P(t, t0, dur); if (t < t0 || k <= 0) return [0, 0]; return [vnoise((t - t0) * freq * 2) * amp * k, vnoise((t - t0 + 10) * freq * 2) * amp * k]; };
+function camXf(t, i) {
+  const [hx, htop] = SEG[i].head;
+  let s = 0; for (const p of PUNCH) if (p[0] === i) s += Math.pow(zc(t, p), 3);
+  const z = 1 + Math.cbrt(s);   // p-norm blend: overlapping punches merge, never snap
+  const [sx, sy] = i === 5 ? shake(t, T.drop, 9, 0.6) : [0, 0];
+  return { z, cx: hx * W1, cy: (htop + 0.1) * H1, dx: sx, dy: sy };
+}
+const withZ = (xf, m) => ({ ...xf, z: xf.z * m });
+
+// ---------------- footage helpers ----------------
+function drawPlate(c, f, xf, filter = 'none') { c.save(); applyXf(c, xf); c.filter = filter; c.di(plate(f), 0, 0, W1, H1); c.restore(); }
+function cutout(f, i, xf, filter = 'none') {
+  clear(O1); O1.save(); applyXf(O1, xf); O1.filter = filter; O1.di(plate(f), 0, 0, W1, H1); O1.restore();
+  O1.globalCompositeOperation = 'destination-in'; O1.save(); applyXf(O1, xf); O1.di(mask(maskOf(f, i)), 0, 0, W1, H1); O1.restore(); reset(O1);
+  return O1;
+}
+function putSubject(c, src, shadowK = 0, filter = 'none') {
+  c.save(); c.setTransform(1, 0, 0, 1, 0, 0); c.filter = filter;
+  if (shadowK > 0) { c.shadowColor = `rgba(14,14,16,${(0.3 * shadowK).toFixed(3)})`; c.shadowBlur = 60 * DPR; c.shadowOffsetY = 26 * DPR; }
+  c.drawImage(src.canvas, 0, 0); c.restore();
+}
+
+// ---------------- props (PNG ASSET), trimmed to their alpha box at load ----------------
+const PROPS = ['crowd', 'cashman', 'atlas', 'crowdline', 'bang', 'hands', 'money', 'puzzle', 'tower', 'crown', 'cursor'];
+const PR = {};
+async function loadProps() {
+  await Promise.all(PROPS.map(async n => {
+    const e = new Image(); e.src = `assets/png/${n}.png`; await e.decode();
+    const c = document.createElement('canvas'); c.width = e.naturalWidth; c.height = e.naturalHeight;
+    const x = c.getContext('2d', { willReadFrequently: true }); x.drawImage(e, 0, 0);
+    const d = x.getImageData(0, 0, c.width, c.height).data; let x0 = c.width, y0 = c.height, x1 = 0, y1 = 0;
+    for (let y = 0; y < c.height; y += 2) for (let xx = 0; xx < c.width; xx += 2) if (d[(y * c.width + xx) * 4 + 3] > 10) { if (xx < x0) x0 = xx; if (xx > x1) x1 = xx; if (y < y0) y0 = y; if (y > y1) y1 = y; }
+    const t = document.createElement('canvas'); t.width = x1 - x0 + 2; t.height = y1 - y0 + 2;
+    t.getContext('2d').drawImage(c, -x0, -y0); PR[n] = t;
+  }));
+  const dp = new Image(); dp.src = 'assets/dp.jpg'; await dp.decode(); PR.dp = dp;
+}
+// draw a prop centred at (x, y), w wide, rotated; o.shadow 0..1 (soft drop shadow like the reference), o.blur px, o.alpha
+function prop(c, n, x, y, w, rot = 0, o = {}) {
+  const p = PR[n], h = w * p.height / p.width;
+  c.save(); c.translate(x, y); c.rotate(rot); c.globalAlpha = o.alpha ?? 1;
+  const b = o.blur || 0; if (b > 0.3) c.filter = `blur(${b.toFixed(2)}px)`;
+  const s = o.shadow ?? 1; if (s > 0) { c.shadowColor = `rgba(14,14,16,${(0.32 * s).toFixed(3)})`; c.shadowBlur = 34 * DPR; c.shadowOffsetX = 10 * DPR; c.shadowOffsetY = 26 * DPR; }
+  if (o.clip) { c.beginPath(); c.rect(-w / 2, -h / 2 + o.clip[0] * h, w, (o.clip[1] - o.clip[0]) * h); c.clip(); }
+  c.drawImage(p, -w / 2, -h / 2, w, h); c.restore();
+  return h;
+}
+const propH = (n, w) => w * PR[n].height / PR[n].width;
+// Motion Reference prop entrance: flies in from an offset on a hard ease-out, tilt settles, then a slow float. Blur only while fast.
+function enter(t, t0, d, from, r0, r1) {
+  const k = eo(P(t, t0, d)), v = Math.abs(eo(P(t + 1 / 60, t0, d)) - eo(P(t - 1 / 60, t0, d))) * 30;
+  return { k, dx: from[0] * (1 - k), dy: from[1] * (1 - k), rot: L(r0, r1, k) * DEG, blur: Math.min(9, v * 9), vis: t >= t0 };
+}
+const float = (t, seed, a = 6, r = 1.2) => [vnoise(t * 0.6 + seed) * a, vnoise(t * 0.5 + seed + 7) * a, vnoise(t * 0.4 + seed + 3) * r * DEG];
+
+// ---------------- sheet elements (Motion Reference) ----------------
+function sheet(c) { c.fillStyle = SHEET; c.fillRect(0, 0, W1, H1);
+  const g = c.createRadialGradient(540, 900, 300, 540, 960, 1250); g.addColorStop(0, 'rgba(255,255,255,.35)'); g.addColorStop(1, 'rgba(0,0,0,.05)'); c.fillStyle = g; c.fillRect(0, 0, W1, H1); }
+// fine grid behind a prop, fading out from the centre
+function grid(c, cx, cy, w, h, a) {
+  if (a <= 0.01) return;
+  clear(O5); O5.strokeStyle = 'rgba(14,14,16,.14)'; O5.lineWidth = 1.4;
+  const step = 30, x0 = cx - w / 2, y0 = cy - h / 2;
+  O5.beginPath(); for (let x = x0; x <= x0 + w; x += step) { O5.moveTo(x, y0); O5.lineTo(x, y0 + h); } for (let y = y0; y <= y0 + h; y += step) { O5.moveTo(x0, y); O5.lineTo(x0 + w, y); } O5.stroke();
+  O5.globalCompositeOperation = 'destination-in'; const g = O5.createRadialGradient(cx, cy, 0, cx, cy, Math.max(w, h) / 2);
+  g.addColorStop(0, '#000'); g.addColorStop(0.55, 'rgba(0,0,0,.8)'); g.addColorStop(1, 'rgba(0,0,0,0)'); O5.fillStyle = g; O5.fillRect(x0, y0, w, h); reset(O5);
+  blit(c, O5, 0, 0, a);
+}
+// the reference's ink petal blob: five rounded teardrop petals off a core, soft halo
+const PET = [[0, 1], [74, 0.84], [142, 1.06], [218, 0.9], [290, 0.78]];
+function blob(c, x, y, r, rot, o = {}) {
+  c.save(); c.translate(x, y); c.rotate(rot); c.fillStyle = '#121214'; c.strokeStyle = '#121214';
+  c.shadowColor = 'rgba(14,14,16,.28)'; c.shadowBlur = 26 * DPR; c.shadowOffsetY = 8 * DPR;
+  if (o.blur > 0.3) c.filter = `blur(${o.blur.toFixed(2)}px)`;
+  // each shape filled on its own: one combined path cancels where petals overlap the core (nonzero winding)
+  c.beginPath(); c.arc(0, 0, r * (o.core || 0.36), 0, Math.PI * 2); c.fill();
+  for (const [a, l] of PET) { const A = a * DEG, tx = Math.cos(A) * r * l, ty = Math.sin(A) * r * l, w = r * 0.27, wb = r * 0.17, n = [-Math.sin(A), Math.cos(A)];
+    c.beginPath(); c.moveTo(n[0] * wb, n[1] * wb); c.lineTo(tx + n[0] * w, ty + n[1] * w); c.arc(tx, ty, w, A + Math.PI / 2, A - Math.PI / 2, true); c.lineTo(-n[0] * wb, -n[1] * wb); c.closePath(); c.fill(); }
+  c.restore();
+}
+// blobs live on the frame edges: in from off-screen on a long ease-out, a slow drift, out again at the end of the scene
+function blobs(c, t, list, t0, t1) {
+  for (const b of list) {
+    const ki = eo(P(t, t0 + (b.d || 0), 0.8)), ko = ei(P(t, t1 - 0.45, 0.45)), u = t - t0;
+    const x = b.x + b.from[0] * (1 - ki) + b.from[0] * ko * 1.2 + b.v[0] * u, y = b.y + b.from[1] * (1 - ki) + b.from[1] * ko * 1.2 + b.v[1] * u;
+    blob(c, x, y, b.r, (b.rot + b.vr * u) * DEG);
+  }
+}
+// cursor-dragged dashed selection box (the reference's (1).mov box): dashed outline + corner handles
+function dashBox(c, x0, y0, x1, y1, a = 1, lw = 2.6) {
+  if (a <= 0) return; c.save(); c.globalAlpha = a; c.strokeStyle = INK; c.lineWidth = lw; c.setLineDash([10, 8]); c.lineDashOffset = 0;
+  c.strokeRect(Math.min(x0, x1), Math.min(y0, y1), Math.abs(x1 - x0), Math.abs(y1 - y0)); c.setLineDash([]); c.fillStyle = INK;
+  for (const [hx, hy] of [[x0, y0], [x1, y0], [x0, y1], [x1, y1]]) c.fillRect(hx - 6, hy - 6, 12, 12);
+  c.restore();
+}
+function arrow(c, x, y, a = 1, s = 1.25) {
+  if (a <= 0) return; c.save(); c.globalAlpha = a; c.translate(x, y); c.scale(s, s);
+  c.beginPath(); c.moveTo(0, 0); c.lineTo(0, 36); c.lineTo(9, 27); c.lineTo(15.5, 41); c.lineTo(22, 38); c.lineTo(15.5, 24.5); c.lineTo(28, 24.5); c.closePath();
+  c.fillStyle = INK; c.shadowColor = 'rgba(0,0,0,.25)'; c.shadowBlur = 6; c.shadowOffsetY = 3; c.fill(); c.shadowColor = 'transparent';
+  c.lineWidth = 2.2; c.strokeStyle = '#fff'; c.lineJoin = 'round'; c.stroke(); c.restore();
+}
+
+// ---------------- canvas labels: Ref Typo type, revealed at the reference's speed ----------------
+const SHADES = {
+  dark: [[0, '#09090A'], [0.3, '#09090A'], [0.5, '#16161A'], [0.72, '#34343A'], [1, '#45454C']],
+  light: [[0, '#FFFFFF'], [0.3, '#FFFFFF'], [0.5, '#F3F3F1'], [0.72, '#DCDCD9'], [1, '#CFCFCC']],
+  navy: [[0, '#001960'], [0.45, '#001960'], [1, '#22428F']],
+};
+let MEAS;
+// text: lines split by '|', *serif accent*; align left|center; returns the layout (char positions + block size)
+function label(text, size, x, y, o = {}) {
+  const lh = size * 0.83, chars = []; let wMax = 0;
+  text.split('|').forEach((ln, li) => {
+    const lc = []; let xx = 0; let ci = 0, wd = 0, sp = false;
+    ln.split(/(\*[^*]+\*)/).filter(Boolean).forEach(p => {
+      const serif = p.startsWith('*'), s = serif ? p.slice(1, -1) : p.toLowerCase();
+      const font = serif ? `italic 400 ${(size * 1.21).toFixed(1)}px "Instrument Serif"` : `900 ${size}px "Inter Display"`;
+      MEAS.font = font; MEAS.letterSpacing = serif ? '0px' : `${(-0.025 * size).toFixed(2)}px`;
+      [...s].forEach((ch, i) => { if (ch === ' ') { sp = true; return; } if (sp && lc.length) wd++; sp = false; lc.push({ ch, x: xx + MEAS.measureText(s.slice(0, i)).width, font, serif, li, ci: ci++, word: wd }); });
+      xx += MEAS.measureText(s).width + (serif ? size * 0.05 : 0);
+    });
+    const off = o.align === 'center' ? -xx / 2 : o.align === 'right' ? -xx : 0; lc.forEach(c => (c.x += off)); wMax = Math.max(wMax, xx);
+    chars.push(...lc);
+  });
+  const n = text.split('|').length;
+  return { chars, size, x, y, lh, n, w: wMax, h: n * lh + size * 0.15, tone: o.tone || 'dark' };
+}
+// reveal: each char fades and sharpens in from the left, one after another (Motion Reference: a word lands in ~0.35 s)
+function drawLabel(c, Lb, t, t0, o = {}) {
+  const { dur = 0.32, gap = 0.03, soft = 0.3, dx = -0.16, cues, out = 99, alpha = 1, ox = 0, oy = 0 } = o;
+  const ex = sio(P(t, out, 0.22)); if (t < t0 - 0.01 || ex >= 1 || alpha <= 0) return;
+  c.save();
+  for (const ch of Lb.chars) {
+    const start = (cues ? cues[ch.li] ?? t0 : t0) + ch.ci * gap, e = fus(P(t, start, dur)); if (e <= 0) continue;
+    const by = Lb.y + oy + ch.li * Lb.lh + Lb.size * 0.76;
+    const g = c.createLinearGradient(0, by - Lb.size * 0.74, 0, by + Lb.size * 0.1);
+    for (const [s, col] of SHADES[ch.serif && Lb.tone === 'dark' ? 'navy' : Lb.tone]) g.addColorStop(s, col);
+    c.font = ch.font; c.fillStyle = g; c.globalAlpha = e * (1 - ex) * alpha;
+    const b = soft * Lb.size * (1 - e) + 14 * ex; c.filter = b > 0.3 ? `blur(${b.toFixed(2)}px)` : 'none';
+    if (Lb.tone === 'light') { c.shadowColor = 'rgba(0,0,0,.3)'; c.shadowBlur = 18; c.shadowOffsetY = 4; }
+    c.fillText(ch.ch, Lb.x + ox + ch.x + dx * Lb.size * (1 - e), by - 22 * ex);
+  }
+  c.restore();
+}
+
+// ================= shots =================
+// each shot paints a whole frame into context c (no HTML), so transitions can composite them freely
+const LBL = {};
+function buildLabels() {
+  LBL.s1box = label('thousands of|*followers*', 92, 540, 0, { align: 'center' });
+  LBL.s1top = label('still *struggle*', 116, 540, 470, { align: 'center' });
+  LBL.s1bot = label('to generate *business*', 84, 540, 1372, { align: 'center' });
+  LBL.s2top = label('trust', 172, 540, 300, { align: 'center' });
+  LBL.s2sub = label("isn't the same as", 74, 540, 470, { align: 'center' });
+  LBL.s2band = label('≠ *conversion*', 132, 540, 1560, { align: 'center', tone: 'light' });
+  LBL.s2bTop = label('good *marketing*', 124, 540, 330, { align: 'center' });
+  LBL.tags = ['attention', 'trust', 'conversion'].map(s => label(s, 58, 0, 0, { align: 'center' }));
+  LBL.marq = label('follow for more *practical* marketing insights', 108, 0, 0);
+}
+
+// --- A. OPENING (0 - 3.33): Reel Ref 1 — 3 black frames, a tight close-up pulling back, the crowd rises into the bottom of the shot,
+//     the cash-fanning man swings in behind his head on "customers"
+function shotOpen(c, t) {
+  if (t < 0.05) { c.fillStyle = '#000'; c.fillRect(0, 0, W1, H1); return; }
+  const i = 0, f = frameOf(t, i), base = camXf(t, i), xf = withZ(base, 1 + 0.34 * (1 - eo(P(t, 0.05, 1.15))));
+  const bl = 10 * (1 - eo(P(t, 0.05, 0.3)));
+  drawPlate(c, f, xf, bl > 0.3 ? `blur(${bl.toFixed(2)}px)` : 'none');
+  // behind the head: cash man swings in from the right edge (the clock move in Reel Ref 1), settles with a small overshoot
+  const t1 = W(0).customers - 0.32;
+  if (t >= t1) {
+    const k = back(P(t, t1, 0.55), 1.3), [fx, fy, fr] = float(t, 3, 4, 1);
+    const v = Math.abs(back(P(t + 1 / 60, t1, 0.55), 1.3) - back(P(t - 1 / 60, t1, 0.55), 1.3)) * 30;
+    prop(c, 'cashman', L(1300, 818, k) + fx, L(560, 470, k) + fy, 400, L(28, -4, k) * DEG + fr, { shadow: 0.55, blur: Math.min(8, v * 8) });
+    putSubject(c, cutout(f, i, xf));
+  }
+  // in front: the crowd rises from below into the bottom of frame like the camera on the desk
+  const t0 = 0.32, e = enter(t, t0, 0.62, [0, 620], 0, 0), [fx, fy] = float(t, 1, 5, 0);
+  if (e.vis) { const w = 1000, h = propH('crowd', w); prop(c, 'crowd', 540 + fx, H1 - h / 2 + 60 + e.dy + fy, w, 0, { shadow: 0.6, blur: e.blur }); }
+}
+
+// --- B. SCENE 1 (3.33 - 7.53): box dragged around "thousands of followers", crowd line under it; Atlas tilts in for "struggle"
+const B1 = [{ x: 1010, y: 150, r: 300, rot: 18, from: [520, -420], v: [-14, 10], vr: 6 }, { x: 40, y: 1840, r: 230, rot: 200, from: [-380, 380], v: [10, -8], vr: -5, d: 0.15 }];
+function shotS1(c, t) {
+  const t0 = T.push1, w = W(1);
+  sheet(c);
+  const z = 1 + 0.035 * P(t, t0, 4.2); c.save(); c.translate(540, 960); c.scale(z, z); c.translate(-540, -960);
+  // part 1: the cursor drags the box out while the words reveal
+  const exitK = ei(P(t, w.and - 0.05, 0.38)), up = -620 * exitK;
+  if (exitK < 1) {
+    const Lb = LBL.s1box, bw = Lb.w + 90, bh = Lb.h + 60, bx0 = 540 - bw / 2, by0 = 640 + up, a0 = w.thousands - 0.18;
+    const dk = eio(P(t, a0, 0.5)), cx = L(bx0 + 14, bx0 + bw, dk), cy = L(by0 + 14, by0 + bh, dk);
+    dashBox(c, bx0, by0, cx, cy, sio(P(t, a0, 0.08)));
+    drawLabel(c, Lb, t, a0 + 0.06, { ox: 0, oy: by0 + 30, gap: 0.026, cues: [a0 + 0.06, w.followers - 0.08] });
+    // cursor: in from below-left, drags, wobbles off the corner
+    const ca = Math.min(sio(P(t, a0 - 0.45, 0.2)), 1 - sio(P(t, w.followers + 0.7, 0.25)));
+    const inK = eo(P(t, a0 - 0.45, 0.42)), px = L(bx0 - 120, bx0 + 14, inK), py = L(by0 + 260, by0 + 14, inK);
+    const dr = dk > 0 ? 1 : 0, wob = P(t, a0 + 0.5, 1.2);
+    arrow(c, dr ? cx + 22 * eo(wob) + vnoise(t * 2) * 6 : px, dr ? cy + 18 * eo(wob) + vnoise(t * 2 + 5) * 6 : py, ca);
+    const e = enter(t, w.followers + 0.05, 0.55, [0, 120], 0, 0);
+    if (e.vis) prop(c, 'crowdline', 540, 1040 + up + e.dy, 900, 0, { shadow: 0.2, alpha: sio(e.k), blur: e.blur });
+  }
+  // part 2: Atlas flies up from bottom-left and settles on a slight tilt over the grid
+  const a1 = w.and + 0.02, e = enter(t, a1, 0.62, [-300, 1050], 26, 5);
+  if (e.vis) {
+    const [fx, fy, fr] = float(t, 9, 7, 1.4);
+    grid(c, 540, 1010, 820, 820, sio(P(t, a1 + 0.25, 0.4)));
+    prop(c, 'atlas', 540 + e.dx + fx, 1010 + e.dy + fy, 620, e.rot + fr, { blur: e.blur });
+  }
+  drawLabel(c, LBL.s1top, t, w.struggle - 0.12);
+  drawLabel(c, LBL.s1bot, t, w.generate - 0.06, { cues: [w.generate - 0.06] });
+  c.restore();
+  blobs(c, t, B1, t0 - 0.1, T.blob + 0.2);
+}
+
+// --- C. FOOTAGE (7.53 - 10.27): "!!" swings in behind his head on "attention"; two reaching hands meet beside him on "trust"
+function shotF2(c, t) {
+  const i = 2, f = frameOf(t, i), xf = camXf(t, i), w = W(2);
+  drawPlate(c, f, xf);
+  const t1 = w.attention - 0.22, t2 = w.trust - 0.42;
+  let behind = false;
+  if (t >= t1) { behind = true;
+    const k = back(P(t, t1, 0.5), 1.4), [fx, fy, fr] = float(t, 4, 4, 2);
+    const v = Math.abs(back(P(t + 1 / 60, t1, 0.5), 1.4) - back(P(t - 1 / 60, t1, 0.5), 1.4)) * 30;
+    prop(c, 'bang', L(-260, 210, k) + fx, L(620, 520, k) + fy, 250, L(-34, -10, k) * DEG + fr, { shadow: 0.5, blur: Math.min(8, v * 8) }); }
+  if (t >= t2) { behind = true;
+    const hw = 270, hh = propH('hands', hw), k1 = eo(P(t, t2, 0.66)), k2 = eo(P(t, t2 + 0.05, 0.66)), [fx, fy] = float(t, 6, 4, 0);
+    prop(c, 'hands', 850 + fx, 330 + hh / 2 - 520 - 760 * (1 - k1) + fy, hw, 0, { clip: [0, 0.5], shadow: 0.45, blur: 8 * (1 - k1) });
+    prop(c, 'hands', 850 - fx, 330 + hh / 2 - 520 + 900 * (1 - k2) - fy, hw, 0, { clip: [0.5, 1], shadow: 0.45, blur: 8 * (1 - k2) }); }
+  if (behind) putSubject(c, cutout(f, i, xf));
+}
+
+// --- D. SCENE 2 (10.27 - 12.40): the ink band has swept down and rests across the bottom; "trust", then the cash stack tilts in
+//     from the right and a dashed ring draws round it; "≠ conversion" on the band
+const bandY = (x, s) => s - 0.3 * (x - 540) + 0.00022 * (x - 540) * (x - 540);
+function bandPath(c, sTop, sBot) {
+  c.beginPath(); c.moveTo(-10, bandY(-10, sTop));
+  for (let x = 0; x <= W1 + 10; x += 30) c.lineTo(x, bandY(x, sTop));
+  if (sBot == null) { c.lineTo(W1 + 10, H1 + 400); c.lineTo(-10, H1 + 400); }
+  else for (let x = W1 + 10; x >= -10; x -= 30) c.lineTo(x, bandY(x, sBot));
+  c.closePath();
+}
+const REST = 1440;
+const B2 = [{ x: 30, y: 120, r: 260, rot: 40, from: [-420, -380], v: [12, 6], vr: 5 }];
+function shotS2(c, t, o = {}) {
+  const t0 = T.band, w = W(3), oy = o.oy || 0;
+  sheet(c); c.save(); c.translate(0, oy);
+  drawLabel(c, LBL.s2top, t, t0 + 0.05);
+  drawLabel(c, LBL.s2sub, t, w["isn't"] - 0.05);
+  const a = w.conversion - 0.5, e = enter(t, a, 0.6, [700, -360], 38, 14);
+  if (e.vis) {
+    const [fx, fy, fr] = float(t, 12, 6, 1.5);
+    grid(c, 540, 930, 760, 700, sio(P(t, a + 0.25, 0.4)));
+    // dashed ring drawing on round the prop (Motion Reference pill ring)
+    const rk = eo(P(t, a + 0.42, 0.75));
+    if (rk > 0) { c.save(); c.strokeStyle = INK; c.lineWidth = 3; c.setLineDash([11, 9]); c.beginPath(); const s0 = -70 * DEG + t * 0.25; c.arc(540, 930, 330, s0, s0 + rk * Math.PI * 2); c.stroke(); c.restore(); }
+    prop(c, 'money', 540 + e.dx + fx, 930 + e.dy + fy, 470, e.rot + fr, { blur: e.blur });
+  }
+  c.restore();
+  // the resting ink band (drawn without the vertical offset so it can be lifted on its own)
+  c.save(); c.fillStyle = '#1A1A1D'; bandPath(c, REST + (o.bandLift || 0), o.bandBot); c.fill();
+  c.restore();
+  drawLabel(c, LBL.s2band, t, w.conversion - 0.08, { oy: (o.bandLift || 0) });
+  blobs(c, t, B2, t0 - 0.05, T.bandUp + 0.25);
+}
+
+// --- E. SCENE 2b (12.40 - 14.20): "good marketing", the handshake on puzzle pieces rises on "connects", three dashed tags pop
+const B3 = [{ x: 1030, y: 260, r: 270, rot: -20, from: [460, -200], v: [-10, 6], vr: -6 }, { x: 70, y: 1760, r: 250, rot: 120, from: [-360, 360], v: [8, -10], vr: 5, d: 0.1 }];
+const TAGS = [[290, 760], [800, 880], [540, 1352]];
+function shotS2b(c, t, o = {}) {
+  const t0 = T.bandUp, w = W(4), lift = o.lift || 0;
+  sheet(c); c.save(); c.translate(0, lift);
+  drawLabel(c, LBL.s2bTop, t, w.good - 0.02, { cues: [w.good - 0.02] });
+  const a = w.connects - 0.3, e = enter(t, a, 0.6, [80, 1000], -16, -3);
+  if (e.vis) { const [fx, fy, fr] = float(t, 15, 6, 1.2); grid(c, 540, 1010, 820, 760, sio(P(t, a + 0.25, 0.4)));
+    prop(c, 'puzzle', 540 + e.dx + fx, 1010 + e.dy + fy, 640, e.rot + fr, { blur: e.blur }); }
+  [w.connects + 0.06, w.all + 0.02, w.three + 0.02].forEach((tt, k) => {
+    if (t < tt) return; const Lb = LBL.tags[k], s = back(P(t, tt, 0.32), 1.8), [x, y] = TAGS[k], bw = Lb.w + 56, bh = Lb.h + 34;
+    c.save(); c.translate(x, y); c.scale(s, s); c.globalAlpha = sio(P(t, tt, 0.1));
+    c.fillStyle = 'rgba(255,255,255,.72)'; c.fillRect(-bw / 2, -bh / 2, bw, bh); dashBox(c, -bw / 2, -bh / 2, bw / 2, bh / 2, 1, 2.4);
+    drawLabel(c, Lb, t, tt, { oy: -bh / 2 + 17, dur: 0.2, gap: 0.012, soft: 0.2 }); c.restore();
+  });
+  c.restore();
+  blobs(c, t, B3, t0 - 0.05, T.drop + 0.1);
+}
+
+// --- F. DROP (14.20 - 15.90): the sheet empties on the drop, he rises into it as a cut-out (subject reveal), the human tower
+//     builds beside him on "audience", then the room wipes in from the top. Title sits behind him (HTML #behind).
+function drop(t) {
+  const i = 5, f = frameOf(t, i), [r0, r1] = T.reveal, [u0, u1] = T.rise, base = camXf(t, i), w = W(5);
+  const inK = eo(P(t, T.drop, 0.55)), q = eio(P(t, u0, u1 - u0)), dy = L(1250, 250, inK) * (1 - q);
+  const xf = { ...withZ(base, 1 + 0.08 * (1 - inK)), dy: base.dy + dy };
+  const blur = 12 * (1 - eo(P(t, T.drop, 0.4))), lift = 0.4 * (1 - P(t, T.drop, 0.15));
+  // sheet layer -> O3
+  clear(O3); sheet(O3);
+  const a = w.audience - 0.25, e = enter(t, a, 0.62, [260, 900], 18, 3);
+  if (e.vis) { const [fx, fy, fr] = float(t, 21, 5, 1); const h = propH('tower', 400);
+    grid(O3, 830, 1180 - h / 2 + 60, 560, h + 160, sio(P(t, a + 0.25, 0.4)) * (1 - P(t, r0, 0.2)));
+    prop(O3, 'tower', 830 + e.dx + fx, 1180 - h / 2 + e.dy + fy, 400, e.rot + fr, { blur: e.blur, alpha: 1 - sio(P(t, u0 + 0.1, 0.25)) }); }
+  blobs(O3, t, [{ x: 1040, y: 1700, r: 240, rot: 70, from: [380, 340], v: [-8, -6], vr: 5 }], T.drop, r1 + 0.3);
+  if (t < r0) blit(BG, O3);
+  else { // soft wipe down: plate above the front, sheet below
+    drawPlate(BG, f, xf);
+    const front = L(-280, H1 + 280, sio(P(t, r0, r1 - r0)));
+    O3.save(); O3.setTransform(DPR, 0, 0, DPR, 0, 0); O3.globalCompositeOperation = 'destination-in';
+    const g = O3.createLinearGradient(0, front - 280, 0, front + 280); g.addColorStop(0, 'rgba(0,0,0,0)'); g.addColorStop(1, '#000'); O3.fillStyle = g; O3.fillRect(0, 0, W1, H1); O3.restore();
+    blit(BG, O3);
+  }
+  putSubject(SB, cutout(f, i, xf, `blur(${blur.toFixed(2)}px) brightness(${(1 + lift).toFixed(3)})`), 1 - P(t, r0, r1 - r0));
+}
+
+// --- G. FOOTAGE (15.90 - 17.23): the crown drops onto his head on "choose you"
+function shotF5(c, t) {
+  const i = 5, f = frameOf(t, i), xf = camXf(t, i), w = W(5);
+  drawPlate(c, f, xf);
+  const t1 = w.choose - 0.3;
+  if (t >= t1) {
+    const k = back(P(t, t1, 0.5), 1.6), [hx, htop] = SEG[i].head, [x, y] = mapXf(xf, hx * W1 + 6, htop * H1 + 44);
+    const cw = 290 * xf.z, ch = propH('crown', cw), v = Math.abs(back(P(t + 1 / 60, t1, 0.5), 1.6) - back(P(t - 1 / 60, t1, 0.5), 1.6)) * 30;
+    prop(c, 'crown', x, y - ch / 2 - 760 * (1 - k), cw, L(-22, -7, k) * DEG + vnoise(t * 0.7) * 1.2 * DEG, { shadow: 0.5, blur: Math.min(9, v * 9) });
+  }
+}
+
+// --- H. SCENE 3 (17.23 - 20.10): profile card tilts up, the pixel hand clicks follow, the word line scrolls through underneath
+const B4 = [{ x: 1020, y: 200, r: 280, rot: 10, from: [460, -360], v: [-10, 8], vr: 5 }, { x: 40, y: 1700, r: 240, rot: 160, from: [-380, 300], v: [10, -6], vr: -5, d: 0.12 }];
+function card(c, t, x, y, rot) {
+  const cw = 780, chh = 300, tap = TL.tap, sw = sio(P(t, tap + 0.02, 0.22));
+  c.save(); c.translate(x, y); c.rotate(rot); c.scale(1.12, 1.12);
+  c.shadowColor = 'rgba(14,14,16,.3)'; c.shadowBlur = 50; c.shadowOffsetY = 30; c.fillStyle = '#fff';
+  c.beginPath(); c.roundRect(-cw / 2, -chh / 2, cw, chh, 44); c.fill(); c.shadowColor = 'transparent';
+  // avatar
+  c.save(); c.beginPath(); c.arc(-cw / 2 + 130, 0, 88, 0, Math.PI * 2); c.clip(); const dp = PR.dp, s = 176 / Math.min(dp.naturalWidth, dp.naturalHeight);
+  c.drawImage(dp, -cw / 2 + 130 - dp.naturalWidth * s / 2, -dp.naturalHeight * s / 2, dp.naturalWidth * s, dp.naturalHeight * s); c.restore();
+  c.lineWidth = 5; c.strokeStyle = NAVY; c.beginPath(); c.arc(-cw / 2 + 130, 0, 96, 0, Math.PI * 2); c.stroke();
+  c.fillStyle = INK; c.font = '900 56px "Inter Display"'; c.letterSpacing = '-1.4px'; c.fillText('yourhandle', -cw / 2 + 256, -38);
+  c.fillStyle = MUTE; c.font = '600 27px "Inter Display"'; c.letterSpacing = '0px'; c.fillText('Your Name | Creator', -cw / 2 + 258, 6);
+  // follow button
+  const pr = t < tap - 0.07 ? 0 : t < tap ? P(t, tap - 0.07, 0.07) : 1 - eo(P(t, tap, 0.28)), bs = 1 - 0.07 * pr;
+  const bw = L(236, 296, sw), bx = -cw / 2 + 258, by = 44;
+  c.save(); c.translate(bx + bw / 2, by + 40); c.scale(bs, bs); c.fillStyle = sw > 0.5 ? '#EDEDF0' : NAVY;
+  c.beginPath(); c.roundRect(-bw / 2, -40, bw, 80, 40); c.fill();
+  c.font = '900 38px "Inter Display"'; c.letterSpacing = '-0.8px'; c.textAlign = 'center'; c.textBaseline = 'middle';
+  c.globalAlpha = 1 - sw; c.fillStyle = '#fff'; c.fillText('follow', 0, -30 * sw + 1);
+  c.globalAlpha = sw; c.fillStyle = INK; c.fillText('following', 0, 30 * (1 - sw) + 1); c.restore();
+  c.restore();
+  return { bx: (bx + bw / 2) * 1.12, by: (by + 40) * 1.12 };
+}
+function shotS3(c, t) {
+  const t0 = T.push2, w = W(6);
+  sheet(c);
+  const z = 1 + 0.03 * P(t, t0, 2.9); c.save(); c.translate(540, 960); c.scale(z, z); c.translate(-540, -960);
+  const e = enter(t, w.follow - 0.02, 0.62, [120, 1000], 14, -3), [fx, fy, fr] = float(t, 30, 5, 0.8);
+  grid(c, 540, 820, 900, 560, sio(P(t, w.follow + 0.3, 0.4)));
+  if (e.vis) {
+    const cx = 540 + e.dx + fx, cy = 820 + e.dy + fy, rot = e.rot + fr;
+    c.save(); if (e.blur > 0.3) c.filter = `blur(${e.blur.toFixed(2)}px)`; const b = card(c, t, cx, cy, rot); c.restore();
+    // pixel hand: in from bottom-right onto the button, presses on the tap, eases off
+    const bx = cx + b.bx * Math.cos(rot) - b.by * Math.sin(rot), by = cy + b.bx * Math.sin(rot) + b.by * Math.cos(rot);
+    const tap = TL.tap, k = eo(P(t, tap - 0.6, 0.55)), off = eo(P(t, tap + 0.45, 0.6));
+    const pr = t < tap - 0.07 ? 0 : t < tap ? P(t, tap - 0.07, 0.07) : 1 - eo(P(t, tap, 0.28));
+    if (t > tap - 0.6) prop(c, 'cursor', L(1150, bx + 40, k) + 260 * off, L(1500, by + 64, k) + 180 * off, 130 * (1 - 0.1 * pr), -8 * DEG, { shadow: 0.4 });
+  }
+  c.restore();
+  // the word line: words come in from the right at staggered heights, settle onto one line and keep scrolling (reference marquee)
+  const Lb = LBL.marq, m0 = w.follow + 0.12, xEnd = 940 - Lb.w + 120 * 2.6;
+  const x0 = L(W1 + 40, xEnd, eo3(P(t, m0, 2.3))) - 120 * Math.max(0, t - m0);
+  if (t > m0) {
+    c.save();
+    for (const ch of Lb.chars) {
+      const gx = x0 + ch.x; if (gx > W1 + 80 || gx < -160) continue;
+      const k = eo(cl((W1 + 30 - gx) / 300)); if (k <= 0) continue;
+      const yo = [0, -52, 38, -30, 46, -40][ch.word % 6] * (1 - k);
+      const by = 1352 + yo + Lb.size * 0.76, g = c.createLinearGradient(0, by - Lb.size * 0.74, 0, by + Lb.size * 0.1);
+      for (const [s, col] of SHADES[ch.serif ? 'navy' : 'dark']) g.addColorStop(s, col);
+      c.font = ch.font; c.fillStyle = g; c.globalAlpha = sio(k); const b = 0.3 * Lb.size * (1 - k); c.filter = b > 0.3 ? `blur(${b.toFixed(2)}px)` : 'none';
+      c.fillText(ch.ch, gx, by);
+    }
+    c.restore();
+  }
+  blobs(c, t, B4, t0 - 0.05, 99);
+}
+
+// ================= transitions =================
+// PUSH (Motion Reference): outgoing shot slides out left, incoming in from the right, ~0.3 s, motion-blurred
+function push(t, Tc, A, B, d = 0.32) {
+  const s = tt => eio(P(tt, Tc - d / 2, d)), sh = 1 / 40, N = 9;
+  clear(O3); clear(O4); A(O3, t); B(O4, t);
+  BG.fillStyle = SHEET; BG.fillRect(0, 0, W1, H1);
+  for (let k = 0; k < N; k++) { const tt = t - sh * (k / (N - 1)), x = -W1 * s(tt); blit(BG, O3, x, 0, 1 / (k + 1)); blit(BG, O4, x + W1, 0, 1 / (k + 1)); }
+  return -W1 * s(t);
+}
+// BLOB SWEEP (7.53): a giant ink petal blob flies across right to left and covers the frame; the shot swaps under it
+function blobSweep(t) {
+  const Tc = T.blob, d = 0.5, k = eio(P(t, Tc - d / 2, d));
+  if (t < Tc) { clear(O3); shotS1(O3, t); blit(BG, O3); } else { shotF2(BG, t); }
+  if (k > 0 && k < 1) {
+    const x = L(2900, -1800, k), y = L(1300, 700, k), v = Math.abs(eio(P(t + 1 / 120, Tc - d / 2, d)) - eio(P(t - 1 / 120, Tc - d / 2, d))) * 60;
+    blob(TOP, x, y, 1750, (40 - 50 * k) * DEG, { blur: Math.min(16, v * 4), core: 0.6 });
+  }
+}
+// BAND SWOOSH (10.27): an ink band sweeps down over the shot; the sheet opens above its trailing edge, which comes to rest low
+function bandSweep(t) {
+  const Tc = T.band, lead = L(-700, H1 + 1100, eio(P(t, Tc - 0.24, 0.5))), trail = L(-900, REST, eo3(P(t, Tc - 0.14, 0.62)));
+  shotF2(BG, Math.min(t, Tc - 1 / 60));
+  BG.save(); bandPath(BG, -2000, lead); BG.clip(); BG.fillStyle = '#1A1A1D'; BG.fillRect(0, 0, W1, H1); BG.restore();
+  clear(O3); shotS2(O3, t);
+  O3.save(); O3.globalCompositeOperation = 'destination-in'; O3.fillStyle = '#000'; bandPath(O3, -2000, Math.min(trail, lead)); O3.fill(); O3.restore();
+  blit(BG, O3);
+}
+// BAND UP (12.40): the band and scene lift away upward, the next sheet shows underneath
+function bandUp(t) {
+  const Tc = T.bandUp, k = eio(P(t, Tc - 0.2, 0.46)), kb = eio(P(t, Tc - 0.12, 0.46));
+  clear(O4); shotS2b(O4, t); blit(BG, O4);
+  clear(O3); const lift = -(REST + 900) * k; shotS2(O3, t, { oy: lift, bandLift: lift, bandBot: L(H1 + 900, -500, kb) });
+  // keep only what's above the band's lifted bottom edge
+  O3.save(); O3.globalCompositeOperation = 'destination-in'; O3.fillStyle = '#000'; bandPath(O3, -3000, L(H1 + 900, -500, kb)); O3.fill(); O3.restore();
+  blit(BG, O3);
+}
+
+// ================= captions on footage: Ref Typo + our blur animation =================
+const PAT = [
+  [[0, 0, 1.13], [4, -0.48, 0], [7, 0, -0.46], [12, 0.26, 0]],
+  [[0, 0, 1.23], [7, -0.61, 0], [12, 0, 1.06], [17, 0, 0.92]],
+  [[0, -0.26, 0], [5, 0, -0.69], [10, 0.33, 0], [14, 0, 0.3]],
+  [[0, -0.44, 0], [7, 0, -0.54], [13, 0, -0.34]],
+];
+const CH_DUR = 22 / 30, CH_GAP = 1.5 / 30, SOFT = 0.22;
+let TITLES;
+function buildTitleSpecs() {
+  const w = (i, k, o = -0.05) => W(i)[k] + o;
+  TITLES = [
+    { id: 'C1', layer: 'front', tone: 'light', x: 136, y: 1205, ay: 'bottom', size: 124, pat: 1, lines: ['10k followers', "doesn't mean", '10k *customers*'], cues: [w(0, 'ten'), w(0, "doesn't"), w(0, 'ten2')], out: 99, until: T.push1 + 0.2 },
+    { id: 'C2', layer: 'front', tone: 'light', x: 136, y: 1460, ay: 'bottom', size: 132, pat: 3, lines: ['because *attention*', "isn't the same", 'as *trust*'], cues: [w(2, 'because'), w(2, "isn't"), w(2, 'same', 0.3)], out: 10.06, from: T.blob },
+    { id: 'C3', layer: 'behind', tone: 'dark', x: 136, y: 236, size: 126, pat: 0, lines: ["don't just", 'build an', '*audience*'], cues: [w(5, "don't"), w(5, 'build'), w(5, 'audience')], out: 15.34 },
+    { id: 'C4', layer: 'front', tone: 'light', x: 136, y: 1460, ay: 'bottom', size: 132, pat: 1, lines: ['build a *reason*', 'to choose you'], cues: [w(5, 'build2'), w(5, 'reason', 0.12)], out: 99, until: T.push2 + 0.2 },
+  ];
+}
+let G = 0;
+const chars = s => [...s].map(c => c === ' ' ? ' ' : `<span class="ts-c" data-g="${G}">${c.replace('<', '&lt;')}</span>`).join('');
+const word = (q, serif, last) => { const h = `<span class="wd${serif ? ' ts-serif' : ''}${last ? ' last' : ''}">${chars(q)}</span>`; G++; return h; };
+function lineHTML(line) {
+  G = 0; const parts = line.split(/(\*[^*]+\*)/).filter(Boolean);
+  return `<span class="ts-line">${parts.map((p, k) => p.startsWith('*') ? word(p.slice(1, -1), true, k === parts.length - 1)
+    : p.split(/( )/).map(q => q === ' ' ? ' ' : q ? word(q) : '').join('')).join('')}</span>`;
+}
+function buildTitles() {
+  for (const Tt of TITLES) {
+    const host = $(Tt.layer), el = document.createElement('div');
+    el.className = 'title'; el.id = Tt.id;
+    el.innerHTML = `<div class="ts${Tt.tone === 'dark' ? ' on-light' : ''}" style="--ts-size:${Tt.size}px">${Tt.lines.map(lineHTML).join('')}</div>`;
+    host.appendChild(el);
+    const ts = el.firstChild, wMax = 784; let size = Tt.size;
+    for (let k = 0; k < 14 && ts.scrollWidth > wMax; k++) { size = Math.floor(size * Math.max(0.9, wMax / ts.scrollWidth)); ts.style.setProperty('--ts-size', size + 'px'); }
+    Tt.px = size; el.style.left = Tt.x + 'px';
+    el.style.top = (Tt.ay === 'bottom' ? Tt.y - ts.offsetHeight : Tt.y) + 'px';
+    Tt.el = el; Tt.lineEls = [...ts.children]; Tt.chars = Tt.lineEls.map(l => [...l.querySelectorAll('.ts-c')]);
+  }
+}
+function titleAt(Tt, t) {
+  const pat = PAT[Tt.pat], t0 = Math.min(...Tt.cues), on = t > t0 - 0.05 && t < Tt.out + 0.5 && t < (Tt.until ?? 99);
+  Tt.el.style.display = on ? '' : 'none'; if (!on) return;
+  Tt.lineEls.forEach((ln, li) => {
+    const [, dx, dy] = pat[Math.min(li, pat.length - 1)], start0 = Tt.cues[li];
+    // exit: soft blur-fade with a little drift, line by line
+    const ex = sio(P(t, Tt.out + li * 0.06, 0.3));
+    ln.style.opacity = (1 - ex).toFixed(3); ln.style.filter = ex > 0.01 ? `blur(${(14 * ex).toFixed(2)}px)` : 'none'; ln.style.transform = ex > 0 ? `translateY(${(-18 * ex).toFixed(2)}px)` : 'none';
+    Tt.chars[li].forEach((c, ci) => {
+      const k = P(t, start0 + ci * CH_GAP, CH_DUR), e = gentle(k);
+      if (k <= 0) { c.style.opacity = 0; return; }
+      c.style.opacity = e.toFixed(3);
+      c.style.transform = e < 1 ? `translate(${(dx * Tt.px * (1 - e)).toFixed(2)}px,${(dy * Tt.px * (1 - e)).toFixed(2)}px)` : 'none';
+      const b = SOFT * Tt.px * (1 - e); c.style.filter = b > 0.15 ? `blur(${b.toFixed(2)}px)` : 'none';
+    });
+  });
+}
+
+// ================= frame =================
+function render(t) {
+  clear(BG); clear(SB); clear(TOP);
+  let capX = 0;
+  if (t < T.push1 - 0.17) shotOpen(BG, t);
+  else if (t < T.push1 + 0.17) capX = push(t, T.push1, shotOpen, shotS1);
+  else if (t < T.blob - 0.25) shotS1(BG, t);
+  else if (t < T.blob + 0.25) blobSweep(t);
+  else if (t < T.band - 0.24) shotF2(BG, t);
+  else if (t < T.band + 0.48) bandSweep(t);
+  else if (t < T.bandUp - 0.2) shotS2(BG, t);
+  else if (t < T.bandUp + 0.34) bandUp(t);
+  else if (t < T.drop) shotS2b(BG, t, { lift: -1500 * ei(P(t, T.drop - 0.24, 0.24)) });
+  else if (t < T.reveal[1]) drop(t);
+  else if (t < T.push2 - 0.17) shotF5(BG, t);
+  else if (t < T.push2 + 0.17) capX = push(t, T.push2, shotF5, shotS3);
+  else shotS3(BG, t);
+  $('front').style.transform = $('behind').style.transform = capX ? `translateX(${capX.toFixed(1)}px)` : 'none';
+  // soft black gradient under the lower captions on footage
+  const gA = Math.max(Math.min(sio(P(t, 0.05, 0.4)), 1), 0) * (t < T.push1 + 0.2 ? 1 : 0)
+    + (t > T.blob && t < T.band ? Math.min(sio(P(t, T.blob, 0.3)), 1 - sio(P(t, 10.0, 0.25))) : 0)
+    + (t > T.reveal[0] && t < T.push2 + 0.2 ? sio(P(t, T.reveal[0] + 0.2, 0.3)) : 0);
+  $('capgrad').style.opacity = gA.toFixed(3);
+  for (const Tt of TITLES) titleAt(Tt, t);
+}
+window.seek = async t => {
+  pending = []; render(t);
+  for (let k = 0; k < 3 && pending.length; k++) { const p = pending; pending = []; await Promise.all(p); render(t); }
+  return true;
+};
+
+window.ready = (async () => {
+  [TL, TK] = await Promise.all(['timeline.json', 'talk.json'].map(u => fetch(u).then(r => r.json())));
+  T = TL.T; SEG = TK.segments; W = i => SEG[i].words;
+  if (location.search.includes('safe')) $('safe').style.display = 'block';
+  BG = mk($('bg')); SB = mk($('subj')); TOP = mk($('top')); O1 = offscreen(); O2 = offscreen(); O3 = offscreen(); O4 = offscreen(); O5 = offscreen();
+  [BG, SB, TOP, O1, O2, O3, O4, O5].forEach(reset);
+  MEAS = document.createElement('canvas').getContext('2d');
+  await Promise.all(['900 40px "Inter Display"', '600 40px "Inter Display"', 'italic 400 40px "Instrument Serif"'].map(f => document.fonts.load(f, 'Aa0,≠•|')));
+  await document.fonts.ready;
+  await loadProps();
+  PUNCH = [
+    [0, W(0).customers - 0.6, 0.08, 0.4, 1.4],
+    [2, W(2).attention - 0.6, 0.06, 0.4, 1.2],
+    [2, W(2).trust - 0.6, 0.08, 0.3, 1.2],
+    [5, W(5).choose - 0.6, 0.08, 0.5, 1.4],
+  ];
+  buildLabels();
+  buildTitleSpecs(); buildTitles();
+  await window.seek(0);
+  return true;
+})();
+</script>
+</body>
+</html>

@@ -1,7 +1,7 @@
 <h1 align="center">Viral Video Editor</h1>
-<p align="center"><b>87 motion-graphics templates — 80 modelled on the public MotionVid catalogue, 7 on the owner's Alight Motion preset pack — that an agent applies to your video. Fully local.</b></p>
+<p align="center"><b>91 motion-graphics templates — 80 modelled on the public MotionVid catalogue, 7 on the owner's Alight Motion preset pack, 4 on the owner's Creator Edit Kit — that an agent applies to your video. Fully local.</b></p>
 
-![Viral Video Editor — 87 motion-graphics templates](assets/hero.png)
+![Viral Video Editor — 91 motion-graphics templates](assets/hero.png)
 
 Two agent skills. **viral-video-editor** edits an uploaded video into a viral-ready short:
 transcribe → analyse → storyboard → **your approval** → render → verify → deliver.
@@ -40,9 +40,9 @@ https://github.com/user-attachments/assets/f13ff207-74cb-41b9-91e3-c4e53a0918d1
 
 Every frame below is rendered by this skill from its example content over a test clip.
 
-| kt-01 Word impact | dc-01 Highlight captions | ci-02 Chapter card | gm-02 Flight card | st-03 Map spotlight |
-|---|---|---|---|---|
-| <img src="assets/demo-word-impact.gif" width="220" alt="kt-01 Word impact"> | <img src="assets/demo-captions.gif" width="220" alt="dc-01 Highlight captions"> | <img src="assets/demo-chapter-card.gif" width="220" alt="ci-02 Chapter card"> | <img src="assets/demo-flight-card.gif" width="220" alt="gm-02 Flight card"> | <img src="assets/demo-map.gif" width="220" alt="st-03 Map spotlight"> |
+| dc-12 Creator Kit captions (the default) | tr-09 White flash on a cut | kt-01 Word impact | dc-01 Highlight captions | ci-02 Chapter card | gm-02 Flight card | st-03 Map spotlight |
+|---|---|---|---|---|---|---|
+| <img src="assets/demo-kit-captions.gif" width="220" alt="dc-12 Creator Kit captions (the default)"> | <img src="assets/demo-white-flash.gif" width="220" alt="tr-09 White flash on a cut"> | <img src="assets/demo-word-impact.gif" width="220" alt="kt-01 Word impact"> | <img src="assets/demo-captions.gif" width="220" alt="dc-01 Highlight captions"> | <img src="assets/demo-chapter-card.gif" width="220" alt="ci-02 Chapter card"> | <img src="assets/demo-flight-card.gif" width="220" alt="gm-02 Flight card"> | <img src="assets/demo-map.gif" width="220" alt="st-03 Map spotlight"> |
 
 More: [kinetic marquee](.agents/skills/viral-video-editor/templates/previews/kt-03.gif) ·
 [magnifier](.agents/skills/viral-video-editor/templates/previews/kt-05.gif) ·
@@ -71,12 +71,12 @@ Exit codes: `0` ok · `1` runtime failure · `2` invalid arguments · `3` enviro
 
 | Skill | Path | What it does |
 |---|---|---|
-| **viral-video-editor** | [`.agents/skills/viral-video-editor/`](.agents/skills/viral-video-editor/SKILL.md) | the 80-template library + the editing pipeline |
+| **viral-video-editor** | [`.agents/skills/viral-video-editor/`](.agents/skills/viral-video-editor/SKILL.md) | the 91-template library + the editing pipeline |
 | **motion-prompt-creator** | [`.agents/skills/motion-prompt-creator/`](.agents/skills/motion-prompt-creator/SKILL.md) | a designer-style video brief (scene table, narration, on-screen text, API-shaped request, edit-plan selections) from any request |
 
 ## The template library
 
-![All 87 templates](assets/gallery-all.jpg)
+![All 91 templates](assets/gallery-all.jpg)
 
 Click a thumbnail to see the animation. Each preview was rendered with the example content in
 `templates/examples/<id>.content.json`.
@@ -102,9 +102,9 @@ Big words that move: impacts, marquees, magnifiers, split-flap boards. [Category
 </tr></table>
 
 
-### Dynamic captions (11)
+### Dynamic captions (12)
 
-Word-timed captions: boxes, typed highlights, pops, marker lists, bilingual lines. [Category sheet](assets/gallery-dynamic-captions.jpg)
+Word-timed captions: the Creator Kit look (dc-12, the default), boxes, typed highlights, pops, marker lists, AM subtitle styles, bilingual lines. [Category sheet](assets/gallery-dynamic-captions.jpg)
 
 <table><tr>
 <td width="25%" align="center"><a href=".agents/skills/viral-video-editor/templates/previews/dc-01.gif"><img src=".agents/skills/viral-video-editor/templates/previews/dc-01.jpg" alt="dc-01 Highlight Captions" width="180"></a><br/><sub><b>dc-01</b> Highlight Captions<br/>modelled on: Word by Word Captions, Word Box Highlights, Typing Text with Highlight</sub></td>
@@ -120,6 +120,7 @@ Word-timed captions: boxes, typed highlights, pops, marker lists, bilingual line
 <td width="25%" align="center"><a href=".agents/skills/viral-video-editor/templates/previews/dc-09.gif"><img src=".agents/skills/viral-video-editor/templates/previews/dc-09.jpg" alt="dc-09 Sentiment Colour Captions" width="180"></a><br/><sub><b>dc-09</b> Sentiment Colour Captions<br/>modelled on: independent design</sub></td>
 <td width="25%" align="center"><a href=".agents/skills/viral-video-editor/templates/previews/dc-10.gif"><img src=".agents/skills/viral-video-editor/templates/previews/dc-10.jpg" alt="dc-10 Bilingual Captions" width="180"></a><br/><sub><b>dc-10</b> Bilingual Captions<br/>modelled on: independent design</sub></td>
 <td width="25%" align="center"><a href=".agents/skills/viral-video-editor/templates/previews/dc-11.gif"><img src=".agents/skills/viral-video-editor/templates/previews/dc-11.jpg" alt="dc-11 AM Subtitle Animations" width="180"></a><br/><sub><b>dc-11</b> AM Subtitle Animations<br/>modelled on: Pop in Subtitles, Open Up Subtitles, Slide Up Subtitles, Zoom In Subtitles, Smooth PopUp Subtitles, Wave Sub-Text</sub></td>
+<td width="25%" align="center"><a href=".agents/skills/viral-video-editor/templates/previews/dc-12.gif"><img src=".agents/skills/viral-video-editor/templates/previews/dc-12.jpg" alt="dc-12 Creator Kit Captions" width="180"></a><br/><sub><b>dc-12</b> Creator Kit Captions<br/>modelled on: independent design</sub></td>
 </tr></table>
 
 
@@ -140,9 +141,9 @@ Chapter cards, lower thirds, documentary quotes, headlines, day counters. [Categ
 </tr></table>
 
 
-### Transitions (8)
+### Transitions (11)
 
-Wipes, tears, flaps, glitch cuts, zooms, whip pans, light streaks. [Category sheet](assets/gallery-transitions.jpg)
+Kit white flashes, sheets and dips (the plan default on cuts), plus wipes, tears, flaps, glitch cuts, zooms, whip pans, light streaks. [Category sheet](assets/gallery-transitions.jpg)
 
 <table><tr>
 <td width="25%" align="center"><a href=".agents/skills/viral-video-editor/templates/previews/tr-01.gif"><img src=".agents/skills/viral-video-editor/templates/previews/tr-01.jpg" alt="tr-01 Accent Wipe" width="180"></a><br/><sub><b>tr-01</b> Accent Wipe<br/>modelled on: independent design</sub></td>
@@ -154,6 +155,10 @@ Wipes, tears, flaps, glitch cuts, zooms, whip pans, light streaks. [Category she
 <td width="25%" align="center"><a href=".agents/skills/viral-video-editor/templates/previews/tr-06.gif"><img src=".agents/skills/viral-video-editor/templates/previews/tr-06.jpg" alt="tr-06 Zoom Through" width="180"></a><br/><sub><b>tr-06</b> Zoom Through<br/>modelled on: independent design</sub></td>
 <td width="25%" align="center"><a href=".agents/skills/viral-video-editor/templates/previews/tr-07.gif"><img src=".agents/skills/viral-video-editor/templates/previews/tr-07.jpg" alt="tr-07 Whip Pan" width="180"></a><br/><sub><b>tr-07</b> Whip Pan<br/>modelled on: independent design</sub></td>
 <td width="25%" align="center"><a href=".agents/skills/viral-video-editor/templates/previews/tr-08.gif"><img src=".agents/skills/viral-video-editor/templates/previews/tr-08.jpg" alt="tr-08 Light Streak" width="180"></a><br/><sub><b>tr-08</b> Light Streak<br/>modelled on: Logo Streak Reveal</sub></td>
+</tr><tr>
+<td width="25%" align="center"><a href=".agents/skills/viral-video-editor/templates/previews/tr-09.gif"><img src=".agents/skills/viral-video-editor/templates/previews/tr-09.jpg" alt="tr-09 White Flash" width="180"></a><br/><sub><b>tr-09</b> White Flash<br/>modelled on: independent design</sub></td>
+<td width="25%" align="center"><a href=".agents/skills/viral-video-editor/templates/previews/tr-10.gif"><img src=".agents/skills/viral-video-editor/templates/previews/tr-10.jpg" alt="tr-10 White Sheet Pass" width="180"></a><br/><sub><b>tr-10</b> White Sheet Pass<br/>modelled on: independent design</sub></td>
+<td width="25%" align="center"><a href=".agents/skills/viral-video-editor/templates/previews/tr-11.gif"><img src=".agents/skills/viral-video-editor/templates/previews/tr-11.jpg" alt="tr-11 White Dip / Rise" width="180"></a><br/><sub><b>tr-11</b> White Dip / Rise<br/>modelled on: independent design</sub></td>
 </tr></table>
 
 
@@ -285,6 +290,15 @@ Neon signs, blob titles, text cylinders. [Category sheet](assets/gallery-experim
 </tr></table>
 
 
+### The Creator Edit Kit — used first
+
+The owner's Creator Edit Kit is vendored inside the skill and drives the defaults:
+**dc-12** kit captions (lowercase Inter Display Black, one italic serif accent word, per-character
+slide + fade + blur), **tr-09…tr-11** white-flash/sheet/dip cut transitions, a face-centred
+**zoom punch** on the hook, the **Clean Natural** LUT grade on every scene, and kit **music +
+SFX** mixed under the voice. `plan --action build` applies all of it; `--no-kit` opts out.
+Details: [`docs/CREATOR_KIT.md`](.agents/skills/viral-video-editor/docs/CREATOR_KIT.md).
+
 ### Caption looks (dc-01)
 
 `dc-01` and `dc-11` take a look: dc-01 takes a `caption_style`: `box` (MotionVid word-by-word highlight, default) · `karaoke`
@@ -297,7 +311,7 @@ they sit under the chin, else above the head, else as low as the platform safe z
 
 ## Documentation
 
-[Template catalogue (80)](.agents/skills/viral-video-editor/docs/TEMPLATE_CATALOG.md) ·
+[Template catalogue (91)](.agents/skills/viral-video-editor/docs/TEMPLATE_CATALOG.md) ·
 [Template fidelity report](.agents/skills/viral-video-editor/docs/TEMPLATE_FIDELITY_REPORT.md) ·
 [Caption styles](.agents/skills/viral-video-editor/references/caption-styles.md) ·
 [Template format](.agents/skills/viral-video-editor/references/template-format.md) ·

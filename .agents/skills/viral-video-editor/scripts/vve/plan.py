@@ -31,6 +31,9 @@ def _all_templates() -> dict:
 
 
 def recommend(niche: str = "", log=print) -> list[dict]:
+    log("  kit-first: captions default to dc-12 (Creator Kit Captions); plans get the kit grade, a face-centred\n"
+        "  zoom punch on the hook, tr-09 white flashes on the cuts and a kit music bed — `plan build` adds them\n"
+        "  automatically, `--no-kit` opts out. Everything below is the wider catalogue.")
     kws = [k for k in niche.lower().replace("-", " ").split() if k]
     rows = []
     for tid, (p, d) in sorted(_all_templates().items()):
@@ -85,7 +88,8 @@ def _auto_content(design: dict, words: list[dict], provided: dict, t0: float, t1
     return content
 
 
-def build(source: str, transcript_path: str, selections: list[dict], out: str, aspect: str = "9:16", fps: float = 30, faces_path: str | None = None, platform: str = "all", log=print) -> dict:
+def build(source: str, transcript_path: str, selections: list[dict], out: str, aspect: str = "9:16", fps: float = 30,
+          faces_path: str | None = None, platform: str = "all", kit: bool = True, log=print) -> dict:
     tr = json.load(open(transcript_path, encoding="utf-8"))
     words = tr.get("words", [])
     from . import analyze
@@ -108,6 +112,20 @@ def build(source: str, transcript_path: str, selections: list[dict], out: str, a
                        "content": content, "reason": sel.get("reason", ""), "caption_anchor": anchor})
     plan = {"version": 1, "source": str(source), "aspect": aspect, "fps": fps, "scenes": scenes,
             "approval": {"approved": False, "hash": _hash(scenes)}}
+    if kit:  # the Creator Edit Kit treatment — use this first; selections may override any part
+        for i, s in enumerate(scenes):
+            s["grade"] = selections[i].get("grade") or "clean-natural"
+            if selections[i].get("zoom"):
+                s["zoom"] = selections[i]["zoom"]
+            elif i == 0:  # kit zoom punch on the hook, centred on the face when we know one
+                in0 = [b for b in fc.get("boxes", []) if s["start"] <= b["t"] <= min(s["end"], s["start"] + 2.5)]
+                cx = sum((b["x0"] + b["x1"]) / 2 for b in in0) / len(in0) if in0 else 0.5
+                cy = sum((b["y0"] + b["y1"]) / 2 for b in in0) / len(in0) if in0 else 0.42
+                s["zoom"] = {"t0": 0.0, "amount": 0.08, "cx": round(cx, 3), "cy": round(cy, 3)}
+            if i > 0:
+                s["transition"] = selections[i].get("transition") or "flash-quick"  # kit white flash across every cut
+        plan["audio"] = {"music": {"track": "late-night-build", "gain": 0.55, "duck_to": 0.18},
+                         "sfx": [{"at": 0.0, "name": "whoosh fast", "gain": 0.8}]}
     os.makedirs(os.path.dirname(os.path.abspath(out)), exist_ok=True)
     json.dump(plan, open(out, "w", encoding="utf-8"), indent=1, ensure_ascii=False)
     _markdown(plan, out[:-5] + ".md")
@@ -121,11 +139,20 @@ def _hash(scenes) -> str:
 
 def _markdown(plan: dict, path: str) -> None:
     with open(path, "w", encoding="utf-8") as f:
-        f.write(f"# Storyboard — {os.path.basename(plan['source'])} ({plan['aspect']})\n\n| # | Time | Template | Layout | Content | Why |\n|---|---|---|---|---|---|\n")
+        f.write(f"# Storyboard — {os.path.basename(plan['source'])} ({plan['aspect']})\n\n| # | Time | Template | Layout | Kit treatment | Content | Why |\n|---|---|---|---|---|---|---|\n")
         for s in plan["scenes"]:
             c = s["content"]
             shown = " ".join(w.get("text", w.get("w", "")) for w in c.get("words", []))[:80] if "words" in c else " / ".join(str(v) for v in list(c.values())[:2])[:80]
-            f.write(f"| {s['id']} | {s['start']:.1f}–{s['end']:.1f}s | {s['template']} {s['template_name']} | captions at {s['caption_anchor']['anchor_y']:.2f} of height ({s['caption_anchor']['reason']}) | {shown} | {s['reason']} |\n")
+            kit_bits = [f"grade {s.get('grade')}"]
+            if s.get("zoom"):
+                kit_bits.append(f"zoom punch {int(s['zoom'].get('amount', 0.08) * 100)}% at face")
+            if s.get("transition"):
+                kit_bits.append(f"{s['transition']} on the cut")
+            f.write(f"| {s['id']} | {s['start']:.1f}–{s['end']:.1f}s | {s['template']} {s['template_name']} | captions at {s['caption_anchor']['anchor_y']:.2f} of height ({s['caption_anchor']['reason']}) | {', '.join(kit_bits)} | {shown} | {s['reason']} |\n")
+        if plan.get("audio"):
+            m = plan["audio"].get("music", {})
+            f.write(f"\nKit sound: music bed **{m.get('track')}** (gain {m.get('gain')}, ducked under the voice)"
+                    f" + {len(plan['audio'].get('sfx', []))} SFX cue(s).\n")
         f.write("\nApproval: **not approved** — run `plan --approve <edit-plan.json>` only after the user agrees.\n")
 
 
@@ -163,7 +190,8 @@ def render_plan(path: str, output: str, preview: bool = False, stats_path: str |
             json.dump(s["content"], open(cpath, "w", encoding="utf-8"), ensure_ascii=False)
             out = os.path.join(td, f"{s['id']}.mp4")
             ns = argparse.Namespace(template=str(design_path), content=cpath, input=plan["source"], output=out, preview=preview,
-                                    aspect=plan["aspect"], fps=plan["fps"], start=s["start"], end=s["end"], stats=None, skip_audio=True)
+                                    aspect=plan["aspect"], fps=plan["fps"], start=s["start"], end=s["end"], stats=None, skip_audio=True,
+                                    grade=s.get("grade"), zoom=s.get("zoom"), transition=s.get("transition"))
             R.render(ns)
             clips.append(out)
         lst = os.path.join(td, "list.txt")
@@ -177,6 +205,9 @@ def render_plan(path: str, output: str, preview: bool = False, stats_path: str |
             raise RuntimeError(f"concat failed: {r.stderr[-400:]}")
     result = {"output": output, "scenes": len(clips), "preview": preview}
     if not preview:
+        if plan.get("audio"):
+            from . import sound
+            sound.mix(output, plan["audio"], log=log)  # kit music bed + SFX cues, then re-normalise
         result["audio"] = audio.normalize(output, log=log)
     result["verify"] = verify.verify(output, log=log)
     if stats_path:

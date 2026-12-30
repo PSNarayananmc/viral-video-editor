@@ -1,0 +1,56 @@
+{
+ "template_id": "dc-12",
+ "topic": "captions",
+ "words": [
+  {
+   "w": "how",
+   "start": 0.15,
+   "end": 0.35
+  },
+  {
+   "w": "to",
+   "start": 0.35,
+   "end": 0.5
+  },
+  {
+   "w": "make",
+   "start": 0.5,
+   "end": 0.8
+  },
+  {
+   "w": "*captions*",
+   "start": 0.8,
+   "end": 1.45
+  },
+  {
+   "w": "look",
+   "start": 1.45,
+   "end": 1.8
+  },
+  {
+   "w": "premium",
+   "start": 1.8,
+   "end": 2.45
+  },
+  {
+   "w": "5",
+   "start": 2.9,
+   "end": 3.1
+  },
+  {
+   "w": "rules",
+   "start": 3.1,
+   "end": 3.7
+  },
+  {
+   "w": "for",
+   "start": 3.7,
+   "end": 3.9
+  },
+  {
+   "w": "hooks",
+   "start": 3.9,
+   "end": 4.5
+  }
+ ]
+}

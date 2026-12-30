@@ -1,0 +1,116 @@
+{
+ "schema_version": 1,
+ "id": "tr-11",
+ "name": "White Dip / Rise",
+ "category": "transitions",
+ "version": "1.0.0",
+ "description": "The kit's held white moments: a 1.5 s white dip (bloom up, hold, fall) or the sheet rise + hold for full-screen graphics. Screen-blended white on footage.",
+ "reference": {
+  "site": "Creator Edit Kit (owner-provided)",
+  "titles": [],
+  "urls": [],
+  "observations": "Kit asset 05 Transitions: 'White Dip - Hold (1.5s).mp4' / 'White Sheet Rise + Hold (for full-screen graphics).mp4'."
+ },
+ "research": {
+  "classification": "E",
+  "date": "2026-12-31",
+  "source": "kit/ (Creator Edit Kit) \u2014 recipe in kit/README.txt and kit/06 Code"
+ },
+ "niches": [
+  "transitions",
+  "all short-form",
+  "kit"
+ ],
+ "aspects": [
+  "9:16",
+  "16:9",
+  "1:1"
+ ],
+ "typography": {
+  "family": "Inter Display",
+  "weight": "black",
+  "case": "lower",
+  "tracking_em": -0.025
+ },
+ "palette": {
+  "text": "#FFFFFF",
+  "shade_50": "#F3F3F1",
+  "shade_100": "#CFCFCC",
+  "scrim": "#000000"
+ },
+ "animation": {
+  "strength": 1.0
+ },
+ "timing": {
+  "fps": 30,
+  "default_duration": 1.6
+ },
+ "easing": {
+  "kit_gentle": "cubic-bezier(.333, 0, .35, 1) \u2014 vve.easing.bezier"
+ },
+ "transition": {
+  "in": "cut",
+  "out": "cut"
+ },
+ "layers": {
+  "graphics": "Kit white overlay video, screen-blended above the cut",
+  "ass": null,
+  "video": "none (over footage)"
+ },
+ "sound_effects": [
+  "kit SFX: 'White Flash Hit' or 'Whoosh Fast' under a hard cut (see vve/sound.py)"
+ ],
+ "rendering": {
+  "renderer": "tr11_white_dip"
+ },
+ "customization": [
+  {
+   "slot": "overlay",
+   "type": "dip-hold|rise-hold",
+   "description": "which white moment"
+  }
+ ],
+ "storyboard": [
+  {
+   "t": 0.0,
+   "beat": "white blooms up"
+  },
+  {
+   "t": 0.6,
+   "beat": "hold"
+  },
+  {
+   "t": 1.3,
+   "beat": "falls off"
+  }
+ ],
+ "preview": {
+  "reference_preview": null
+ },
+ "content_schema": {
+  "type": "object",
+  "properties": {
+   "template_id": {
+    "type": "string"
+   },
+   "topic": {
+    "type": "string"
+   },
+   "colors": {
+    "type": "object",
+    "additionalProperties": {
+     "type": "string",
+     "pattern": "^#[0-9A-Fa-f]{6}$"
+    }
+   },
+   "overlay": {
+    "type": "string",
+    "enum": [
+     "dip-hold",
+     "rise-hold"
+    ],
+    "description": "A 1.5 s dip, or the sheet rise + hold."
+   }
+  }
+ }
+}

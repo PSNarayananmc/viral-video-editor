@@ -1,23 +1,26 @@
 ---
 name: viral-video-editor
 description: >-
-  Edits an uploaded video into a viral-ready short using 87 motion-graphics templates — 80 modelled on
-  MotionVid — kinetic typography, word-timed dynamic captions (English, Hindi, Hinglish),
-  cinematic chapter cards and lower thirds, transitions, documentary lists and quotes, gaming HUD
-  overlays, podcast audiograms, educational explainers, social CTAs, charts, minimal titles and
-  experimental titles, plus six long-form intro templates and six AM subtitle styles rebuilt from the owner's Alight Motion preset pack. Use when the user asks to "make this video viral", "add captions", "edit
-  this for Reels/Shorts", wants a MotionVid-style template applied, or asks for a storyboarded
-  edit plan. Fully local: FFmpeg + libass + Pillow + faster-whisper on Python 3.11; no external
-  AI APIs.
+  Edits an uploaded video into a viral-ready short using 91 motion-graphics templates — 80 modelled on
+  MotionVid, six long-form intros + AM subtitles from the owner's Alight Motion pack, and the
+  owner's Creator Edit Kit as the default look: kit captions (lowercase Inter Display Black with
+  one italic serif accent word, per-character slide + fade + blur), white-flash/sheet cut
+  transitions, face-centred zoom punch, LUT grade, and kit SFX + music. Also kinetic typography,
+  word-timed dynamic captions (English, Hindi, Hinglish), cinematic chapter cards and lower
+  thirds, transitions, documentary lists and quotes, gaming HUD overlays, podcast audiograms,
+  educational explainers, social CTAs, charts, minimal titles and experimental titles. Use when
+  the user asks to "make this video viral", "add captions", "edit this for Reels/Shorts", wants a
+  MotionVid-style template applied, or asks for a storyboarded edit plan. Fully local: FFmpeg +
+  libass + Pillow + faster-whisper on Python 3.11; no external AI APIs.
 ---
 
 # Viral Video Editor
 
-**Status: complete library (2026-12-30, updated with the Alight Motion pack).** All 87 templates render (`docs/TEMPLATE_CATALOG.md`),
-the pipeline (doctor → transcribe → faces → analyze → plan → approve → render → verify → deliver)
-works end to end, and `refresh-templates` reports catalogue changes without touching templates.
-Ubuntu 20.04 is the designed target but has only been tested on Debian 13 — see
-`docs/KNOWN_ISSUES.md` before promising anything about it.
+**Status: complete library (2026-12-31, updated with the Creator Edit Kit).** All 91 templates
+render (`docs/TEMPLATE_CATALOG.md`), the pipeline (doctor → transcribe → faces → analyze → plan →
+approve → render → verify → deliver) works end to end, and `refresh-templates` reports catalogue
+changes without touching templates. Ubuntu 20.04 is the designed target but has only been tested on
+Debian 13 — see `docs/KNOWN_ISSUES.md` before promising anything about it.
 
 ## Setup
 
@@ -41,6 +44,27 @@ bash .agents/skills/viral-video-editor/scripts/doctor   # exit 0 = ready, 3 = en
 | 8 Final render | `scripts/plan --action approve --plan …` then `scripts/render --plan … --output final.mp4` | refused with exit 4 until approved and unchanged; audio normalised to −14 LUFS / −1 dBTP |
 | 9 Verify | automatic after a plan render, or `scripts/verify --input final.mp4` | codec, resolution, drift, loudness, black segments |
 | 10 Deliver | `scripts/plan --action deliver --plan … --final final.mp4 --output output` | `output/<video-name>/` with `<name>.mp4`, `cover.jpg`, `edit-plan.json`, `suggestions.md` |
+
+### The Creator Edit Kit — use this first
+
+The owner's Creator Edit Kit is vendored inside this skill at `kit/` and defines the **default
+look** (`docs/CREATOR_KIT.md` has the full guide; `kit/README.md` maps every asset). Reach for it
+before the MotionVid catalogue:
+
+| Need | Kit default |
+|---|---|
+| Captions | **dc-12 Creator Kit Captions** — lowercase Inter Display Black, ONE italic Instrument Serif accent word (`*stars*` or auto-picked), per-character slide + fade + blur 0.3 em → sharp, gradient ink, soft black scrim. Latin script only — Hindi goes to dc-01. |
+| Cut transitions | **tr-09 White Flash** / **tr-10 White Sheet Pass** / **tr-11 White Dip** — the kit's white overlay videos, screen-blended |
+| Camera | **zoom punch** on the hook: smootherstep in 0.9 s → hold 1 s → ease out 2 s, 8 %, centred on the detected face (`vve/zoom.py`) |
+| Colour | `grade: clean-natural` LUT on every scene (`film-500t` / `apple-log-rec709` for Apple Log footage) |
+| Sound | kit music bed (`late-night-build` / `launch-day`) ducked under the voice + kit SFX cues (`vve/sound.py`) |
+
+`scripts/plan --action build` applies all of this automatically (grade + face-centred zoom punch
+on the first scene, a `flash-quick` white flash on every cut, the music bed and an opening whoosh)
+— pass `--no-kit` to opt out, or override per scene in the selections (`grade`, `zoom`,
+`transition`). The plan's markdown storyboard shows the kit treatment per scene. Kit fonts are
+installed by `install.sh`; the kit's licences are in `docs/LICENSES.md`; `Get These Too.txt`
+lists third-party songs that must never be added to this repository.
 
 ### The Alight Motion pack (long-form intros and AM subtitles)
 
@@ -108,15 +132,16 @@ template are in `docs/TEMPLATE_FIDELITY_REPORT.md`.
 ```
 install.sh · requirements.txt · config/settings.json · SKILL.md · README.md
 scripts/  _vve · doctor · render · proof · transcribe · analyze · faces · plan · verify · refresh_templates · amxml
-          tests/run_all.sh (80-template matrix) · dev/ (design generator, smoke sheets)
+          tests/run_all.sh (91-template matrix) · dev/ (design generators, smoke sheets)
 scripts/vve/  env · easing · textlayout · graphics · shapes · sprites · asswriter · calib · templates · render · captions · amxml
-              transcribe · analyze · faces · audio · verify · plan · refresh · geo · doctor · cli
-              renderers/ base · gfx · kt01 · ci02 · dc01 · kt_group · dc_group · ci_group · tr_group · st_group
-                         gm_group · ed_group · pc_sm_group · mi_ex_group
-templates/ schema.json · <13 categories>/ (87 designs) · examples/ (94 content files)
+              kit · zoom · sound (Creator Edit Kit) · transcribe · analyze · faces · audio · verify · plan · refresh · geo · doctor · cli
+              renderers/ base · gfx · kt01 · ci02 · dc01 · dc12 (kit captions) · kt_group · dc_group · ci_group · tr_group (tr-01…tr-11)
+                         st_group · gm_group · ed_group · pc_sm_group · mi_ex_group · li_group · amlook
+templates/ schema.json · <13 categories>/ (91 designs) · examples/ (98 content files)
 references/ template-format · template-fidelity · rendering-guide · edit-plan-schema · caption-styles · troubleshooting
-docs/ OTHER_REFERENCES.md (ghost-editor, easymotion, lottielab, uppbeat — studied, nothing copied)
-templates/ index.json · previews/ (<id>.jpg + <id>.gif for all 80) — what the agent looks at when it picks
+kit/  the Creator Edit Kit (SFX, music, fonts, LUTs, white overlays, code) — vendored, drives the defaults
+docs/ CREATOR_KIT.md (the kit guide) · OTHER_REFERENCES.md (ghost-editor, easymotion, lottielab, uppbeat — studied, nothing copied)
+templates/ index.json · previews/ (<id>.jpg + <id>.gif for all 91) — what the agent looks at when it picks
 docs/ PLAN · RESEARCH · MOTIONVID_RESEARCH · TEMPLATE_MAP · SYSTEM_COMPATIBILITY · TEMPLATE_CATALOG ·
       TEMPLATE_FIDELITY_REPORT · TEST_RESULTS · LICENSES · KNOWN_ISSUES · PHASE2_READINESS
 ```

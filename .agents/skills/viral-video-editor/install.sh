@@ -40,7 +40,19 @@ uv pip install --python "$VVE_HOME/venv/bin/python" -q -r "$(dirname "$0")/requi
 "$VVE_HOME/venv/bin/python" -c 'import sys; assert sys.version_info[:2]==(3,11), sys.version; print("[vve] Python", sys.version.split()[0])'
 
 # ---- Fonts (SIL Open Font License 1.1) --------------------------------------
+# The Creator Edit Kit fonts (Inter Display + Instrument Serif) ship inside the skill
+# (fonts/, SIL OFL 1.1 — see kit/README.md) and are copied, not downloaded.
 if ! $SKIP_FONTS; then
+  for f in "$VVE_HOME/fonts/InterDisplay-Black.ttf" "$VVE_HOME/fonts/InterDisplay-ExtraBold.ttf" \
+           "$VVE_HOME/fonts/InterDisplay-Bold.ttf" "$VVE_HOME/fonts/InterDisplay-Medium.ttf" \
+           "$VVE_HOME/fonts/InstrumentSerif-Italic.ttf"; do
+    b=$(basename "$f")
+    if [ ! -f "$VVE_HOME/fonts/$b" ] && [ -f "$(dirname "$0")/fonts/$b" ]; then
+      log "font: $b (Creator Edit Kit, bundled)"
+      cp "$(dirname "$0")/fonts/$b" "$VVE_HOME/fonts/$b"
+    fi
+  done
+
   get() { # get <url> <dest>
     log "font: $(basename "$2")"
     curl -fsSL --retry 3 -m 300 "$1" -o "$2.part" && mv "$2.part" "$2" || die "download failed: $1"

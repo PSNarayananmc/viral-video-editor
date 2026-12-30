@@ -29,7 +29,8 @@ CAT_TITLE = {"kinetic-typography": "Kinetic typography", "dynamic-captions": "Dy
 SHOT_T = {"dc-01": 2.6, "dc-02": 3.6, "dc-08": 1.6, "dc-09": 1.4, "dc-10": 1.0, "pc-02": 2.5, "pc-04": 4.0, "pc-06": 2.0, "sm-02": 2.6, "sm-03": 3.5, "sm-04": 1.5,
           "sm-05": 4.0, "sm-06": 3.5, "tr-01": 0.25, "tr-02": 0.9, "tr-03": 0.2, "tr-04": 0.1, "tr-05": 0.2, "tr-06": 0.25, "tr-07": 0.15, "tr-08": 2.0,
           "ci-01": 3.5, "ci-04": 4.0, "ci-06": 3.5, "kt-01": 3.8, "kt-02": 1.0, "kt-04": 3.6, "kt-05": 3.5, "kt-07": 3.5, "in-03": 3.2, "in-04": 4.5, "st-07": 4.0, "ed-02": 4.0, "ed-06": 2.4,
-          "gm-01": 2.0, "gm-06": 1.8, "ex-03": 3.5, "li-01": 2.5, "li-02": 3.0, "li-03": 2.6, "li-04": 2.9, "li-05": 2.0, "li-06": 2.0, "dc-11": 1.8}
+          "gm-01": 2.0, "gm-06": 1.8, "ex-03": 3.5, "li-01": 2.5, "li-02": 3.0, "li-03": 2.6, "li-04": 2.9, "li-05": 2.0, "li-06": 2.0, "dc-11": 1.8,
+          "dc-12": 4.6, "tr-09": 0.12, "tr-10": 0.27, "tr-11": 0.7}
 
 
 def fnt(kind, size):
@@ -125,15 +126,15 @@ for i in range(800):
     hx.line([(0, i), (1600, i)], fill=(12 + int(10 * i / 800), 12 + int(8 * i / 800), 16 + int(20 * i / 800)))
 hx.text((70, 150), "VIRAL VIDEO", fill=(242, 214, 75), font=fnt("display", 92))
 hx.text((70, 250), "EDITOR", fill=(255, 255, 255), font=fnt("display", 92))
-hx.text((74, 400), "80 motion-graphics templates,", fill=(255, 255, 255), font=fnt("semi", 28))
-hx.text((74, 440), "modelled on the MotionVid catalogue", fill=(255, 255, 255), font=fnt("semi", 28))
+hx.text((74, 400), "91 motion-graphics templates,", fill=(255, 255, 255), font=fnt("semi", 28))
+hx.text((74, 440), "MotionVid catalogue + owner's AM pack + Creator Edit Kit", fill=(255, 255, 255), font=fnt("semi", 28))
 hx.text((74, 494), "transcribe → storyboard → approval → local render → verify", fill=(205, 205, 215), font=fnt("med", 23))
 hx.text((74, 532), "captions in English · Hindi · Hinglish", fill=(205, 205, 215), font=fnt("med", 23))
 hx.text((74, 570), "FFmpeg · libass · Pillow · faster-whisper — no cloud AI", fill=(150, 150, 160), font=fnt("med", 21))
 hx.text((74, 640), "antigravity · claude code · codex skill", fill=(120, 120, 130), font=fnt("med", 21))
 hx.text((74, 672), ".agents/skills/viral-video-editor", fill=(120, 120, 130), font=fnt("med", 21))
 CW, CH = 380, 214
-for k, x, y, rot in (("kt-01", 780, 60, -4), ("gm-02", 1110, 250, 3), ("li-01", 760, 430, -2), ("ex-01", 1130, 530, 4), ("st-03", 900, 230, 2)):
+for k, x, y, rot in (("dc-12", 780, 60, -4), ("gm-02", 1110, 250, 3), ("li-01", 760, 430, -2), ("tr-09", 1130, 530, 4), ("st-03", 900, 230, 2)):
     if k not in SHOTS:
         continue
     fr, asp = SHOTS[k]
@@ -148,7 +149,7 @@ for k, x, y, rot in (("kt-01", 780, 60, -4), ("gm-02", 1110, 250, 3), ("li-01", 
 hero.save(ASSETS / "hero.png", optimize=True)
 
 # ---- demo gifs (our renders) ----
-for tid, name in (("kt-01", "demo-word-impact"), ("dc-01", "demo-captions"), ("ci-02", "demo-chapter-card"), ("gm-02", "demo-flight-card"), ("st-03", "demo-map")):
+for tid, name in (("dc-12", "demo-kit-captions"), ("tr-09", "demo-white-flash"), ("kt-01", "demo-word-impact"), ("dc-01", "demo-captions"), ("ci-02", "demo-chapter-card"), ("gm-02", "demo-flight-card"), ("st-03", "demo-map")):
     src = PV / f"{tid}_16x9.mp4"
     if src.exists():
         gif(src, ASSETS / f"{name}.gif", 420, 12)

@@ -4,6 +4,7 @@ from __future__ import annotations
 import math
 import os
 import resource
+import shutil
 import subprocess
 import tempfile
 import threading
@@ -43,10 +44,11 @@ def _ass_path_arg(p: str) -> str:
     return p.replace("\\", "\\\\").replace(":", "\\:").replace("'", "\\'").replace("[", "\\[").replace("]", "\\]")
 
 
-def build_graph(renderer: Renderer, W: int, H: int, fps: float, ass_file: str | None) -> tuple[str, list[str], str]:
+def build_graph(renderer: Renderer, W: int, H: int, fps: float, ass_file: str | None,
+                extra_vf: list[str] | None = None) -> tuple[str, list[str], str]:
     parts = [f"[0:v]fps={fps:g},scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H},setsar=1[base0]"]
     cur = "base0"
-    vf = renderer.video_filters()
+    vf = list(extra_vf or []) + renderer.video_filters()
     if vf:
         parts.append(f"[{cur}]" + ",".join(vf) + "[basev]")
         cur = "basev"
@@ -125,14 +127,33 @@ def render(args) -> dict:
         raise RenderError(f"clip range is empty (start={start}, end={end}, source={info['duration']:.2f}s)")
     ctx = Ctx(W, H, fps, start, end, design, content, st)
     renderer = templates.get_renderer(design)(ctx)
+    # Creator Edit Kit scene treatment: LUT grade + zoom punch (video filters) and a white
+    # overlay transition across the cut at the scene's start (graphics layer on top of the template).
+    grade = getattr(args, "grade", None)
+    zoom_cue = getattr(args, "zoom", None)
+    transition = getattr(args, "transition", None)
+    extra_vf: list[str] = []
+    if zoom_cue:
+        from . import zoom as zoom_mod
+        extra_vf += zoom_mod.filters(zoom_cue, W, H, fps)
+    if transition:
+        renderer = _KitTransition(ctx, renderer, transition)
     with tempfile.TemporaryDirectory(prefix="vve-") as td:
+        if grade:
+            from . import kit as kit_mod
+            src = Path(grade)
+            if not src.is_file():
+                src = kit_mod.lut(str(grade))
+            lut = Path(td) / "grade.cube"
+            shutil.copyfile(src, lut)
+            extra_vf.append(f"lut3d=file='{_ass_path_arg(str(lut))}'")
         ass_file = None
         if renderer.has_ass:
             doc = A.AssDoc(W, H)
             renderer.ass(doc)
             ass_file = os.path.join(td, "captions.ass")
             Path(ass_file).write_text(doc.render(), encoding="utf-8")
-        graph, extra_inputs, final_label = build_graph(renderer, W, H, fps, ass_file)
+        graph, extra_inputs, final_label = build_graph(renderer, W, H, fps, ass_file, extra_vf)
         enc = st["defaults"]["preview"] if args.preview else st["defaults"]["encode"]
         cmd = [env.ffmpeg(), "-hide_banner", "-loglevel", "error", "-y",
                "-ss", f"{start:.3f}", "-t", f"{end - start:.3f}", "-i", args.input, *extra_inputs,
@@ -152,6 +173,41 @@ def render(args) -> dict:
     print(f"[render] done in {stats['wall_s']}s ({stats['fps']} fps end-to-end, graphics {stats['graphics_ms_per_frame']} ms/frame, "
           f"peak RSS ffmpeg {stats['peak_child_rss_mb']} MB / python {stats['peak_self_rss_mb']} MB)")
     return stats
+
+
+# ---------------------------------------------------------------------------------------------
+# Creator Edit Kit transition wrapper: the kit's white overlay video screen-blended on top of a
+# scene's own graphics for the first moments of the scene (the cut sits at the scene boundary).
+# ---------------------------------------------------------------------------------------------
+class _KitTransition(Renderer):
+    has_graphics = True
+
+    def __init__(self, ctx: Ctx, inner: Renderer, overlay_name: str):
+        from . import kit as kit_mod
+        self.inner = inner
+        self.frames = kit_mod.decode_overlay(str(overlay_name), ctx.w, ctx.h)
+        super().__init__(ctx)
+
+    @property
+    def has_ass(self):
+        return self.inner.has_ass
+
+    def prepare(self):
+        pass  # frames decoded in __init__; the inner renderer is already prepared
+
+    def graphics(self, t: float, frame: int):
+        img = self.inner.graphics(t, frame) or G.canvas(self.ctx.w, self.ctx.h)
+        i = int(round(t * 30))
+        if i < len(self.frames):
+            white = self.frames[i]
+            G.over(img, Image.merge("RGBA", (white, white, white, white)))
+        return img
+
+    def ass(self, doc):
+        self.inner.ass(doc)
+
+    def video_filters(self):
+        return self.inner.video_filters()
 
 
 # ---------------------------------------------------------------------------------------------

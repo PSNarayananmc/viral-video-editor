@@ -1,0 +1,118 @@
+{
+ "schema_version": 1,
+ "id": "tr-10",
+ "name": "White Sheet Pass",
+ "category": "transitions",
+ "version": "1.0.0",
+ "description": "The kit's white sheet sweeps across the frame \u2014 up, down, left or right \u2014 covering the cut and passing on. Screen-blended white on footage.",
+ "reference": {
+  "site": "Creator Edit Kit (owner-provided)",
+  "titles": [],
+  "urls": [],
+  "observations": "Kit asset 05 Transitions: 'White Sheet Pass - Up/Down/Left/Right.mp4', screen blend."
+ },
+ "research": {
+  "classification": "E",
+  "date": "2026-12-31",
+  "source": "kit/ (Creator Edit Kit) \u2014 recipe in kit/README.txt and kit/06 Code"
+ },
+ "niches": [
+  "transitions",
+  "all short-form",
+  "kit"
+ ],
+ "aspects": [
+  "9:16",
+  "16:9",
+  "1:1"
+ ],
+ "typography": {
+  "family": "Inter Display",
+  "weight": "black",
+  "case": "lower",
+  "tracking_em": -0.025
+ },
+ "palette": {
+  "text": "#FFFFFF",
+  "shade_50": "#F3F3F1",
+  "shade_100": "#CFCFCC",
+  "scrim": "#000000"
+ },
+ "animation": {
+  "strength": 1.0
+ },
+ "timing": {
+  "fps": 30,
+  "default_duration": 1.0
+ },
+ "easing": {
+  "kit_gentle": "cubic-bezier(.333, 0, .35, 1) \u2014 vve.easing.bezier"
+ },
+ "transition": {
+  "in": "cut",
+  "out": "cut"
+ },
+ "layers": {
+  "graphics": "Kit white overlay video, screen-blended above the cut",
+  "ass": null,
+  "video": "none (over footage)"
+ },
+ "sound_effects": [
+  "kit SFX: 'White Flash Hit' or 'Whoosh Fast' under a hard cut (see vve/sound.py)"
+ ],
+ "rendering": {
+  "renderer": "tr10_white_sheet"
+ },
+ "customization": [
+  {
+   "slot": "direction",
+   "type": "up|down|left|right",
+   "description": "sweep direction"
+  }
+ ],
+ "storyboard": [
+  {
+   "t": 0.0,
+   "beat": "sheet enters"
+  },
+  {
+   "t": 0.5,
+   "beat": "full cover"
+  },
+  {
+   "t": 0.9,
+   "beat": "sheet leaves"
+  }
+ ],
+ "preview": {
+  "reference_preview": null
+ },
+ "content_schema": {
+  "type": "object",
+  "properties": {
+   "template_id": {
+    "type": "string"
+   },
+   "topic": {
+    "type": "string"
+   },
+   "colors": {
+    "type": "object",
+    "additionalProperties": {
+     "type": "string",
+     "pattern": "^#[0-9A-Fa-f]{6}$"
+    }
+   },
+   "direction": {
+    "type": "string",
+    "enum": [
+     "up",
+     "down",
+     "left",
+     "right"
+    ],
+    "description": "Which way the sheet sweeps."
+   }
+  }
+ }
+}

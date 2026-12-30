@@ -1,0 +1,647 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>10K Followers FX Reel</title>
+<link rel="stylesheet" href="typo.css">
+<style>
+/* Footage-led cut of the Oct 1 reel. Transitions rebuilt from the packs in ../../Transitions:
+   white mask (Subject Reveal + Flash Cutout white frame), flash cutout strobe, camera-perspective spin,
+   film burn (the pack's own burn plates), aesthetic film slip (dust + leak from the pack).
+   Captions: Ref Typo (typo.css) with the Trendy Titles character animation. Zooms: Dynamic Camera Zoom Controller curve. */
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#000}
+#stage{position:relative;width:1080px;height:1920px;overflow:hidden;background:#fff}
+.layer{position:absolute;left:0;top:0;width:1080px;height:1920px}
+#flash{background:#fff;opacity:0}
+#fx{mix-blend-mode:screen}
+#grain{mix-blend-mode:soft-light;opacity:.42}
+#safe{display:none;pointer-events:none}
+.title{position:absolute;left:0;top:0}
+/* every character carries the Ref Typo shade, so each one can move on its own (Trendy Titles follower) */
+.ts-c{display:inline-block;padding:.2em .1em .3em;margin:-.2em -.1em -.3em;
+  background:var(--ts-fill);-webkit-background-clip:text;background-clip:text;color:transparent}
+.ts .wd{white-space:nowrap}
+.ts .ts-serif{margin-right:.07em}
+.ts .ts-serif.last{margin-right:0}
+/* infographics (Infographics/ packs, redrawn in our palette: ink, white, accent blue) */
+.ig{position:absolute;left:0;top:0;font-family:'Inter Display',Inter,system-ui,sans-serif;color:#0E0E10;font-variation-settings:'opsz' 32}
+.ig .lbl{font-weight:650;font-size:35px;letter-spacing:.16em;text-transform:uppercase;white-space:nowrap;display:flex;align-items:center;gap:14px}
+.ig .val{font-weight:900;letter-spacing:-.03em;white-space:nowrap;font-variant-numeric:tabular-nums}
+.ig .big{font-weight:900;letter-spacing:-.04em;line-height:.8;white-space:nowrap;font-variant-numeric:tabular-nums}
+.ig .word{font-weight:900;letter-spacing:-.025em;text-transform:lowercase;white-space:nowrap}
+.ig .card{position:absolute;background:#fff;border-radius:38px;box-shadow:0 34px 60px -30px rgba(14,14,16,.5)}
+.ig svg{overflow:visible}
+.ig .ico *{fill:none;stroke-linecap:round;stroke-linejoin:round}
+.ig .bub{position:absolute;padding:12px 24px;border-radius:999px;font-weight:800;font-size:38px;white-space:nowrap;display:flex;align-items:center;gap:10px}
+.ig .light{color:#fff}
+</style>
+</head>
+<body>
+<div id="stage">
+  <canvas id="bg" class="layer"></canvas>
+  <div id="behind" class="layer"></div>
+  <canvas id="subj" class="layer"></canvas>
+  <div id="flash" class="layer"></div>
+  <div id="front" class="layer"></div>
+  <canvas id="fx" class="layer"></canvas>
+  <canvas id="grain" class="layer" width="540" height="960"></canvas>
+  <svg id="safe" class="layer" viewBox="0 0 1080 1920"><rect x="0" y="0" width="1080" height="210" fill="#f00" fill-opacity=".28"/><rect x="0" y="1500" width="1080" height="420" fill="#f00" fill-opacity=".28"/>
+    <rect x="940" y="1000" width="140" height="500" fill="#f00" fill-opacity=".28"/><rect x="0" y="0" width="136" height="1920" fill="#f80" fill-opacity=".3"/><rect x="944" y="0" width="136" height="1920" fill="#f80" fill-opacity=".3"/></svg>
+</div>
+
+<script type="module">
+// ---------------------------------------------------------------------------
+// Render contract: window.seek(t) paints frame t as a pure function of t.
+// No CSS transitions, timers or rAF in render mode; no state between frames; seeded noise only.
+// Plates: assets/talk (30 fps, 2160x3840) and assets/mask (person alpha), shared with ../10k-followers-reel.
+// ---------------------------------------------------------------------------
+const $ = id => document.getElementById(id);
+const cl = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+const P = (t, a, d) => cl((t - a) / d);
+const L = (a, b, x) => a + (b - a) * x;
+const eo = x => 1 - Math.pow(1 - x, 4);
+const ei = x => x * x * x;
+const eio = x => (x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2);
+const sio = x => x * x * (3 - 2 * x);
+const quad = n => (n < 0.5 ? 2 * n * n : -1 + (4 - 2 * n) * n); // the Zoom Controller's easeQuad
+function mulberry32(a) { return function () { a |= 0; a = (a + 0x6d2b79f5) | 0; let t = Math.imul(a ^ (a >>> 15), 1 | a); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; }
+const hash = i => mulberry32(i * 7919 + 13)();
+const vnoise = x => { const i = Math.floor(x), f = x - i, s = f * f * (3 - 2 * f); return L(hash(i), hash(i + 1), s) * 2 - 1; };
+// Fusion's default keyframe handles on the Trendy Titles splines: flat at both ends, long landing
+function bez(x1, y1, x2, y2) {
+  const cx = 3 * x1, bx = 3 * (x2 - x1) - cx, ax = 1 - cx - bx, cy = 3 * y1, by = 3 * (y2 - y1) - cy, ay = 1 - cy - by;
+  const X = u => ((ax * u + bx) * u + cx) * u, Y = u => ((ay * u + by) * u + cy) * u, dX = u => (3 * ax * u + 2 * bx) * u + cx;
+  return x => { if (x <= 0) return 0; if (x >= 1) return 1; let u = x; for (let i = 0; i < 8; i++) { const d = dX(u); if (Math.abs(d) < 1e-6) break; u -= (X(u) - x) / d; } return Y(cl(u)); };
+}
+const fus = bez(0.333, 0, 0.35, 1);
+const DPR = window.devicePixelRatio || 1;
+const W1 = 1080, H1 = 1920;
+
+let TL, TK, FX, SEG, W, pending = [];
+
+// ---------------- image cache: draw what's decoded, collect the rest, seek() paints again once they land ----------------
+const IMG = new Map();
+function img(src) {
+  let e = IMG.get(src);
+  if (!e) { e = new Image(); e.src = src; e._p = e.decode().then(() => { e._ok = true; }).catch(() => { e._ok = true; e._bad = true; console.warn('missing ' + src); }); IMG.set(src, e); while (IMG.size > 14) IMG.delete(IMG.keys().next().value); }
+  else { IMG.delete(src); IMG.set(src, e); }
+  if (!e._ok) pending.push(e._p);
+  return e;
+}
+const pad = (n, k = 4) => String(n).padStart(k, '0');
+// drawImage that skips frames that haven't decoded (first pass of seek) or don't exist
+const ok = e => e._ok && !e._bad && e.naturalWidth > 0;
+CanvasRenderingContext2D.prototype.di = function (e, ...a) { if (!(e instanceof HTMLImageElement) || ok(e)) this.drawImage(e, ...a); };
+const plate = f => img(`assets/talk-graded/${pad(f + 1)}.jpg`);
+const mask = f => img(`assets/mask/${pad(f + 1)}.png`);
+
+// ---------------- canvases ----------------
+let BG, SB, FXC, O1, O2, O3;
+function mk(c) { c.width = W1 * DPR; c.height = H1 * DPR; return c.getContext('2d'); }
+const offscreen = () => mk(document.createElement('canvas'));
+function reset(x) { x.setTransform(DPR, 0, 0, DPR, 0, 0); x.globalAlpha = 1; x.globalCompositeOperation = 'source-over'; x.filter = 'none'; x.shadowColor = 'transparent'; x.shadowBlur = 0; x.shadowOffsetX = 0; x.shadowOffsetY = 0; }
+function clear(x) { x.setTransform(1, 0, 0, 1, 0, 0); x.clearRect(0, 0, x.canvas.width, x.canvas.height); reset(x); }
+// a footage transform: zoom z about (cx,cy), then rotation, then an offset
+function applyXf(x, f) { x.translate(f.cx + (f.dx || 0), f.cy + (f.dy || 0)); if (f.rot) x.rotate(f.rot); x.scale(f.z, f.z); x.translate(-f.cx, -f.cy); }
+
+// ---------------- segments / plates ----------------
+// takes change on the measured plate frames (timeline.json cutFrames), not the nominal segment times
+const fOf = t => Math.floor(t * TK.fps + 1e-6);
+function segAt(t) { const f = fOf(t), C = TL.cutFrames; for (let i = 0; i < C.length - 1; i++) if (f < C[i + 1]) return i; return C.length - 2; }
+function frameOf(t, i) { const C = TL.cutFrames; return cl(fOf(t), C[i], C[i + 1] - 1); }
+// assets/mask was smoothed with ffmpeg tmix (a trailing 3-frame window, weights 1 2 1): mask m covers plates m-2..m, centred on m-1.
+// So plate f uses mask f+1, kept inside its own take (m-2 >= first frame of the take) so no ghost of the previous take shows.
+const maskOf = (f, i = segAt(f / TK.fps + 1e-4)) => { const C = TL.cutFrames; return cl(f + 1, C[i] + 2, C[i + 1] - 1); };
+
+// ---------------- Dynamic Camera Zoom Controller: snap in over 0.2 s (easeQuad), hold, ease back out ----------------
+// [segment, start, zoom amount, hold, zoom-out duration] — the punches land on the words
+let PUNCH;
+function buildPunches() {
+  // [segment, start, zoom amount, hold, zoom-out duration]: starts ~0.45 s early so the slow ease peaks on the word
+  PUNCH = [
+    [0, W(0).customers - 0.45, 0.1, 0.45, 1.6],
+    [1, W(1).thousands - 0.45, 0.08, 0.4, 1.4],
+    [1, W(1).business - 0.45, 0.12, 0.5, 1.6],
+    [2, W(2).attention - 0.45, 0.06, 0.4, 1.2],
+    [2, W(2).trust - 0.45, 0.1, 0.4, 1.4],
+    [3, W(3).conversion - 0.45, 0.08, 0.45, 1.2],
+    [4, W(4).three - 0.55, 0.1, 0.35, 1.4],
+    [5, W(5).audience - 0.45, 0.06, 0.3, 1.0],
+    [5, W(5).choose - 0.45, 0.12, 0.5, 1.6],
+    [6, W(6).follow - 0.45, 0.07, 0.4, 1.2],
+    [6, W(6).insights - 0.5, 0.08, 0.6, 1.8],
+  ];
+}
+const sine = x => 0.5 - 0.5 * Math.cos(Math.PI * x);
+function zc(t, [, a, amt, hold, out]) {
+  const din = 0.6; // was the controller's 0.2 s snap; slower and on a sine ease
+  if (t < a) return 0; if (t < a + din) return amt * sine((t - a) / din); if (t < a + din + hold) return amt;
+  if (t < a + din + hold + out) return amt * (1 - sine((t - a - din - hold) / out)); return 0;
+}
+// camera shake from the controller's expression: noise(t*freq) mapped to ±amp (deterministic value noise)
+const shake = (t, t0, amp, dur, freq = 5) => { const k = 1 - P(t, t0, dur); if (t < t0 || k <= 0) return [0, 0]; return [vnoise((t - t0) * freq * 2) * amp * k, vnoise((t - t0 + 10) * freq * 2) * amp * k]; };
+function camXf(t, i) {
+  const s = SEG[i], [hx, htop] = s.head;
+  let z = 1; for (const p of PUNCH) if (p[0] === i) z = Math.max(z, 1 + zc(t, p));
+  const [sx, sy] = shake(t, FX.white2.T, 9, 0.6);
+  return { z, cx: hx * W1, cy: (htop + 0.1) * H1, rot: 0, dx: sx, dy: sy };
+}
+
+// ---------------- draw helpers ----------------
+function drawPlate(x, f, xf, filter = 'none', alpha = 1) {
+  x.save(); applyXf(x, xf); x.filter = filter; x.globalAlpha = alpha; x.di(plate(f), 0, 0, W1, H1); x.restore();
+}
+// person cut-out of plate f (same transform) -> O1
+function cutout(f, xf, filter = 'none') {
+  clear(O1); O1.save(); applyXf(O1, xf); O1.filter = filter; O1.di(plate(f), 0, 0, W1, H1); O1.restore();
+  O1.globalCompositeOperation = 'destination-in'; O1.save(); applyXf(O1, xf); O1.di(mask(maskOf(f)), 0, 0, W1, H1); O1.restore(); reset(O1);
+  return O1.canvas;
+}
+// Flash Cutout's Tint/Invert looks on the cut-out -> O2
+//   ink:  solid black silhouette (the strobe frame on white)
+//   xray: inverted greyscale mapped onto the accent (the pack's "Inverted Color" + Tint)
+function tinted(src, mode) {
+  clear(O2); O2.setTransform(1, 0, 0, 1, 0, 0);
+  if (mode === 'ink' || mode === 'white') { O2.drawImage(src, 0, 0); O2.globalCompositeOperation = 'source-in'; O2.fillStyle = mode === 'ink' ? '#0B0B0D' : '#FFFFFF'; O2.fillRect(0, 0, O2.canvas.width, O2.canvas.height); }
+  else { O2.filter = 'grayscale(1) invert(1) contrast(1.25) brightness(1.08)'; O2.drawImage(src, 0, 0); O2.filter = 'none';
+    O2.globalCompositeOperation = 'multiply'; O2.fillStyle = '#2B4CFF'; O2.fillRect(0, 0, O2.canvas.width, O2.canvas.height);
+    O2.globalCompositeOperation = 'destination-in'; O2.drawImage(src, 0, 0); }
+  reset(O2); return O2.canvas;
+}
+function putSubject(src, shadowK = 0, alpha = 1, filter = 'none', ctx = SB) {
+  const SB_ = ctx; SB_.save(); SB_.setTransform(1, 0, 0, 1, 0, 0); SB_.globalAlpha = alpha; SB_.filter = filter;
+  if (shadowK > 0) { SB_.shadowColor = `rgba(14,14,16,${(0.26 * shadowK).toFixed(3)})`; SB_.shadowBlur = 56 * DPR; SB_.shadowOffsetY = 22 * DPR; }
+  SB_.drawImage(src, 0, 0); SB_.restore();
+}
+// white over the background. wipe: {front, dir:'down'|'up', F} reveals the plate behind a soft edge
+function whiteOver(k, wipe) {
+  BG.save(); BG.globalAlpha = k;
+  if (wipe) {
+    const { front, dir, F } = wipe, g = BG.createLinearGradient(0, front - F / 2, 0, front + F / 2);
+    g.addColorStop(0, `rgba(255,255,255,${dir === 'down' ? 0 : 1})`); g.addColorStop(1, `rgba(255,255,255,${dir === 'down' ? 1 : 0})`);
+    BG.fillStyle = g;
+  } else BG.fillStyle = '#fff';
+  BG.fillRect(0, 0, W1, H1); BG.restore();
+}
+// the white-mask look: plate (if any of it shows), white over the background, the person on top with a soft contact shadow
+function whiteLook(t, i, xf, o = {}) {
+  const f = frameOf(t, i), k = o.k ?? 1;
+  BG.fillStyle = '#fff'; BG.fillRect(0, 0, W1, H1);
+  if (k < 1 || o.wipe) drawPlate(BG, f, xf);
+  whiteOver(k, o.wipe);
+  let src = cutout(f, xf);
+  if (o.strobe) src = tinted(src, o.strobe);
+  putSubject(src, o.shadow ?? k, 1, o.filter || 'none', o.into || SB);
+}
+function plain(t, i, xf = camXf(t, i), filter = 'none') { drawPlate(BG, frameOf(t, i), xf, filter); }
+const withZ = (xf, m) => ({ ...xf, z: xf.z * m });
+
+// motion blur: average N sub-frames across the shutter (progressive alpha 1/(k+1) == equal weights)
+function motionBlur(t, shutter, N, drawAt) {
+  for (let k = 0; k < N; k++) { const tt = t - shutter * (k / (N - 1)); BG.save(); BG.globalAlpha = 1 / (k + 1); drawAt(tt); BG.restore(); }
+}
+// smallest zoom that keeps a 9:16 frame covering itself at rotation r
+const cover = r => { const c = Math.abs(Math.cos(r)), s = Math.abs(Math.sin(r)); return Math.max((W1 * c + H1 * s) / W1, (W1 * s + H1 * c) / H1); };
+
+// ================= transitions =================
+// INTRO — Subject Reveal on white: the cut-out flies in out of focus, the title builds behind him, the room wipes in from the top
+function intro(t) {
+  const [r0, r1] = FX.intro.reveal, i = 0, base = camXf(t, i);
+  const k = eo(P(t, -0.1, 0.8)), xf = withZ(base, 1 + 0.2 * (1 - k));
+  const blur = 16 * (1 - eo(P(t, -0.1, 0.55))), lift = 0.55 * (1 - P(t, 0, 0.14));
+  const wipe = t > r0 ? { front: L(-260, H1 + 260, sio(P(t, r0, r1 - r0))), dir: 'down', F: 520 } : null;
+  whiteLook(t, i, xf, { wipe, filter: `blur(${blur.toFixed(2)}px) brightness(${(1 + lift).toFixed(3)})`, shadow: wipe ? 1 - P(t, r0, r1 - r0) : 1 });
+}
+
+// FLASH CUTOUT (3.33), white version — he flashes to a white silhouette over the shot, a beat of normal,
+// the white frame with him cut out on it, then the cut lands on a slow zoom punch out of a white exposure flash
+function flashCut(t) {
+  const T = FX.flash.T;
+  if (t < T) {
+    const xf = camXf(t, 0);
+    if (t < T - 0.12) { plain(t, 0, xf); putSubject(tinted(cutout(frameOf(t, 0), xf), 'white'), 0, 0.96, 'drop-shadow(0 0 26px rgba(255,255,255,.85))'); }
+    else if (t < T - 0.08) plain(t, 0, xf);
+    else whiteLook(t, 0, xf, { shadow: 0.7 });
+    return;
+  }
+  const xf = withZ(camXf(t, 1), 1 + 0.16 * (1 - eo(P(t, T, 0.65))));
+  const blur = 14 * (1 - eo(P(t, T, 0.32)));
+  plain(t, 1, xf, blur > 0.1 ? `blur(${blur.toFixed(2)}px)` : 'none');
+  $('flash').style.opacity = (0.85 * (1 - eo(P(t, T, 0.28)))).toFixed(3);
+}
+
+// CAMERA PERSPECTIVE PAN (12.4) — a straight whip: the white-mask shot slides out left and the next take
+// slides in from the right, heavy motion blur at the middle, no rotation
+function whipCut(t) {
+  const T = FX.whip.T, a = T - 0.2, d = 0.44, GAP = 1.04, shutter = 1 / 24;
+  const s = tt => eio(P(tt, a, d));
+  if (t - shutter < T + 0.3) {   // outgoing side: white + him + shadow, composited once for this frame
+    clear(O3); O3.fillStyle = '#fff'; O3.fillRect(0, 0, W1, H1);
+    const { xf } = whiteHold(Math.min(t, T - 0.001), FX.white1, 3, FX.white1.dy);
+    putSubject(cutout(frameOf(Math.min(t, T - 0.001), 3), xf), 1, 1, 'none', O3);
+  }
+  BG.fillStyle = '#fff'; BG.fillRect(0, 0, W1, H1);
+  motionBlur(t, shutter, 10, tt => {
+    const x = -W1 * GAP * s(tt);
+    BG.save(); BG.translate(x, 0); BG.drawImage(O3.canvas, 0, 0, W1, H1); BG.restore();
+    BG.save(); BG.translate(x + W1 * GAP, 0); applyXf(BG, camXf(tt, 4)); BG.di(plate(frameOf(tt, 4)), 0, 0, W1, H1); BG.restore();
+  });
+}
+
+// WHITE MASK (10.2 and 14.1) — the room burns out to white around him, one ink strobe, then the next take
+// lands as a cut-out on white (dropped by dy so the title has room above his head)
+function whiteIn(t, sA) {
+  const T = sA.T, i = segAt(T - 0.02), xf = camXf(t, i), lead = sA.lead ?? 0.2;
+  const k = eo(P(t, T - lead, 0.13));
+  whiteLook(t, i, xf, { k, strobe: t >= T - 0.067 && t < T - 0.033 ? 'ink' : null, shadow: k });
+}
+function whiteHold(t, sB, i, dy) {
+  const T = sB.T, base = camXf(t, i);
+  const xf = { ...withZ(base, 1 + 0.1 * (1 - eo(P(t, T, 0.62)))), dy: base.dy + dy };
+  const blur = 12 * (1 - eo(P(t, T, 0.4))), lift = 0.5 * (1 - P(t, T, 0.12));
+  return { xf, filter: `blur(${blur.toFixed(2)}px) brightness(${(1 + lift).toFixed(3)})` };
+}
+function white1(t) {
+  const S = FX.white1; if (t < S.T) return whiteIn(t, S);
+  const { xf, filter } = whiteHold(t, S, 3, S.dy); whiteLook(t, 3, xf, { filter });
+}
+function white2(t) {
+  const S = FX.white2; if (t < S.T) return whiteIn(t, S);
+  const [r0, r1] = S.reveal, [u0, u1] = S.rise, q = eio(P(t, u0, u1 - u0));
+  const { xf, filter } = whiteHold(t, S, 5, S.dy * (1 - q));
+  const wipe = t > r0 ? { front: L(-260, H1 + 260, sio(P(t, r0, r1 - r0))), dir: 'down', F: 520 } : null;
+  whiteLook(t, 5, xf, { filter, wipe, shadow: 1 - P(t, r0, r1 - r0) });
+}
+
+// FILM BURN (7.5) — the pack's burn plate (portrait, screen) peaks to white across the cut
+function burnFootage(t) {
+  const T = FX.burn.T;
+  if (t < T) plain(t, 1);
+  else plain(t, 2, withZ(camXf(t, 2), 1 + 0.08 * (1 - eo(P(t, T, 0.6)))));
+}
+function burnOverlay(t) {
+  const T = FX.burn.T, rate = 0.72, start = T - 0.3, u = (t - start) * 25 * rate;
+  if (u < 0 || u >= 8.999) return;
+  const a = Math.floor(u), fr = u - a;
+  FXC.save(); FXC.di(img(`assets/fx/burn13/${pad(a + 1, 2)}.jpg`), 0, 0, W1, H1);
+  if (fr > 0.02) { FXC.globalAlpha = fr; FXC.di(img(`assets/fx/burn13/${pad(Math.min(a + 2, 9), 2)}.jpg`), 0, 0, W1, H1); }
+  FXC.restore();
+  $('flash').style.opacity = (0.4 * Math.exp(-Math.pow((t - T) / 0.09, 2))).toFixed(3);
+}
+
+// AESTHETIC FILM SLIP (17.1) — the gate slips a frame: the shot rolls up past a frame line into the next,
+// RGB fringes on the move, a warm leak and the pack's dust over the top
+function slipCut(t) {
+  const T = FX.slip.T, d = 0.28, GAP = 84;
+  const off = tt => -(H1 + GAP) * eio(P(tt, T - d / 2, d));
+  const v = Math.abs(off(t + 1 / 120) - off(t - 1 / 120)) * 60 / (H1 + GAP); // frame heights per second / 60
+  BG.fillStyle = '#060606'; BG.fillRect(0, 0, W1, H1);
+  const drawAt = tt => {
+    const o = off(tt);
+    drawPlate(BG, frameOf(tt, 5), { ...camXf(tt, 5), dy: o });
+    drawPlate(BG, frameOf(tt, 6), { ...camXf(tt, 6), dy: o + H1 + GAP });
+  };
+  if (v < 0.01) { drawAt(t); return; }
+  // RGB split: each channel drawn with its own horizontal offset, added back together
+  const split = 14 * Math.min(1, v * 1.6);
+  clear(O3); O3.setTransform(1, 0, 0, 1, 0, 0);
+  const swap = BG; BG = O3; reset(O3); motionBlur(t, 1 / 30, 8, drawAt); BG = swap;
+  BG.fillStyle = '#000'; BG.fillRect(0, 0, W1, H1);
+  [['#ff0000', -split], ['#00ff00', 0], ['#0000ff', split]].forEach(([c, dx]) => {
+    clear(O2); O2.setTransform(1, 0, 0, 1, 0, 0); O2.drawImage(O3.canvas, 0, 0);
+    O2.globalCompositeOperation = 'multiply'; O2.fillStyle = c; O2.fillRect(0, 0, O2.canvas.width, O2.canvas.height);
+    BG.save(); BG.setTransform(1, 0, 0, 1, 0, 0); BG.globalCompositeOperation = 'lighter'; BG.drawImage(O2.canvas, dx * DPR, 0); BG.restore();
+  });
+}
+function slipOverlay(t) {
+  const T = FX.slip.T;
+  // warm leak: the pack's burn01 plate, slowed, at partial strength
+  const u = (t - (T - 0.26)) * 25 * 0.6;
+  if (u >= 0 && u < 8.99) { FXC.save(); FXC.globalAlpha = 0.75 * Math.sin(Math.PI * cl(u / 9)); FXC.di(img(`assets/fx/burn01/${pad(Math.floor(u) + 1, 2)}.jpg`), 0, 0, W1, H1); FXC.restore(); }
+  // dust and scratches, 25 fps, for a second around the slip
+  if (t > T - 0.4 && t < T + 1.1) {
+    const n = Math.floor((t - (T - 0.4)) * 25) % 50, a = Math.min(P(t, T - 0.4, 0.15), 1 - P(t, T + 0.8, 0.3));
+    FXC.save(); FXC.globalAlpha = a; FXC.di(img(`assets/fx/dust/${pad(n + 1, 2)}.jpg`), 0, 0, W1, H1); FXC.restore();
+  }
+  // projector flicker
+  if (t > T - 0.2 && t < T + 0.35) $('flash').style.opacity = (Math.max(0, vnoise(t * 24)) * 0.1 + 0.25 * Math.exp(-Math.pow((t - T) / 0.05, 2))).toFixed(3);
+}
+
+// OUTRO — the room burns out to white one last time and holds on him
+function outro(t) {
+  const T = FX.outro.T, i = 6, k = eo(P(t, T, 0.3));
+  whiteLook(t, i, camXf(t, i), { k, strobe: t >= T + 0.3 && t < T + 0.333 ? 'ink' : null, shadow: k });
+}
+
+// ================= titles: Ref Typo, animated like Trendy Titles =================
+// Trendy Titles 01-07, per line: [start frame @30 fps, dx, dy] in em of the title size (dy > 0 = from below, dx > 0 = from the right).
+// Read off the macros' follower splines: each character slides that far, fades 0->1 and sharpens from soft over 15 frames, 1 frame apart.
+const PAT = [
+  [[0, 0, 1.13], [4, -0.48, 0], [7, 0, -0.46], [12, 0.26, 0]],
+  [[0, 0, 1.23], [7, -0.61, 0], [12, 0, 1.06], [17, 0, 0.92]],
+  [[0, -0.26, 0], [5, 0, -0.69], [10, 0.33, 0], [14, 0, 0.3]],
+  [[0, -0.44, 0], [7, 0, -0.54], [13, 0, -0.34]],
+  [[0, -0.61, 0], [7, 0, -0.25], [10, 0.28, 0], [14, 0, 0.26]],
+  [[0, 0, -0.74], [5, 0, -0.67], [10, 0, -0.66]],
+  [[0, 0, 0.57], [4, 0, 0.71], [7, 0, 1.04], [10, 0, 0.79]],
+];
+const CH_DUR = 15 / 30, CH_GAP = 1 / 30, SOFT = 0.14;
+// zones: upper (dark shade, on the white mask / pale wall, behind him) and lower (light shade, over his black shirt, in front)
+let TITLES;
+function buildTitleSpecs() {
+  const w = (i, k, o = -0.05) => W(i)[k] + o;
+  // sub[line] = start time of each word in that line (else the line's cue); a line starts at its cue or the pattern's frame offset
+  TITLES = [
+    { id: 'T2', layer: 'front', tone: 'light', x: 136, y: 1470, ay: 'bottom', size: 150, pat: 1, lines: ["doesn't mean", '10k *customers*'], cues: [w(0, "doesn't"), w(0, 'ten2')], sub: [null, [w(0, 'ten2'), w(0, 'customers')]], out: 3.0 },
+    { id: 'T3', layer: 'front', tone: 'light', x: 136, y: 1470, ay: 'bottom', size: 150, pat: 2, lines: ['thousands of', '*followers*'], cues: [w(1, 'thousands'), w(1, 'followers')], sub: [[w(1, 'thousands'), w(1, 'of')]], out: 5.0 },
+    { id: 'T4', layer: 'front', tone: 'light', x: 136, y: 1470, ay: 'bottom', size: 150, pat: 3, lines: ['still struggle', 'to generate', '*business*'], cues: [w(1, 'struggle', -0.22), w(1, 'generate', -0.14), w(1, 'business')], sub: [[w(1, 'struggle', -0.22), w(1, 'struggle')]], out: 7.05 },
+    { id: 'T5', layer: 'front', tone: 'light', x: 944, align: 'right', y: 1470, ay: 'bottom', size: 160, pat: 4, lines: ['*attention*', '≠ trust'], cues: [w(2, 'attention'), w(2, 'trust', -0.2)], sub: [null, [w(2, 'trust', -0.2), w(2, 'trust')]], out: 9.92 },
+    { id: 'T7', layer: 'front', tone: 'light', x: 136, y: 1176, ay: 'bottom', size: 150, pat: 6, lines: ['good marketing', '*connects* all three'], cues: [w(4, 'good'), w(4, 'connects')], sub: [[w(4, 'good'), w(4, 'marketing')], [w(4, 'connects'), w(4, 'all'), w(4, 'three')]], out: 13.66 },
+    { id: 'T8', layer: 'behind', tone: 'dark', x: 136, y: 228, size: 128, pat: 0, lines: ["don't just", 'build an', '*audience*'], cues: [w(5, "don't"), w(5, 'build'), w(5, 'audience')], out: 15.36 },
+    { id: 'T9', layer: 'front', tone: 'light', x: 136, y: 1470, ay: 'bottom', size: 150, pat: 1, lines: ['build a *reason*', 'to choose you'], cues: [w(5, 'build2'), w(5, 'choose', -0.2)], sub: [[w(5, 'build2'), w(5, 'build2', 0.1), w(5, 'reason')], [w(5, 'choose', -0.2), w(5, 'choose'), w(5, 'you')]], out: 16.92 },
+    { id: 'T10', layer: 'front', tone: 'light', x: 136, y: 1470, ay: 'bottom', size: 132, pat: 2, lines: ['follow for more', '*practical*', 'marketing', 'insights'], cues: [w(6, 'follow'), w(6, 'practical'), w(6, 'insights', -0.3), w(6, 'insights', 0.02)], sub: [[w(6, 'follow'), w(6, 'follow', 0.14), w(6, 'more')]], out: 99 },
+  ];
+}
+let G = 0; // word index while building a line (data-g)
+const chars = s => [...s].map(c => c === ' ' ? ' ' : `<span class="ts-c" data-g="${G}">${c.replace('<', '&lt;')}</span>`).join('');
+const word = (q, serif, last) => { const h = `<span class="wd${serif ? ' ts-serif' : ''}${last ? ' last' : ''}">${chars(q)}</span>`; G++; return h; };
+function lineHTML(line) {
+  G = 0;
+  if (typeof line === 'object') {
+    const n = `<span class="ts-num">${chars(line.num)}</span>`; G++;
+    const wd = line.word ? (line.word.startsWith('*') ? word(line.word.slice(1, -1), true, true) : word(line.word)) : '';
+    return `<div class="ts-line ts-num-row">${n}${wd}</div>`;
+  }
+  const parts = line.split(/(\*[^*]+\*)/).filter(Boolean);
+  return `<span class="ts-line">${parts.map((p, k) => p.startsWith('*') ? word(p.slice(1, -1), true, k === parts.length - 1)
+    : p.split(/( )/).map(q => q === ' ' ? ' ' : q ? word(q) : '').join('')).join('')}</span>`;
+}
+function buildTitles() {
+  for (const T of TITLES) {
+    const host = $(T.layer), el = document.createElement('div');
+    el.className = 'title'; el.id = T.id;
+    el.innerHTML = `<div class="ts${T.tone === 'dark' ? ' on-light' : ''}${T.align === 'right' ? ' right' : ''}" style="--ts-size:${T.size}px">${T.lines.map(lineHTML).join('')}</div>`;
+    host.appendChild(el);
+    const ts = el.firstChild;
+    // fit inside Instagram's side crop (x 136-944)
+    const wMax = 808; let size = T.size;
+    for (let k = 0; k < 14 && ts.scrollWidth > wMax; k++) { size = Math.floor(size * Math.max(0.9, wMax / ts.scrollWidth)); ts.style.setProperty('--ts-size', size + 'px'); }
+    T.px = size;
+    if (T.align === 'right') { el.style.left = 'auto'; el.style.right = (W1 - T.x) + 'px'; } else el.style.left = T.x + 'px';
+    el.style.top = (T.ay === 'bottom' ? T.y - ts.offsetHeight : T.y) + 'px';
+    T.el = el; T.lineEls = [...ts.children];
+    T.chars = T.lineEls.map(l => [...l.querySelectorAll('.ts-c')]);
+  }
+}
+function titleAt(T, t) {
+  const pat = PAT[T.pat];
+  const t0 = Math.min(...T.cues), on = t > t0 - 0.05 && t < T.out + 0.4;
+  T.el.style.display = on ? '' : 'none'; if (!on) return;
+  T.lineEls.forEach((ln, li) => {
+    const [fr, dx, dy] = pat[Math.min(li, pat.length - 1)];
+    const lineStart = Math.max(T.cues[li] ?? t0 + fr / 30, t0 + fr / 30);
+    const sub = T.sub?.[li];
+    // exit: each line fades over 6 frames, 2 frames after the one above (MergeBlend in the macros)
+    ln.style.opacity = (1 - P(t, T.out + li * 2 / 30, 6 / 30)).toFixed(3);
+    let g0 = -1, ci0 = 0;
+    T.chars[li].forEach((c, ci) => {
+      const g = +c.dataset.g; if (g !== g0) { g0 = g; ci0 = ci; }
+      const start = sub ? Math.max(lineStart, sub[Math.min(g, sub.length - 1)] ?? lineStart) + (ci - ci0) * CH_GAP : lineStart + ci * CH_GAP;
+      const k = P(t, start, CH_DUR), e = fus(k);
+      if (k <= 0) { c.style.opacity = 0; return; }
+      c.style.opacity = e.toFixed(3);
+      c.style.transform = e < 1 ? `translate(${(dx * T.px * (1 - e)).toFixed(2)}px,${(dy * T.px * (1 - e)).toFixed(2)}px)` : 'none';
+      const b = SOFT * T.px * (1 - e); c.style.filter = b > 0.15 ? `blur(${b.toFixed(2)}px)` : 'none';
+    });
+  });
+}
+
+// ================= infographics =================
+// Picked from ../../Infographics (Vol 2 diagrams 04/06/11/12/16/22, the 9-mogrt ring cards, "Infographics for Everything" stat card)
+// and redrawn in the reel's palette. Their motion: blocks slide/fade in fast, then values fill on a long ease-out,
+// lines morph up from flat, callouts pop at the end. No made-up statistics: values are relative (full bar, small bar, "?").
+const INK = '#0E0E10', ACC = '#2B4CFF', MUTE = '#7C7C84', TRACK = 'rgba(14,14,16,.12)';
+const ICON = {
+  users: ['M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2', 'c9 7 4', 'M22 21v-2a4 4 0 0 0-3-3.87', 'M16 3.13a4 4 0 0 1 0 7.75'],
+  user: ['M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2', 'c12 7 4'],
+  bag: ['M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z', 'M3 6h18', 'M16 10a4 4 0 0 1-8 0'],
+  eye: ['M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z', 'c12 12 3'],
+  shield: ['M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z', 'm9 12 2 2 4-4'],
+  plus: ['M5 12h14', 'M12 5v14'],
+  check: ['M20 6 9 17l-5-5'],
+  up: ['m7 17 10-10', 'M7 7h10v10'],
+  flat: ['M5 12h14', 'm13 6 6 6-6 6'],
+};
+const icon = (name, col, sw = 2, size = 40, extra = '') => `<svg class="ico" ${extra} width="${size}" height="${size}" viewBox="0 0 24 24" stroke="${col}" stroke-width="${sw}">${ICON[name].map(d => d[0] === 'c'
+  ? `<circle cx="${d.slice(1).split(' ')[0]}" cy="${d.split(' ')[1]}" r="${d.split(' ')[2]}" pathLength="1"/>` : `<path d="${d}" pathLength="1"/>`).join('')}</svg>`;
+function drawOn(svg, t, t0, d = 0.5) {
+  if (!svg) return; const parts = svg._p || (svg._p = [...svg.querySelectorAll('path,circle')]);
+  parts.forEach((p, i) => { const k = eo(P(t, t0 + i * 0.06, d)); p.style.strokeDasharray = '1 1'; p.style.strokeDashoffset = (1 - k).toFixed(3); p.style.opacity = k > 0 ? 1 : 0; });
+}
+// block entrance like the packs: rise + fade + sharpen; exit: fade and drift up
+function pop(el, t, tin, tout = 99, o = {}) {
+  const d = o.d ?? 0.45, rise = o.rise ?? 34, sc = o.s ?? 0;
+  if (t < tin || t > tout + 0.3) { el.style.opacity = 0; return 0; }
+  const k = eo(P(t, tin, d)), q = sio(P(t, tout, 0.25));
+  el.style.opacity = (sio(P(t, tin, d * 0.7)) * (1 - q)).toFixed(3);
+  el.style.transform = `translate(${o.dx ? o.dx * (1 - k) : 0}px,${(rise * (1 - k) - 24 * q).toFixed(2)}px) scale(${(1 - sc * (1 - k)).toFixed(4)})`;
+  const b = 10 * (1 - k) + 8 * q; el.style.filter = b > 0.2 ? `blur(${b.toFixed(2)}px)` : 'none';
+  return k;
+}
+const fmt = v => Math.round(v).toLocaleString('en-US');
+// smooth path through points (Catmull-Rom -> cubic Bezier)
+function smooth(pts) {
+  let d = `M${pts[0][0]} ${pts[0][1]}`;
+  for (let i = 0; i < pts.length - 1; i++) {
+    const p0 = pts[i - 1] || pts[i], p1 = pts[i], p2 = pts[i + 1], p3 = pts[i + 2] || p2;
+    d += ` C${(p1[0] + (p2[0] - p0[0]) / 6).toFixed(1)} ${(p1[1] + (p2[1] - p0[1]) / 6).toFixed(1)}, ${(p2[0] - (p3[0] - p1[0]) / 6).toFixed(1)} ${(p2[1] - (p3[1] - p1[1]) / 6).toFixed(1)}, ${p2[0]} ${p2[1]}`;
+  }
+  return d;
+}
+let IG = {};
+function buildInfo() {
+  const B = $('behind'), F = $('front'), add = (host, html) => { host.insertAdjacentHTML('beforeend', html); return host.lastElementChild; };
+  const w = (i, k, o = 0) => W(i)[k] + o;
+  // A. stat card on the white intro: FOLLOWERS + a counter racing to 10,000 (Infographics for Everything)
+  IG.A = add(B, `<div class="ig" style="left:136px;top:236px">
+    <div class="lbl" style="color:${MUTE}">${icon('users', MUTE, 2.2, 36)}followers</div>
+    <div class="ts on-light" style="--ts-size:150px;margin-top:18px"><span class="big ts-c" id="igAn" style="font-size:1.32em">10,000</span></div></div>`);
+  // B. two progress bars on the wall: followers fills, customers stalls (Vol 2 diagram 12)
+  const bar = (y, label, id, col, ico) => `<div style="position:absolute;left:0;top:${y}px;width:808px">
+    <div class="lbl" style="color:${INK}">${icon(ico, INK, 2.2, 36)}${label}<span class="val" id="${id}v" style="margin-left:auto;font-size:58px;letter-spacing:-.03em;color:${col}"></span></div>
+    <div style="position:relative;margin-top:14px;height:30px;border-radius:15px;background:${TRACK};overflow:hidden"><div id="${id}f" style="position:absolute;left:0;top:0;height:100%;border-radius:12px;background:${col};width:0"></div></div></div>`;
+  IG.B = add(B, `<div class="ig" style="left:136px;top:226px;width:808px;height:240px">${bar(0, 'followers', 'igB1', INK, 'users')}${bar(124, 'customers', 'igB2', ACC, 'bag')}</div>`);
+  // C. line chart on the wall: followers morph up from flat, business stays flat (Vol 2 diagram 04)
+  IG.C = add(B, `<div class="ig" style="left:136px;top:214px;width:808px;height:300px">
+    <svg width="808" height="300" viewBox="0 0 808 300">${[70, 140, 210].map(y => `<path d="M0 ${y} H808" stroke="${INK}" stroke-opacity=".08" stroke-width="2"/>`).join('')}
+      <path id="igCax" d="M0 280 H808" stroke="${INK}" stroke-opacity=".25" stroke-width="3" pathLength="1"/>
+      <path id="igCb" d="" stroke="${ACC}" stroke-width="9" fill="none" stroke-linecap="round"/>
+      <path id="igCf" d="" stroke="${INK}" stroke-width="9" fill="none" stroke-linecap="round"/>
+      <circle id="igCfd" r="15" fill="${INK}"/><circle id="igCbd" r="15" fill="${ACC}"/></svg>
+    <div class="bub" id="igCfl" style="background:${INK};color:#fff">${icon('up', '#fff', 2.6, 30)}followers</div>
+    <div class="bub" id="igCbl" style="background:${ACC};color:#fff">${icon('flat', '#fff', 2.6, 30)}business</div></div>`);
+  // D. ring cards: attention (full) ≠ trust (low) (the 9-mogrt ring cards)
+  const ring = (id, x, ico, col, label) => `<div class="card" id="${id}" style="left:${x}px;top:0;width:356px;height:272px">
+    <svg width="356" height="190" viewBox="0 0 356 190" style="position:absolute;left:0;top:18px"><circle cx="178" cy="95" r="70" stroke="#EDEDF0" stroke-width="16" fill="none"/>
+      <circle id="${id}r" cx="178" cy="95" r="70" stroke="${col}" stroke-width="16" fill="none" stroke-linecap="round" pathLength="1" transform="rotate(-90 178 95)" stroke-dasharray="0 1"/></svg>
+    <div style="position:absolute;left:150px;top:85px">${icon(ico, col, 2.2, 56, `id="${id}i"`)}</div>
+    <div class="lbl" style="position:absolute;left:0;right:0;top:212px;justify-content:center;color:${col}">${label}</div></div>`;
+  IG.D = add(B, `<div class="ig" style="left:136px;top:222px;width:808px;height:272px">${ring('igD1', 0, 'eye', INK, 'attention')}${ring('igD2', 452, 'shield', ACC, 'trust')}
+    <div class="word" id="igDne" style="position:absolute;left:378px;top:84px;font-size:96px">≠</div></div>`);
+  // E. funnel: attention -> trust -> conversion as usage bars, on the white mask (Vol 2 diagram 16)
+  const row = (i, ico, label, col, id) => `<div id="${id}" style="position:absolute;left:0;top:${i * 92}px;width:808px;height:72px">
+    <div style="position:absolute;left:0;top:10px">${icon(ico, col, 2.3, 50, `id="${id}i"`)}</div>
+    <div class="word" style="position:absolute;left:70px;top:-6px;font-size:66px;color:${col}">${label}</div>
+    <div style="position:absolute;left:470px;top:22px;width:338px;height:30px;border-radius:15px;background:#EDEDF0;overflow:hidden"><div id="${id}f" style="height:100%;border-radius:15px;background:${col};width:0"></div></div></div>`;
+  IG.E = add(B, `<div class="ig" style="left:136px;top:244px;width:808px;height:270px">${row(0, 'eye', 'attention', INK, 'igE1')}${row(1, 'shield', 'trust', INK, 'igE2')}${row(2, 'bag', 'conversion', ACC, 'igE3')}</div>`);
+  // F. three rings closing together on "connects all three", over his shirt (Vol 2 diagram 06)
+  const R = [[112, '#FFFFFF', 'eye', 'attention'], [80, '#AFC0FF', 'shield', 'trust'], [48, ACC, 'bag', 'conversion']];
+  IG.F = add(F, `<div class="ig light" style="left:136px;top:1214px;width:808px;height:256px">
+    <svg width="256" height="256" viewBox="0 0 256 256">${R.map(([r, c], i) => `<circle cx="128" cy="128" r="${r}" stroke="${c}" stroke-opacity=".22" stroke-width="24" fill="none"/>
+      <circle id="igFr${i}" cx="128" cy="128" r="${r}" stroke="${c}" stroke-width="24" fill="none" stroke-linecap="round" pathLength="1" transform="rotate(-90 128 128)" stroke-dasharray="0 1"/>`).join('')}</svg>
+    ${R.map(([, c, ico, label], i) => `<div id="igFl${i}" class="word" style="position:absolute;left:296px;top:${14 + i * 80}px;font-size:60px;color:#fff;display:flex;align-items:center;gap:16px">${icon(ico, c, 2.4, 44)}${label}</div>`).join('')}</div>`);
+  // G. audience: a grid of people behind him on white, a few light up blue (Vol 2 diagrams 11 + 22)
+  IG.G = add(B, `<div class="ig" style="left:0;top:0;width:1080px;height:1920px"></div>`);
+  const T8 = TITLES.find(T => T.id === 'T8'), tb = { x0: 136 - 30, y0: 228 - 30, x1: 136 + T8.el.firstChild.scrollWidth + 30, y1: 228 + T8.el.firstChild.offsetHeight + 40 };
+  const rnd = mulberry32(77); IG.cells = [];
+  for (let r = 0; r < 15; r++) for (let c = 0; c < 12; c++) {
+    const x = 78 + c * 84, y = 268 + r * 84;
+    if (x > tb.x0 && x < tb.x1 && y > tb.y0 && y < tb.y1) continue;
+    const blue = rnd() < 0.07, el = document.createElement('div');
+    el.style.cssText = `position:absolute;left:${x - 25}px;top:${y - 25}px`;
+    el.innerHTML = icon('user', blue ? ACC : '#ABABB3', blue ? 2.8 : 2.2, 50);
+    IG.G.appendChild(el); IG.cells.push({ el, x, y, blue });
+  }
+  // H. follow button, tapped (pill like the template cards; ink once followed)
+  IG.H = add(F, `<div class="ig" style="left:136px;top:222px">
+    <div id="igH" style="position:relative;height:100px;border-radius:50px;background:${ACC};overflow:hidden;box-shadow:0 26px 44px -22px rgba(43,76,255,.7)">
+      <div class="word" id="igHa" style="position:absolute;left:0;top:0;height:100px;display:flex;align-items:center;gap:14px;padding:0 46px;font-size:50px;color:#fff">${icon('plus', '#fff', 3, 38)}follow</div>
+      <div class="word" id="igHb" style="position:absolute;left:0;top:0;height:100px;display:flex;align-items:center;gap:14px;padding:0 46px;font-size:50px;color:#fff">${icon('check', '#fff', 3, 38)}following</div></div>
+    <div id="igHt" style="position:absolute;width:88px;height:88px;margin:-44px 0 0 -44px;border-radius:50%;background:rgba(255,255,255,.92);box-shadow:0 0 0 3px rgba(14,14,16,.25)"></div>
+    <div id="igHr" style="position:absolute;width:88px;height:88px;margin:-44px 0 0 -44px;border-radius:50%;border:4px solid #fff"></div></div>`);
+  IG.Hw = [$('igHa').offsetWidth, $('igHb').offsetWidth];
+  [IG.A, IG.B, IG.C, IG.D, IG.E, IG.F, IG.G, IG.H].forEach(e => (e.style.opacity = 0));
+}
+function info(t) {
+  const w = (i, k, o = 0) => W(i)[k] + o, FXt = FX;
+  // A. intro stat card
+  { const on = t < 1.6; IG.A.style.display = on ? '' : 'none';
+    if (on) { pop(IG.A, t, -0.3, 1.18, { d: 0.4 });
+      const k = eo(P(t, -0.25, 0.95)), n = $('igAn'); n.textContent = fmt(10000 * k);
+      const v = 10000 * (eo(P(t + 1 / 60, -0.25, 0.95)) - eo(P(t - 1 / 60, -0.25, 0.95))) * 30;
+      n.style.filter = v > 60 ? `blur(${Math.min(5, v / 1500).toFixed(2)}px)` : 'none'; } }
+  // B. progress bars
+  { const t0 = w(0, "doesn't", 0.1), on = t > t0 - 0.1 && t < 3.4; IG.B.style.display = on ? '' : 'none';
+    if (on) { pop(IG.B, t, t0, 3.0);
+      const f1 = eo(P(t, t0 + 0.15, 1.1)), f2 = 0.055 * eo(P(t, w(0, 'customers', -0.25), 0.9));
+      $('igB1f').style.width = (100 * f1).toFixed(2) + '%'; $('igB1v').textContent = fmt(10000 * f1);
+      $('igB2f').style.width = (100 * f2).toFixed(2) + '%'; $('igB2v').textContent = t > w(0, 'customers', 0.05) ? '?' : '';
+      $('igB2v').style.opacity = sio(P(t, w(0, 'customers', 0.05), 0.2)); } }
+  // C. line chart
+  { const t0 = w(1, 'thousands', -0.15), on = t > t0 - 0.1 && t < 7.5; IG.C.style.display = on ? '' : 'none';
+    if (on) { pop(IG.C, t, t0, 7.06, { rise: 20 });
+      const fy = [264, 252, 238, 210, 166, 104, 34], by = [268, 264, 268, 262, 266, 261, 264], xs = [0, 130, 260, 390, 520, 650, 780];
+      const kf = i => eo(P(t, w(1, 'thousands', 0.05) + i * 0.07, 1.0)), kb = sio(P(t, w(1, 'struggle', -0.2), 0.5));
+      const pf = xs.map((x, i) => [x, L(272, fy[i], kf(i))]), pb = xs.map((x, i) => [x, L(272, by[i], kb)]);
+      $('igCf').setAttribute('d', smooth(pf)); $('igCb').setAttribute('d', smooth(pb));
+      $('igCb').style.opacity = sio(P(t, w(1, 'struggle', -0.2), 0.3));
+      const ef = pf[6], eb = pb[6];
+      $('igCfd').setAttribute('cx', ef[0]); $('igCfd').setAttribute('cy', ef[1]);
+      $('igCbd').setAttribute('cx', eb[0]); $('igCbd').setAttribute('cy', eb[1]); $('igCbd').style.opacity = $('igCb').style.opacity;
+      const ax = $('igCax'); ax.style.strokeDasharray = '1 1'; ax.style.strokeDashoffset = 1 - eo(P(t, t0, 0.6));
+      const fl = $('igCfl'), bl = $('igCbl');
+      fl.style.left = '470px'; fl.style.top = (ef[1] - 30) + 'px'; pop(fl, t, w(1, 'followers', 0.25), 99, { d: 0.35, rise: 16, s: 0.15 });
+      bl.style.left = '514px'; bl.style.top = '186px'; pop(bl, t, w(1, 'business', -0.05), 99, { d: 0.35, rise: 16, s: 0.15 }); } }
+  // D. ring cards
+  { const t0 = w(2, 'attention', -0.2), on = t > t0 - 0.1 && t < 10.3; IG.D.style.display = on ? '' : 'none';
+    if (on) { IG.D.style.opacity = 1 - sio(P(t, 9.86, 0.25));
+      pop($('igD1'), t, t0, 99, { s: 0.08 }); pop($('igD2'), t, w(2, 'trust', -0.45), 99, { s: 0.08 });
+      $('igD1r').style.strokeDasharray = `${(0.999 * eo(P(t, t0 + 0.2, 1.2))).toFixed(4)} 1`;
+      $('igD2r').style.strokeDasharray = `${(0.3 * eo(P(t, w(2, 'trust', -0.25), 1.0))).toFixed(4)} 1`;
+      drawOn($('igD1i'), t, t0 + 0.15); drawOn($('igD2i'), t, w(2, 'trust', -0.35));
+      pop($('igDne'), t, w(2, 'trust', -0.1), 99, { d: 0.3, rise: 0, s: 0.4 }); } }
+  // E. funnel on the white mask
+  { const t0 = FXt.white1.T + 0.06, on = t > t0 - 0.05 && t < FXt.whip.T - 0.05; IG.E.style.display = on ? '' : 'none';
+    if (on) { IG.E.style.opacity = 1 - sio(P(t, FXt.whip.T - 0.34, 0.14));
+      [[t0, 1], [w(3, 'trust', 0.18), 0.55], [w(3, 'conversion', -0.12), 0.16]].forEach(([a, v], i) => {
+        const id = 'igE' + (i + 1); pop($(id), t, a, 99, { dx: -30, rise: 0, d: 0.4 }); drawOn($(id + 'i'), t, a + 0.05);
+        $(id + 'f').style.width = (100 * v * eo(P(t, a + 0.15, 0.9))).toFixed(2) + '%'; }); } }
+  // F. rings
+  { const t0 = w(4, 'good', 0.1), on = t > t0 - 0.05 && t < 14.0; IG.F.style.display = on ? '' : 'none';
+    if (on) { pop(IG.F, t, t0, 13.6, { d: 0.4 });
+      [w(4, 'connects', -0.05), w(4, 'all', -0.05), w(4, 'three', -0.05)].forEach((a, i) => {
+        $('igFr' + i).style.strokeDasharray = `${(0.999 * eo(P(t, a, 0.7))).toFixed(4)} 1`;
+        pop($('igFl' + i), t, a - 0.1, 99, { dx: 24, rise: 0, d: 0.35 }); }); } }
+  // G. audience grid
+  { const t0 = w(5, 'audience', -0.12), on = t > t0 - 0.05 && t < FXt.white2.rise[0] + 0.2; IG.G.style.display = on ? '' : 'none';
+    if (on) { IG.G.style.opacity = 1 - sio(P(t, FXt.white2.rise[0] - 0.08, 0.22));
+      for (const c of IG.cells) { const dl = Math.hypot(c.x - 540, c.y - 900) / 1800, k = eo(P(t, t0 + dl, 0.35));
+        c.el.style.opacity = sio(P(t, t0 + dl, 0.25)).toFixed(3);
+        const bump = c.blue ? 0.25 * Math.exp(-Math.pow((t - (t0 + 0.32 + dl)) / 0.12, 2)) : 0;
+        c.el.style.transform = `scale(${(0.5 + 0.5 * k + bump).toFixed(3)})`; } } }
+  // H. follow button
+  { const t0 = FXt.slip.T + 0.2, tap = TL.tap, on = t > t0 - 0.05; IG.H.style.display = on ? '' : 'none';
+    if (on) { pop(IG.H, t, t0, 99, { d: 0.4, s: 0.15 });
+      const sw = sio(P(t, tap + 0.02, 0.25)), btn = $('igH');
+      btn.style.width = L(IG.Hw[0], IG.Hw[1], sw) + 'px'; btn.style.background = sw > 0.5 ? INK : ACC;
+      $('igHa').style.opacity = 1 - sw; $('igHa').style.transform = `translateY(${-30 * sw}px)`;
+      $('igHb').style.opacity = sw; $('igHb').style.transform = `translateY(${30 * (1 - sw)}px)`;
+      const pr = t < tap - 0.07 ? 0 : t < tap ? P(t, tap - 0.07, 0.07) : 1 - eo(P(t, tap, 0.26));
+      btn.style.transform = `scale(${(1 - 0.06 * pr).toFixed(4)})`;
+      const tc = $('igHt'), rg = $('igHr'), x = IG.Hw[0] - 70, y = 50;
+      tc.style.left = rg.style.left = x + 'px'; tc.style.top = rg.style.top = y + 'px';
+      tc.style.opacity = Math.min(sio(P(t, tap - 0.35, 0.15)), 1 - P(t, tap + 0.12, 0.12)); tc.style.transform = `scale(${(1 - 0.2 * pr).toFixed(3)})`;
+      const rp = P(t, tap, 0.45); rg.style.opacity = t >= tap ? 1 - rp : 0; rg.style.transform = `scale(${L(1, 2.6, eo(rp)).toFixed(3)})`; } }
+}
+
+// ---------------- grain (seeded, 24 fps cadence, fixed 540x960) ----------------
+let GRAIN;
+function buildGrain() {
+  GRAIN = [];
+  for (let g = 0; g < 6; g++) {
+    const r = mulberry32(1000 + g), id = new ImageData(540, 960), d = id.data;
+    for (let i = 0; i < d.length; i += 4) { const v = 128 + (r() + r() + r() - 1.5) * 90; d[i] = d[i + 1] = d[i + 2] = v; d[i + 3] = 255; }
+    GRAIN.push(id);
+  }
+}
+
+// ================= frame =================
+function render(t) {
+  clear(BG); clear(SB); clear(FXC); $('flash').style.opacity = 0;
+  const F = FX;
+  if (t < F.intro.reveal[1]) intro(t);
+  else if (t >= F.flash.T - 0.2 && t < F.flash.T + 0.4) flashCut(t);
+  else if (t >= F.burn.T - 0.31 && t < F.burn.T + 0.6) burnFootage(t);
+  else if (t >= F.white1.T - 0.2 && t < F.whip.T - 0.2) white1(t);
+  else if (t >= F.whip.T - 0.2 && t < F.whip.T + 0.26) whipCut(t);
+  else if (t >= F.white2.T - (F.white2.lead ?? 0.2) && t < F.white2.reveal[1]) white2(t);
+  else if (t >= F.slip.T - 0.14 && t < F.slip.T + 0.14) slipCut(t);
+  else if (t >= F.outro.T) outro(t);
+  else { const i = segAt(t); plain(t, i); }
+  burnOverlay(t); slipOverlay(t);
+  for (const T of TITLES) titleAt(T, t);
+  info(t);
+  $('grain').getContext('2d').putImageData(GRAIN[Math.floor(t * 24) % 6], 0, 0);
+}
+window.seek = async t => {
+  pending = []; render(t);
+  for (let k = 0; k < 3 && pending.length; k++) { const p = pending; pending = []; await Promise.all(p); render(t); }
+  return true;
+};
+
+window.ready = (async () => {
+  [TL, TK] = await Promise.all(['timeline.json', 'talk.json'].map(u => fetch(u).then(r => r.json())));
+  FX = TL.fx; SEG = TK.segments; W = i => SEG[i].words;
+  if (location.search.includes('safe')) $('safe').style.display = 'block';
+  BG = mk($('bg')); SB = mk($('subj')); FXC = mk($('fx')); O1 = offscreen(); O2 = offscreen(); O3 = offscreen();
+  [BG, SB, FXC, O1, O2, O3].forEach(reset);
+  await Promise.all(['900 40px "Inter Display"', 'italic 400 40px "Instrument Serif"'].map(f => document.fonts.load(f, 'Aa0,≠')));
+  await document.fonts.ready;
+  buildPunches(); buildTitleSpecs(); buildTitles(); buildInfo(); buildGrain();
+  await window.seek(0);
+  return true;
+})();
+</script>
+</body>
+</html>

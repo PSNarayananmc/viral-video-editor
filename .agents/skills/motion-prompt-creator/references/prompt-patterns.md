@@ -26,7 +26,9 @@ site's own published example prompts; everything else here is our procedure.
 | CTA | last 3–5 s |one action, on-screen and spoken | sm-02, ci-06, mi-01 |
 
 Budgets: narration ≈ 2.5 words/s (English), ≈ 2 words/s (Hindi); on-screen text ≤ 8 words per
-scene; captions 2–4 words per chunk (dc-01…dc-10); one transition (tr-*) between chapters only.
+scene; captions 2–4 words per chunk (dc-12 is the kit default; dc-01…dc-11 for other looks); the
+plan already puts a white-flash cut between scenes (kit default) — ask for more only between
+chapters.
 
 ## Style directions (prose only)
 
@@ -38,5 +40,7 @@ and map colours/fonts into `brand_settings`; do not claim affiliation with any c
 ## Mapping to the local library
 
 Pick templates by content type, then let `viral-video-editor plan --action build` fill captions
-from the transcript. Text templates (kt-*, ci-*, st-*, ed-*, in-*) need `content` written by the
+from the transcript. Captions default to dc-12 (the Creator Edit Kit look) and plans get the kit
+grade, zoom punch, white-flash cuts and music automatically (`--no-kit` to opt out; see the
+viral-video-editor's `docs/CREATOR_KIT.md`). Text templates (kt-*, ci-*, st-*, ed-*, in-*) need `content` written by the
 agent from the brief — never invented facts; use `[placeholder]` until the user confirms.

@@ -1,0 +1,37 @@
+/* Ref Typo — the page's caption type, matched to ../../Ref Typo (overlaid on the refs to check size, leading, tracking).
+   Heavy lowercase grotesque (Inter Display Black) + one italic serif word (Instrument Serif Italic) + giant numerals.
+   Fill is a soft top-to-bottom shade, never flat:
+     .ts             white shading to grey, for footage / dark backgrounds
+     .ts.on-light    black lightening to graphite, for white / paper backgrounds
+   Drop-in for a reel: copy this file to the reel folder and assets/fonts/* to the reel's assets/fonts/.
+   Everything is in em off --ts-size, so set one number per block. */
+
+@font-face{font-family:'Inter Display';font-style:normal;font-weight:100 900;src:url(assets/fonts/inter-latin-opsz-normal.woff2) format('woff2')}
+@font-face{font-family:'Instrument Serif';font-style:italic;font-weight:400;src:url(assets/fonts/instrument-serif-latin-400-italic.woff2) format('woff2')}
+
+:root{
+  --ts-size:112px;                        /* 112px keeps a 3-line block inside Instagram's side crop (x 136-944 of 1080) */
+  --ts-shade-light:linear-gradient(180deg,#FFFFFF 0%,#FFFFFF 30%,#F3F3F1 50%,#DCDCD9 72%,#CFCFCC 100%);
+  --ts-shade-dark:linear-gradient(180deg,#09090A 0%,#09090A 30%,#16161A 50%,#34343A 72%,#45454C 100%);
+}
+
+/* block: lines stack tight (0.83), tracking closed up (-0.025em), always lowercase */
+.ts{font-family:'Inter Display',Inter,system-ui,sans-serif;font-weight:900;font-variation-settings:'opsz' 32;
+  font-size:var(--ts-size);line-height:.83;letter-spacing:-.025em;text-transform:lowercase;white-space:nowrap;
+  -webkit-font-smoothing:antialiased;--ts-fill:var(--ts-shade-light);filter:drop-shadow(0 .03em .12em rgba(0,0,0,.32))}
+.ts.on-light{--ts-fill:var(--ts-shade-dark);filter:none}
+.ts.right{text-align:right}
+.ts-line{display:block}
+
+/* every word (or animated unit) carries the shade. The padding/negative-margin pair lets the gradient
+   cover ascenders, descenders and italic overhang that stick out of the 0.83 line box, without moving anything. */
+.ts-w{display:inline-block;padding:.2em .1em .3em;margin:-.2em -.1em -.3em;
+  background:var(--ts-fill);-webkit-background-clip:text;background-clip:text;color:transparent}
+
+/* the serif word: same x-height as the heavy words (1.21x size), sits on the same baseline, tucked close */
+.ts-serif{font-family:'Instrument Serif',Georgia,serif;font-style:italic;font-weight:400;font-size:1.21em;
+  line-height:.686;letter-spacing:0;text-transform:none;margin-right:-.03em}
+
+/* giant numeral beside a word, baselines locked: <div class="ts-num-row"><span class="ts-w ts-num">5</span><span class="ts-w">songs</span></div> */
+.ts-num-row{display:flex;align-items:baseline;gap:.08em}
+.ts-num{font-size:1.62em;line-height:.6;letter-spacing:-.02em;font-variant-numeric:lining-nums}

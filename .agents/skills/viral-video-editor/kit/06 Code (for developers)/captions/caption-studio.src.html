@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Caption Studio</title>
+<style>
+@font-face{font-family:'Inter Display';font-weight:100 900;src:url(data:font/ttf;base64,__INTER__) format('truetype')}
+@font-face{font-family:'Instrument Serif';font-style:italic;font-weight:400;src:url(data:font/ttf;base64,__SERIF__) format('truetype')}
+:root{--ui:#16161a;--ui2:#232329;--txt:#ececf0;--mut:#9a9aa6;--acc:#4d6bff;
+  --ts-shade-light:linear-gradient(180deg,#FFFFFF 0%,#FFFFFF 30%,#F3F3F1 50%,#DCDCD9 72%,#CFCFCC 100%);
+  --ts-shade-dark:linear-gradient(180deg,#09090A 0%,#09090A 30%,#16161A 50%,#34343A 72%,#45454C 100%)}
+*{box-sizing:border-box}
+body{margin:0;background:#0b0b0d;color:var(--txt);font:14px/1.45 system-ui,-apple-system,Segoe UI,sans-serif}
+.wrap{display:flex;gap:24px;padding:20px;flex-wrap:wrap;justify-content:center}
+.panel{width:340px;max-width:100%;background:var(--ui);border-radius:14px;padding:18px;display:flex;flex-direction:column;gap:12px;align-self:flex-start}
+h1{font-size:18px;margin:0}
+.hint{color:var(--mut);font-size:12.5px;margin:0}
+label{display:flex;flex-direction:column;gap:5px;font-size:12.5px;color:var(--mut)}
+textarea,select,input[type=number]{background:var(--ui2);color:var(--txt);border:1px solid #33333b;border-radius:8px;padding:8px;font:inherit}
+textarea{min-height:110px;resize:vertical;font-family:ui-monospace,Menlo,monospace}
+.row{display:flex;gap:10px}.row>*{flex:1;min-width:0}
+select,input[type=number]{width:100%}
+input[type=range]{width:100%}
+button{background:var(--acc);color:#fff;border:0;border-radius:9px;padding:10px 14px;font:600 14px system-ui;cursor:pointer}
+button.ghost{background:var(--ui2)}
+.chk{flex-direction:row;align-items:center;gap:8px;color:var(--txt)}
+.stage-wrap{width:min(405px,calc(100vw - 32px))}
+.stage{position:relative;width:1080px;height:1920px;transform-origin:0 0;overflow:hidden;border-radius:0}
+.stage-box{position:relative;overflow:hidden;border-radius:14px;background:#000}
+.bg{position:absolute;inset:0}
+.bg.footage{background:radial-gradient(120% 70% at 50% 35%,#5b5f66 0%,#2c2f34 45%,#121315 100%)}
+.bg.white{background:#fff}
+.bg.paper{background:#ecebe7}
+.grad{position:absolute;left:0;right:0;bottom:0;height:900px;background:linear-gradient(180deg,rgba(0,0,0,0),rgba(0,0,0,.55))}
+.safe{position:absolute;left:136px;top:226px;width:784px;height:1234px;outline:3px dashed rgba(255,60,60,.8);pointer-events:none}
+.title{position:absolute}
+.ts{font-family:'Inter Display',system-ui,sans-serif;font-weight:900;font-variation-settings:'opsz' 32;
+  line-height:.83;letter-spacing:-.025em;text-transform:lowercase;white-space:nowrap;
+  -webkit-font-smoothing:antialiased;--ts-fill:var(--ts-shade-light);filter:drop-shadow(0 .03em .12em rgba(0,0,0,.32))}
+.ts.on-light{--ts-fill:var(--ts-shade-dark);filter:none}
+.ts.right{text-align:right}
+.ts-line{display:block}
+.ts-c{display:inline-block;padding:.2em .02em .3em;margin:-.2em -.02em -.3em;background:var(--ts-fill);-webkit-background-clip:text;background-clip:text;color:transparent;will-change:transform,filter,opacity}
+.ts-serif{font-family:'Instrument Serif',Georgia,serif;font-style:italic;font-weight:400;font-size:1.21em;line-height:.686;letter-spacing:0;text-transform:none;margin-right:-.03em}
+.ts-num-row{display:flex;align-items:baseline;gap:.08em}
+.ts-num{font-size:1.62em;line-height:.6;letter-spacing:-.02em}
+.foot{color:var(--mut);font-size:12px;text-align:center;margin-top:8px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="panel">
+    <h1>Caption Studio</h1>
+    <p class="hint">One line per row. Wrap the accent word in *stars* to set it in the italic serif. Start a row with a number + space (e.g. <code>5 songs</code>) for a big numeral.</p>
+    <label>Caption lines
+      <textarea id="txt">how to make your
+*captions*
+look premium</textarea></label>
+    <div class="row">
+      <label>Motion pattern<select id="pat"></select></label>
+      <label>Background<select id="bg"><option value="footage">Footage (light text)</option><option value="white">White (dark text)</option><option value="paper">Paper (dark text)</option></select></label>
+    </div>
+    <div class="row">
+      <label>Size (px @1080)<input id="size" type="number" value="150" min="60" max="260"></label>
+      <label>Align<select id="align"><option value="left">Left</option><option value="right">Right</option></select></label>
+    </div>
+    <label>Frames per character: <span id="durv"></span><input id="dur" type="range" min="10" max="40" value="28"></label>
+    <label>Frames between characters: <span id="gapv"></span><input id="gap" type="range" min="0.5" max="4" step="0.1" value="1.8"></label>
+    <label>Start blur (em): <span id="blurv"></span><input id="blur" type="range" min="0" max="0.5" step="0.01" value="0.3"></label>
+    <label class="chk"><input id="safe" type="checkbox" checked> Show Instagram safe zone</label>
+    <div class="row"><button id="play">▶ Play</button><button class="ghost" id="exit">Play exit</button></div>
+    <p class="hint">House settings: 28 frames per character, 1.8 frames apart, 0.3 em start blur, gentle ease. Each line slides in from its own direction, then fades and sharpens.</p>
+  </div>
+  <div class="stage-wrap">
+    <div class="stage-box" id="box"><div class="stage" id="stage"><div class="bg footage" id="bgEl"></div><div class="grad" id="grad"></div><div class="safe" id="safeEl"></div></div></div>
+    <div class="foot">9:16 · 1080×1920 preview · screen-record it or copy the settings into your editor</div>
+  </div>
+</div>
+<script>
+// Per line: [start frame @30fps, dx, dy] in em of the size (dy>0 = from below, dx>0 = from the right).
+const PAT = [
+  [[0,0,1.13],[4,-0.48,0],[7,0,-0.46],[12,0.26,0]],
+  [[0,0,1.23],[7,-0.61,0],[12,0,1.06],[17,0,0.92]],
+  [[0,-0.26,0],[5,0,-0.69],[10,0.33,0],[14,0,0.3]],
+  [[0,-0.44,0],[7,0,-0.54],[13,0,-0.34]],
+  [[0,-0.61,0],[7,0,-0.25],[10,0.28,0],[14,0,0.26]],
+  [[0,0,-0.74],[5,0,-0.67],[10,0,-0.66]],
+  [[0,0,0.57],[4,0,0.71],[7,0,1.04],[10,0,0.79]],
+];
+const NAMES=['Rise · left · drop · right','Rise · left · rise · rise','Left · drop · right · rise','Left · drop · drop','Left · drop · right · rise (soft)','Drop · drop · drop','Rise · rise · rise · rise'];
+const $=id=>document.getElementById(id);
+NAMES.forEach((n,i)=>$('pat').add(new Option(`${i+1}. ${n}`,i)));
+$('pat').value=1;
+// gentle ease (cubic-bezier .333,0,.35,1)
+function bez(x1,y1,x2,y2){const A=(a,b)=>1-3*b+3*a,B=(a,b)=>3*b-6*a,C=a=>3*a,cv=(t,a,b)=>((A(a,b)*t+B(a,b))*t+C(a))*t,sl=(t,a,b)=>3*A(a,b)*t*t+2*B(a,b)*t+C(a);
+  return x=>{if(x<=0)return 0;if(x>=1)return 1;let t=x;for(let i=0;i<8;i++){const s=sl(t,x1,x2);if(!s)break;t-=(cv(t,x1,x2)-x)/s;}return cv(t,y1,y2);};}
+const ease=bez(.333,0,.35,1), cl=x=>Math.max(0,Math.min(1,x));
+let chars=[], lines=[], size=150, raf=0, t0=0, mode='in';
+function esc(c){return c.replace(/&/g,'&amp;').replace(/</g,'&lt;')}
+function build(){
+  const st=$('stage'); st.querySelectorAll('.title').forEach(e=>e.remove());
+  const bg=$('bg').value, dark=bg!=='footage';
+  $('bgEl').className='bg '+bg; $('grad').style.display=dark?'none':''; $('safeEl').style.display=$('safe').checked?'':'none';
+  size=+$('size').value||150;
+  const el=document.createElement('div'); el.className='title';
+  const ts=document.createElement('div'); ts.className='ts'+(dark?' on-light':'')+($('align').value==='right'?' right':''); ts.style.fontSize=size+'px';
+  const rows=$('txt').value.split('\n').map(s=>s.trim()).filter(Boolean);
+  ts.innerHTML=rows.map(r=>{
+    const m=r.match(/^(\d[\d.,%+kKmM]*)\s+(.*)$/);
+    const word=(w,serif)=>`<span class="wd${serif?' ts-serif':''}">${[...w].map(c=>c===' '?' ':`<span class="ts-c">${esc(c)}</span>`).join('')}</span>`;
+    const body=s=>s.split(/(\*[^*]+\*)/).filter(Boolean).map(p=>p.startsWith('*')?word(p.slice(1,-1),true):p.split(/( )/).map(q=>q===' '?' ':q?word(q):'').join('')).join('');
+    if(m) return `<div class="ts-line ts-num-row"><span class="ts-num">${word(m[1])}</span>${body(m[2])}</div>`;
+    return `<span class="ts-line">${body(r)}</span>`;
+  }).join('');
+  el.appendChild(ts); st.appendChild(el);
+  // fit inside the safe width, place at the bottom of the safe zone
+  for(let k=0;k<14&&ts.scrollWidth>784;k++){size=Math.floor(size*Math.max(.9,784/ts.scrollWidth));ts.style.fontSize=size+'px';}
+  if($('align').value==='right'){el.style.right=(1080-920)+'px'}else el.style.left='136px';
+  el.style.top=(1460-ts.offsetHeight-40)+'px';
+  lines=[...ts.children]; chars=lines.map(l=>[...l.querySelectorAll('.ts-c')]);
+}
+function frame(t){
+  const pat=PAT[+$('pat').value], D=+$('dur').value/30, G=+$('gap').value/30, SOFT=+$('blur').value;
+  lines.forEach((ln,li)=>{
+    const [fr,dx,dy]=pat[Math.min(li,pat.length-1)];
+    const ls=fr/30+li*0.12;
+    chars[li].forEach((c,ci)=>{
+      let e;
+      if(mode==='in'){const k=cl((t-(ls+ci*G))/D);e=ease(k);}
+      else {const k=cl((t-li*2/30)/(10/30));e=1-ease(k);} // soft blur-fade exit, line by line
+      c.style.opacity=e.toFixed(3);
+      const mv=mode==='in'?(1-e):0;
+      c.style.transform=mv?`translate(${(dx*size*mv).toFixed(2)}px,${(dy*size*mv).toFixed(2)}px)`:'none';
+      const b=SOFT*size*(1-e); c.style.filter=b>.15?`blur(${b.toFixed(2)}px)`:'none';
+    });
+  });
+}
+function play(m){cancelAnimationFrame(raf);mode=m;if(m==='in')build();t0=performance.now();
+  const loop=now=>{const t=(now-t0)/1000;frame(t);if(t<8)raf=requestAnimationFrame(loop)};raf=requestAnimationFrame(loop);}
+function fit(){const w=$('box').parentElement.clientWidth,s=w/1080;$('stage').style.transform=`scale(${s})`;$('box').style.width=w+'px';$('box').style.height=1920*s+'px';}
+['dur','gap','blur'].forEach(id=>{const u=()=>$(id+'v').textContent=$(id).value;$(id).oninput=u;u();});
+['txt','pat','bg','size','align','safe'].forEach(id=>$(id).addEventListener('change',()=>play('in')));
+$('play').onclick=()=>play('in'); $('exit').onclick=()=>play('out');
+addEventListener('resize',fit); document.fonts.ready.then(()=>{fit();play('in')}); fit();
+</script>
+</body>
+</html>

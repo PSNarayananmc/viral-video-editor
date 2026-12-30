@@ -1,8 +1,21 @@
 # Third-party skill packs
 
-Copied verbatim from the owner's shared folder on 2026-12-30. Each folder keeps its own licence
-and notice files; the summaries below are for orientation only — the LICENSE inside each folder
-is authoritative.
+Copied verbatim from the owner's shared folder unless noted otherwise. Each folder keeps its own
+licence and notice files; the summaries below are for orientation only — the LICENSE inside each
+folder is authoritative.
+
+## The Creator Edit Kit (owner-provided, 2026-12-31) — vendored inside the skill
+
+`.agents/skills/viral-video-editor/kit/` (106 MB): 63 original synth SFX, 936 CC0 UI sounds, two
+original music tracks, Inter Display + Instrument Serif fonts (SIL OFL), three LUTs, eight
+white-overlay transition videos, and the Node/FFmpeg code that generated them. The kit's readme:
+everything except the fonts and UI SFX is original and free to use in videos; **do not resell the
+kit**. UI SFX are CC0 (`kit/01 SFX/UI SFX (CC0)/LICENSE (CC0).txt`); fonts are SIL OFL (licence
+files in `kit/03 Fonts & Captions/Fonts/`). `kit/Get These Too.txt` lists third-party songs/packs
+that are **not** part of the kit and must never be added to this repository. The kit drives the
+skill's defaults — see `.agents/skills/viral-video-editor/docs/CREATOR_KIT.md`.
+
+## Owner's shared folder (2026-12-30)
 
 | Folder | What it is | Licence |
 |---|---|---|

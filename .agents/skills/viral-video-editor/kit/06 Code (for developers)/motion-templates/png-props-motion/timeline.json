@@ -1,0 +1,36 @@
+{
+ "fps": 60,
+ "width": 1080,
+ "height": 1920,
+ "duration": 20.1,
+ "bpm": 100,
+ "_note": "PNG-motion cut of the Oct 1 reel. Film seconds. Footage beats follow Reel Reference/Reel Ref 1.mov (props rising into the shot / swinging in behind the head); graphic beats follow Reel Reference/Motion Reference with png.mov (grey sheet, ink blobs, cursor-dragged dashed boxes, sweeping ink band, push slides). Shot changes sit on the plate cutFrames.",
+ "T": {
+  "push1": 3.3333,
+  "blob": 7.5333,
+  "band": 10.2667,
+  "bandUp": 12.4,
+  "drop": 14.2,
+  "rise": [
+   15.36,
+   15.6
+  ],
+  "reveal": [
+   15.56,
+   15.92
+  ],
+  "push2": 17.2333
+ },
+ "cutFrames": [
+  0,
+  100,
+  226,
+  308,
+  372,
+  426,
+  517,
+  607
+ ],
+ "songDrop": 14.1,
+ "tap": 18.15
+}

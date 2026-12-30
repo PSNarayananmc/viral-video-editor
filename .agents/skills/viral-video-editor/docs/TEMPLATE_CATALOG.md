@@ -1,4 +1,4 @@
-# Template catalogue — 87 templates (2026-12-30)
+# Template catalogue — 91 templates (2026-12-31)
 
 Every template = validated design file + example content + renderer. 'Reference' links the public MotionVid page(s) it was modelled on; 'independent' designs have none. li-01…li-06 and dc-11 are rebuilt from the owner's Alight Motion preset pack (`third-party/alight-motion-pack/`). Classification: E evergreen · X experimental · T trend-based.
 
@@ -17,7 +17,7 @@ Every template = validated design file + example content + renderer. 'Reference'
 | kt-09 | Split Flap | E | [Split-Flap Departure Board](https://motionvid.ai/templates/split-flap-departure-board-h6Uwj0kjvnUY7fvQiU6x) | Airport split-flap tiles flip through characters to form each word | `templates/kinetic-typography/09-split-flap.json` |
 | kt-10 | Pixel Type | X | [Pixel Type](https://motionvid.ai/templates/pixel-8-bit-text-animation-9mHCEBc2cP58N6WbGjDn); [Retro Error Popups](https://motionvid.ai/templates/retro-windows-error-popups-LEexO6eXkyL38ricjo8i) | 8-bit pixel font builds with sparkle pixels and a "press start" style sub-line | `templates/kinetic-typography/10-pixel-type.json` |
 
-## Dynamic Captions (10)
+## Dynamic Captions (11)
 
 | ID | Name | Class | Reference | What it does | File |
 |---|---|---|---|---|---|
@@ -45,7 +45,9 @@ Every template = validated design file + example content + renderer. 'Reference'
 | ci-07 | Glitch Card | X | [Glitch Text](https://motionvid.ai/templates/glitch-text-effect-3jpHTdjAMYBiVLvrw5cE) | Text card breaks up with RGB-split glitch, cuts to black, returns with a status chip | `templates/cinematic/07-glitch-card.json` |
 | ci-08 | Day Counter | E | [Vlog Day Counter](https://motionvid.ai/templates/vlog-day-counter-title-card-OF7Tfa0trOsvyJarqjrl) | Filmstrip border, large "DAY 05" counter and handwritten-style sub-line | `templates/cinematic/08-day-counter.json` |
 
-## Transitions (8)
+| dc-12 | Creator Kit Captions | E | Creator Edit Kit (owner-provided) — kit/03 Fonts & Captions | THE kit caption look and the default: lowercase Inter Display Black with one italic Instrument Serif accent word, per-character slide + fade + blur 0.3 em → sharp (28 frames each, 1.8 frames apart, gentle ease), the kit's 4-stop gradient ink, drop shadow and a soft black scrim | `templates/dynamic-captions/12-kit-captions.json` |
+
+## Transitions (11)
 
 | ID | Name | Class | Reference | What it does | File |
 |---|---|---|---|---|---|
@@ -57,6 +59,9 @@ Every template = validated design file + example content + renderer. 'Reference'
 | tr-06 | Zoom Through | E | independent | Fast push into the outgoing shot, cut, pull back out of the next | `templates/transitions/06-zoom-through.json` |
 | tr-07 | Whip Pan | E | independent | Horizontal motion blur wipe in the cut direction | `templates/transitions/07-whip-pan.json` |
 | tr-08 | Light Streak | E | [Logo Streak Reveal](https://motionvid.ai/templates/light-streak-logo-animation-uLK9ZbSuF1eZFFu8VduF) | A light streak crosses the frame and flashes into the next shot | `templates/transitions/08-light-streak.json` |
+| tr-09 | White Flash | E | Creator Edit Kit (owner-provided) — kit/05 Transitions | The kit's white flash across a cut, screen-blended: quick (0.5 s) or soft (1 s) | `templates/transitions/09-white-flash.json` |
+| tr-10 | White Sheet Pass | E | Creator Edit Kit (owner-provided) — kit/05 Transitions | The kit's white sheet sweeps across the frame (up/down/left/right), covering the cut and passing on | `templates/transitions/10-white-sheet-pass.json` |
+| tr-11 | White Dip / Rise | E | Creator Edit Kit (owner-provided) — kit/05 Transitions | Held white moments: a 1.5 s white dip or the sheet rise + hold for full-screen graphics | `templates/transitions/11-white-dip.json` |
 
 ## Documentary Storytelling (8)
 
@@ -157,3 +162,10 @@ Every template = validated design file + example content + renderer. 'Reference'
 Plus **dc-11 AM Subtitle Animations** (dynamic captions): word-timed captions with the pack's
 subtitle presets — `style: pop` (elastic pop) · `open` (vertical char open) · `slide` (rise and
 drop) · `zoom` (rise + zoom) · `popup` (overshoot popup) · `wave` (per-character wave).
+
+
+## The Creator Edit Kit (drives the defaults)
+
+dc-12, tr-09…tr-11 and the plan-level kit treatment (LUT grade on every scene, a face-centred
+zoom punch on the hook, white-flash cuts, kit music + SFX) come from the owner's Creator Edit
+Kit, vendored at `kit/`. **Use the kit first** — see `docs/CREATOR_KIT.md`.

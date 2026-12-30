@@ -3,7 +3,7 @@ Writes download/phase3/preview/<id>_<aspect>.mp4 and download/phase3/stats/rende
 import glob, json, os, subprocess, sys, time
 from pathlib import Path
 W = Path(__file__).resolve().parents[2]; SK = W / ".agents/skills/viral-video-editor"; OUT = W / "download/phase3/preview"; OUT.mkdir(parents=True, exist_ok=True)
-env = dict(os.environ, VVE_HOME="/tmp/vve-home", VVE_FFMPEG="/usr/bin/ffmpeg", VVE_FFPROBE="/usr/bin/ffprobe", FONTCONFIG_FILE="/tmp/vve-home/fonts.conf", PYTHONPATH=str(SK / "scripts"))
+env = dict(os.environ, VVE_HOME="/tmp/vve-home", VVE_FFMPEG="/usr/bin/ffmpeg", VVE_FFPROBE="/usr/bin/ffprobe", FONTCONFIG_FILE="/tmp/vve-home/fonts.conf", PYTHONPATH=str(SK / "scripts") + ":/home/z/.venv/lib/python3.12/site-packages")
 rows = []
 for d in sorted(p for p in glob.glob(str(SK / "templates/*/*.json")) if not p.endswith("schema.json") and ".content." not in p):
     design = json.load(open(d)); tid = design["id"]

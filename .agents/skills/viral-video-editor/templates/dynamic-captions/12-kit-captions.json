@@ -1,0 +1,211 @@
+{
+ "schema_version": 1,
+ "id": "dc-12",
+ "name": "Creator Kit Captions",
+ "category": "dynamic-captions",
+ "version": "1.0.0",
+ "description": "THE kit caption look: lowercase Inter Display Black with one italic Instrument Serif accent word, per-character slide-in + fade + blur 0.3 em -> sharp (28 frames each, 1.8 frames apart, gentle ease), the kit's 4-stop white shade fill, a soft drop shadow and a soft black gradient under the captions. Default caption template \u2014 use this first.",
+ "reference": {
+  "site": "Creator Edit Kit (owner-provided)",
+  "titles": [],
+  "urls": [],
+  "observations": "The Creator Edit Kit caption recipe, rebuilt exactly: type scale, gradient stops, per-character timing and the safe area come from kit/06 Code/captions (typo.css + caption-studio.src.html)."
+ },
+ "research": {
+  "classification": "E",
+  "date": "2026-12-31",
+  "source": "kit/ (Creator Edit Kit) \u2014 recipe in kit/README.txt and kit/06 Code"
+ },
+ "niches": [
+  "captions",
+  "reels",
+  "shorts",
+  "talking head",
+  "kit"
+ ],
+ "aspects": [
+  "9:16",
+  "16:9",
+  "1:1"
+ ],
+ "typography": {
+  "family": "Inter Display",
+  "weight": "black",
+  "case": "lower",
+  "tracking_em": -0.025
+ },
+ "palette": {
+  "text": "#FFFFFF",
+  "shade_50": "#F3F3F1",
+  "shade_100": "#CFCFCC",
+  "scrim": "#000000"
+ },
+ "animation": {
+  "size_w": 0.1037,
+  "max_lines": 2.0,
+  "chunk_words": 3.0,
+  "chunk_chars": 18.0,
+  "chunk_pause": 0.6,
+  "chunk_tail": 0.35,
+  "soft_break_min": 6.0,
+  "settle_s": 0.93333,
+  "stagger_s": 0.06,
+  "blur_em": 0.3,
+  "line_h": 0.83,
+  "tracking_em": -0.025,
+  "serif_em": 1.21,
+  "serif_mr_em": 0.03,
+  "num_em": 1.62,
+  "num_track_em": -0.02,
+  "shadow_a": 0.32,
+  "shadow_dy_em": 0.03,
+  "shadow_blur_em": 0.12,
+  "scrim_a": 0.55,
+  "exit_s": 0.33333,
+  "exit_stag_s": 0.06667,
+  "kw_min": 6.5,
+  "anchor_y": 0.72
+ },
+ "timing": {
+  "fps": 30,
+  "default_duration": 6.0
+ },
+ "easing": {
+  "kit_gentle": "cubic-bezier(.333, 0, .35, 1) \u2014 vve.easing.bezier"
+ },
+ "transition": {
+  "in": "cut",
+  "out": "cut"
+ },
+ "layers": {
+  "graphics": "Kit-styled per-character captions over footage (Pillow): gradient ink, drop shadow, bottom scrim",
+  "ass": null,
+  "video": "none (over footage)"
+ },
+ "sound_effects": [
+  "kit SFX: 'White Flash Hit' or 'Whoosh Fast' under a hard cut (see vve/sound.py)"
+ ],
+ "rendering": {
+  "renderer": "dc12_kit_captions"
+ },
+ "customization": [
+  {
+   "slot": "words[]",
+   "type": "timed words",
+   "description": "w / start / end / emphasis \u2014 the accent word gets the italic serif"
+  },
+  {
+   "slot": "colors.*",
+   "type": "colour",
+   "description": "override any palette key"
+  },
+  {
+   "slot": "variant / align / pattern / scrim",
+   "type": "see content_schema",
+   "description": "look options"
+  }
+ ],
+ "storyboard": [
+  {
+   "t": 0.0,
+   "beat": "first characters slide in, blurred"
+  },
+  {
+   "t": 1.2,
+   "beat": "words settle sharp as they are spoken"
+  },
+  {
+   "t": 4.2,
+   "beat": "soft blur-fade exit, line by line"
+  }
+ ],
+ "preview": {
+  "reference_preview": null
+ },
+ "content_schema": {
+  "type": "object",
+  "required": [
+   "words"
+  ],
+  "properties": {
+   "template_id": {
+    "type": "string"
+   },
+   "topic": {
+    "type": "string"
+   },
+   "language": {
+    "type": "string"
+   },
+   "words": {
+    "type": "array",
+    "minItems": 1,
+    "items": {
+     "type": "object",
+     "required": [
+      "w",
+      "start",
+      "end"
+     ],
+     "properties": {
+      "w": {
+       "type": "string",
+       "minLength": 1
+      },
+      "start": {
+       "type": "number",
+       "minimum": 0
+      },
+      "end": {
+       "type": "number",
+       "minimum": 0
+      },
+      "emphasis": {
+       "type": "boolean"
+      }
+     }
+    }
+   },
+   "colors": {
+    "type": "object",
+    "additionalProperties": {
+     "type": "string",
+     "pattern": "^#[0-9A-Fa-f]{6}$"
+    }
+   },
+   "variant": {
+    "type": "string",
+    "enum": [
+     "light",
+     "dark"
+    ],
+    "description": "light = white shade on footage (default); dark = black-to-graphite shade for white/paper backgrounds (no shadow, no scrim)."
+   },
+   "align": {
+    "type": "string",
+    "enum": [
+     "left",
+     "center",
+     "right"
+    ],
+    "description": "Kit default is left at the safe-area edge."
+   },
+   "pattern": {
+    "type": "integer",
+    "minimum": 1,
+    "maximum": 7,
+    "description": "Line motion pattern from the kit's Caption Studio (1-7); default 2: rise, from left, rise, rise."
+   },
+   "scrim": {
+    "type": "boolean",
+    "description": "Soft black gradient over the footage under the captions (default: on, unless variant is dark)."
+   },
+   "anchor_y": {
+    "type": "number",
+    "minimum": 0.2,
+    "maximum": 0.9,
+    "description": "Vertical centre of the caption block as a fraction of frame height (set by the plan from face detection)."
+   }
+  }
+ }
+}

@@ -1,0 +1,130 @@
+{
+ "_doc": "Per-clip grade (Apple Log). ev = exposure in stops, applied in log space before the LUT. Then the Rec.709 LUT, then the clip's tone + colour, then the shared look. mono = black & white mix (0-1). rot180 turns the clip (C137 is a reflection; C133 was filmed upside down). warm = white balance shift (+ warmer / - cooler) on mids and highs. 2026-10-03: exposures balanced across clips (dark screens/keyboard lifted, bright paper/laptop held down) and warm casts cooled, per the user. 2026-10-04: new clips from the user: C141 re-trimmed (keyboard), C183 (SD card into the camera), C184 (MagSafe charger), C186 (PC fans), and Claude dock.mov (a Rec.709 screen recording: no Log LUT, srgb:1).",
+ "look": "colorbalance=rs=-0.03:gs=0.0:bs=0.035:rm=0.0:bm=-0.01:rh=0.035:gh=0.01:bh=-0.03,vignette=angle=0.42:mode=forward",
+ "clips": {
+  "C112": {
+   "ev": 1.05,
+   "con": 1.12,
+   "sat": 0.9,
+   "curve": "0/0.012 0.25/0.2 0.6/0.63 1/0.97"
+  },
+  "C113": {
+   "ev": 0.6,
+   "con": 1.12,
+   "sat": 0.9,
+   "curve": "0/0.012 0.25/0.2 0.6/0.63 1/0.97"
+  },
+  "C116": {
+   "ev": -0.4,
+   "con": 1.1,
+   "sat": 0.88,
+   "curve": "0/0.015 0.3/0.25 0.7/0.74 1/0.96"
+  },
+  "C117": {
+   "ev": -0.6,
+   "con": 1.1,
+   "sat": 0.88,
+   "curve": "0/0.015 0.3/0.25 0.7/0.74 1/0.96"
+  },
+  "C122": {
+   "ev": -0.6,
+   "con": 1.15,
+   "sat": 0.85,
+   "curve": "0/0.015 0.3/0.24 0.7/0.75 1/0.96"
+  },
+  "C124": {
+   "ev": 0,
+   "con": 1.18,
+   "sat": 0.85,
+   "curve": "0/0.01 0.2/0.12 0.6/0.66 1/1"
+  },
+  "C125": {
+   "ev": -0.35,
+   "con": 1.12,
+   "sat": 0.85,
+   "curve": "0/0.015 0.3/0.24 0.7/0.75 1/0.96"
+  },
+  "C133": {
+   "ev": 0.9,
+   "con": 1.12,
+   "sat": 0.95,
+   "curve": "0/0.01 0.25/0.2 0.6/0.64 1/0.98",
+   "rot180": 1
+  },
+  "C137": {
+   "ev": 1.75,
+   "con": 1.15,
+   "sat": 0.9,
+   "curve": "0/0.01 0.25/0.19 0.6/0.65 1/0.98",
+   "rot180": 1
+  },
+  "C138": {
+   "ev": 0.1,
+   "con": 1.1,
+   "sat": 0.85,
+   "curve": "0/0.015 0.3/0.25 0.7/0.74 1/0.96",
+   "warm": -0.07
+  },
+  "C140": {
+   "ev": 0.55,
+   "con": 1.12,
+   "sat": 0.88,
+   "curve": "0/0.015 0.3/0.24 0.7/0.75 1/0.96",
+   "warm": -0.06
+  },
+  "C141": {
+   "ev": 1.4,
+   "con": 1.12,
+   "sat": 0.6,
+   "curve": "0/0.012 0.25/0.2 0.6/0.64 1/0.97",
+   "warm": -0.08
+  },
+  "C144": {
+   "ev": 1.55,
+   "con": 1.12,
+   "sat": 0.9,
+   "curve": "0/0.01 0.25/0.2 0.6/0.64 1/0.98",
+   "warm": -0.04
+  },
+  "eye": {
+   "ev": -0.5,
+   "con": 1.18,
+   "sat": 0.78,
+   "curve": "0/0.01 0.25/0.17 0.6/0.62 1/0.97"
+  },
+  "C152": {
+   "ev": -0.45,
+   "con": 1.12,
+   "sat": 0.8,
+   "curve": "0/0.015 0.3/0.24 0.7/0.75 1/0.96",
+   "warm": -0.05
+  },
+  "C183": {
+   "ev": 0.25,
+   "con": 1.1,
+   "sat": 0.85,
+   "curve": "0/0.015 0.3/0.25 0.7/0.74 1/0.96",
+   "warm": -0.07
+  },
+  "C184": {
+   "ev": 0.45,
+   "con": 1.12,
+   "sat": 0.88,
+   "curve": "0/0.015 0.3/0.24 0.7/0.75 1/0.96",
+   "warm": -0.05
+  },
+  "C186": {
+   "ev": 1.3,
+   "con": 1.15,
+   "sat": 0.95,
+   "curve": "0/0.008 0.25/0.17 0.6/0.63 1/0.98"
+  },
+  "Claude dock": {
+   "srgb": 1,
+   "ev": 0,
+   "con": 1.04,
+   "sat": 0.9,
+   "curve": "0/0.02 0.25/0.22 0.6/0.6 1/0.96"
+  }
+ }
+}

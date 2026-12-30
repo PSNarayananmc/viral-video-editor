@@ -1,0 +1,68 @@
+{
+ "fps": 60,
+ "width": 1080,
+ "height": 1920,
+ "duration": 20.1,
+ "bpm": 100,
+ "_note": "Film seconds. The takes change on the plate frames in cutFrames (measured from frame differences; 1-4 frames after the nominal talk.json segment times), so every transition is keyed to those. Word cues come from talk.json. Rendered at 2x for the 4K master.",
+ "fx": {
+  "intro": {
+   "type": "subject reveal on white",
+   "reveal": [
+    0.8,
+    1.2
+   ]
+  },
+  "flash": {
+   "type": "flash cutout (white)",
+   "T": 3.3333
+  },
+  "burn": {
+   "type": "film burn",
+   "T": 7.5333
+  },
+  "white1": {
+   "type": "white mask",
+   "T": 10.2667,
+   "dy": 210
+  },
+  "whip": {
+   "type": "camera perspective pan (horizontal whip, no rotation)",
+   "T": 12.4
+  },
+  "white2": {
+   "type": "white mask + reveal",
+   "T": 14.2,
+   "dy": 260,
+   "reveal": [
+    15.5,
+    15.9
+   ],
+   "rise": [
+    15.2,
+    15.5
+   ],
+   "lead": 0.27
+  },
+  "slip": {
+   "type": "aesthetic film slip",
+   "T": 17.2333
+  },
+  "outro": {
+   "type": "white mask hold",
+   "T": 19.2
+  }
+ },
+ "cutFrames": [
+  0,
+  100,
+  226,
+  308,
+  372,
+  426,
+  517,
+  607
+ ],
+ "songDrop": 14.1,
+ "tap": 18.15
+}

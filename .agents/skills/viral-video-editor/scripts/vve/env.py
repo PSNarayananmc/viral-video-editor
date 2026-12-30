@@ -82,6 +82,10 @@ FONT_FILES = {
     "VT323": {"regular": "VT323-Regular.ttf"},
     "Caveat": {"regular": "Caveat-VF.ttf", "bold": "Caveat-VF.ttf"},
     "JetBrains Mono": {"regular": "JetBrainsMono-VF.ttf", "medium": "JetBrainsMono-VF.ttf", "bold": "JetBrainsMono-VF.ttf"},
+    # Creator Edit Kit fonts (shipped in the skill's fonts/ dir, SIL OFL 1.1 — see kit/README.md)
+    "Inter Display": {"black": "InterDisplay-Black.ttf", "extrabold": "InterDisplay-ExtraBold.ttf",
+                      "bold": "InterDisplay-Bold.ttf", "medium": "InterDisplay-Medium.ttf"},
+    "Instrument Serif": {"regular": "InstrumentSerif-Italic.ttf", "italic": "InstrumentSerif-Italic.ttf"},
 }
 # Variable fonts: Pillow needs the named instance that matches the requested weight.
 VF_INSTANCES = {

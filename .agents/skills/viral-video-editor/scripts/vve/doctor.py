@@ -91,6 +91,16 @@ def doctor(args) -> int:
     except templates.TemplateError as e:
         fail(str(e))
     print("\nResources")
+    try:
+        from . import kit
+        inv = kit.available()
+        if inv.get("installed"):
+            ok(f"Creator Edit Kit (kit/): {len(inv['sfx'])} SFX groups, {len(inv['ui_sfx_styles'])} UI-SFX styles, "
+               f"{len(inv['music'])} music tracks, {len(inv['luts'])} LUTs, {len(inv['overlays'])} white overlays")
+        else:
+            fail("Creator Edit Kit missing (kit/) — dc-12/tr-09…tr-11, kit sound and grades need it")
+    except Exception as e:  # noqa: BLE001
+        warn(f"kit check skipped: {e}")
     free = shutil.disk_usage(env.home()).free / 2**30
     (ok if free > 2 else fail)(f"free disk {free:.1f} GB")
     try:

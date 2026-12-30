@@ -19,6 +19,11 @@ get "$GF/caveat/Caveat%5Bwght%5D.ttf" "$H/fonts/Caveat-VF.ttf" &
 get "$GF/jetbrainsmono/JetBrainsMono%5Bwght%5D.ttf" "$H/fonts/JetBrainsMono-VF.ttf" &
 get "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_50m_admin_0_countries.geojson" "$H/data/countries.geojson" &
 wait
+# Creator Edit Kit fonts ship inside the skill (OFL) — copy instead of downloading
+SK="/home/z/projects/draft-dc07f604-25c8-4dd7-b4a3-0b5ce1d3ed98/.agents/skills/viral-video-editor"
+for f in InterDisplay-Black.ttf InterDisplay-ExtraBold.ttf InterDisplay-Bold.ttf InterDisplay-Medium.ttf InstrumentSerif-Italic.ttf; do
+  [ -f "$H/fonts/$f" ] || cp "$SK/fonts/$f" "$H/fonts/$f" || echo "warn: kit font $f"
+done
 if [ ! -s "$H/fonts/Inter-SemiBold.ttf" ]; then
   mkdir -p "$H/tmp/inter-x"; curl -fsSL --retry 3 -m 300 https://github.com/rsms/inter/releases/download/v4.1/Inter-4.1.zip -o "$H/tmp/inter-x/inter.zip"
   unzip -q -o -j "$H/tmp/inter-x/inter.zip" 'extras/ttf/Inter-Regular.ttf' 'extras/ttf/Inter-Medium.ttf' 'extras/ttf/Inter-SemiBold.ttf' 'extras/ttf/Inter-Bold.ttf' -d "$H/fonts/"
