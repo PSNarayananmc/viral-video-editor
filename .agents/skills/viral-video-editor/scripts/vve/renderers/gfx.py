@@ -1,7 +1,7 @@
 """Shared base for Pillow (graphics layer) renderers: fonts, fitting, sprites, backgrounds."""
 from __future__ import annotations
 
-from .. import easing as E, graphics as G, sprites as S, textlayout as T
+from .. import easing as E, graphics as G, sprites as S, textlayout as T, env
 from .base import Renderer, register  # noqa: F401  (register re-exported for convenience)
 
 
@@ -57,6 +57,58 @@ class Gfx(Renderer):
                 self._cache.clear()
             self._cache[key] = sp
         return sp
+
+    # ---- reference geometry: measurements of the MotionVid preview at its hold frame ----
+    def ref(self) -> dict:
+        """{size, ink_bbox (fractions), bg, palette, ink} of the first resolved reference, or {}."""
+        if not hasattr(self, "_ref"):
+            import json
+            self._ref = {}
+            titles = {t.lower() for t in self.c.design.get("reference", {}).get("titles", [])}
+            gp = env.skill_dir() / "docs/research/reference_geometry.json"
+            if titles and gp.is_file():
+                g = json.load(open(gp, encoding="utf-8"))
+                self._ref = next((g[k] for k in g if g[k].get("title", "").lower() in titles), {}) or {}
+        return self._ref
+
+    def ref_w(self, default_ratio: float) -> float:
+        """Ink width of the reference hold frame in px for this frame width (falls back to the ratio)."""
+        b = self.ref().get("ink_bbox")
+        if b and (b[2] - b[0]) < 0.92:
+            return (b[2] - b[0]) * self.w
+        return default_ratio * self.w
+
+    def ref_box(self):
+        b = self.ref().get("ink_bbox")
+        return (b[0] * self.w, b[1] * self.h, b[2] * self.w, b[3] * self.h) if b else None
+
+    def fit_width(self, text: str, family: str, weight: str, target_w: float, minimum: float = 0.02, tracking: float = 0.0):
+        """Largest font whose single line is exactly target_w px wide."""
+        lo, hi = self.px(minimum), max(self.px(0.5), target_w)
+        for _ in range(18):
+            mid = (lo + hi) / 2
+            if T.width(T.font(family, weight, int(mid)), text, tracking) > target_w:
+                hi = mid
+            else:
+                lo = mid
+        size = max(self.px(minimum), int(lo))
+        return T.font(family, weight, size), size
+
+    def fit_block(self, text: str, family: str, weight: str, target_w: float, max_lines: int = 3, target_h: float | None = None, minimum: float = 0.02, start: float = 0.4, tracking: float = 0.0):
+        """Largest font whose wrapped lines fit target_w (and target_h) in at most max_lines lines."""
+        lo, hi = self.px(minimum), self.px(start)
+        best = lo
+        for _ in range(14):
+            mid = (lo + hi) / 2
+            f = T.font(family, weight, int(mid))
+            lines = self.wrapped(text, f, target_w, tracking)
+            if len(lines) > max_lines or (target_h and len(lines) * T.line_height(f) > target_h) or max(T.width(f, l, tracking) for l in lines) > target_w:
+                hi = mid
+            else:
+                best = mid; lo = mid
+        size = max(self.px(minimum), int(best))
+        f = T.font(family, weight, size)
+        return f, size, self.wrapped(text, f, target_w, tracking)
 
     def wrapped(self, text: str, fnt, max_w: float, tracking: float = 0.0) -> list[str]:
         return T.wrap(text, fnt, max_w, tracking) if hasattr(T, "wrap") else _wrap(text, fnt, max_w)

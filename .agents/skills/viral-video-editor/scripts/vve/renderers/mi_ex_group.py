@@ -17,7 +17,7 @@ class CenteredType(Gfx):
     def setup(self):
         c, p = self.c, self.p
         self.name, self.role = str(c.content.get("name", "")), str(c.content.get("role", "")).upper()
-        fnt, self.size = self.fit_font(self.name, p["font_start"], 0.8 * self.w, 0.02, "Source Serif 4", "regular")
+        fnt, self.size = self.fit_width(self.name, "Source Serif 4", "regular", self.ref_w(0.8) * 0.95, 0.02)
         self.ns = self.sprite(self.name, fnt, self.pal("text"))
         self.rs = self.sprite(self.role, self.font(self.px(p["sub_size"]), "Inter", "medium"), self.pal("sub"), tracking=p["tracking"]) if self.role else None
 
@@ -39,7 +39,7 @@ class LineLowerThird(Gfx):
     def setup(self):
         c, p = self.c, self.p
         self.name, self.role = str(c.content.get("name", "")), str(c.content.get("role", ""))
-        fnt, self.size = self.fit_font(self.name, p["font_start"], 0.6 * self.w, 0.02, "Inter", "semibold")
+        fnt, self.size = self.fit_width(self.name, "Inter", "semibold", self.ref_w(0.6) * 0.95, 0.02)
         self.ns = self.sprite(self.name, fnt, self.pal("text"))
         self.rs = self.sprite(self.role, self.font(self.px(p["sub_size"]), "Inter", "regular"), self.pal("sub"))
         self.lh = self.px(p["line_h"]) * 1.3
@@ -154,7 +154,7 @@ class TextCylinder(Gfx):
     def setup(self):
         c, p = self.c, self.p
         self.text, self.sub = str(c.content.get("text", "MAKE IT MOVE")).upper(), str(c.content.get("subtitle", ""))
-        fnt, self.size = self.fit_font(self.text, p["font_start"], 0.8 * self.w, 0.03, "Inter", "bold")
+        fnt, self.size = self.fit_width(self.text, "Inter", "bold", self.ref_w(0.8), 0.03)
         self.fnt = fnt
         self.unit_w = T.width(fnt, self.text + " · ")
         self.seg = self.sprite(self.text + " · ", fnt, self.pal("text"))

@@ -223,7 +223,7 @@ class GlitchCard(Gfx):
         c, p = self.c, self.p
         lines = [str(l).upper() for l in c.content.get("lines", ["SIGNAL LOST", "BACK ONLINE"])]
         self.lines = lines
-        fnt, self.size = self.fit_font(max(lines, key=len), p["font_start"], 0.86 * self.w, 0.05, "Anton", "regular")
+        fnt, self.size = self.fit_width(max(lines, key=len), "Anton", "regular", self.ref_w(0.86), 0.05)
         self.fnt = fnt
         self.spr = [self.sprite(l, fnt, self.pal("text")) for l in lines]
         self.red = [self.sprite(l, fnt, self.pal("red")) for l in lines]

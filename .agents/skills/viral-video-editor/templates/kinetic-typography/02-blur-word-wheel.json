@@ -44,7 +44,7 @@
  },
  "animation": {
   "portrait_scale": 1.3,
-  "font_start": 0.075,
+  "font_start": 0.09,
   "blur_prev": 7,
   "blur_next": 10,
   "row_gap": 1.55,

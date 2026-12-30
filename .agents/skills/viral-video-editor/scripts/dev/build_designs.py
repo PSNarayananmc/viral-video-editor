@@ -78,7 +78,7 @@ P = lambda **k: k  # palette shorthand
 
 # ---------------- kinetic typography ----------------
 SPECS["kt-02"] = spec("kt-02", "kt02_blur_wheel", "Inter", "semibold", P(text="#FFFFFF", background="#0B0B0F", dim="#6E6E78"),
-    {"portrait_scale": 1.3, "font_start": 0.075, "blur_prev": 7, "blur_next": 10, "row_gap": 1.55, "hold": 1.1, "arrow_gap": 0.5, "enter": 0.45}, LINES,
+    {"portrait_scale": 1.3, "font_start": 0.09, "blur_prev": 7, "blur_next": 10, "row_gap": 1.55, "hold": 1.1, "arrow_gap": 0.5, "enter": 0.45}, LINES,
     {"lines": ["Clarity", "Focus", "Design", "Content", "Launch", "Scale"], "topic": "creative process"}, 4.0, obs="Stack of three words; off-focus rows blurred and dim, active word sharp with an arrow; wheel advances ~every 1.1 s.")
 SPECS["kt-03"] = spec("kt-03", "kt03_marquee_rows", "Anton", "regular", P(text="#FFFFFF", background="#0A0A0A", accent="#C9F227", dim="#3A3A3A"),
     {"portrait_scale": 1.0, "rows": 6, "row_h": 0.09, "speed": 0.22, "word_gap": 0.25, "final_start": 2.3, "final_size": 0.26}, TEXT,

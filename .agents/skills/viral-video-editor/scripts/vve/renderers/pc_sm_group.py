@@ -196,9 +196,15 @@ class HookTitle(Gfx):
     def setup(self):
         c, p = self.c, self.p
         self.lines = [str(l) for l in c.content.get("lines", ["You're", "editing", "wrong."])]
-        fnt, self.size = self.fit_font(max(self.lines, key=len), p["font_start"], p["max_width"] * self.w, 0.03, "Inter", "bold")
+        b = self.ref_box()
+        if b and self.h > self.w:  # vertical reference (404x720): match its block
+            fnt, self.size = self.fit_font(max(self.lines, key=len), 0.3, b[2] - b[0], 0.03, "Inter", "bold")
+            self.lh = (b[3] - b[1]) / len(self.lines)
+        else:
+            fnt, self.size = self.fit_font(max(self.lines, key=len), p["font_start"], p["max_width"] * self.w, 0.03, "Inter", "bold")
+            self.lh = self.size * p["line_gap"]
         self.spr = [self.sprite(l, fnt, self.pal("text")) for l in self.lines]
-        self.lh = self.size * p["line_gap"]
+        self.block_top = (b[1] if b and self.h > self.w else None)
 
     def draw(self, t, img):
         p = self.p
@@ -209,7 +215,7 @@ class HookTitle(Gfx):
         x = self.w * (0.04 + 0.92 * k)
         G.over(img, SH.rect([self.w * 0.04, y, x, y + self.px(p["bar_h"])], self.pal("bar") + (255,), self.px(0.004)))
         G.over(img, SH.circle(int(self.px(0.014)), self.pal("knob") + (255,)), (int(x - self.px(0.007)), int(y + self.px(p["bar_h"]) / 2 - self.px(0.007))))
-        top = self.h * 0.52 - (len(self.spr) - 1) * self.lh / 2
+        top = (self.block_top if self.block_top is not None else self.h * 0.52 - (len(self.spr) - 1) * self.lh / 2) + self.lh * 0.6
         for i, sp in enumerate(self.spr):
             a = S.anim(t, 0.1 + i * 0.3, "rise", p["slide"], dist=self.size * 1.5)
             S.place(img, _left(sp), self.w * 0.06, top + i * self.lh, **a)

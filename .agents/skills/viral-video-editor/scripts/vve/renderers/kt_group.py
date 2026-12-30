@@ -7,6 +7,7 @@ import random
 from .. import easing as E, graphics as G, shapes as SH, sprites as S, textlayout as T
 from .base import register
 from .gfx import Gfx
+from .dc_group import _left as _l
 
 
 @register("kt02_blur_wheel")
@@ -19,7 +20,7 @@ class BlurWheel(Gfx):
         fnt, self.size = self.fit_font(max(self.words, key=len), p["font_start"], 0.8 * self.w, 0.03)
         self.spr = [self.sprite(w, fnt, self.pal("text")) for w in self.words]
         self.arrow = self.sprite("→", self.font(self.size * 0.9, "Inter", "medium"), self.pal("text"))
-        self.gap = self.size * p["row_gap"]
+        self.gap = self.size * p["row_gap"] * 1.25
         self.hold = p["hold"]
 
     def draw(self, t, frame):
@@ -35,7 +36,7 @@ class BlurWheel(Gfx):
                 continue
             sp = self.spr[i]
             blur = min(12.0, abs(off) * (self.p["blur_prev"] + self.p["blur_next"]) / 2 + (1 if off < 0 else 3))
-            alpha = 1.0 - 0.55 * min(1.0, abs(off))
+            alpha = 1.0 - 0.38 * min(1.0, abs(off))
             self.put(frame, sp, self.w / 2, cy + off * self.gap, blur=blur, alpha=alpha)
             if abs(off) < 0.5:
                 self.put(frame, self.arrow, self.w / 2 - sp.w / 2 - self.size * self.p["arrow_gap"], cy + off * self.gap + self.size * 0.02, blur=blur, alpha=alpha)
@@ -57,7 +58,7 @@ class MarqueeRows(Gfx):
         self.small = self.font(self.row_h * 0.82, "Anton", "regular")
         self.acc, self.dim, self.white = self.pal("accent"), self.pal("dim"), self.pal("text")
         self.spr = {}
-        self.final_fnt = self.fit_font(self.final, p["final_size"], 0.92 * self.w, 0.05)[0]
+        self.final_fnt = self.fit_width(self.final, "Anton", "regular", self.ref_w(0.92), 0.05)[0] if self.ref() else self.fit_font(self.final, p["final_size"], 0.92 * self.w, 0.05)[0]
         self.final_spr = self.sprite(self.final, self.final_fnt, self.acc)
         self.rnd = random.Random(3)
 
@@ -79,7 +80,7 @@ class MarqueeRows(Gfx):
             x = (direction * speed * t) % (self.w + gap * 3) - gap * 1.5
             x = x if direction > 0 else self.w - x
             k = r
-            alpha = 1.0 - 0.8 * fin
+            alpha = 1.0 - 0.6 * fin
             scale = 1.0 - 0.35 * fin
             while x < self.w + gap * 2 if direction > 0 else x > -gap * 2:
                 w = vocab[k % len(vocab)]
@@ -96,8 +97,8 @@ class GradientReveal(Gfx):
     def setup(self):
         c, p = self.c, self.p
         self.text = str(c.content.get("text", ""))
-        fnt, self.size = self.fit_font(self.text, p["font_start"], p["max_width"] * self.w, 0.02)
-        self.lines = self.wrapped(self.text, fnt, p["max_width"] * self.w)
+        fnt, self.size, _lines = self.fit_block(self.text, "Inter", "medium", self.ref_w(p["max_width"]), 2, None, 0.02, 0.12)
+        self.lines = _lines
         self.grey = [self.sprite(l, fnt, self.pal("text")) for l in self.lines]
         self.grad = [self._gradient_sprite(l, fnt) for l in self.lines]
         self.lh = self.size * 1.35
@@ -132,7 +133,7 @@ class Magnifier(Gfx):
     def setup(self):
         c, p = self.c, self.p
         self.text = str(c.content.get("text", "FOCUS")).upper()
-        fnt, self.size = self.fit_font(self.text, p["font_start"], 0.86 * self.w, 0.04)
+        fnt, self.size = (self.fit_width(self.text, "Inter", "bold", self.ref_w(0.86) * 0.84, 0.04) if self.ref() else self.fit_font(self.text, p["font_start"], 0.86 * self.w, 0.04))
         self.sharp = self.sprite(self.text, fnt, self.pal("text"))
         self.soft = self.sprite(self.text, fnt, self.pal("dim"))
         self.sub = self.sprite(str(c.content.get("subtitle", "")), self.font(self.px(p["sub_size"]), "Inter", "medium"), self.pal("text")) if c.content.get("subtitle") else None
@@ -143,13 +144,13 @@ class Magnifier(Gfx):
         G.over(frame, self.bg_frame(self.pal("background")))
         cx, cy = self.w / 2, self.h / 2 - self.size * 0.2
         prog = E.in_out_quad(E.progress(t, 0.3, 0.3 + p["travel"]))
-        done = E.progress(t, 0.3 + p["travel"], 0.3 + p["travel"] + 0.4)
+        done = E.progress(t, 0.3 + p["travel"], 0.3 + p["travel"] + 0.3)
         self.put(frame, self.soft, cx, cy, blur=p["blur"] * (1 - done), alpha=1 - 0.6 * done)
         if prog > 0:
             lx = E.mix(cx - self.sharp.w / 2 - self.r, cx + self.sharp.w / 2 + self.r, prog)
             layer = G.canvas(self.w, self.h)
-            S.place(layer, self.sharp, cx, cy, alpha=done)
-            if done < 1:
+            S.place(layer, self.sharp, cx, cy, alpha=(done if prog >= 1 else 1.0))
+            if done < 1 and prog < 1:
                 mask = G.canvas(self.w, self.h).getchannel("A")
                 from PIL import ImageDraw
                 ImageDraw.Draw(mask).ellipse([lx - self.r, cy - self.r, lx + self.r, cy + self.r], fill=255)
@@ -157,7 +158,7 @@ class Magnifier(Gfx):
                 from PIL import ImageChops
                 layer.putalpha(ImageChops.multiply(cur, mask))
             G.over(frame, layer)
-            if done < 1:
+            if prog < 1:
                 d = G.canvas(self.w, self.h)
                 from PIL import ImageDraw
                 dr = ImageDraw.Draw(d)
@@ -174,7 +175,7 @@ class StretchType(Gfx):
         c, p = self.c, self.p
         self.lines = [str(l).upper() for l in c.content.get("lines", ["BEND", "THE", "RULES"])]
         widest = max(self.lines, key=len)
-        fnt, self.size = self.fit_font(widest, p["font_start"], 0.8 * self.w, 0.06)
+        fnt, self.size = (self.fit_width(widest, "Anton", "regular", self.ref_w(0.8), 0.06) if self.ref() else self.fit_font(widest, p["font_start"], 0.8 * self.w, 0.06))
         self.fnt = fnt
         self.letter_rows = []
         for i, line in enumerate(self.lines):
@@ -210,10 +211,18 @@ class GravityQuote(Gfx):
         self.quote = str(c.content.get("quote", "")).strip()
         self.author = str(c.content.get("author", "")).strip()
         self.accents = {w.lower() for w in c.content.get("accent_words", [])}
-        fnt, self.size = self.fit_font(self.quote, p["font_start"], p["max_width"] * self.w, 0.025)
+        fnt, self.size, _lines = self.fit_block(self.quote, "Source Serif 4", "regular", self.ref_w(p["max_width"]), 3, None, 0.025, 0.14)
         self.fnt = fnt
-        self.lines = self.wrapped(self.quote, fnt, p["max_width"] * self.w)
-        self.rows = [self.word_sprites(l, fnt, self.pal("text")) for l in self.lines]
+        self.lines = _lines
+        self.rows = []
+        for l in self.lines:
+            row, x = [], 0.0
+            for w in l.split(" "):
+                col = self.pal("accent") if w.strip(".,!?").lower() in self.accents else self.pal("text")
+                sp = self.sprite(w, fnt, col)
+                row.append((sp, x, sp.w))
+                x += T.width(fnt, w) + fnt.getlength(" ")
+            self.rows.append(row)
         self.row_w = [T.width(fnt, l) for l in self.lines]
         self.lh = self.size * p["line_gap"]
         self.mark = self.sprite("“", self.font(self.size * 1.6), self.pal("quote_mark"))
@@ -226,13 +235,10 @@ class GravityQuote(Gfx):
         top = self.h / 2 - (n - 1) * self.lh / 2 - self.size * 0.2
         for i, (row, rw) in enumerate(zip(self.rows, self.row_w)):
             y = top + i * self.lh
-            for j, (sp, x) in enumerate(row):
-                is_acc = sp is not None and self.lines[i].split(" ")[j].strip(".,!?").lower() in self.accents
-                if is_acc:
-                    a = S.anim(t, p["drop_start"], "bounce", 0.9, dist=self.h * 0.5)
-                    self.put(frame, self.sprite(self.lines[i].split(" ")[j], self.fnt, self.pal("accent")), self.w / 2 - rw / 2 + x, y, **a)
-                else:
-                    self.put(frame, sp, self.w / 2 - rw / 2 + x, y, **S.anim(t, 0.2 + (i * 3 + j) * 0.06, "fade", 0.5))
+            for j, (sp, x, _) in enumerate(row):
+                is_acc = sp.img is not None and self.lines[i].split(" ")[j].strip(".,!?").lower() in self.accents
+                a = S.anim(t, p["drop_start"], "bounce", 0.9, dist=self.h * 0.5) if is_acc else S.anim(t, 0.2 + (i * 3 + j) * 0.06, "fade", 0.5)
+                S.place(frame, _l(sp), self.w / 2 - rw / 2 + x, y, **a)
         self.put(frame, self.mark, self.w / 2, top - self.size * 1.1, **S.anim(t, 0.1, "fade", 0.5))
         if self.attr:
             self.put(frame, self.attr, self.w / 2, top + n * self.lh + self.size * 0.3, **S.anim(t, 0.6, "fade", 0.6))
@@ -243,9 +249,9 @@ class ScatteredLetters(Gfx):
     def setup(self):
         c, p = self.c, self.p
         self.text = str(c.content.get("text", ""))
-        fnt, self.size = self.fit_font(self.text, p["font_start"], p["max_width"] * self.w, 0.03)
+        fnt, self.size, _lines = self.fit_block(self.text, "Inter", "bold", self.ref_w(p["max_width"]), 2, None, 0.03, 0.16)
         self.fnt = fnt
-        self.lines = self.wrapped(self.text, fnt, p["max_width"] * self.w)
+        self.lines = _lines
         self.rnd = random.Random(5)
         self.letters = []
         words = self.text.split(" ")
@@ -253,7 +259,8 @@ class ScatteredLetters(Gfx):
         for li, line in enumerate(self.lines):
             x = 0.0
             for ch in line:
-                sp = self.sprite(ch, fnt, self.pal("text"))
+                in_acc = li == len(self.lines) - 1 and fnt.getlength(line[: line.rfind(self.accent)]) - 1 <= x < fnt.getlength(line[: line.rfind(self.accent) + len(self.accent)])
+                sp = self.sprite(ch, fnt, self.pal("accent") if in_acc else self.pal("text"))
                 self.letters.append([sp, li, x, self.rnd.uniform(-0.4, 0.4) * self.w, self.rnd.uniform(-0.5, 0.3) * self.h, self.rnd.uniform(-80, 80), self.rnd.uniform(0, 0.5), [self.pal("blue"), self.pal("red"), self.pal("accent")][self.rnd.randint(0, 2)]])
                 x += fnt.getlength(ch)
         self.lh = self.size * 1.3
@@ -266,7 +273,7 @@ class ScatteredLetters(Gfx):
             k = E.out_cubic(E.clamp01((prog - delay * 0.5) / 0.5))
             a = {"dx": dx * (1 - k), "dy": dy * (1 - k), "rot": rot * (1 - k), "alpha": max(k, 0.3 * (1 - k) + 0.3)}
             row_w = self.fnt.getlength(self.lines[li])
-            self.put(frame, _spr(sp.img, (0, 1)), self.w / 2 - row_w / 2 + x, self.h / 2 - (len(self.lines) - 1) * self.lh / 2 + li * self.lh + self.size * 0.3, **a)
+            S.place(frame, _l(sp), self.w / 2 - row_w / 2 + x, self.h / 2 - (len(self.lines) - 1) * self.lh / 2 + li * self.lh + self.size * 0.3, **a)
         if prog >= 1:
             u = E.progress(t, 0.2 + p["scatter_dur"] + 0.1, 0.2 + p["scatter_dur"] + 0.6)
             row_w = self.fnt.getlength(self.lines[-1])
@@ -302,7 +309,12 @@ class SplitFlap(Gfx):
             y = top + self.size * 1.4 + i * rh
             G.over(frame, SH.rect([self.w * 0.08, y - rh * 0.42, self.w * 0.92, y + rh * 0.42], self.pal("panel") + (255,), rh * 0.12), (int(self.w * 0.08), int(y - rh * 0.42)))
             a = S.anim(t, t0, "flip", p["flip_dur"])
-            self.put(frame, self.sprite(it["label"], self.fnt, self.pal("text")), self.w * 0.11, y, **S.merge(a, {"sx": 1.0}) if False else a)
+            cw = self.fnt.getlength("0") + self.size * 0.08
+            cx = self.w * 0.11
+            for ch in it["label"]:
+                G.over(frame, SH.rect([0, 0, cw, rh * 0.66], (30, 34, 40, 255), rh * 0.08), (int(cx), int(y - rh * 0.33)))
+                S.place(frame, _l(self.sprite(ch, self.fnt, self.pal("text"))), cx + cw * 0.5 - self.fnt.getlength(ch) / 2, y, **a)
+                cx += cw
             key = self.status[int(it.get("value", 1))][0]
             blk = self.sprite(str(it.get("sub", "")).upper(), self.font(self.size * 0.62, "JetBrains Mono", "bold"), (16, 17, 20))
             b = S.anim(t, t0 + 0.2, "flip", p["flip_dur"])
@@ -314,7 +326,13 @@ class SplitFlap(Gfx):
                 if "sx" in b:
                     strip = strip.resize((max(1, int(strip.width * b["sx"])), strip.height))
                 G.over(frame, strip, (int(x1 - strip.width), int(y - strip.height / 2)))
-                self.put(frame, blk, x0 + box_w / 2, y + self.size * 0.05, **({"alpha": 1} if "sx" in b else {}))
+                gx, gy = x0 + self.size * 0.25, y - rh * 0.22
+                cell = (rh * 0.44) / 4
+                for r_ in range(4):
+                    for c_ in range(8):
+                        on = ((r_ * 8 + c_) * 7 + i) % 3 != 0
+                        col = self.pal(key) if on else tuple(int(v * 0.35) for v in self.pal(key))
+                        G.over(frame, SH.rect([0, 0, cell * 0.8, cell * 0.8], col + (255,), 1), (int(gx + c_ * cell), int(gy + r_ * cell)))
 
 
 @register("kt10_pixel_type")
@@ -322,7 +340,7 @@ class PixelType(Gfx):
     def setup(self):
         c, p = self.c, self.p
         self.lines = [str(l).upper() for l in c.content.get("lines", ["HELLO", "2026"])]
-        fnt, self.size = self.fit_font(max(self.lines, key=len), p["font_start"], 0.8 * self.w, 0.06, "VT323", "regular")
+        fnt, self.size = self.fit_font(max(self.lines, key=len), p["font_start"], self.ref_w(0.86), 0.06, "VT323", "regular")
         self.fnt = fnt
         self.spr = [self.sprite(l, fnt, self.pal("text")) for l in self.lines]
         self.glow = [self.sprite(l, fnt, self.pal("glow")) for l in self.lines]

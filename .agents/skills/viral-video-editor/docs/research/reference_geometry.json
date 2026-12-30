@@ -1,0 +1,2670 @@
+{
+"vWBgEFbRBLLp0nnWk8JE": {
+"title": "Kinetic Quote",
+"url": "https://motionvid.ai/templates/kinetic-typography-quote-vWBgEFbRBLLp0nnWk8JE",
+"size": [
+1280,
+720
+],
+"hold_t": 3.12,
+"bg": "#060606",
+"palette": [
+"#060606",
+"#F8F8F9",
+"#A1A1A1",
+"#5C5C5C",
+"#66060B",
+"#9A272F"
+],
+"ink_bbox": [
+0.2313,
+0.3889,
+0.7625,
+0.6111
+],
+"ink_share": 0.0776,
+"ink": {
+"bright": "#FFFFFF",
+"dark": "#3C3C3C"
+}
+},
+"rK6REYdJDoh3XkBcTqZU": {
+"title": "Stat Pop",
+"url": "https://motionvid.ai/templates/percentage-counter-animation-rK6REYdJDoh3XkBcTqZU",
+"size": [
+1280,
+720
+],
+"hold_t": 3.12,
+"bg": "#543C2A",
+"palette": [
+"#716254",
+"#503522",
+"#624933",
+"#887165",
+"#322215",
+"#FDFDFC"
+],
+"ink_bbox": [
+0.0625,
+0.1111,
+0.7688,
+0.8111
+],
+"ink_share": 0.1297,
+"ink": {
+"bright": "#FFFFFF",
+"dark": "#4C8387"
+}
+},
+"1LUuFt21JDB2Dl7tXpdo": {
+"title": "Blur Word Wheel",
+"url": "https://motionvid.ai/templates/rotating-word-carousel-animation-1LUuFt21JDB2Dl7tXpdo",
+"size": [
+1280,
+720
+],
+"hold_t": 3.12,
+"bg": "#000000",
+"palette": [
+"#020202",
+"#5A5A5A",
+"#FCFCFC",
+"#888888",
+"#21175C",
+"#584B9F"
+],
+"ink_bbox": [
+0.0312,
+0.0,
+0.9688,
+0.9889
+],
+"ink_share": 0.1156,
+"ink": {
+"bright": "#FFFFFF",
+"dark": "#363636"
+}
+},
+"eXkkLf0AatEGg5ikAjSZ": {
+"title": "Marquee Word Rows",
+"url": "https://motionvid.ai/templates/marquee-text-animation-eXkkLf0AatEGg5ikAjSZ",
+"size": [
+1280,
+720
+],
+"hold_t": 3.13,
+"bg": "#0F0F0F",
+"palette": [
+"#161712",
+"#D2FD3D",
+"#D4F94B",
+"#576919",
+"#9BAD59",
+"#97B32B"
+],
+"ink_bbox": [
+0.1375,
+0.2889,
+0.8625,
+0.7
+],
+"ink_share": 0.2102,
+"ink": {
+"bright": "#DEFF4D",
+"dark": "#4F601F"
+}
+},
+"JcXHpPI9wooNEMeS7pCo": {
+"title": "Cinematic Gradient Text Reveal",
+"url": "https://motionvid.ai/templates/gradient-blur-text-reveal-JcXHpPI9wooNEMeS7pCo",
+"size": [
+1280,
+720
+],
+"hold_t": 3.12,
+"bg": "#040202",
+"palette": [
+"#060104",
+"#DF4995",
+"#EE616E",
+"#B04EA8",
+"#590F27",
+"#B14BC9"
+],
+"ink_bbox": [
+0.0688,
+0.4,
+0.9125,
+0.6111
+],
+"ink_share": 0.0544,
+"ink": {
+"bright": "#E64BBB",
+"dark": "#55193B"
+}
+},
+"3Ga1lii0VlQ0fFcX9Bse": {
+"title": "Magnifying Glass Focus",
+"url": "https://motionvid.ai/templates/magnifying-glass-text-animation-3Ga1lii0VlQ0fFcX9Bse",
+"size": [
+1280,
+720
+],
+"hold_t": 3.12,
+"bg": "#EEEDE7",
+"palette": [
+"#F2F0ED",
+"#181818",
+"#9B9CA2",
+"#5D5C5E",
+"#B9BCC3",
+"#777B83"
+],
+"ink_bbox": [
+0.2313,
+0.2444,
+0.95,
+0.7667
+],
+"ink_share": 0.0889,
+"ink": {
+"bright": "#B5B5B5",
+"dark": "#090706"
+}
+},
+"gdy0uC146o3NtaBvOMjC": {
+"title": "Stretch Text",
+"url": "https://motionvid.ai/templates/stretch-text-animation-gdy0uC146o3NtaBvOMjC",
+"size": [
+1280,
+720
+],
+"hold_t": 3.13,
+"bg": "#111015",
+"palette": [
+"#111014",
+"#F0EBE5",
+"#C6FE3B",
+"#CAF851",
+"#5D5959",
+"#A7A3A1"
+],
+"ink_bbox": [
+0.2938,
+0.0556,
+0.7188,
+0.9222
+],
+"ink_share": 0.2129,
+"ink": {
+"bright": "#FFFCF7",
+"dark": "#494648"
+}
+},
+"4QxHzN9RloBIuRIHDyns": {
+"title": "Gravity Quote",
+"url": "https://motionvid.ai/templates/gravity-text-quote-animation-4QxHzN9RloBIuRIHDyns",
+"size": [
+1280,
+720
+],
+"hold_t": 3.13,
+"bg": "#15100D",
+"palette": [
+"#191410",
+"#EFE9E0",
+"#4A351A",
+"#65481E",
+"#A6A099",
+"#EDAF54"
+],
+"ink_bbox": [
+0.2313,
+0.0778,
+0.7625,
+0.9
+],
+"ink_share": 0.0525,
+"ink": {
+"bright": "#FFFDF3",
+"dark": "#694A20"
+}
+},
+"Smg2J21oNGjAEcokK4lB": {
+"title": "Scattered Letters",
+"url": "https://motionvid.ai/templates/scattered-letters-text-animation-Smg2J21oNGjAEcokK4lB",
+"size": [
+1280,
+720
+],
+"hold_t": 3.13,
+"bg": "#F0EBE4",
+"palette": [
+"#F0EAE3",
+"#17151B",
+"#FA4C2F",
+"#E0644E",
+"#605C5C",
+"#A29E9E"
+],
+"ink_bbox": [
+0.125,
+0.3111,
+0.8875,
+0.7
+],
+"ink_share": 0.0886,
+"ink": {
+"bright": "#F7A290",
+"dark": "#060508"
+}
+},
+"h6Uwj0kjvnUY7fvQiU6x": {
+"title": "Split-Flap Departure Board",
+"url": "https://motionvid.ai/templates/split-flap-departure-board-h6Uwj0kjvnUY7fvQiU6x",
+"size": [
+1280,
+720
+],
+"hold_t": 3.16,
+"bg": "#13171D",
+"palette": [
+"#131519",
+"#E6574F",
+"#53DC8B",
+"#DCDBD9",
+"#47B976",
+"#D79738"
+],
+"ink_bbox": [
+0.0563,
+0.2667,
+0.9313,
+0.7444
+],
+"ink_share": 0.0892,
+"ink": {
+"bright": "#FFFFF8",
+"dark": "#4C4D4F"
+}
+},
+"9mHCEBc2cP58N6WbGjDn": {
+"title": "Pixel Type",
+"url": "https://motionvid.ai/templates/pixel-8-bit-text-animation-9mHCEBc2cP58N6WbGjDn",
+"size": [
+1280,
+720
+],
+"hold_t": 3.13,
+"bg": "#0D0C15",
+"palette": [
+"#170E19",
+"#EAE1EF",
+"#D5326A",
+"#A02A54",
+"#DEB4CB",
+"#DF457A"
+],
+"ink_bbox": [
+0.0375,
+0.0778,
+0.9625,
+0.9111
+],
+"ink_share": 0.1602,
+"ink": {
+"bright": "#FFFBFF",
+"dark": "#662841"
+}
+},
+"LEexO6eXkyL38ricjo8i": {
+"title": "Retro Error Popups",
+"url": "https://motionvid.ai/templates/retro-windows-error-popups-LEexO6eXkyL38ricjo8i",
+"size": [
+1280,
+720
+],
+"hold_t": 3.13,
+"bg": "#018080",
+"palette": [
+"#C6C7C7",
+"#02807E",
+"#027B7A",
+"#A1A1A1",
+"#048180",
+"#027B83"
+],
+"ink_bbox": [
+0.0,
+0.1,
+0.9938,
+0.9889
+],
+"ink_share": 0.4006,
+"ink": {
+"bright": "#E6F6F8",
+"dark": "#090909"
+}
+},
+"vRJYjvGRd2673fVx89Mz": {
+"title": "Word by Word Captions",
+"url": "https://motionvid.ai/templates/word-by-word-captions-vRJYjvGRd2673fVx89Mz",
+"size": [
+404,
+720
+],
+"hold_t": 3.13,
+"bg": "#000000",
+"palette": [
+"#000000",
+"#F9F5E7",
+"#F1E5A0",
+"#605C57",
+"#F5E26F",
+"#A6A49D"
+],
+"ink_bbox": [
+0.2375,
+0.586,
+0.7688,
+0.6526
+],
+"ink_share": 0.0094,
+"ink": {
+"bright": "#FFFFFF",
+"dark": "#393533"
+}
+},
+"S8X8wqFBII0NgmFaijKb": {
+"title": "Word Box Highlights",
+"url": "https://motionvid.ai/templates/text-highlight-animation-S8X8wqFBII0NgmFaijKb",
+"size": [
+1280,
+720
+],
+"hold_t": 3.12,
+"bg": "#402E1F",
+"palette": [
+"#493323",
+"#63584F",
+"#594736",
+"#352519",
+"#FBFBFA",
+"#1714D0"
+],
+"ink_bbox": [
+0.1313,
+0.1778,
+0.7688,
+0.7889
+],
+"ink_share": 0.1451,
+"ink": {
+"bright": "#FFFFFF",
+"dark": "#0000C9"
+}
+},
+"DuLe0bpsDH48XpdHVU6a": {
+"title": "Typing Text with Highlight",
+"url": "https://motionvid.ai/templates/typing-text-highlight-animation-DuLe0bpsDH48XpdHVU6a",
+"size": [
+1280,
+720
+],
+"hold_t": 3.12,
+"bg": "#FFFFFF",
+"palette": [
+"#FEFEFE",
+"#3A6AFE",
+"#111111",
+"#4A6CE9",
+"#5D5D5D",
+"#9E9E9E"
+],
+"ink_bbox": [
+0.225,
+0.4444,
+0.7812,
+0.5667
+],
+"ink_share": 0.0308,
+"ink": {
+"bright": "#A7BFF6",
+"dark": "#000000"
+}
+},
+"bGv5rgv6FG719lNEs56N": {
+"title": "Typewriter Page",
+"url": "https://motionvid.ai/templates/typewriter-text-animation-bGv5rgv6FG719lNEs56N",
+"size": [
+1280,
+720
+],
+"hold_t": 3.13,
+"bg": "#1B1915",
+"palette": [
+"#231F1B",
+"#EEE9E2",
+"#A5A09A",
+"#635E58",
+"#413C36",
+"#47423B"
+],
+"ink_bbox": [
+0.0688,
+0.4222,
+0.925,
+0.5333
+],
+"ink_share": 0.0287,
+"ink": {
+"bright": "#FFFFFA",
+"dark": "#544F48"
+}
+},
+"MdP7K7h4INWSgqFDst5I": {
+"title": "Chapter List Highlight",
+"url": "https://motionvid.ai/templates/table-of-contents-chapter-list-MdP7K7h4INWSgqFDst5I",
+"size": [
+1280,
+720
+],
+"hold_t": 3.12,
+"bg": "#F4F0E9",
+"palette": [
+"#F7F5EF",
+"#F6E96B",
+"#2B2623",
+"#ECE49B",
+"#5D5B53",
+"#B3B1A8"
+],
+"ink_bbox": [
+0.4125,
+0.4667,
+0.6062,
+0.5444
+],
+"ink_share": 0.0071,
+"ink": {
+"bright": "#E3D96F",
+"dark": "#161220"
+}
+},
+"msera9AjlZwe1NuIvLWX": {
+"title": "Tweet Highlighter",
+"url": "https://motionvid.ai/templates/tweet-highlight-animation-msera9AjlZwe1NuIvLWX",
+"size": [
+1280,
+720
+],
+"hold_t": 5.69,
+"bg": "#EDF0F3",
+"palette": [
+"#F9FAFA",
+"#9A9A9C",
+"#FBDB08",
+"#15120F",
+"#F3E251",
+"#F5EDA7"
+],
+"ink_bbox": [
+0.1125,
+0.0111,
+0.8812,
+0.9111
+],
+"ink_share": 0.0675,
+"ink": {
+"bright": "#FDE66B",
+"dark": "#101316"
+}
+},
+"d41FDwk5WzelksZrUL6Y": {
+"title": "Vox Style Newspaper Article",
+"url": "https://motionvid.ai/templates/vintage-newspaper-headline-animation-d41FDwk5WzelksZrUL6Y",
+"size": [
+1280,
+720
+],
+"hold_t": 3.12,
+"bg": "#A39E97",
+"palette": [
+"#EAE5DA",
+"#120F0E",
+"#F3DA07",
+"#A39E98",
+"#64615C",
+"#DED5AD"
+],
+"ink_bbox": [
+0.0,
+0.0,
+0.9938,
+0.9889
+],
+"ink_share": 0.8687,
+"ink": {
+"bright": "#FCFBF4",
+"dark": "#000000"
+}
+},
+"L9ezVNnktUbDrEIcvFBO": {
+"title": "Circled Key Words",
+"url": "https://motionvid.ai/templates/quote-hand-drawn-circles-L9ezVNnktUbDrEIcvFBO",
+"size": [
+1280,
+720
+],
+"hold_t": 3.12,
+"bg": "#D0CABE",
+"palette": [
+"#D9D3C6",
+"#CDC8BC",
+"#282420",
+"#635F58",
+"#A8A39C",
+"#D51E30"
+],
+"ink_bbox": [
+0.15,
+0.2667,
+0.8313,
+0.7111
+],
+"ink_share": 0.0644,
+"ink": {
+"bright": "#DA7878",
+"dark": "#1A140E"
+}
+},
+"c28UkTBHjNd89F7McUlN": {
+"title": "Documentary Highlight Text",
+"url": "https://motionvid.ai/templates/hand-drawn-circle-text-highlight-c28UkTBHjNd89F7McUlN",
+"size": [
+1280,
+720
+],
+"hold_t": 3.12,
+"bg": "#050505",
+"palette": [
+"#050506",
+"#FCFCFD",
+"#2F41FC",
+"#303CF5",
+"#0E145D",
+"#A3A2A6"
+],
+"ink_bbox": [
+0.2625,
+0.2333,
+0.8125,
+0.7556
+],
+"ink_share": 0.124,
+"ink": {
+"bright": "#FFFFFF",
+"dark": "#3B3A3B"
+}
+},
+"aZ3AR36JPyBr016mM7ZQ": {
+"title": "Marker Cross-Out",
+"url": "https://motionvid.ai/templates/cross-out-text-animation-aZ3AR36JPyBr016mM7ZQ",
+"size": [
+1280,
+720
+],
+"hold_t": 2.34,
+"bg": "#543C2A",
+"palette": [
+"#716254",
+"#503522",
+"#614933",
+"#887061",
+"#322115",
+"#FBF9F7"
+],
+"ink_bbox": [
+0.175,
+0.1111,
+0.7688,
+0.8111
+],
+"ink_share": 0.1038,
+"ink": {
+"bright": "#FFFFFF",
+"dark": "#C8160D"
+}
+},
+"Z2IWLuyMFXMITqG8GFgp": {
+"title": "Who Gets Rich Off the Poor",
+"url": "https://motionvid.ai/templates/redacted-list-reveal-animation-Z2IWLuyMFXMITqG8GFgp",
+"size": [
+1280,
+720
+],
+"hold_t": 3.12,
+"bg": "#E3DED5",
+"palette": [
+"#E5E0D8",
+"#1D1C1B",
+"#63605B",
+"#A4A19D",
+"#C8C4BC",
+"#C2BDB6"
+],
+"ink_bbox": [
+0.0563,
+0.1333,
+0.9938,
+0.8333
+],
+"ink_share": 0.1518,
+"ink": {
+"bright": "#ABA8A2",
+"dark": "#050200"
+}
+},
+"j64X0kd8w030wrw5sCe0": {
+"title": "Serif Chapter Title",
+"url": "https://motionvid.ai/templates/cinematic-title-animation-j64X0kd8w030wrw5sCe0",
+"size": [
+1280,
+720
+],
+"hold_t": 3.12,
+"bg": "#131C1B",
+"palette": [
+"#192423",
+"#374645",
+"#45514E",
+"#31403E",
+"#EBEEEA",
+"#9CA29F"
+],
+"ink_bbox": [
+0.1437,
+0.0778,
+0.6375,
+0.5222
+],
+"ink_share": 0.0049,
+"ink": {
+"bright": "#F5F7F0",
+"dark": "#475351"
+}
+},
+"qBPCBJv4FWqVC6QZH868": {
+"title": "Aura Cinematic Brand Reveal",
+"url": "https://motionvid.ai/templates/minimal-logo-animation-qBPCBJv4FWqVC6QZH868",
+"size": [
+1280,
+720
+],
+"hold_t": 3.12,
+"bg": "#091626",
+"palette": [
+"#0B1E32",
+"#0E2C42",
+"#E5EEF6",
+"#B2C5D5",
+"#91A0AF",
+"#515F6F"
+],
+"ink_bbox": [
+0.2437,
+0.4778,
+0.7562,
+0.5444
+],
+"ink_share": 0.0099,
+"ink": {
+"bright": "#E9EFF3",
+"dark": "#385161"
+}
+},
+"0FcT76ys6FiPNRh9lV0D": {
+"title": "Chapter Ribbon",
+"url": "https://motionvid.ai/templates/chapter-title-card-animation-0FcT76ys6FiPNRh9lV0D",
+"size": [
+1280,
+720
+],
+"hold_t": 3.12,
+"bg": "#000000",
+"palette": [
+"#D3DAEA",
+"#030304",
+"#BCC4D8",
+"#B4BBD1",
+"#93979F",
+"#56565C"
+],
+"ink_bbox": [
+0.0,
+0.0778,
+0.9938,
+0.9111
+],
+"ink_share": 0.7867,
+"ink": {
+"bright": "#FFFFFF",
+"dark": "#32353E"
+}
+},
+"gPrCvooDcG584z4S2v7D": {
+"title": "Gold Glass Lower Thirds",
+"url": "https://motionvid.ai/templates/gold-glass-lower-thirds-gPrCvooDcG584z4S2v7D",
+"size": [
+1280,
+720
+],
+"hold_t": 3.13,
+"bg": "#000000",
+"palette": [
+"#010000",
+"#F7F6F4",
+"#CCBB9B",
+"#706A5D",
+"#A9A395",
+"#8B7A5D"
+],
+"ink_bbox": [
+0.0688,
+0.7,
+0.3937,
+0.8778
+],
+"ink_share": 0.0081,
+"ink": {
+"bright": "#FCFDFB",
+"dark": "#3F372B"
+}
+},
+"XAhniob2pgM29avXEJd9": {
+"title": "Name Title",
+"url": "https://motionvid.ai/templates/name-lower-third-animation-XAhniob2pgM29avXEJd9",
+"size": [
+1280,
+720
+],
+"hold_t": 3.12,
+"bg": "#191720",
+"palette": [
+"#1C1A24",
+"#FCFCFD",
+"#EE0369",
+"#636167",
+"#A21355",
+"#A4A2A7"
+],
+"ink_bbox": [
+0.3187,
+0.4111,
+0.675,
+0.5667
+],
+"ink_share": 0.031,
+"ink": {
+"bright": "#FFFFFF",
+"dark": "#8B134B"
+}
+},
+"jKkigFaQUjVEWNeCIi7M": {
+"title": "Documentary Quote",
+"url": "https://motionvid.ai/templates/typewriter-effect-quote-jKkigFaQUjVEWNeCIi7M",
+"size": [
+1280,
+720
+],
+"hold_t": 3.12,
+"bg": "#14110C",
+"palette": [
+"#EEE8DC",
+"#14110C",
+"#635E56",
+"#A7A299",
+"#48433A",
+"#423C34"
+],
+"ink_bbox": [
+0.175,
+0.0778,
+0.8187,
+0.9222
+],
+"ink_share": 0.5296,
+"ink": {
+"bright": "#FFFDF6",
+"dark": "#4A4642"
+}
+},
+"jrQF8owpYNrTJG8zp211": {
+"title": "Quote Strike Panel",
+"url": "https://motionvid.ai/templates/quote-text-animation-jrQF8owpYNrTJG8zp211",
+"size": [
+1280,
+720
+],
+"hold_t": 3.12,
+"bg": "#F1F1F1",
+"palette": [
+"#F8F8F8",
+"#654B33",
+"#6F5C4B",
+"#4F3623",
+"#281E15",
+"#87684B"
+],
+"ink_bbox": [
+0.0312,
+0.0,
+0.9938,
+0.9889
+],
+"ink_share": 0.5201,
+"ink": {
+"bright": "#BBBBBB",
+"dark": "#030303"
+}
+},
+"CqiNtPOtLGaTH1DE6HUP": {
+"title": "Newspaper Headline Reveal",
+"url": "https://motionvid.ai/templates/newspaper-highlight-animation-CqiNtPOtLGaTH1DE6HUP",
+"size": [
+1928,
+1080
+],
+"hold_t": 4.62,
+"bg": "#473D2E",
+"palette": [
+"#9D8F72",
+"#6D634D",
+"#554935",
+"#B5A687",
+"#332A1C",
+"#86795F"
+],
+"ink_bbox": [
+0.1062,
+0.0,
+0.8812,
+0.9944
+],
+"ink_share": 0.5131,
+"ink": {
+"bright": "#F9EAA4",
+"dark": "#9C8321"
+}
+},
+"ybXwfRHBl0Xr8qQCn4eN": {
+"title": "News Headline Announcement",
+"url": "https://motionvid.ai/templates/news-headline-animation-ybXwfRHBl0Xr8qQCn4eN",
+"size": [
+1280,
+720
+],
+"hold_t": 3.12,
+"bg": "#F2F2EE",
+"palette": [
+"#EBEEEC",
+"#17161B",
+"#5A5A62",
+"#97989D",
+"#B2D1E5",
+"#737985"
+],
+"ink_bbox": [
+0.0813,
+0.1333,
+0.9938,
+0.9889
+],
+"ink_share": 0.2521,
+"ink": {
+"bright": "#7FC5EF",
+"dark": "#000000"
+}
+},
+"4Usrm04jABDwQ7bWnD18": {
+"title": "Paper Strip Title",
+"url": "https://motionvid.ai/templates/torn-paper-text-title-4Usrm04jABDwQ7bWnD18",
+"size": [
+1280,
+720
+],
+"hold_t": 3.12,
+"bg": "#202020",
+"palette": [
+"#272727",
+"#474747",
+"#F3F3F0",
+"#F1E24C",
+"#ADADAA",
+"#5A511B"
+],
+"ink_bbox": [
+0.1688,
+0.3,
+0.75,
+0.6333
+],
+"ink_share": 0.1258,
+"ink": {
+"bright": "#FFFFFF",
+"dark": "#BB1222"
+}
+},
+"3jpHTdjAMYBiVLvrw5cE": {
+"title": "Glitch Text",
+"url": "https://motionvid.ai/templates/glitch-text-effect-3jpHTdjAMYBiVLvrw5cE",
+"size": [
+1280,
+720
+],
+"hold_t": 3.13,
+"bg": "#08090E",
+"palette": [
+"#090D12",
+"#DEE0E5",
+"#9AA1A7",
+"#565C62",
+"#2D3B43",
+"#BCC4C9"
+],
+"ink_bbox": [
+0.1938,
+0.3444,
+0.8063,
+0.6667
+],
+"ink_share": 0.0952,
+"ink": {
+"bright": "#F2EFF4",
+"dark": "#32424C"
+}
+},
+"OF7Tfa0trOsvyJarqjrl": {
+"title": "Vlog Day Counter",
+"url": "https://motionvid.ai/templates/vlog-day-counter-title-card-OF7Tfa0trOsvyJarqjrl",
+"size": [
+1280,
+720
+],
+"hold_t": 3.13,
+"bg": "#1D1713",
+"palette": [
+"#231F19",
+"#EEE8DF",
+"#CCC4BC",
+"#A5A09B",
+"#522E16",
+"#CBBDB3"
+],
+"ink_bbox": [
+0.0063,
+0.0333,
+0.9938,
+0.9667
+],
+"ink_share": 0.149,
+"ink": {
+"bright": "#FFFFF9",
+"dark": "#524E48"
+}
+},
+"uLK9ZbSuF1eZFFu8VduF": {
+"title": "Logo Streak Reveal",
+"url": "https://motionvid.ai/templates/light-streak-logo-animation-uLK9ZbSuF1eZFFu8VduF",
+"size": [
+1280,
+720
+],
+"hold_t": 3.12,
+"bg": "#000000",
+"palette": [
+"#010002",
+"#F9F5FC",
+"#60229C",
+"#461779",
+"#575557",
+"#A4A1A4"
+],
+"ink_bbox": [
+0.175,
+0.3667,
+0.7812,
+0.6333
+],
+"ink_share": 0.0688,
+"ink": {
+"bright": "#FFFFFF",
+"dark": "#363536"
+}
+},
+"n9DcxVfeeGLivzAl83Os": {
+"title": "Big Stat Story",
+"url": "https://motionvid.ai/templates/big-stat-story-n9DcxVfeeGLivzAl83Os",
+"size": [
+404,
+720
+],
+"hold_t": 3.13,
+"bg": "#130D31",
+"palette": [
+"#181330",
+"#F9F8FB",
+"#CAEE52",
+"#332F47",
+"#C7F139",
+"#3A461F"
+],
+"ink_bbox": [
+0.125,
+0.1579,
+0.8875,
+0.7474
+],
+"ink_share": 0.0675,
+"ink": {
+"bright": "#FFFFFF",
+"dark": "#45590E"
+}
+},
+"rOWjLWTFsLc3qJdWQXcf": {
+"title": "Map Spotlight",
+"url": "https://motionvid.ai/templates/country-map-highlight-animation-rOWjLWTFsLc3qJdWQXcf",
+"size": [
+1280,
+720
+],
+"hold_t": 3.12,
+"bg": "#2A3428",
+"palette": [
+"#102B2D",
+"#4B4D36",
+"#394530",
+"#605E48",
+"#CDB171",
+"#EDD291"
+],
+"ink_bbox": [
+0.0187,
+0.1111,
+0.95,
+0.9333
+],
+"ink_share": 0.146,
+"ink": {
+"bright": "#FFFFFF",
+"dark": "#009447"
+}
+},
+"p4HK89SoJcuutAjw60ns": {
+"title": "Location Pin",
+"url": "https://motionvid.ai/templates/location-pin-animation-p4HK89SoJcuutAjw60ns",
+"size": [
+1280,
+720
+],
+"hold_t": 3.13,
+"bg": "#EBE9E3",
+"palette": [
+"#ECEAE6",
+"#C8D4BC",
+"#161617",
+"#636363",
+"#E75A4B",
+"#A8A8A7"
+],
+"ink_bbox": [
+0.2562,
+0.2889,
+0.6937,
+0.9889
+],
+"ink_share": 0.0386,
+"ink": {
+"bright": "#B2B2B2",
+"dark": "#000000"
+}
+},
+"GZCL0nvzCMNvd3ffdzmC": {
+"title": "Country Highlight Map",
+"url": "https://motionvid.ai/templates/europe-map-country-highlight-GZCL0nvzCMNvd3ffdzmC",
+"size": [
+1280,
+720
+],
+"hold_t": 3.12,
+"bg": "#262626",
+"palette": [
+"#262626",
+"#524E4F",
+"#845A59",
+"#6E5534",
+"#653453",
+"#2A5234"
+],
+"ink_bbox": [
+0.0125,
+0.1333,
+0.7125,
+0.8556
+],
+"ink_share": 0.1009,
+"ink": {
+"bright": "#FFFFFF",
+"dark": "#4B7256"
+}
+},
+"M4ezUl5fZ5GS8I50YK3Z": {
+"title": "Arrow Timeline",
+"url": "https://motionvid.ai/templates/arrow-timeline-animation-M4ezUl5fZ5GS8I50YK3Z",
+"size": [
+1280,
+720
+],
+"hold_t": 3.12,
+"bg": "#988DA6",
+"palette": [
+"#9C8DA8",
+"#293051",
+"#534D6A",
+"#FCFCFD",
+"#917890",
+"#766984"
+],
+"ink_bbox": [
+0.0,
+0.1778,
+0.9938,
+0.9889
+],
+"ink_share": 0.4531,
+"ink": {
+"bright": "#FFFFFF",
+"dark": "#1F2747"
+}
+},
+"PAaDFUo9snLfMGGwVlTM": {
+"title": "Frosted List Card",
+"url": "https://motionvid.ai/templates/to-do-list-animation-PAaDFUo9snLfMGGwVlTM",
+"size": [
+1280,
+720
+],
+"hold_t": 3.12,
+"bg": "#543C2A",
+"palette": [
+"#706153",
+"#4F3522",
+"#634A33",
+"#DAD7D5",
+"#876E5A",
+"#2F2014"
+],
+"ink_bbox": [
+0.5375,
+0.1111,
+0.9437,
+0.7889
+],
+"ink_share": 0.2269,
+"ink": {
+"bright": "#F5F5F5",
+"dark": "#050302"
+}
+},
+"4NyxtuscepWZcd1dYsRq": {
+"title": "Glass Side Panel",
+"url": "https://motionvid.ai/templates/glass-side-panel-text-box-4NyxtuscepWZcd1dYsRq",
+"size": [
+1280,
+720
+],
+"hold_t": 3.12,
+"bg": "#503927",
+"palette": [
+"#4E3320",
+"#6F6053",
+"#634A33",
+"#372417",
+"#896F5E",
+"#F7F0EA"
+],
+"ink_bbox": [
+0.225,
+0.0111,
+0.975,
+0.9333
+],
+"ink_share": 0.1022,
+"ink": {
+"bright": "#FFFFFF",
+"dark": "#73716D"
+}
+},
+"Ll6no8E0Xp1jlZjfu2Mw": {
+"title": "Marker Callouts",
+"url": "https://motionvid.ai/templates/newspaper-clipping-red-circle-callout-Ll6no8E0Xp1jlZjfu2Mw",
+"size": [
+1280,
+720
+],
+"hold_t": 3.12,
+"bg": "#C5C3C0",
+"palette": [
+"#DDDCD7",
+"#ADABA8",
+"#272522",
+"#615F5B",
+"#C3C1BD",
+"#C4BBB8"
+],
+"ink_bbox": [
+0.1625,
+0.0667,
+0.8438,
+0.9222
+],
+"ink_share": 0.1294,
+"ink": {
+"bright": "#FFFFFF",
+"dark": "#0E0C0B"
+}
+},
+"BJ2Ot7tUd1Wrz3zvC6pc": {
+"title": "Breaking News Story",
+"url": "https://motionvid.ai/templates/breaking-news-article-card-BJ2Ot7tUd1Wrz3zvC6pc",
+"size": [
+1280,
+720
+],
+"hold_t": 3.12,
+"bg": "#F0EFE9",
+"palette": [
+"#EFEEE8",
+"#07040B",
+"#989FD4",
+"#9D9BAC",
+"#696EAE",
+"#7986CC"
+],
+"ink_bbox": [
+0.075,
+0.1111,
+0.9313,
+0.9222
+],
+"ink_share": 0.3226,
+"ink": {
+"bright": "#E499AA",
+"dark": "#000000"
+}
+},
+"gyGbb0b4eSPzU4sAMFnm": {
+"title": "Contrast Arrow",
+"url": "https://motionvid.ai/templates/arrow-text-animation-gyGbb0b4eSPzU4sAMFnm",
+"size": [
+1280,
+720
+],
+"hold_t": 3.12,
+"bg": "#4C3725",
+"palette": [
+"#706153",
+"#4F3522",
+"#624934",
+"#887060",
+"#342418",
+"#FBF9F8"
+],
+"ink_bbox": [
+0.1437,
+0.1,
+0.875,
+0.8111
+],
+"ink_share": 0.1478,
+"ink": {
+"bright": "#FFFFFF",
+"dark": "#736E68"
+}
+},
+"ZBqYy04CRHWhd133nBXe": {
+"title": "Arrow Fan Checklist",
+"url": "https://motionvid.ai/templates/hand-drawn-arrow-animation-ZBqYy04CRHWhd133nBXe",
+"size": [
+1280,
+720
+],
+"hold_t": 3.12,
+"bg": "#543C2A",
+"palette": [
+"#706154",
+"#4F3522",
+"#614933",
+"#FDFCFC",
+"#887061",
+"#2F2217"
+],
+"ink_bbox": [
+0.125,
+0.0333,
+0.9187,
+0.8667
+],
+"ink_share": 0.2108,
+"ink": {
+"bright": "#FFFFFF",
+"dark": "#227F61"
+}
+},
+"A3O1JFL8DqiqohrJY41d": {
+"title": "Flight Progress Card",
+"url": "https://motionvid.ai/templates/flight-tracker-card-animation-A3O1JFL8DqiqohrJY41d",
+"size": [
+1280,
+720
+],
+"hold_t": 3.13,
+"bg": "#DBE0EB",
+"palette": [
+"#121927",
+"#D7DCE7",
+"#9FA5B0",
+"#B4B9C4",
+"#BCC1CB",
+"#504331"
+],
+"ink_bbox": [
+0.1187,
+0.1,
+0.8313,
+0.8889
+],
+"ink_share": 0.5306,
+"ink": {
+"bright": "#FFCD7C",
+"dark": "#000412"
+}
+},
+"Jugm2YvzBQ9pzIStqvIm": {
+"title": "Ranked List Highlight",
+"url": "https://motionvid.ai/templates/ranking-video-Jugm2YvzBQ9pzIStqvIm",
+"size": [
+1280,
+720
+],
+"hold_t": 3.12,
+"bg": "#90121A",
+"palette": [
+"#A5131E",
+"#C91824",
+"#FBF4F7",
+"#720D15",
+"#39BBCC",
+"#C79534"
+],
+"ink_bbox": [
+0.0,
+0.0,
+0.9938,
+0.9889
+],
+"ink_share": 0.2612,
+"ink": {
+"bright": "#FFFFFF",
+"dark": "#000000"
+}
+},
+"2910Y2wrI00nF5GaaXS0": {
+"title": "Stat Card Count-Up",
+"url": "https://motionvid.ai/templates/stat-card-number-counter-2910Y2wrI00nF5GaaXS0",
+"size": [
+1280,
+720
+],
+"hold_t": 3.12,
+"bg": "#1B1C1E",
+"palette": [
+"#18191A",
+"#FDFDFD",
+"#C7FC23",
+"#A4A4A4",
+"#5F605D",
+"#B4EE17"
+],
+"ink_bbox": [
+0.275,
+0.2333,
+0.825,
+0.7222
+],
+"ink_share": 0.0398,
+"ink": {
+"bright": "#FFFFFF",
+"dark": "#5E7A18"
+}
+},
+"LwrJ8kcLeDOzKAgvl8Ax": {
+"title": "Profile Stats Card",
+"url": "https://motionvid.ai/templates/follower-count-profile-card-LwrJ8kcLeDOzKAgvl8Ax",
+"size": [
+1280,
+720
+],
+"hold_t": 3.13,
+"bg": "#F0EAF1",
+"palette": [
+"#F5F1F5",
+"#FB6373",
+"#FA8E69",
+"#FB6E8D",
+"#F2949B",
+"#18161B"
+],
+"ink_bbox": [
+0.1375,
+0.1,
+0.8625,
+0.8444
+],
+"ink_share": 0.1377,
+"ink": {
+"bright": "#F7AB93",
+"dark": "#0A0911"
+}
+},
+"xz0VIRodL42az7uzwQBs": {
+"title": "Quiz Question Timer",
+"url": "https://motionvid.ai/templates/quiz-question-timer-xz0VIRodL42az7uzwQBs",
+"size": [
+404,
+720
+],
+"hold_t": 3.13,
+"bg": "#151438",
+"palette": [
+"#191638",
+"#292445",
+"#F6F4FA",
+"#413847",
+"#575264",
+"#928FA5"
+],
+"ink_bbox": [
+0.125,
+0.1228,
+0.7875,
+0.7088
+],
+"ink_share": 0.0317,
+"ink": {
+"bright": "#FFFFFF",
+"dark": "#1F865D"
+}
+},
+"pmdHSgr7GqSVIPjnlWOf": {
+"title": "Drop Countdown Sticker",
+"url": "https://motionvid.ai/templates/drop-countdown-sticker-pmdHSgr7GqSVIPjnlWOf",
+"size": [
+404,
+720
+],
+"hold_t": 3.13,
+"bg": "#FD482A",
+"palette": [
+"#FB4A2C",
+"#FCEFE0",
+"#201511",
+"#D33C24",
+"#DF604B",
+"#EFAC98"
+],
+"ink_bbox": [
+0.1,
+0.0982,
+0.9,
+0.7614
+],
+"ink_share": 0.2056,
+"ink": {
+"bright": "#FFFFFF",
+"dark": "#000000"
+}
+},
+"bgV2ZXAvCqhnjuOEtsVA": {
+"title": "Loading Progress Bar",
+"url": "https://motionvid.ai/templates/loading-progress-bar-animation-bgV2ZXAvCqhnjuOEtsVA",
+"size": [
+1280,
+720
+],
+"hold_t": 3.13,
+"bg": "#E9EAF3",
+"palette": [
+"#ECEDF4",
+"#9191F4",
+"#7170F2",
+"#807EF3",
+"#7E80F6",
+"#BEC0F4"
+],
+"ink_bbox": [
+0.1875,
+0.5222,
+0.8125,
+0.5444
+],
+"ink_share": 0.015,
+"ink": {
+"bright": "#9B9CFB",
+"dark": "#5754E7"
+}
+},
+"qSw9jHPEQ3mKRMaDg3aC": {
+"title": "Premium Gauge Progress",
+"url": "https://motionvid.ai/templates/fundraising-goal-gauge-animation-qSw9jHPEQ3mKRMaDg3aC",
+"size": [
+1280,
+720
+],
+"hold_t": 3.12,
+"bg": "#09080C",
+"palette": [
+"#0C0A11",
+"#2C1E52",
+"#FCF9FC",
+"#6653FC",
+"#9454FC",
+"#615D66"
+],
+"ink_bbox": [
+0.1875,
+0.0889,
+0.8125,
+0.8778
+],
+"ink_share": 0.08,
+"ink": {
+"bright": "#FFFFFF",
+"dark": "#41225B"
+}
+},
+"tiba4e6t9yoV0NXnxpps": {
+"title": "Versus Sticker Lists",
+"url": "https://motionvid.ai/templates/this-vs-that-comparison-tiba4e6t9yoV0NXnxpps",
+"size": [
+1280,
+720
+],
+"hold_t": 3.12,
+"bg": "#463222",
+"palette": [
+"#4B3322",
+"#665A50",
+"#5D4935",
+"#312317",
+"#EEEDEB",
+"#8C5354"
+],
+"ink_bbox": [
+0.05,
+0.1,
+0.8938,
+0.7778
+],
+"ink_share": 0.1131,
+"ink": {
+"bright": "#FFFFFF",
+"dark": "#746463"
+}
+},
+"iPQYgQBFMllFmDonB49Q": {
+"title": "Butterfly Compare Bars",
+"url": "https://motionvid.ai/templates/butterfly-chart-animation-iPQYgQBFMllFmDonB49Q",
+"size": [
+1280,
+720
+],
+"hold_t": 3.12,
+"bg": "#F6F6F6",
+"palette": [
+"#F5F5F5",
+"#E9582E",
+"#1F89F3",
+"#262325",
+"#A2A1A3",
+"#D66C50"
+],
+"ink_bbox": [
+0.075,
+0.0667,
+0.9062,
+0.8556
+],
+"ink_share": 0.1428,
+"ink": {
+"bright": "#C0BFC2",
+"dark": "#181619"
+}
+},
+"OLVkHyvce1dUdajDdwkG": {
+"title": "Simple Profile Lower Thirds",
+"url": "https://motionvid.ai/templates/simple-profile-lower-thirds-OLVkHyvce1dUdajDdwkG",
+"size": [
+1280,
+720
+],
+"hold_t": 3.13,
+"bg": "#000000",
+"palette": [
+"#000000",
+"#FBFBFB",
+"#A8A8A9",
+"#616164",
+"#DAAC96",
+"#976D58"
+],
+"ink_bbox": [
+0.0688,
+0.7556,
+0.3688,
+0.8778
+],
+"ink_share": 0.0379,
+"ink": {
+"bright": "#FFFFFF",
+"dark": "#34353A"
+}
+},
+"cOhZSmVN95U8klY02L97": {
+"title": "Glass Follow Pill",
+"url": "https://motionvid.ai/templates/instagram-lower-third-cOhZSmVN95U8klY02L97",
+"size": [
+1280,
+720
+],
+"hold_t": 3.12,
+"bg": "#543C2A",
+"palette": [
+"#503623",
+"#6F6054",
+"#624933",
+"#8D6E5F",
+"#312115",
+"#A99A8E"
+],
+"ink_bbox": [
+0.1562,
+0.1111,
+0.8438,
+0.7889
+],
+"ink_share": 0.2065,
+"ink": {
+"bright": "#FFFFFF",
+"dark": "#4D7C8D"
+}
+},
+"udmRpYi0gSbTjvwj4lH4": {
+"title": "Simple Handle Lower Thirds",
+"url": "https://motionvid.ai/templates/simple-handle-lower-thirds-udmRpYi0gSbTjvwj4lH4",
+"size": [
+1280,
+720
+],
+"hold_t": 3.13,
+"bg": "#000000",
+"palette": [
+"#000000",
+"#FDFBFC",
+"#9D9EA2",
+"#5A5A5F",
+"#F5395A",
+"#E24C67"
+],
+"ink_bbox": [
+0.0688,
+0.7778,
+0.4813,
+0.8889
+],
+"ink_share": 0.0415,
+"ink": {
+"bright": "#FFFFFF",
+"dark": "#363737"
+}
+},
+"gherPTXXon2ahA2k3Upy": {
+"title": "Audio Visualizer",
+"url": "https://motionvid.ai/templates/audio-visualizer-template-gherPTXXon2ahA2k3Upy",
+"size": [
+1280,
+720
+],
+"hold_t": 3.16,
+"bg": "#090811",
+"palette": [
+"#0E0A16",
+"#582A61",
+"#321E4F",
+"#9D60CE",
+"#CF60AA",
+"#AC5CB0"
+],
+"ink_bbox": [
+0.05,
+0.1889,
+0.95,
+0.9778
+],
+"ink_share": 0.1838,
+"ink": {
+"bright": "#FFFFFF",
+"dark": "#482358"
+}
+},
+"cuLNoWVPBfAwRLyJH9WU": {
+"title": "Podcast Clip Audiogram",
+"url": "https://motionvid.ai/templates/podcast-clip-audiogram-cuLNoWVPBfAwRLyJH9WU",
+"size": [
+404,
+720
+],
+"hold_t": 3.13,
+"bg": "#F0EBE4",
+"palette": [
+"#EEE8E1",
+"#10295A",
+"#1D0F25",
+"#5C0622",
+"#DDA8A3",
+"#A69EA7"
+],
+"ink_bbox": [
+0.1437,
+0.0877,
+0.8562,
+0.7719
+],
+"ink_share": 0.2351,
+"ink": {
+"bright": "#FFAB91",
+"dark": "#000010"
+}
+},
+"B0sLzKrMogXvX7N4Urzc": {
+"title": "Modern Quote Card",
+"url": "https://motionvid.ai/templates/testimonial-video-B0sLzKrMogXvX7N4Urzc",
+"size": [
+1280,
+720
+],
+"hold_t": 3.12,
+"bg": "#0F0E14",
+"palette": [
+"#13101A",
+"#FEFEFE",
+"#1E1E44",
+"#A09FA0",
+"#636162",
+"#5E5AF3"
+],
+"ink_bbox": [
+0.1688,
+0.1778,
+0.825,
+0.8111
+],
+"ink_share": 0.4112,
+"ink": {
+"bright": "#FFFFFF",
+"dark": "#576812"
+}
+},
+"ci74tv1CN4HmkUHGkDOI": {
+"title": "Premium Process Diagram",
+"url": "https://motionvid.ai/templates/how-it-works-steps-animation-ci74tv1CN4HmkUHGkDOI",
+"size": [
+1280,
+720
+],
+"hold_t": 3.12,
+"bg": "#F6F3EC",
+"palette": [
+"#F5F2EB",
+"#1A1918",
+"#A4A29D",
+"#696661",
+"#D9CABC",
+"#B54616"
+],
+"ink_bbox": [
+0.0437,
+0.1444,
+0.9062,
+0.6889
+],
+"ink_share": 0.0419,
+"ink": {
+"bright": "#BEBDB8",
+"dark": "#030100"
+}
+},
+"rzUed2lGnmBo3DFvNtL3": {
+"title": "Step by Step Circle Process",
+"url": "https://motionvid.ai/templates/circular-process-cycle-animation-rzUed2lGnmBo3DFvNtL3",
+"size": [
+1280,
+720
+],
+"hold_t": 3.12,
+"bg": "#0A0A11",
+"palette": [
+"#0D0B11",
+"#53260C",
+"#FC6902",
+"#FAF8F7",
+"#903302",
+"#A64E13"
+],
+"ink_bbox": [
+0.0875,
+0.0778,
+0.6625,
+0.6333
+],
+"ink_share": 0.0383,
+"ink": {
+"bright": "#FFFFFF",
+"dark": "#7A3107"
+}
+},
+"S74OsP1jWLKUI5Q0QiNE": {
+"title": "Definition Card",
+"url": "https://motionvid.ai/templates/dictionary-definition-animation-S74OsP1jWLKUI5Q0QiNE",
+"size": [
+1280,
+720
+],
+"hold_t": 3.12,
+"bg": "#FFFFFF",
+"palette": [
+"#FAFBFC",
+"#0F0F0F",
+"#A0A0A1",
+"#5E5E5E",
+"#51A2B0",
+"#A3DEEB"
+],
+"ink_bbox": [
+0.075,
+0.2444,
+0.8313,
+0.6556
+],
+"ink_share": 0.03,
+"ink": {
+"bright": "#C9C9C9",
+"dark": "#000000"
+}
+},
+"LJOWYssC7uqicVajzlK4": {
+"title": "Notes Checklist",
+"url": "https://motionvid.ai/templates/checklist-to-do-animation-LJOWYssC7uqicVajzlK4",
+"size": [
+1280,
+720
+],
+"hold_t": 3.13,
+"bg": "#EDE8E3",
+"palette": [
+"#F3F0EE",
+"#A09FA0",
+"#1B1A20",
+"#CEC2BC",
+"#CDB8B1",
+"#EA6950"
+],
+"ink_bbox": [
+0.2,
+0.1778,
+0.775,
+0.8333
+],
+"ink_share": 0.0308,
+"ink": {
+"bright": "#F59D8D",
+"dark": "#0B0A10"
+}
+},
+"rq5QTnF3nQ1lKGrLZUO5": {
+"title": "Sticky Notes",
+"url": "https://motionvid.ai/templates/sticky-notes-animation-rq5QTnF3nQ1lKGrLZUO5",
+"size": [
+1280,
+720
+],
+"hold_t": 3.16,
+"bg": "#EAE5E0",
+"palette": [
+"#E9E3DE",
+"#F9DB70",
+"#A4D4F7",
+"#FBB1C5",
+"#EBAABA",
+"#EFDD9E"
+],
+"ink_bbox": [
+0.075,
+0.1222,
+0.9125,
+0.8778
+],
+"ink_share": 0.0451,
+"ink": {
+"bright": "#DDC36E",
+"dark": "#1C1012"
+}
+},
+"u3xZ7e0JPVDUnoNkPTuY": {
+"title": "Top 5 Countdown List",
+"url": "https://motionvid.ai/templates/top-5-countdown-list-u3xZ7e0JPVDUnoNkPTuY",
+"size": [
+1280,
+720
+],
+"hold_t": 3.13,
+"bg": "#F4EFEA",
+"palette": [
+"#F6F2EE",
+"#FD5934",
+"#1B1A29",
+"#EE6D53",
+"#E7B1A4",
+"#9B9AA3"
+],
+"ink_bbox": [
+0.0437,
+0.0889,
+0.9688,
+0.8667
+],
+"ink_share": 0.1231,
+"ink": {
+"bright": "#F7A596",
+"dark": "#060317"
+}
+},
+"1I11TOLgL2HO4JVP2Yac": {
+"title": "Quick Tips List",
+"url": "https://motionvid.ai/templates/quick-tips-list-1I11TOLgL2HO4JVP2Yac",
+"size": [
+404,
+720
+],
+"hold_t": 3.13,
+"bg": "#E9E9F7",
+"palette": [
+"#E8EAF7",
+"#14182E",
+"#4F5CF0",
+"#999BA7",
+"#727491",
+"#AFB2D4"
+],
+"ink_bbox": [
+0.075,
+0.1053,
+0.8688,
+0.7579
+],
+"ink_share": 0.0748,
+"ink": {
+"bright": "#B4B4C0",
+"dark": "#000009"
+}
+},
+"Wlp3f81s0Z7QvpZWg0iz": {
+"title": "Hook Title Card",
+"url": "https://motionvid.ai/templates/hook-title-card-Wlp3f81s0Z7QvpZWg0iz",
+"size": [
+404,
+720
+],
+"hold_t": 3.13,
+"bg": "#0D0E13",
+"palette": [
+"#121213",
+"#F9F6F4",
+"#FC483C",
+"#EA5049",
+"#FADC37",
+"#F4DB52"
+],
+"ink_bbox": [
+0.0625,
+0.0632,
+0.8313,
+0.7158
+],
+"ink_share": 0.1136,
+"ink": {
+"bright": "#FFFFFF",
+"dark": "#5F5005"
+}
+},
+"afMlXx591f2JywaFx5Qn": {
+"title": "Subscribe Bar Click",
+"url": "https://motionvid.ai/templates/like-and-subscribe-animation-afMlXx591f2JywaFx5Qn",
+"size": [
+1280,
+720
+],
+"hold_t": 3.12,
+"bg": "#543C2A",
+"palette": [
+"#503522",
+"#624933",
+"#706256",
+"#88705F",
+"#2A1F17",
+"#FDFDFD"
+],
+"ink_bbox": [
+0.2625,
+0.1111,
+0.7688,
+0.9111
+],
+"ink_share": 0.1526,
+"ink": {
+"bright": "#FFFFFF",
+"dark": "#000001"
+}
+},
+"XeQNZrTxSSi1sdmy4cKo": {
+"title": "Link in Bio End Card",
+"url": "https://motionvid.ai/templates/link-in-bio-end-card-XeQNZrTxSSi1sdmy4cKo",
+"size": [
+404,
+720
+],
+"hold_t": 3.13,
+"bg": "#100F16",
+"palette": [
+"#1A1319",
+"#541C28",
+"#F69659",
+"#0D285B",
+"#F06B70",
+"#F2EBED"
+],
+"ink_bbox": [
+0.0688,
+0.1088,
+0.8938,
+0.7298
+],
+"ink_share": 0.1001,
+"ink": {
+"bright": "#FFFFFF",
+"dark": "#A7050A"
+}
+},
+"9WWhll0CiphzTX8j3RdD": {
+"title": "Comment Reply Bubble",
+"url": "https://motionvid.ai/templates/comment-reply-bubble-9WWhll0CiphzTX8j3RdD",
+"size": [
+404,
+720
+],
+"hold_t": 3.13,
+"bg": "#000000",
+"palette": [
+"#000000",
+"#FCFBFC",
+"#A09D9E",
+"#5E5D5D",
+"#D6A5A5",
+"#9D6767"
+],
+"ink_bbox": [
+0.0625,
+0.1228,
+0.8562,
+0.3123
+],
+"ink_share": 0.1198,
+"ink": {
+"bright": "#FFFFFF",
+"dark": "#353537"
+}
+},
+"Bs1hihyYnVATgDiGEuKA": {
+"title": "Chat Message Reveal",
+"url": "https://motionvid.ai/templates/chat-bubble-animation-Bs1hihyYnVATgDiGEuKA",
+"size": [
+1280,
+720
+],
+"hold_t": 3.12,
+"bg": "#000000",
+"palette": [
+"#030405",
+"#F5F4F6",
+"#A2A1A0",
+"#5F5E60",
+"#9F6D58",
+"#674837"
+],
+"ink_bbox": [
+0.15,
+0.2778,
+0.7875,
+0.5333
+],
+"ink_share": 0.0258,
+"ink": {
+"bright": "#EDECEE",
+"dark": "#353438"
+}
+},
+"edUhALSOXc2yZnYZKTFK": {
+"title": "Story Poll Sticker",
+"url": "https://motionvid.ai/templates/story-poll-sticker-edUhALSOXc2yZnYZKTFK",
+"size": [
+404,
+720
+],
+"hold_t": 3.13,
+"bg": "#000000",
+"palette": [
+"#000000",
+"#F6F3F9",
+"#876BFA",
+"#785AF5",
+"#A695E6",
+"#96939B"
+],
+"ink_bbox": [
+0.1375,
+0.2351,
+0.8562,
+0.5825
+],
+"ink_share": 0.2506,
+"ink": {
+"bright": "#FFFFFF",
+"dark": "#332B45"
+}
+},
+"Zal1zlp1lj2O6rLQlH1Y": {
+"title": "3D Milestone Card",
+"url": "https://motionvid.ai/templates/subscriber-count-milestone-Zal1zlp1lj2O6rLQlH1Y",
+"size": [
+1280,
+720
+],
+"hold_t": 3.12,
+"bg": "#06020C",
+"palette": [
+"#0C0414",
+"#221A4F",
+"#F8F2F9",
+"#512160",
+"#A19AA8",
+"#551028"
+],
+"ink_bbox": [
+0.4188,
+0.1333,
+0.65,
+0.8444
+],
+"ink_share": 0.0293,
+"ink": {
+"bright": "#FFFFFF",
+"dark": "#003F72"
+}
+},
+"9LfWoGjacvgSC7jFJL0y": {
+"title": "Heart Like Burst",
+"url": "https://motionvid.ai/templates/like-button-animation-9LfWoGjacvgSC7jFJL0y",
+"size": [
+1280,
+720
+],
+"hold_t": 3.13,
+"bg": "#1A0E1F",
+"palette": [
+"#1E0E20",
+"#FDF9FB",
+"#4C142C",
+"#FC3165",
+"#FB4A77",
+"#F85C84"
+],
+"ink_bbox": [
+0.2125,
+0.2778,
+0.7688,
+0.8111
+],
+"ink_share": 0.1021,
+"ink": {
+"bright": "#FFFFFF",
+"dark": "#524452"
+}
+},
+"mAa4eGb0VUmlEtPsJ8wN": {
+"title": "Story Frames",
+"url": "https://motionvid.ai/templates/instagram-story-mockup-mAa4eGb0VUmlEtPsJ8wN",
+"size": [
+1280,
+720
+],
+"hold_t": 3.16,
+"bg": "#141119",
+"palette": [
+"#191419",
+"#67645E",
+"#939095",
+"#F0ECF1",
+"#868478",
+"#8E6270"
+],
+"ink_bbox": [
+0.1375,
+0.0778,
+0.85,
+0.9333
+],
+"ink_share": 0.2228,
+"ink": {
+"bright": "#FFFFFF",
+"dark": "#586C08"
+}
+},
+"sc2mU7vxJIpONrFEbDrd": {
+"title": "Phone Carousel",
+"url": "https://motionvid.ai/templates/3d-phone-mockup-animation-sc2mU7vxJIpONrFEbDrd",
+"size": [
+1280,
+720
+],
+"hold_t": 3.12,
+"bg": "#F3E9FB",
+"palette": [
+"#F5EDFB",
+"#100D11",
+"#793EEB",
+"#5F5B5F",
+"#7A43E8",
+"#8A57ED"
+],
+"ink_bbox": [
+0.075,
+0.0667,
+0.9062,
+0.9889
+],
+"ink_share": 0.2272,
+"ink": {
+"bright": "#BCB8C2",
+"dark": "#000000"
+}
+},
+"YQ1fasc3ClN4hD4gBsdl": {
+"title": "Documentary Bar Chart",
+"url": "https://motionvid.ai/templates/horizontal-bar-chart-animation-YQ1fasc3ClN4hD4gBsdl",
+"size": [
+1280,
+720
+],
+"hold_t": 3.12,
+"bg": "#F3EEE2",
+"palette": [
+"#F2EDE1",
+"#6B4935",
+"#D8780B",
+"#765744",
+"#DC8119",
+"#47200D"
+],
+"ink_bbox": [
+0.1,
+0.1111,
+0.825,
+0.9111
+],
+"ink_share": 0.0935,
+"ink": {
+"bright": "#C5B6A7",
+"dark": "#260000"
+}
+},
+"3lZreZUZtCXTmvMAYejo": {
+"title": "Documentary Data Rings",
+"url": "https://motionvid.ai/templates/circular-progress-comparison-3lZreZUZtCXTmvMAYejo",
+"size": [
+1280,
+720
+],
+"hold_t": 3.12,
+"bg": "#050505",
+"palette": [
+"#090909",
+"#FAFAFA",
+"#A2A2A6",
+"#565656",
+"#7C7B81",
+"#3D3C42"
+],
+"ink_bbox": [
+0.2812,
+0.1,
+0.8187,
+0.8222
+],
+"ink_share": 0.0435,
+"ink": {
+"bright": "#FFFFFF",
+"dark": "#3B3B3B"
+}
+},
+"36Xx6vWZC9HLoSYDI6YL": {
+"title": "Pie Chart Marketing Spend",
+"url": "https://motionvid.ai/templates/donut-pie-chart-animation-36Xx6vWZC9HLoSYDI6YL",
+"size": [
+1280,
+720
+],
+"hold_t": 3.12,
+"bg": "#F7F7F5",
+"palette": [
+"#F4F4F4",
+"#4F45E4",
+"#A1A1A3",
+"#161517",
+"#5E5D61",
+"#ACA6E9"
+],
+"ink_bbox": [
+0.075,
+0.1,
+0.925,
+0.9
+],
+"ink_share": 0.1292,
+"ink": {
+"bright": "#C1C1BF",
+"dark": "#000000"
+}
+},
+"wkcIhV4lOcRcjbZERCnF": {
+"title": "Documentary Line Chart",
+"url": "https://motionvid.ai/templates/documentary-area-chart-animation-wkcIhV4lOcRcjbZERCnF",
+"size": [
+1280,
+720
+],
+"hold_t": 3.12,
+"bg": "#F5EFE5",
+"palette": [
+"#F4EDE2",
+"#271A0F",
+"#695D52",
+"#ACA196",
+"#E1CAAF",
+"#CCB7A8"
+],
+"ink_bbox": [
+0.0688,
+0.0889,
+0.9375,
+0.9222
+],
+"ink_share": 0.0484,
+"ink": {
+"bright": "#FAC46E",
+"dark": "#110400"
+}
+},
+"NVWEbfNQKb77o9mLTLH5": {
+"title": "Premium Line Chart",
+"url": "https://motionvid.ai/templates/revenue-line-chart-animation-NVWEbfNQKb77o9mLTLH5",
+"size": [
+1280,
+720
+],
+"hold_t": 3.12,
+"bg": "#07060A",
+"palette": [
+"#0D050D",
+"#4E0927",
+"#DEDCDF",
+"#9C20A7",
+"#F31C62",
+"#DD0A8E"
+],
+"ink_bbox": [
+0.0688,
+0.0778,
+0.9563,
+0.8556
+],
+"ink_share": 0.0289,
+"ink": {
+"bright": "#FFFFFF",
+"dark": "#76142E"
+}
+},
+"FOhBpPd5jLm8GxzT0H3U": {
+"title": "Simple Centered Lower Thirds",
+"url": "https://motionvid.ai/templates/simple-centered-lower-thirds-FOhBpPd5jLm8GxzT0H3U",
+"size": [
+1280,
+720
+],
+"hold_t": 3.13,
+"bg": "#000000",
+"palette": [
+"#000000",
+"#FBFBFB",
+"#DADADA",
+"#5C5C5C",
+"#222222",
+"#9F9F9F"
+],
+"ink_bbox": [
+0.3625,
+0.7667,
+0.6312,
+0.8889
+],
+"ink_share": 0.0103,
+"ink": {
+"bright": "#FFFFFF",
+"dark": "#363636"
+}
+},
+"9fjd9XegI61zKjJcZFs2": {
+"title": "Simple Line Lower Thirds",
+"url": "https://motionvid.ai/templates/simple-line-lower-thirds-9fjd9XegI61zKjJcZFs2",
+"size": [
+1280,
+720
+],
+"hold_t": 3.13,
+"bg": "#000000",
+"palette": [
+"#000000",
+"#F8F8F8",
+"#A0A0A0",
+"#5F5F5F",
+"#F5C556",
+"#FBC838"
+],
+"ink_bbox": [
+0.0688,
+0.7444,
+0.325,
+0.8778
+],
+"ink_share": 0.0119,
+"ink": {
+"bright": "#FFFFFF",
+"dark": "#373737"
+}
+},
+"J8QqW6BXn3CTfQfi409o": {
+"title": "Documentary Highlight",
+"url": "https://motionvid.ai/templates/elegant-serif-text-animation-J8QqW6BXn3CTfQfi409o",
+"size": [
+1280,
+720
+],
+"hold_t": 3.12,
+"bg": "#CC7E63",
+"palette": [
+"#CE8164",
+"#CA7D61",
+"#1F1714",
+"#9F6D5D",
+"#532D20",
+"#FBF1EB"
+],
+"ink_bbox": [
+0.125,
+0.3889,
+0.8562,
+0.6556
+],
+"ink_share": 0.0305,
+"ink": {
+"bright": "#F6E9E5",
+"dark": "#050B0D"
+}
+},
+"S6eQ0IxwxF9nopFW6Sy4": {
+"title": "Editorial Science Intro",
+"url": "https://motionvid.ai/templates/editorial-chapter-title-card-S6eQ0IxwxF9nopFW6Sy4",
+"size": [
+1280,
+720
+],
+"hold_t": 3.12,
+"bg": "#F4F4F0",
+"palette": [
+"#F3F3EF",
+"#242423",
+"#616161",
+"#969696",
+"#FAC40B",
+"#F1E2AD"
+],
+"ink_bbox": [
+0.075,
+0.1333,
+0.9125,
+0.8778
+],
+"ink_share": 0.2494,
+"ink": {
+"bright": "#FFE15F",
+"dark": "#040501"
+}
+},
+"a2Rxi8650k7NcPngpVFu": {
+"title": "Neon Sign",
+"url": "https://motionvid.ai/templates/neon-sign-animation-a2Rxi8650k7NcPngpVFu",
+"size": [
+1280,
+720
+],
+"hold_t": 3.13,
+"bg": "#0F1017",
+"palette": [
+"#161620",
+"#243849",
+"#612548",
+"#481F3A",
+"#FEB3DB",
+"#235162"
+],
+"ink_bbox": [
+0.1187,
+0.2667,
+0.875,
+0.6556
+],
+"ink_share": 0.1165,
+"ink": {
+"bright": "#CCF8FE",
+"dark": "#215363"
+}
+},
+"gObreFrtULWvA8yXrBP2": {
+"title": "Morphing Blob Title",
+"url": "https://motionvid.ai/templates/morphing-blob-text-animation-gObreFrtULWvA8yXrBP2",
+"size": [
+1280,
+720
+],
+"hold_t": 3.13,
+"bg": "#110D1B",
+"palette": [
+"#191122",
+"#7256F0",
+"#EF7465",
+"#B065B2",
+"#FDFAFB",
+"#8B70F2"
+],
+"ink_bbox": [
+0.025,
+0.0,
+0.9187,
+0.9889
+],
+"ink_share": 0.5547,
+"ink": {
+"bright": "#FFFFFF",
+"dark": "#3B2976"
+}
+},
+"5QupmuiwRGYfOuLHemrh": {
+"title": "Spinning Text Cylinder",
+"url": "https://motionvid.ai/templates/3d-spinning-text-animation-5QupmuiwRGYfOuLHemrh",
+"size": [
+1280,
+720
+],
+"hold_t": 3.13,
+"bg": "#1F3AFF",
+"palette": [
+"#203BFD",
+"#2E48FD",
+"#F6F8FE",
+"#485AEE",
+"#9BA7F5",
+"#4C57B5"
+],
+"ink_bbox": [
+0.1625,
+0.3333,
+0.8375,
+0.5889
+],
+"ink_share": 0.0507,
+"ink": {
+"bright": "#FFFFFF",
+"dark": "#6F7DD5"
+}
+}
+}

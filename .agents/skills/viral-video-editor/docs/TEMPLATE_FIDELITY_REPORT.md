@@ -108,3 +108,24 @@ graphics overlay the user's footage where the reference shows a plain card.
 **Evidence:** `download/phase3/preview/*.mp4` (80 preview renders), `download/phase3/final/*.mp4`
 (13 final renders), review sheets `/tmp/smoke/*.jpg` during development, reference sheets via
 `scripts/research/batch_probe.py`. Reference frames are for evaluation only.
+
+---
+
+## Reference-fit pass (2026-12-30)
+
+After review of the first full library the text geometry was rebuilt from **full-resolution
+measurements** of every public preview at its hold frame (`docs/research/reference_geometry.json`:
+ink bounding box, background colour, six-colour palette, ink colours; 92 previews, 10 of them
+vertical 404×720). Renderers now size and place their main text from those measurements through
+`Gfx.ref_w() / fit_width() / fit_block()` (kt-04, kt-07, kt-08, kt-10, dc-03, ci-07, mi-01,
+mi-02, ex-03, sm-01, gm-04), so at the reference's 16:9 the type matches the original's width and
+position; in 9:16 the same width ratio is kept. Comparison sheets (reference hold frame beside
+ours at the same aspect) for all 80 templates are produced by `scripts/research/fit_check.py`
+(delivered in `download/fidelity/compare_*.jpg`, not in the repository).
+
+What still differs after this pass: fonts are the closest OFL faces, not the originals (e.g. the
+pixel font in kt-10, the condensed face in ci-07); rich footage backgrounds in references are a
+tint over the user's footage; secondary elements (frames, corner marks, grain) are simplified.
+`OpenDesign`/HyperFrames (HTML + GSAP rendered in headless Chrome) is now in the repository under
+`third-party/` as the next engine candidate; this sandbox has no Chrome binary, so the Python
+engine remains the one in use.

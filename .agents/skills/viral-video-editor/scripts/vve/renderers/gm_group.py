@@ -104,7 +104,7 @@ class MomentZoom(Gfx):
         c, p = self.c, self.p
         self.v = float(c.content.get("value", 0))
         self.txt = str(c.content.get("prefix", "")) + (f"{self.v:,.{int(c.content.get('decimals', 0))}f}") + str(c.content.get("suffix", ""))
-        fnt, self.size = self.fit_font(self.txt, p["font_start"], 0.9 * self.w, 0.05, "Inter", "bold")
+        fnt, self.size = (self.fit_width(self.txt, "Inter", "bold", self.ref_w(0.9), 0.05) if self.ref() else self.fit_font(self.txt, p["font_start"], 0.9 * self.w, 0.05, "Inter", "bold"))
         self.spr = self.sprite(self.txt, fnt, self.pal("text"))
 
     def draw(self, t, img):

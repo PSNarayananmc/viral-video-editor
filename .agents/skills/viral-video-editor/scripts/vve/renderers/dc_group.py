@@ -88,7 +88,7 @@ class TypedHighlight(Gfx):
     def setup(self):
         c, p = self.c, self.p
         self.text = str(c.content.get("text", ""))
-        fnt, self.size = self.fit_font(self.text, p["font_start"], 0.86 * self.w, 0.03)
+        fnt, self.size = self.fit_width(self.text, "Inter", "regular", self.ref_w(0.86), 0.03)
         self.fnt = fnt
         self.lines = self.wrapped(self.text, fnt, 0.86 * self.w)
         self.last = self.text.split(" ")[-1]
@@ -118,7 +118,7 @@ class TypedHighlight(Gfx):
                 pre = line[: line.rfind(self.last)]
                 lx = x + T.width(self.fnt, pre)
                 G.over(img, SH.rect([0, 0, self.acc.w + self.size * 0.1, self.acc.h + self.size * 0.06], self.pal("box") + (255,), self.size * 0.04), (int(lx - self.size * 0.05), int(y - self.acc.h * self.acc.ay - self.size * 0.03)))
-                S.place(img, self.acc, lx, y)
+                S.place(img, _left(self.acc), lx, y)
                 sp = self.sprite(pre, self.fnt, self.pal("text"))
                 if pre:
                     S.place(img, _left(sp), x, y)
