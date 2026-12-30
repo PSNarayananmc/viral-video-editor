@@ -4,3 +4,4 @@ __pycache__/
 output/
 *.mp4
 *.norm.mp4
+# third-party packs are added verbatim (force-added), see THIRD_PARTY.md
