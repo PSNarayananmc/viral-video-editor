@@ -17,6 +17,11 @@ https://github.com/user-attachments/assets/ad5498a7-d8a7-451a-aec0-ad2bd7b4de43
 
 *THE VIDEO CLIPS WERE CUT BY ME NOT THE AGENT*
 
+
+https://github.com/user-attachments/assets/f13ff207-74cb-41b9-91e3-c4e53a0918d1
+
+#here i have only gave it the voice over
+
 ## How it works
 
 ![Pipeline: transcribe, analyse, faces, pick templates, storyboard, approve, render, verify, deliver](assets/pipeline.svg)
