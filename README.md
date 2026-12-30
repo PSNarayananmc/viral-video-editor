@@ -11,6 +11,10 @@ no web app, no external AI APIs, no system packages replaced, the original video
 
 <p align="center"><sub>Antigravity · Claude Code · Codex — skills live in <code>.agents/skills/</code></sub></p>
 
+## DEMO VIDEO
+
+https://github.com/user-attachments/assets/ad5498a7-d8a7-451a-aec0-ad2bd7b4de43
+
 ## How it works
 
 ![Pipeline: transcribe, analyse, faces, pick templates, storyboard, approve, render, verify, deliver](assets/pipeline.svg)
