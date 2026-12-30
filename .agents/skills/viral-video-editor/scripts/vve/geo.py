@@ -38,8 +38,8 @@ def rings(feature) -> list[list[tuple[float, float]]]:
     return [ring for poly in polys for ring in poly]
 
 
-def project(rings, w, h, pad=0.12):
-    """Project lon/lat rings to pixel polygons fitted to the frame (equirectangular, aspect kept)."""
+def projector(rings, w, h, pad=0.12):
+    """Return fn(lon, lat) -> (x, y): an equirectangular projection fitted to the frame (aspect kept)."""
     xs = [p[0] for r in rings for p in r]
     ys = [p[1] for r in rings for p in r]
     x0, x1, y0, y1 = min(xs), max(xs), min(ys), max(ys)
@@ -47,7 +47,30 @@ def project(rings, w, h, pad=0.12):
     sy = h * (1 - 2 * pad) / max(1e-6, y1 - y0)
     s = min(sx, sy)
     cx, cy = (x0 + x1) / 2, (y0 + y1) / 2
+    k = math.cos(math.radians(cy)) * s
+    return lambda lon, lat: (w / 2 + (lon - cx) * k, h / 2 + (cy - lat) * s)  # north is up
+
+
+def project(rings, w, h, pad=0.12):
+    """Project lon/lat rings to pixel polygons fitted to the frame (equirectangular, aspect kept)."""
+    fn = projector(rings, w, h, pad)
+    return [[fn(*p) for p in r] for r in rings]
+
+
+def neighbours(feature, limit: int = 10) -> list:
+    """Other countries whose bounding box overlaps the target's (drawn as dim context land)."""
+    if not feature:
+        return []
+    ys, xs = zip(*[p for r in rings(feature) for p in r])
+    bx0, bx1, by0, by1 = min(xs), max(xs), min(ys), max(ys)
     out = []
-    for r in rings:
-        out.append([(w / 2 + (p[0] - cx) * math.cos(math.radians(cy)) * s, h / 2 - (p[1] - cy) * s) for p in r])
-    return out
+    for f in load()["features"]:
+        if f is feature:
+            continue
+        rr = rings(f)
+        if not rr or not rr[0]:
+            continue
+        fy, fx = zip(*rr[0][: max(4, len(rr[0]) // 1)])
+        if min(fx) < bx1 and max(fx) > bx0 and min(fy) < by1 and max(fy) > by0:
+            out.append(f)
+    return out[:limit]

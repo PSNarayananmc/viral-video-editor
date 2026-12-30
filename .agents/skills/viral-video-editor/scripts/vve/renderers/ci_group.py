@@ -181,10 +181,12 @@ class PaperStripTitle(Gfx):
     def setup(self):
         c, p = self.c, self.p
         self.lines = [str(l) for l in c.content.get("lines", ["The founder behind Northwind", "The full story"])]
-        fnt, self.size = self.fit_font(max(self.lines, key=len), p["font_start"], 0.72 * self.w, 0.03, "Inter", "bold")
+        fam, wt = self.typo["family"], self.typo["weight"]
+        fnt, self.size = self.fit_width(max(self.lines, key=len), fam, wt, p.get("strip_w", 0.6) * self.w, 0.03)
         self.fnt = fnt
         self.spr = [self.sprite(l, fnt, self.pal("text")) for l in self.lines]
         self.pad = self.size * p["strip_pad"]
+        self.pin = self.px(0.006)
         self.rnd = random.Random(2)
 
     def _strip(self, w, h, fill):
@@ -211,9 +213,8 @@ class PaperStripTitle(Gfx):
             S.place(layer, _left(sp), self.pad, h / 2 + sp.h * (0.5 - sp.ay))
             G.over(img, layer.crop((0, 0, int(w * k), int(h))), (int(x0), int(y - h / 2)))
             if k >= 1:
-                d = G.canvas(self.w, self.h); dr = ImageDraw.Draw(d)
-                dr.line([(x0 + w + 6, y - h * 0.2), (x0 + w + 14, y - h * 0.4)], fill=self.pal("mark") + (255,), width=max(2, int(self.size * 0.04)))
-                G.over(img, d)
+                for px_, py_ in ((x0 + self.pad * 0.4, y - h / 2 + self.pad * 0.3), (x0 + w - self.pad * 0.4, y + h / 2 - self.pad * 0.3)):
+                    G.over(img, SH.circle(int(self.pin * 2), self.pal("pin") + (255,)), (int(px_ - self.pin), int(py_ - self.pin)))
             y += self.size * p["line_gap"] * 1.25
 
 
@@ -272,6 +273,8 @@ class DayCounter(Gfx):
     def draw(self, t, img):
         p = self.p
         G.over(img, SH.gradient(self.w, self.h, self.pal("top"), self.pal("bottom")))
+        if p.get("warm_glow", 0):
+            G.over(img, SH.radial_glow(self.w, self.h, (self.w * 0.5, self.h * 1.05), self.w * 0.45, (120, 70, 25), 0.55 * p["warm_glow"]))
         d = G.canvas(self.w, self.h); dr = ImageDraw.Draw(d)
         for y0 in ((0, self.band), (self.h - self.band, self.h)):
             dr.rectangle([0, y0[0], self.w, y0[1]], fill=(14, 12, 10, 255))
@@ -283,6 +286,9 @@ class DayCounter(Gfx):
         self.put(img, self.spr, self.w / 2, self.h * 0.46, **S.anim(t, 0.1, "zoom", 0.5, from_scale=1.4))
         if self.lab:
             self.put(img, self.lab, self.w / 2, self.h * 0.46 + self.size * 0.95, **S.anim(t, 0.5, "rise", 0.5))
+            ku = E.out_cubic(E.progress(t, 1.1, 1.6))
+            if ku > 0:
+                SH.strikethrough(img, self.w / 2 - self.lab.w * 0.45 * ku, self.w / 2 + self.lab.w * 0.45 * ku, self.h * 0.46 + self.size * 1.3, self.pal("accent") + (255,), max(2, int(self.size * 0.03)), 1.0)
         tc = self.sprite(f"{elapsed:02d} / {int(self.secs):02d}", self.font(self.px(p["timecode_size"]), "JetBrains Mono", "medium"), self.pal("accent"))
         S.place(img, tc, self.w * 0.92 - tc.w / 2, self.h - self.band - self.px(0.03))
         SH.dashed_line(img, (self.w * 0.08, self.h - self.band - self.px(0.03)), (self.w * 0.8, self.h - self.band - self.px(0.03)), self.pal("accent") + (255,), max(2, int(self.px(0.004))), self.perf, self.perf)

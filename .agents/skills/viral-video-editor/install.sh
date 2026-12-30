@@ -78,7 +78,7 @@ fi
 # Natural Earth 1:110m country outlines (public domain) for the map-spotlight template
 mkdir -p "$VVE_HOME/data"
 if [ ! -f "$VVE_HOME/data/countries.geojson" ]; then
-  get "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_110m_admin_0_countries.geojson" "$VVE_HOME/data/countries.geojson" || echo "[vve] warn: map data not downloaded (st-03 falls back to a generic shape)"
+  get "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_50m_admin_0_countries.geojson" "$VVE_HOME/data/countries.geojson" || echo "[vve] warn: map data not downloaded (st-03 falls back to a generic shape)"
 fi
 
 # YuNet face detector (OpenCV Zoo, Apache-2.0) for face-aware caption placement

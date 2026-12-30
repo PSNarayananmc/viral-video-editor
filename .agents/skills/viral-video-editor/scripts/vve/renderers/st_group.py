@@ -4,7 +4,7 @@ from __future__ import annotations
 import math
 import random
 
-from PIL import ImageDraw, ImageFilter
+from PIL import Image, ImageDraw, ImageFilter
 
 from .. import easing as E, geo, graphics as G, shapes as SH, sprites as S, textlayout as T
 from .base import register
@@ -60,78 +60,112 @@ class YearGauge(Gfx):
 
 @register("st03_map_spotlight")
 class MapSpotlight(Gfx):
+    """Satellite-style map: dark sea, dim neighbouring land, the country in pale sand with an orange
+    border glow, a caption and a "#1 ITALY" tag (reference: Map Spotlight)."""
+
     def setup(self):
         c, p = self.c, self.p
         self.place = str(c.content.get("place", "Italy"))
         self.label = str(c.content.get("label", "")).upper()
+        v = c.content.get("value", 1)
+        self.rank = ("#" + str(int(v))) if isinstance(v, (int, float)) else str(v)
         self.f = geo.find(self.place)
-        self.lab = self.sprite(self.label, self.font(self.px(p["font_start"]), "Inter", "semibold"), self.pal("text"), tracking=0.12) if self.label else None
+        self.tag = self.sprite(f"{self.rank}  {self.place.upper()}", self.font(self.h * p.get("tag_size", 0.05), "Inter", "bold"), self.pal("text"), tracking=0.04)
+        self.cap = self.sprite(self.label, self.font(self.h * p.get("cap_size", 0.024), "Inter", "semibold"), self.pal("text"), tracking=0.14) if self.label else None
+        self.nb = geo.neighbours(self.f) if self.f else []
+
+    def _polys(self, fn, f):
+        return [[fn(*pt) for pt in r] for r in geo.rings(f)]
 
     def draw(self, t, img):
         p = self.p
-        sea = SH.gradient(self.w, self.h, tuple(int(v * 0.7) for v in self.pal("sea")), self.pal("sea"))
-        G.over(img, sea)
-        d = G.canvas(self.w, self.h); dr = ImageDraw.Draw(d)
+        sea = self.pal("sea")
+        G.over(img, SH.gradient(self.w, self.h, tuple(int(v * 0.7) for v in sea), tuple(min(255, int(v * 1.15)) for v in sea)))
+        G.over(img, SH.noise(self.w, self.h, 18, seed=5))
         if self.f:
-            polys = geo.project(geo.rings(self.f), self.w, self.h, 0.18)
+            fn = geo.projector(geo.rings(self.f), self.w, self.h, p.get("map_pad", 0.22))
+            ctx = G.canvas(self.w, self.h); cd = ImageDraw.Draw(ctx)
+            for f in self.nb:
+                for poly in self._polys(fn, f):
+                    if len(poly) > 2:
+                        cd.polygon(poly, fill=self.pal("neighbour") + (255,))
+            G.over(img, ctx.filter(ImageFilter.GaussianBlur(self.w * 0.0015)))
+            polys = self._polys(fn, self.f)
         else:
             polys = [[(self.w * (0.5 + 0.3 * math.cos(a)), self.h * (0.5 + 0.3 * math.sin(a))) for a in [i / 40 * 6.283 for i in range(40)]]]
+        shape = G.canvas(self.w, self.h); sd = ImageDraw.Draw(shape)
         for poly in polys:
             if len(poly) > 2:
-                dr.polygon(poly, fill=self.pal("land") + (255,))
-        G.over(img, d)
-        k = E.in_out_quad(E.progress(t, 0.2, 0.2 + p["glow_dur"]))
+                sd.polygon(poly, fill=(255, 255, 255, 255))
+        k = E.out_cubic(E.progress(t, 0.1, 0.1 + p["glow_dur"]))
+        alpha = shape.getchannel("A")
         if k > 0:
-            gl = G.canvas(self.w, self.h); gd = ImageDraw.Draw(gl)
-            for poly in polys:
-                if len(poly) > 2:
-                    gd.polygon(poly, fill=self.pal("glow") + (255,))
-            glow = gl.filter(ImageFilter.GaussianBlur(self.w * 0.02))
-            glow.putalpha(glow.getchannel("A").point(lambda v: int(v * 0.9 * k)))
+            halo = alpha.filter(ImageFilter.GaussianBlur(self.w * 0.014)).point(lambda v: int(v * 0.95 * k))
+            glow = G.canvas(self.w, self.h)
+            G.over(glow, SH.gradient(self.w, self.h, tuple(min(255, v + 40) for v in self.pal("glow")), self.pal("glow")))
+            glow.putalpha(halo)
             G.over(img, glow)
-            fill = gl.copy()
-            a = fill.getchannel("A").point(lambda v: int(v * 0.75 * E.progress(t, 0.8, 0.8 + p["glow_dur"])))
-            fill.putalpha(a)
-            G.over(img, fill)
-        if self.lab and t >= 0.2 + p["glow_dur"] * 0.7:
-            a = S.anim(t, 0.2 + p["glow_dur"] * 0.7, "drop", 0.5, dist=self.h * 0.15)
-            px, py = self.w * 0.5, self.h * 0.3
-            G.over(img, SH.circle(int(self.px(0.016)), self.pal("glow") + (255,), (255, 255, 255, 255), 3), (int(px - self.px(0.008)), int(py - self.px(0.008) + a.get("dy", 0))))
-            self.put(img, self.lab, px, py + self.px(0.045), **S.merge(a, {"dy": a.get("dy", 0) + self.px(0.03)}))
-
+        fill = G.canvas(self.w, self.h); G.over(fill, SH.gradient(self.w, self.h, tuple(min(255, v + 14) for v in self.pal("land")), self.pal("land")))
+        G.over(img, Image.composite(fill, G.canvas(self.w, self.h), alpha.point(lambda v: int(v * 0.97 * E.progress(t, 0.5, 0.5 + p["glow_dur"] * 0.8)))))
+        outline = G.canvas(self.w, self.h); od = ImageDraw.Draw(outline)
+        for poly in polys:
+            if len(poly) > 2:
+                od.line(poly + [poly[0]], fill=self.pal("glow") + (int(255 * k),), width=max(2, int(self.w * 0.003)), joint="curve")
+        G.over(img, outline)
+        t1 = 0.2 + p["glow_dur"] * 0.6
+        a = S.anim(t, t1, "slide_r", 0.5, dist=self.w * 0.08)
+        if a.get("alpha", 1) > 0:
+            bx, by = self.w * 0.08, self.h * 0.4
+            G.over(img, SH.rect([0, 0, self.tag.w + self.h * 0.04, self.tag.h + self.h * 0.03], self.pal("tag_bg") + (int(215 * a.get("alpha", 1)),), self.h * 0.01), (int(bx - self.h * 0.02 + a.get("dx", 0)), int(by - self.tag.h * 0.62)))
+            S.place(img, _left(self.tag), bx + a.get("dx", 0), by + a.get("dy", 0), alpha=a.get("alpha", 1))
+            if self.cap:
+                S.place(img, _left(self.cap), bx, by - self.h * 0.075, alpha=a.get("alpha", 1))
 
 @register("st04_timeline_marker")
 class TimelineMarker(Gfx):
+    """Numbered white chevrons in a row over a blurred tint; step labels alternate above / below with a
+    tiny description (reference: Arrow Timeline)."""
+
     def setup(self):
         c, p = self.c, self.p
         self.steps = c.content["steps"]
         self.chev_h = p["chevron_h"] * self.h
-        self.chev_w = self.chev_h * 1.5
-        self.labels = [self.sprite(str(s["label"]), self.font(self.px(p["font_start"]), "Inter", "semibold"), self.pal("label")) for s in self.steps]
-        self.nums = [self.sprite(str(s.get("sub", f"{i+1:02d}")), self.font(self.chev_h * 0.42, "Inter", "bold"), self.pal("background")) for i, s in enumerate(self.steps)]
+        self.chev_w = self.chev_h * 1.9
+        self.pitch = self.chev_w * 0.86
+        self.nums = [self.sprite(str(s.get("sub") or f"{i + 1:02d}"), self.font(self.chev_h * 0.4, "Inter", "bold"), self.pal("number")) for i, s in enumerate(self.steps)]
+        self.labels = [self.sprite(str(s["label"]), self.font(self.h * p["font_start"], "Inter", "semibold"), self.pal("label")) for s in self.steps]
+        self.subs = [self.sprite(str(s.get("desc", "")), self.font(self.h * p.get("desc_size", 0.014), "Inter", "regular"), self.pal("label")) for s in self.steps]
 
     def draw(self, t, img):
         p = self.p
         tint = G.canvas(self.w, self.h)
         G.over(tint, SH.gradient(self.w, self.h, self.pal("background"), tuple(min(255, v + 30) for v in self.pal("background"))))
-        tint.putalpha(tint.getchannel("A").point(lambda v: int(v * 0.55)))
+        tint.putalpha(tint.getchannel("A").point(lambda v: int(v * 0.6)))
         G.over(img, tint)
         n = len(self.steps)
-        total_w = n * self.chev_w * 0.78 + (n - 1) * self.chev_w * 0.1
+        total_w = (n - 1) * self.pitch + self.chev_w
         x = self.w / 2 - total_w / 2
-        y = self.h * 0.5
+        y = self.h * 0.56
         for i in range(n):
             a = S.anim(t, 0.2 + i * p["stagger"], "slide_r", p["slide"], dist=self.w * 0.25)
-            if a.get("alpha", 1) <= 0:
-                x += self.chev_w * 0.88; continue
-            G.over(img, SH.chevron(int(self.chev_w), int(self.chev_h), self.pal("chevron") + (int(255 * a.get("alpha", 1)),)), (int(x + a.get("dx", 0)), int(y - self.chev_h / 2)))
-            self.put(img, self.nums[i], x + self.chev_w * 0.45 + a.get("dx", 0), y, alpha=a.get("alpha", 1))
-            self.put(img, self.labels[i], x + self.chev_w * 0.45 + a.get("dx", 0), y + self.chev_h * 1.1, **S.anim(t, 0.2 + i * p["stagger"] + 0.2, "rise", 0.4))
-            x += self.chev_w * 0.88
-
+            if a.get("alpha", 1) > 0:
+                G.over(img, SH.chevron(int(self.chev_w), int(self.chev_h), self.pal("chevron") + (int(255 * a.get("alpha", 1)),)), (int(x + a.get("dx", 0)), int(y - self.chev_h / 2)))
+                self.put(img, self.nums[i], x + self.chev_w * 0.45 + a.get("dx", 0), y, alpha=a.get("alpha", 1))
+            lab = S.anim(t, 0.2 + i * p["stagger"] + 0.25, "fade", 0.4)
+            if lab.get("alpha", 1) > 0:
+                cx = x + self.chev_w * 0.45
+                above = i % 2 == 1
+                lh = self.labels[i].h * 0.75
+                yl = y - self.chev_h * 0.75 - lh * 1.2 if above else y + self.chev_h * 0.75 + lh * 0.9
+                self.put(img, self.labels[i], cx, yl, **lab)
+                if self.subs[i].w > 4:
+                    self.put(img, self.subs[i], cx, yl + (lh * 1.1 if above else lh * 1.15), **lab)
+            x += self.pitch
 
 @register("st05_source_card")
 class SourceCard(Gfx):
+    """Frosted side card: bold title, then the items type on one after another (reference: Frosted List Card)."""
+
     def video_filters(self):
         return ["gblur=sigma=18", "eq=brightness=-0.05"]
 
@@ -139,102 +173,159 @@ class SourceCard(Gfx):
         c, p = self.c, self.p
         self.title = str(c.content.get("title", "")).upper()
         self.items = [str(i["label"]) for i in c.content["items"]]
-        self.ts = self.sprite(self.title, self.font(self.px(p["font_start"]), "Inter", "bold"), self.pal("text"))
-        self.is_ = [self.sprite(s, self.font(self.px(p["item_size"]), "Inter", "medium"), self.pal("text")) for s in self.items]
         self.pw, self.ph = p["panel_w"] * self.w, p["panel_h"] * self.h
+        self.ts = self.sprite(self.title, self.font(self.h * p["font_start"], "Inter", "bold"), self.pal("text"))
+        self.fnt = self.font(self.h * p["item_size"], "Inter", "regular")
+        self.is_ = [self.sprite(s, self.fnt, self.pal("text")) for s in self.items]
+        self.cps = p.get("cps", 28)
 
     def draw(self, t, img):
         p = self.p
         a = S.anim(t, 0.1, "slide_r", 0.5, dist=self.w * 0.3)
-        x0, y0 = self.w * p["panel_x"] - self.pw / 2, self.h * p["panel_y"]
-        panel = SH.rect([0, 0, self.pw, self.ph], self.pal("panel") + (int(225 * a.get("alpha", 1)),), self.px(0.02))
         if a.get("alpha", 1) <= 0:
             return
-        G.over(img, panel, (int(x0 + a.get("dx", 0)), int(y0)))
-        self.put(img, self.ts, x0 + self.px(0.03) + a.get("dx", 0), y0 + self.px(0.04), alpha=a.get("alpha", 1))
-        y = y0 + self.px(0.09)
+        x0, y0 = self.w * p["panel_x"] - self.pw / 2, self.h * p["panel_y"]
+        G.over(img, SH.rect([0, 0, self.pw, self.ph], self.pal("panel") + (int(235 * a.get("alpha", 1)),), self.px(0.02)), (int(x0 + a.get("dx", 0)), int(y0)))
+        S.place(img, self.ts, x0 + self.pw / 2 + a.get("dx", 0), y0 + self.ph * 0.16, alpha=a.get("alpha", 1))
+        y = y0 + self.ph * 0.3
+        clock = 0.6
         for i, sp in enumerate(self.is_):
-            k = S.anim(t, 0.5 + i * p["stagger"], "rise", 0.35, dist=20)
-            if k.get("alpha", 1) > 0:
-                G.over(img, SH.circle(int(self.px(0.008)), self.pal("text") + (int(255 * k.get("alpha", 1)),)), (int(x0 + self.px(0.03) + a.get("dx", 0)), int(y - self.px(0.004))))
-                S.place(img, _left(sp), x0 + self.px(0.05) + a.get("dx", 0), y, alpha=k.get("alpha", 1), dy=k.get("dy", 0))
-            y += self.px(p["item_size"]) * 1.9
-
+            full = self.items[i]
+            n = int(max(0, min(len(full), (t - clock) * self.cps)))
+            if n > 0:
+                part = self.sprite(full[:n], self.fnt, self.pal("text"))
+                S.place(img, _left(part), x0 + self.pw * 0.22 + a.get("dx", 0), y, alpha=a.get("alpha", 1))
+                if n < len(full) and int(t * 2.5) % 2 == 0:
+                    ImageDraw.Draw(img).rectangle([x0 + self.pw * 0.22 + part.w + 2, y - self.fnt.size * 0.7, x0 + self.pw * 0.22 + part.w + 3, y + self.fnt.size * 0.2], fill=(90, 90, 90, 255))
+            clock += len(full) / self.cps + p["stagger"]
+            y += self.h * p["item_size"] * 2.0
 
 @register("st06_reveal_list")
 class RevealList(Gfx):
+    """Newspaper-style list: condensed uppercase headline centred on top, numbered bold rows revealed by a
+    black bar wiping right (reference: Who Gets Rich Off the Poor)."""
+
     def setup(self):
         c, p = self.c, self.p
         self.title = str(c.content.get("title", "")).upper()
-        self.items = [f"{i+1}.  " + str(it["label"]).upper() for i, it in enumerate(c.content["items"])]
-        tf, self.tsize = self.fit_font(self.title, p["title_size"], 0.86 * self.w, 0.03, "Anton", "regular")
-        fnt, self.size = self.fit_font(max(self.items, key=len), p["font_start"], 0.86 * self.w, 0.02, "Anton", "regular")
+        self.items = [str(it["label"]).upper() for it in c.content["items"]]
+        tf, self.tsize, self.tlines = self.fit_block(self.title, self.typo["family"], self.typo["weight"], p.get("title_w", 0.6) * self.w, int(p.get("title_lines", 2)))
+        self.ts = [self.sprite(l, tf, self.pal("text")) for l in self.tlines]
+        fnt, self.size = self.fit_font(max(self.items, key=len), p["font_start"], 0.84 * self.w, 0.02, "Poppins", "extrabold")
         self.fnt = fnt
-        self.ts = self.sprite(self.title, tf, self.pal("text"))
-        self.rows = []
-        for s in self.items:
-            num, rest = s.split(".  ", 1) if ".  " in s else ("", s)
-            self.rows.append((self.sprite(num + ".", self.font(self.size * 0.7, "Inter", "semibold"), self.pal("text")), self.sprite(rest, fnt, self.pal("text"))))
-        self.lh = self.size * p["line_gap"]
+        n = len(self.items)
+        th = sum(sp.h * 1.15 for sp in self.ts)
+        y0 = self.h * 0.16 + th + self.h * 0.02
+        self.lh = min(self.h * p.get("row_h", 0.12), (self.h * 0.93 - y0) / max(1, n))
+        self.size = min(self.size, self.lh * 0.8)
+        fnt = self.font(self.size, "Poppins", "extrabold")
+        self.rows = [(self.sprite(f"{i + 1}.", self.font(self.size * 0.6, "Inter", "semibold"), self.pal("text")), self.sprite(s, fnt, self.pal("text"))) for i, s in enumerate(self.items)]
 
     def draw(self, t, img):
         p = self.p
         G.over(img, self.bg_frame(self.pal("background")))
-        x0 = self.w * 0.07
-        y = self.h * 0.14
-        self.put(img, self.ts, self.w / 2, y, **S.anim(t, 0.0, "fade", 0.4))
-        y += self.tsize * 1.2
+        x0 = self.w * 0.05
+        y = self.h * 0.16
+        for sp in self.ts:
+            self.put(img, sp, self.w / 2, y, **S.anim(t, 0.0, "fade", 0.4))
+            y += self.tsize * 1.15
+        y += self.h * 0.02
         for i, (num, rest) in enumerate(self.rows):
             k = E.out_cubic(E.progress(t, 0.5 + i * p["stagger"], 0.5 + i * p["stagger"] + p["reveal_dur"]))
-            if k <= 0:
-                y += self.lh; continue
-            w = num.w + rest.w + self.size * 0.2
-            S.place(img, _left(num), x0, y)
-            S.place(img, _left(rest), x0 + num.w + self.size * 0.2, y)
-            bw = w * (1 - k)
-            if bw > 1:
-                G.over(img, SH.rect([0, 0, bw, self.size * 1.1], self.pal("bar") + (255,), 0), (int(x0 + w * k), int(y - self.size * 0.8)))
+            if k > 0:
+                w = num.w + rest.w + self.size * 0.3
+                S.place(img, _left(num), x0, y)
+                S.place(img, _left(rest), x0 + num.w + self.size * 0.3, y)
+                bw = w * (1 - k)
+                if bw > 1:
+                    G.over(img, SH.rect([0, 0, bw, self.size * 1.15], self.pal("bar") + (255,), 0), (int(x0 + w * k), int(y - self.size * 0.82)))
             y += self.lh
-
 
 @register("st07_clipping_scan")
 class ClippingScan(Gfx):
+    """A newspaper clipping card (slightly tilted) zooms in; a red hand-drawn ellipse rings the highlighted
+    line and a red arrow points at it from the margin (reference: Marker Callouts)."""
+
     def setup(self):
         c, p = self.c, self.p
         self.head = str(c.content.get("headline", ""))
         self.body = str(c.content.get("body", ""))
         self.hl = str(c.content.get("highlight", ""))
-        self.hf, self.hs = self.fit_font(self.head.split(" ")[0] + " " + self.head.split(" ")[1] if " " in self.head else self.head, p["font_start"] * 1.2, 0.86 * self.w, 0.02, "Source Serif 4", "bold")
-        self.hf = self.font(self.px(p["font_start"] * 1.3), "Source Serif 4", "bold")
-        self.hlines = self.wrapped(self.head, self.hf, 0.86 * self.w)
-        self.bf = self.font(self.px(p["font_start"] * 0.8), "Source Serif 4", "regular")
-        self.blines = self.wrapped(self.body, self.bf, 0.86 * self.w)
-        self.paper = newspaper(int(self.w * 1.15), int(self.h * 1.15), self.pal("background"))
+        self.cw, self.ch = p.get("card_w", 0.5) * self.w, p.get("card_h", 0.8) * self.h
+        self.pad = self.cw * 0.07
+        self.hf, self.hs, self.hlines = self.fit_block(self.head, "Source Serif 4", "bold", self.cw - 2 * self.pad, 3)
+        colw = (self.cw - 2 * self.pad - self.px(0.015)) / 2
+        self.colw = colw
+        self.bf = self.font(self.h * p.get("body_size", 0.016), "Source Serif 4", "regular")
+        self.blines = self.wrapped(self.body, self.bf, colw)
+        n = len(self.blines)
+        self.cols = (self.blines[:(n + 1) // 2], self.blines[(n + 1) // 2:])
+        self.paper = newspaper(int(self.w * 1.3), int(self.h * 1.3), self.pal("background")).convert("L").convert("RGB")
+        self.hl_col, self.hl_row = self._find()
+
+    def _find(self):
+        for ci, col in enumerate(self.cols):
+            for ri, line in enumerate(col):
+                if self.hl and self.hl in line:
+                    return ci, ri
+        return (1, 0) if self.cols[1] else (0, 0)
+
+    def _card(self):
+        card = G.canvas(int(self.cw), int(self.ch))
+        G.over(card, G.rounded_box([0, 0, self.cw - 1, self.ch - 1], 0, fill=(248, 245, 238, 255), ss=1))
+        d = ImageDraw.Draw(card)
+        d.rectangle([self.pad * 0.5, self.pad * 0.5, self.cw - self.pad * 0.5, self.ch - self.pad * 0.5], outline=(60, 50, 40, 255), width=max(2, int(self.cw * 0.002)))
+        y = self.pad
+        for line in self.hlines:
+            S.place(card, _left(self.sprite(line, self.hf, self.pal("text"))), self.pad, y)
+            SH.strikethrough(card, self.pad, self.pad + T.width(self.hf, line), y + self.hs * 0.08, self.pal("mark") + (255,), max(2, int(self.hs * 0.03)), 1.0)
+            y += self.hs * 1.15
+        y += self.hs * 0.5
+        for ci, col in enumerate(self.cols):
+            yy = y
+            x = self.pad + ci * (self.colw + self.px(0.015))
+            for line in col:
+                S.place(card, _left(self.sprite(line, self.bf, self.pal("text"))), x, yy)
+                yy += self.bf.size * 1.25
+        return card
 
     def draw(self, t, img):
         p = self.p
-        z = 1.0 + p["zoom"] * t / max(0.1, self.dur)
-        bg = self.paper.resize((int(self.paper.width / z), int(self.paper.height / z)), 1)
+        z = 1.0 + p["zoom"] * E.in_out_quad(E.progress(t, 0.0, self.dur))
+        bg = self.paper.resize((int(self.paper.width / z), int(self.paper.height / z)), Image.BILINEAR)
         G.over(img, bg.convert("RGBA"), (int((self.w - bg.width) / 2), int((self.h - bg.height) / 2)))
-        x0, y = self.w * 0.07, self.h * 0.16
-        lh = self.hs * 1.1
-        for li, line in enumerate(self.hlines):
-            S.place(img, _left(self.sprite(line, self.hf, self.pal("text"))), x0, y)
-            y += lh
-        y += self.hs * 0.4
-        hl_pos = []
-        for li, line in enumerate(self.blines):
-            S.place(img, _left(self.sprite(line, self.bf, self.pal("text"))), x0, y)
-            if self.hl and self.hl in line:
-                k = line.find(self.hl)
-                hl_pos.append((y, x0 + T.width(self.bf, line[:k]), x0 + T.width(self.bf, line[:k + len(self.hl)])))
-            y += self.hs * 0.95
+        card = self._card().rotate(-1.2, resample=Image.BICUBIC, expand=True)
+        a = S.anim(t, 0.1, "zoom", 0.5, from_scale=1.12)
+        cw, ch = card.width * z * a.get("scale", 1.0), card.height * z * a.get("scale", 1.0)
+        card = card.resize((int(cw), int(ch)), Image.BILINEAR)
+        if a.get("alpha", 1) < 1:
+            card.putalpha(card.getchannel("A").point(lambda v: int(v * a.get("alpha", 1))))
+        cx, cy = self.w / 2, self.h * 0.5
+        G.over(img, card, (int(cx - cw / 2), int(cy - ch / 2)))
         ka = E.progress(t, p["arrow_start"], p["arrow_start"] + 0.5)
-        if ka > 0 and hl_pos:
-            hy, hx0, hx1 = hl_pos[0]
-            SH.arrow(img, (hx0 - self.hs * 2.5, hy + self.hs * 2.2), (hx0 - self.hs * 0.6, hy + self.hs * 0.6), self.pal("mark") + (255,), max(3, int(self.hs * 0.08)), self.hs * 0.4, ka, 0.35)
-            SH.hand_ellipse(img, (hx0 + hx1) / 2, hy - self.hs * 0.35, (hx1 - hx0) / 2 + self.hs * 0.3, self.hs * 0.75, self.pal("mark") + (255,), max(3, int(self.hs * 0.07)), E.progress(t, p["circle_start"], p["circle_start"] + p["circle_dur"]), seed=3)
-
+        kc = E.progress(t, p["circle_start"], p["circle_start"] + p["circle_dur"])
+        if ka <= 0 and kc <= 0:
+            return
+        # geometry of the highlighted line on the (rotated + scaled) card
+        col_x = self.pad + self.hl_col * (self.colw + self.px(0.015))
+        y0 = self.pad + len(self.hlines) * self.hs * 1.15 + self.hs * 0.5
+        line_y = y0 + self.hl_row * self.bf.size * 1.25 + self.bf.size * 0.35
+        line_w = T.width(self.bf, self.cols[self.hl_col][self.hl_row])
+        k = z * a.get("scale", 1.0)
+        ox, oy = cx - cw / 2, cy - ch / 2
+        ang = math.radians(-1.2)
+        def mp(x, y):
+            x, y = (x - self.cw / 2) * k, (y - self.ch / 2) * k
+            x, y = x * math.cos(ang) - y * math.sin(ang), x * math.sin(ang) + y * math.cos(ang)
+            return cx + x, cy + y
+        x0, yy = mp(col_x, line_y)
+        x1, _ = mp(col_x + line_w + self.bf.size * 0.3, line_y)
+        ry = self.bf.size * 0.75 * k
+        if kc > 0:
+            SH.hand_ellipse(img, (x0 + x1) / 2, yy - ry * 0.35, (x1 - x0) / 2 + self.bf.size * 0.2, ry, self.pal("mark") + (255,), max(3, int(self.bf.size * 0.12 * k)), kc, seed=3)
+        if ka > 0:
+            sx, sy = mp(self.pad * 0.3, line_y - self.bf.size * 3.2)
+            SH.arrow(img, (sx, sy), (x0 + self.bf.size * 0.4, yy - ry * 0.6), self.pal("mark") + (255,), max(3, int(self.bf.size * 0.12 * k)), self.bf.size * 0.6 * k, ka, 0.3)
 
 @register("st08_contrast_arrow")
 class ContrastArrow(Gfx):

@@ -4,7 +4,7 @@ from __future__ import annotations
 import math
 import random
 
-from PIL import ImageDraw
+from PIL import Image, ImageDraw
 
 from .. import easing as E, graphics as G, shapes as SH, sprites as S, textlayout as T
 from .base import register
@@ -15,27 +15,24 @@ from .gm_group import card
 
 @register("pc01_speaker_pill")
 class SpeakerPill(Gfx):
+    """Centred speaker title: condensed uppercase name with a small letter-spaced role in the accent
+    colour underneath (reference: Simple Profile Lower Thirds / Name Title)."""
+
     def setup(self):
         c, p = self.c, self.p
-        fnt, self.size = self.fit_font(str(c.content.get("name", "")), p["font_start"], 0.5 * self.w, 0.02, "Inter", "semibold")
-        self.name = self.sprite(str(c.content.get("name", "")), fnt, self.pal("text"))
-        self.role = self.sprite(str(c.content.get("role", "")), self.font(self.px(p["sub_size"]), "Inter", "medium"), self.pal("sub"))
-        self.r = self.size * 1.1
+        self.name, self.role = str(c.content.get("name", "")), str(c.content.get("role", "")).upper()
+        fnt, self.size = self.fit_width(self.name.upper(), "Anton", "regular", min(self.ref_w(0.5), self.w * 0.86), 0.03)
+        self.ns = self.sprite(self.name.upper(), fnt, self.pal("text"))
+        self.rs = self.sprite(self.role, self.font(self.size * p["sub_ratio"], "Poppins", "semibold"), self.pal("role"), tracking=0.22) if self.role else None
 
     def draw(self, t, img):
         p = self.p
-        a = S.anim(t, 0.1, "slide_r", p["slide"], dist=self.w * 0.3)
-        if a.get("alpha", 1) <= 0:
-            return
-        w = self.r * 2 + self.name.w + self.role.w + self.size * 1.2
-        h = self.r * 2
-        x0, y0 = self.w * p["x"], self.h * p["y"]
-        al = a.get("alpha", 1)
-        G.over(img, SH.pill(int(w), int(h), self.pal("pill") + (int(255 * al),)), (int(x0 + a.get("dx", 0)), int(y0)))
-        G.over(img, SH.circle(int(self.r * 1.5), self.pal("avatar") + (255,)), (int(x0 + self.r * 0.25 + a.get("dx", 0)), int(y0 + self.r * 0.25)))
-        S.place(img, _left(self.name), x0 + self.r * 2 + a.get("dx", 0), y0 + h * 0.4, alpha=al)
-        S.place(img, _left(self.role), x0 + self.r * 2 + self.name.w + self.size * 0.4 + a.get("dx", 0), y0 + h * 0.55, alpha=al)
-
+        cy = self.h * p["y"]
+        a = S.anim(t, 0.1, "blur", 0.6, blur=10)
+        self.put(img, self.ns, self.w / 2, cy, **a)
+        k = E.out_cubic(E.progress(t, 0.6, 0.6 + p["slide"]))
+        if self.rs:
+            self.put(img, self.rs, self.w / 2, cy + self.size * 0.75, alpha=k, dy=(1 - k) * self.size * 0.3)
 
 @register("pc02_handle_pill")
 class HandlePill(Gfx):
@@ -73,61 +70,90 @@ class HandlePill(Gfx):
 
 @register("pc03_audiogram")
 class Audiogram(Gfx):
+    """Podcast clip: a wide purple-to-pink waveform with a reflection, title bottom-left and a progress
+    bar with timecodes (reference: Audio Visualizer)."""
+
     def setup(self):
         c, p = self.c, self.p
         self.title, self.sub = str(c.content.get("title", "")), str(c.content.get("subtitle", ""))
         self.total = float(c.content.get("total", self.dur))
-        fnt, self.size = self.fit_font(self.title, p["font_start"], 0.8 * self.w, 0.02, "Inter", "semibold")
+        fnt, self.size = self.fit_font(self.title, p["font_start"], 0.8 * self.w, 0.02, "Inter", "bold")
         self.ts = self.sprite(self.title, fnt, self.pal("text"))
         self.ss = self.sprite(self.sub, self.font(self.px(p["sub_size"]), "Inter", "regular"), self.pal("sub")) if self.sub else None
         self.tf = self.font(self.px(p["time_size"]), "Inter", "medium")
-        self.bars = int(p["bars"])
-        self.bw = self.px(p["bar_w"])
+        self.bars = int(p["bars"]) if self.h < self.w else int(p["bars"]) * 2 // 3
+        self.span = (p.get("wave_w", 0.92) * self.w)
+        self.bw = self.span / self.bars * 0.42
         self.rnd = random.Random(4)
         self.ph = [self.rnd.uniform(0, 6.283) for _ in range(self.bars)]
 
-    def draw(self, t, img):
-        p = self.p
-        G.over(img, SH.gradient(self.w, self.h, self.pal("background"), (26, 20, 46)))
+    def _wave(self, t):
         n = self.bars
-        gap = self.bw * 1.4
-        x0 = self.w / 2 - (n * gap) / 2
-        cy = self.h * 0.42
+        layer = G.canvas(self.w, self.h)
         d = G.canvas(self.w, self.h); dr = ImageDraw.Draw(d)
-        prog = min(1.0, t / max(0.1, self.total))
+        amp = self.h * self.p["amp"]
+        gap = self.span / n
+        x0 = (self.w - self.span) / 2
+        cy = self.h * self.p.get("wave_y", 0.3)
         for i in range(n):
-            env = math.sin(math.pi * i / (n - 1)) ** 0.6
-            a = (0.35 + 0.65 * abs(math.sin(t * 6 + self.ph[i]) * math.sin(t * 2.3 + self.ph[i] * 0.5))) * env
-            hgt = self.h * p["amp"] * a
+            env = math.sqrt(abs(math.sin(math.pi * i / (n - 1))))
+            a = (0.3 + 0.7 * abs(math.sin(t * 5.5 + self.ph[i]) * math.sin(t * 2.1 + self.ph[i] * 0.5))) * env
+            hgt = max(self.bw, amp * a)
             col = tuple(int(E.mix(self.pal("bar_a")[k], self.pal("bar_b")[k], i / (n - 1))) for k in range(3))
             x = x0 + i * gap
             dr.rounded_rectangle([x, cy - hgt, x + self.bw, cy + hgt], radius=self.bw / 2, fill=col + (255,))
-        G.over(img, d)
-        S.place(img, _left(self.ts), x0, self.h * 0.62, **S.anim(t, 0.0, "fade", 0.4))
-        if self.ss:
-            S.place(img, _left(self.ss), x0, self.h * 0.62 + self.size * 1.4, **S.anim(t, 0.2, "fade", 0.4))
-        y = self.h * 0.8
-        G.over(img, SH.rect([0, 0, self.w * 0.8, self.px(0.004)], self.pal("track") + (255,), 2), (int(self.w * 0.1), int(y)))
-        G.over(img, SH.rect([0, 0, self.w * 0.8 * prog, self.px(0.004)], (255, 255, 255, 255), 2), (int(self.w * 0.1), int(y)))
-        e = int(prog * self.total)
-        S.place(img, _left(self.sprite(f"{e // 60}:{e % 60:02d}", self.tf, self.pal("sub"))), self.w * 0.1, y + self.px(0.03))
-        tot = self.sprite(f"{int(self.total) // 60}:{int(self.total) % 60:02d}", self.tf, self.pal("sub"))
-        S.place(img, _left(tot), self.w * 0.9 - tot.w, y + self.px(0.03))
+        G.over(layer, d)
+        return layer, cy
 
+    def draw(self, t, img):
+        p = self.p
+        G.over(img, SH.gradient(self.w, self.h, self.pal("background"), (22, 18, 40)))
+        wave, cy = self._wave(t)
+        refl = wave.transpose(Image.FLIP_TOP_BOTTOM)
+        ya = cy * 2 - self.h
+        refl = refl.crop((0, 0, self.w, self.h)) if ya <= 0 else refl
+        if ya > 0:
+            refl = G.canvas(self.w, self.h); refl.paste(wave.crop((0, 0, self.w, self.h - ya)).transpose(Image.FLIP_TOP_BOTTOM), (0, ya))
+        refl.putalpha(refl.getchannel("A").point(lambda v: int(v * 0.28)))
+        G.over(img, refl)
+        G.over(img, wave)
+        tx, ty = self.w * 0.04, self.h * 0.78
+        S.place(img, _left(self.ts), tx, ty, **S.anim(t, 0.0, "fade", 0.4))
+        if self.ss:
+            S.place(img, _left(self.ss), tx + self.px(0.002), ty + self.size * 0.95, **S.anim(t, 0.2, "fade", 0.4))
+        y = self.h * 0.93
+        x0, x1 = self.w * 0.04, self.w * 0.96
+        prog = min(1.0, t / max(0.1, self.total))
+        G.over(img, SH.rect([0, 0, x1 - x0, self.px(0.003)], self.pal("track") + (255,), 2), (int(x0), int(y)))
+        G.over(img, SH.rect([0, 0, (x1 - x0) * prog, self.px(0.003)], (255, 255, 255, 255), 2), (int(x0), int(y)))
+        G.over(img, SH.circle(int(self.px(0.012)), (255, 255, 255, 255)), (int(x0 + (x1 - x0) * prog - self.px(0.006)), int(y - self.px(0.003))))
+        e = int(prog * self.total)
+        S.place(img, _left(self.sprite(f"{e // 60}:{e % 60:02d}", self.tf, self.pal("sub"))), x0, y + self.px(0.024))
+        tot = self.sprite(f"{int(self.total) // 60}:{int(self.total) % 60:02d}", self.tf, self.pal("sub"))
+        S.place(img, tot, x1 - tot.w / 2, y + self.px(0.024))
 
 @register("pc04_quote_card")
 class QuoteCard(Gfx):
+    """White testimonial card: indigo quote mark, typed quote in the upper part, avatar + name + role and
+    five stars along the bottom (reference: Modern Quote Card)."""
+
     def setup(self):
         c, p = self.c, self.p
         self.q, self.author, self.role = str(c.content.get("quote", "")), str(c.content.get("author", "")), str(c.content.get("role", ""))
-        self.cw, self.ch = p["card_w"] * self.w, self.h * 0.5
-        fnt, self.size = self.fit_font(self.q[:24], p["font_start"], self.cw * 0.82, 0.02, "Inter", "semibold")
+        self.cw, self.ch = p["card_w"] * self.w, self.h * p.get("card_h", 0.62)
+        fnt, self.size, self.lines = self.fit_block(self.q, "Inter", "semibold", self.cw * 0.8, 3, target_h=self.ch * 0.42, start=p["font_start"])
         self.fnt = fnt
-        self.lines = self.wrapped(self.q, fnt, self.cw * 0.82)
-        self.mark = self.sprite("“", self.font(self.size * 1.8, "Source Serif 4", "bold"), self.pal("mark"))
-        self.au = self.sprite(self.author, self.font(self.px(0.026), "Inter", "semibold"), self.pal("text"))
-        self.ro = self.sprite(self.role, self.font(self.px(0.02), "Inter", "regular"), self.pal("sub"))
-        self.stars = self.sprite("★★★★★", self.font(self.px(0.024)), self.pal("star"))
+        self.flat = "".join(self.lines)
+        r = self.ch * 0.045
+        mk = G.canvas(int(r * 6), int(r * 4)); md = ImageDraw.Draw(mk)
+        for k in range(2):
+            cx = r * 1.2 + k * r * 2.6
+            md.ellipse([cx - r, r * 1.6, cx + r, r * 3.6], fill=self.pal("mark") + (255,))
+            md.polygon([(cx - r * 0.9, r * 2.1), (cx + r * 0.9, r * 2.1), (cx + r * 0.3, r * 0.1)], fill=self.pal("mark") + (255,))
+        self.mark = S.Sprite(mk, (0.0, 0.0))
+        self.au = self.sprite(self.author, self.font(self.ch * 0.055, "Inter", "semibold"), self.pal("text"))
+        self.ro = self.sprite(self.role, self.font(self.ch * 0.04, "Inter", "regular"), self.pal("sub"))
+        self.stars = self.sprite("★★★★★", self.font(self.ch * 0.055), self.pal("star"))
 
     def draw(self, t, img):
         p = self.p
@@ -135,23 +161,24 @@ class QuoteCard(Gfx):
         x0, y0 = (self.w - self.cw) / 2, (self.h - self.ch) / 2
         a = S.anim(t, 0.0, "rise", 0.5, dist=40)
         card(img, x0, y0 + a.get("dy", 0), self.cw, self.ch, self.pal("card"), self.px(0.03), a.get("alpha", 1))
-        self.put(img, self.mark, x0 + self.px(0.05), y0 + self.px(0.06), alpha=a.get("alpha", 1))
-        shown = self.q[: int(min(len(self.q), max(0, t - 0.4) * p["cps"]))]
-        rem = shown
-        y = y0 + self.px(0.11)
+        pad = self.cw * 0.09
+        self.put(img, self.mark, x0 + pad, y0 + self.ch * 0.09, alpha=a.get("alpha", 1))
+        n = int(min(len(self.flat), max(0, t - 0.4) * p["cps"]))
+        shown = self.flat[:n]
+        y = y0 + self.ch * 0.27
         for line in self.lines:
-            part = rem[:len(line)]; rem = rem[len(line):]
+            part = shown[:len(line)]; shown = shown[len(line):]
             if part:
-                S.place(img, _left(self.sprite(part, self.fnt, self.pal("text"))), x0 + self.px(0.05), y, alpha=a.get("alpha", 1))
+                S.place(img, _left(self.sprite(part, self.fnt, self.pal("text"))), x0 + pad, y, alpha=a.get("alpha", 1))
             y += self.size * 1.35
-        if len(shown) >= len(self.q):
-            b = S.anim(t, 0.4 + len(self.q) / p["cps"], "fade", 0.4)
-            yy = y0 + self.ch - self.px(0.08)
-            G.over(img, SH.circle(int(self.px(0.06)), self.pal("avatar") + (int(255 * b.get("alpha", 1)),)), (int(x0 + self.px(0.05)), int(yy - self.px(0.03))))
-            S.place(img, _left(self.au), x0 + self.px(0.13), yy - self.px(0.01), alpha=b.get("alpha", 1))
-            S.place(img, _left(self.ro), x0 + self.px(0.13), yy + self.px(0.025), alpha=b.get("alpha", 1))
-            S.place(img, _left(self.stars), x0 + self.cw - self.px(0.05) - self.stars.w, yy, alpha=b.get("alpha", 1))
-
+        if n >= len(self.flat):
+            b = S.anim(t, 0.4 + len(self.flat) / p["cps"], "fade", 0.4)
+            yy = y0 + self.ch * 0.84
+            r = self.ch * 0.06
+            G.over(img, SH.circle(int(r * 2), self.pal("avatar") + (int(255 * b.get("alpha", 1)),)), (int(x0 + pad), int(yy - r)))
+            S.place(img, _left(self.au), x0 + pad + r * 2.4, yy - r * 0.35, alpha=b.get("alpha", 1))
+            S.place(img, _left(self.ro), x0 + pad + r * 2.4, yy + r * 0.55, alpha=b.get("alpha", 1))
+            S.place(img, self.stars, x0 + self.cw - pad - self.stars.w / 2, yy, alpha=b.get("alpha", 1))
 
 @register("pc05_punch_in_caption")
 class PunchInCaption(Gfx):

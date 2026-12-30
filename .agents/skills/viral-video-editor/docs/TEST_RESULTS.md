@@ -1,4 +1,31 @@
-# Test results (2026-12-30)
+# Test results
+
+## Re-run after fidelity pass 2 (2026-12-30, later the same day)
+
+The sandbox had been recycled again, so this run used a **temporary environment**: system Python 3.12
+with Pillow 11.3 / numpy 2.1.3, system FFmpeg 7.1.6 (libass present), the same OFL fonts in
+`/tmp/vve-home` (built by `scripts/research/env_tmp.sh`). The shipped `install.sh` path (uv Python
+3.11 + static FFmpeg n9.1) is what the earlier run below used; it was not re-run here.
+
+| Check | Result |
+|---|---|
+| Full library test `scripts/tests/run_all.sh` — previews of all 80 templates with their example content | **80 / 80 rendered, 0 failed** (dc-01 and kt-01 now have a default example file); wall median 1.9 s, max 7.3 s per clip; graphics median 15 ms/frame, max 61 ms/frame |
+| Final renders (1080×1920, H.264 CRF 18, AAC, loudness-normalised) — kt-03, dc-02, ci-07, st-06, gm-05, pc-03, ed-05, sm-05, in-04, mi-03, ex-01, tr-08 | 12 / 12; wall median 8.1 s, max 22.8 s; graphics median 60 ms/frame |
+| `verify` on the finals | 12 / 12 pass (h264, 1080×1920, 30 fps, AAC, drift < 100 ms, loudness within 1.5 LU of −14, true peak ≤ −1 dBTP + 0.3, no black segment ≥ 1 s) |
+| Both aspects for all 80 (`scripts/research/render_all.py`, 16:9 + 9:16 previews) | 160 / 160 rendered |
+| Reference comparison sheets (all 80, `download/fidelity/compare_1…8.jpg`, reference frames not in the repository) | reviewed; 30 templates re-laid out in this pass — list in `TEMPLATE_FIDELITY_REPORT.md` |
+| `plan build` with a faces file (synthetic face in the lower third) and `--platform instagram` | dc-01 scene got `anchor_y 0.385`, zone **above-head** ("face occupies the lower frame (top at 0.50 H)"); kt-01 scene (no face samples) stayed at 0.66; `anchor_y` written into the dc-01 content |
+| Final render **before** approval | refused, **exit 4** |
+| `plan approve` → final render (dc-01 `caption_style: karaoke` + kt-01) | 2 scenes, 7.0 s, **−14.0 LUFS, −12.2 dBTP** (synthetic sine audio), A/V drift −71 ms, verify all PASS; frame at 2.5 s shows the karaoke fill on the spoken word in the upper caption zone |
+| `deliver` | `fixture/`: `fixture.mp4`, `cover.jpg`, `edit-plan.json`, `suggestions.md` |
+| Caption looks | `box`, `karaoke`, `highlighter`, `neo-minimal`, `line-focus` each rendered on the physics example (dc-01, 9:16) and inspected on stills |
+
+Reproduce the pipeline check with `scripts/research/pipeline_test.sh <out-dir>`.
+
+
+---
+
+# Earlier run (2026-12-30, uv Python 3.11 venv + static FFmpeg n9.1)
 
 Environment: dev sandbox, Debian 13, 2 vCPU, 8 GB RAM, no GPU. Per-user install via `install.sh`
 (Python 3.11.18, Pillow 13, numpy 2.4.6, jsonschema, opencv-python-headless 4.14, faster-whisper

@@ -1,0 +1,2716 @@
+[
+ {
+  "id": "kt-01",
+  "name": "Word Impact",
+  "category": "kinetic-typography",
+  "description": "Two-line kinetic headline: line one punches in word by word from tall grey slivers, line two drops in large and settles, the block shrinks to centre while a thin dark-red rule draws behind line two. Near-black crumpled-paper backdrop.",
+  "niches": [
+   "all short-form",
+   "hooks",
+   "gaming",
+   "educational",
+   "podcast"
+  ],
+  "aspects": [
+   "9:16",
+   "16:9",
+   "1:1"
+  ],
+  "preview_aspect": "16:9",
+  "still": "templates/previews/kt-01.jpg",
+  "gif": "templates/previews/kt-01.gif",
+  "design": "templates/kinetic-typography/01-word-impact.json",
+  "content_fields": [
+   "text",
+   "line1",
+   "line2",
+   "backdrop_alpha"
+  ],
+  "reference": {
+   "site": "MotionVid",
+   "titles": [
+    "Kinetic Quote",
+    "Stat Pop"
+   ],
+   "urls": [
+    "https://motionvid.ai/templates/kinetic-typography-quote-vWBgEFbRBLLp0nnWk8JE",
+    "https://motionvid.ai/templates/percentage-counter-animation-rK6REYdJDoh3XkBcTqZU"
+   ],
+   "observations": "Measured 2026-12-28 from the public preview (1280x720, 4.0 s): punch-in 0.27-0.70 s; second line 1.0-2.1 s; block shrink ~1.45-1.85 s; rule draws from centre ~1.8-2.35 s; palette #060606 background, white text, dark red rule."
+  }
+ },
+ {
+  "id": "kt-02",
+  "name": "Blur Word Wheel",
+  "category": "kinetic-typography",
+  "description": "Vertical word carousel; off-focus words blurred and dim, active word sharp and centred",
+  "niches": [
+   "all short-form"
+  ],
+  "aspects": [
+   "9:16",
+   "16:9",
+   "1:1"
+  ],
+  "preview_aspect": "16:9",
+  "still": "templates/previews/kt-02.jpg",
+  "gif": "templates/previews/kt-02.gif",
+  "design": "templates/kinetic-typography/02-blur-word-wheel.json",
+  "content_fields": [
+   "lines",
+   "title",
+   "subtitle"
+  ],
+  "reference": {
+   "site": "MotionVid",
+   "titles": [
+    "Blur Word Wheel"
+   ],
+   "urls": [
+    "https://motionvid.ai/templates/rotating-word-carousel-animation-1LUuFt21JDB2Dl7tXpdo"
+   ],
+   "observations": "Stack of three words; off-focus rows blurred and dim, active word sharp with an arrow; wheel advances ~every 1.1 s."
+  }
+ },
+ {
+  "id": "kt-03",
+  "name": "Marquee Rows",
+  "category": "kinetic-typography",
+  "description": "Rows of scrolling words; one row stops and enlarges its key word in the accent colour",
+  "niches": [
+   "all short-form"
+  ],
+  "aspects": [
+   "9:16",
+   "16:9",
+   "1:1"
+  ],
+  "preview_aspect": "16:9",
+  "still": "templates/previews/kt-03.jpg",
+  "gif": "templates/previews/kt-03.gif",
+  "design": "templates/kinetic-typography/03-marquee-rows.json",
+  "content_fields": [
+   "text",
+   "subtitle"
+  ],
+  "reference": {
+   "site": "MotionVid",
+   "titles": [
+    "Marquee Word Rows"
+   ],
+   "urls": [
+    "https://motionvid.ai/templates/marquee-text-animation-eXkkLf0AatEGg5ikAjSZ"
+   ],
+   "observations": "Six rows of repeated words in mixed weights/colours scroll in alternating directions, then condense into one giant lime word."
+  }
+ },
+ {
+  "id": "kt-04",
+  "name": "Gradient Text Reveal",
+  "category": "kinetic-typography",
+  "description": "Sentence revealed word by word in a two-colour gradient fill on dark",
+  "niches": [
+   "all short-form"
+  ],
+  "aspects": [
+   "9:16",
+   "16:9",
+   "1:1"
+  ],
+  "preview_aspect": "16:9",
+  "still": "templates/previews/kt-04.jpg",
+  "gif": "templates/previews/kt-04.gif",
+  "design": "templates/kinetic-typography/04-gradient-text-reveal.json",
+  "content_fields": [
+   "text",
+   "subtitle"
+  ],
+  "reference": {
+   "site": "MotionVid",
+   "titles": [
+    "Cinematic Gradient Text Reveal"
+   ],
+   "urls": [
+    "https://motionvid.ai/templates/gradient-blur-text-reveal-JcXHpPI9wooNEMeS7pCo"
+   ],
+   "observations": "Small grey sentence turns pink-to-purple left to right behind a moving gradient over ~2.5 s."
+  }
+ },
+ {
+  "id": "kt-05",
+  "name": "Magnifier Focus",
+  "category": "kinetic-typography",
+  "description": "A magnifier circle travels across a blurred line, revealing sharp text, then the whole line sharpens",
+  "niches": [
+   "all short-form"
+  ],
+  "aspects": [
+   "9:16",
+   "16:9",
+   "1:1"
+  ],
+  "preview_aspect": "16:9",
+  "still": "templates/previews/kt-05.jpg",
+  "gif": "templates/previews/kt-05.gif",
+  "design": "templates/kinetic-typography/05-magnifier-focus.json",
+  "content_fields": [
+   "text",
+   "subtitle"
+  ],
+  "reference": {
+   "site": "MotionVid",
+   "titles": [
+    "Magnifying Glass Focus"
+   ],
+   "urls": [
+    "https://motionvid.ai/templates/magnifying-glass-text-animation-3Ga1lii0VlQ0fFcX9Bse"
+   ],
+   "observations": "Off-white card; big blurred grey word; a magnifier sweeps left to right leaving sharp black text inside the lens."
+  }
+ },
+ {
+  "id": "kt-06",
+  "name": "Stretch Type",
+  "category": "kinetic-typography",
+  "description": "Condensed uppercase words stretch vertically per syllable in time with speech",
+  "niches": [
+   "all short-form"
+  ],
+  "aspects": [
+   "9:16",
+   "16:9",
+   "1:1"
+  ],
+  "preview_aspect": "16:9",
+  "still": "templates/previews/kt-06.jpg",
+  "gif": "templates/previews/kt-06.gif",
+  "design": "templates/kinetic-typography/06-stretch-type.json",
+  "content_fields": [
+   "lines",
+   "title",
+   "subtitle"
+  ],
+  "reference": {
+   "site": "MotionVid",
+   "titles": [
+    "Stretch Text"
+   ],
+   "urls": [
+    "https://motionvid.ai/templates/stretch-text-animation-gdy0uC146o3NtaBvOMjC"
+   ],
+   "observations": "Three stacked condensed words; letters stretch vertically and snap back with elastic motion; middle word lime."
+  }
+ },
+ {
+  "id": "kt-07",
+  "name": "Gravity Quote",
+  "category": "kinetic-typography",
+  "description": "Words fall into place from above; the emphasis word drops out and lands in the accent colour",
+  "niches": [
+   "all short-form"
+  ],
+  "aspects": [
+   "9:16",
+   "16:9",
+   "1:1"
+  ],
+  "preview_aspect": "16:9",
+  "still": "templates/previews/kt-07.jpg",
+  "gif": "templates/previews/kt-07.gif",
+  "design": "templates/kinetic-typography/07-gravity-quote.json",
+  "content_fields": [
+   "quote",
+   "author",
+   "role",
+   "highlight",
+   "accent_words"
+  ],
+  "reference": {
+   "site": "MotionVid",
+   "titles": [
+    "Gravity Quote"
+   ],
+   "urls": [
+    "https://motionvid.ai/templates/gravity-text-quote-animation-4QxHzN9RloBIuRIHDyns"
+   ],
+   "observations": "Dark paper; serif quote centred; one word falls in with gravity and turns orange; gold quote mark and small attribution."
+  }
+ },
+ {
+  "id": "kt-08",
+  "name": "Scattered Letters",
+  "category": "kinetic-typography",
+  "description": "Scattered letters tumble and assemble into a sentence; key word recolours",
+  "niches": [
+   "all short-form"
+  ],
+  "aspects": [
+   "9:16",
+   "16:9",
+   "1:1"
+  ],
+  "preview_aspect": "16:9",
+  "still": "templates/previews/kt-08.jpg",
+  "gif": "templates/previews/kt-08.gif",
+  "design": "templates/kinetic-typography/08-scattered-letters.json",
+  "content_fields": [
+   "text",
+   "subtitle"
+  ],
+  "reference": {
+   "site": "MotionVid",
+   "titles": [
+    "Scattered Letters"
+   ],
+   "urls": [
+    "https://motionvid.ai/templates/scattered-letters-text-animation-Smg2J21oNGjAEcokK4lB"
+   ],
+   "observations": "Off-white card; bold black sentence; letters fly in rotated and coloured from random positions, then settle; last word red underlined."
+  }
+ },
+ {
+  "id": "kt-09",
+  "name": "Split Flap",
+  "category": "kinetic-typography",
+  "description": "Airport split-flap tiles flip through characters to form each word",
+  "niches": [
+   "all short-form"
+  ],
+  "aspects": [
+   "9:16",
+   "16:9",
+   "1:1"
+  ],
+  "preview_aspect": "16:9",
+  "still": "templates/previews/kt-09.jpg",
+  "gif": "templates/previews/kt-09.gif",
+  "design": "templates/kinetic-typography/09-split-flap.json",
+  "content_fields": [
+   "title",
+   "subtitle",
+   "items",
+   "unit",
+   "left",
+   "right"
+  ],
+  "reference": {
+   "site": "MotionVid",
+   "titles": [
+    "Split-Flap Departure Board"
+   ],
+   "urls": [
+    "https://motionvid.ai/templates/split-flap-departure-board-h6Uwj0kjvnUY7fvQiU6x"
+   ],
+   "observations": "Dark board titled DEPARTURES; four rows of monospace flights; status blocks flip in green/amber/red."
+  }
+ },
+ {
+  "id": "kt-10",
+  "name": "Pixel Type",
+  "category": "kinetic-typography",
+  "description": "8-bit pixel font builds with sparkle pixels and a \"press start\" style sub-line",
+  "niches": [
+   "all short-form"
+  ],
+  "aspects": [
+   "9:16",
+   "16:9",
+   "1:1"
+  ],
+  "preview_aspect": "16:9",
+  "still": "templates/previews/kt-10.jpg",
+  "gif": "templates/previews/kt-10.gif",
+  "design": "templates/kinetic-typography/10-pixel-type.json",
+  "content_fields": [
+   "lines",
+   "title",
+   "subtitle"
+  ],
+  "reference": {
+   "site": "MotionVid",
+   "titles": [
+    "Pixel Type",
+    "Retro Error Popups"
+   ],
+   "urls": [
+    "https://motionvid.ai/templates/pixel-8-bit-text-animation-9mHCEBc2cP58N6WbGjDn",
+    "https://motionvid.ai/templates/retro-windows-error-popups-LEexO6eXkyL38ricjo8i"
+   ],
+   "observations": "Dark purple card with stars; pixel font in pink glow with RGB-split glitch; tiny 'PRESS START' line."
+  }
+ },
+ {
+  "id": "dc-01",
+  "name": "Highlight Captions",
+  "category": "dynamic-captions",
+  "description": "Word-by-word captions in chunks of 2-4 words: each word enters scaled-up with blur on its own timestamp; the current word sits in a dark rounded box with a light outline and turns yellow; emphasis words are green. Optional looks via caption_style: karaoke fill, marker highlighter, neo-minimal, line-focus lyrics roll.",
+  "niches": [
+   "talking head",
+   "podcast",
+   "educational",
+   "commentary",
+   "fitness",
+   "hindi",
+   "hinglish"
+  ],
+  "aspects": [
+   "9:16",
+   "16:9",
+   "1:1"
+  ],
+  "preview_aspect": "16:9",
+  "still": "templates/previews/dc-01.jpg",
+  "gif": "templates/previews/dc-01.gif",
+  "design": "templates/dynamic-captions/01-highlight-captions.json",
+  "content_fields": [
+   "words",
+   "caption_style",
+   "anchor_y"
+  ],
+  "reference": {
+   "site": "MotionVid",
+   "titles": [
+    "Word by Word Captions",
+    "Word Box Highlights",
+    "Typing Text with Highlight"
+   ],
+   "urls": [
+    "https://motionvid.ai/templates/word-by-word-captions-vRJYjvGRd2673fVx89Mz",
+    "https://motionvid.ai/templates/text-highlight-animation-S8X8wqFBII0NgmFaijKb",
+    "https://motionvid.ai/templates/typing-text-highlight-animation-DuLe0bpsDH48XpdHVU6a"
+   ],
+   "observations": "Measured 2026-12-28 from the public previews: 'Word by Word Captions' (404x720 vertical, 4.0 s): chunks 'in three seconds' / 'so your first' / 'line has to' / 'hit hard'; word events at 0.43, 0.90, 2.23, 3.57 s; palette black #000000, green #65EFAC, yellow accent, dark rounded box with light outline; rounded geometric sans."
+  }
+ },
+ {
+  "id": "dc-02",
+  "name": "Boxed Keyword Captions",
+  "category": "dynamic-captions",
+  "description": "Word-timed caption block with blue keyword boxes and yellow accent underlines (reference: Word Box Highlights).",
+  "niches": [
+   "all short-form"
+  ],
+  "aspects": [
+   "9:16",
+   "16:9"
+  ],
+  "preview_aspect": "16:9",
+  "still": "templates/previews/dc-02.jpg",
+  "gif": "templates/previews/dc-02.gif",
+  "design": "templates/dynamic-captions/02-boxed-keyword-captions.json",
+  "content_fields": [
+   "words",
+   "minItems",
+   "max_per_chunk",
+   "anchor_y"
+  ],
+  "reference": {
+   "site": "MotionVid",
+   "titles": [
+    "Word Box Highlights"
+   ],
+   "urls": [
+    "https://motionvid.ai/templates/text-highlight-animation-S8X8wqFBII0NgmFaijKb"
+   ],
+   "observations": "Uppercase bold white caption block on a translucent black rounded bar; keywords in a blue box, others underlined yellow."
+  }
+ },
+ {
+  "id": "dc-03",
+  "name": "Typed Highlight Captions",
+  "category": "dynamic-captions",
+  "description": "Captions typed out at speaking speed; the last word before a pause is highlighted",
+  "niches": [
+   "all short-form"
+  ],
+  "aspects": [
+   "9:16",
+   "16:9",
+   "1:1"
+  ],
+  "preview_aspect": "16:9",
+  "still": "templates/previews/dc-03.jpg",
+  "gif": "templates/previews/dc-03.gif",
+  "design": "templates/dynamic-captions/03-typed-highlight-captions.json",
+  "content_fields": [
+   "text",
+   "subtitle"
+  ],
+  "reference": {
+   "site": "MotionVid",
+   "titles": [
+    "Typing Text with Highlight",
+    "Typewriter Page"
+   ],
+   "urls": [
+    "https://motionvid.ai/templates/typing-text-highlight-animation-DuLe0bpsDH48XpdHVU6a",
+    "https://motionvid.ai/templates/typewriter-text-animation-bGv5rgv6FG719lNEs56N"
+   ],
+   "observations": "White page; sentence types on in regular sans; the final word gets a blue box with white text; page corner lifts."
+  }
+ },
+ {
+  "id": "dc-04",
+  "name": "Word Pop Captions",
+  "category": "dynamic-captions",
+  "description": "Each word pops (scale 0.8→1 with quick settle) exactly on its timestamp",
+  "niches": [
+   "all short-form"
+  ],
+  "aspects": [
+   "9:16",
+   "16:9",
+   "1:1"
+  ],
+  "preview_aspect": "16:9",
+  "still": "templates/previews/dc-04.jpg",
+  "gif": "templates/previews/dc-04.gif",
+  "design": "templates/dynamic-captions/04-word-pop-captions.json",
+  "content_fields": [
+   "words",
+   "minItems",
+   "max_per_chunk"
+  ],
+  "reference": {
+   "site": "independent",
+   "titles": [],
+   "urls": [],
+   "observations": "Independent variation of Word by Word Captions: one word per beat pops to full centre and exits by zoom."
+  }
+ },
+ {
+  "id": "dc-05",
+  "name": "Marker Captions",
+  "category": "dynamic-captions",
+  "description": "Marker sweep draws under the key phrase while the rest of the caption stays plain",
+  "niches": [
+   "all short-form"
+  ],
+  "aspects": [
+   "9:16",
+   "16:9",
+   "1:1"
+  ],
+  "preview_aspect": "16:9",
+  "still": "templates/previews/dc-05.jpg",
+  "gif": "templates/previews/dc-05.gif",
+  "design": "templates/dynamic-captions/05-marker-captions.json",
+  "content_fields": [
+   "title",
+   "subtitle",
+   "items",
+   "unit",
+   "left",
+   "right"
+  ],
+  "reference": {
+   "site": "MotionVid",
+   "titles": [
+    "Chapter List Highlight",
+    "Tweet Highlighter",
+    "Vox Style Newspaper Article"
+   ],
+   "urls": [
+    "https://motionvid.ai/templates/table-of-contents-chapter-list-MdP7K7h4INWSgqFDst5I",
+    "https://motionvid.ai/templates/tweet-highlight-animation-msera9AjlZwe1NuIvLWX",
+    "https://motionvid.ai/templates/vintage-newspaper-headline-animation-d41FDwk5WzelksZrUL6Y"
+   ],
+   "observations": "Aged paper; faint serif list; each line becomes active: black box with white text, then yellow highlight."
+  }
+ },
+ {
+  "id": "dc-06",
+  "name": "Circled Keyword Captions",
+  "category": "dynamic-captions",
+  "description": "Hand-drawn circle/underline is drawn around the key word in the caption",
+  "niches": [
+   "all short-form"
+  ],
+  "aspects": [
+   "9:16",
+   "16:9",
+   "1:1"
+  ],
+  "preview_aspect": "16:9",
+  "still": "templates/previews/dc-06.jpg",
+  "gif": "templates/previews/dc-06.gif",
+  "design": "templates/dynamic-captions/06-circled-keyword-captions.json",
+  "content_fields": [
+   "quote",
+   "author",
+   "role",
+   "highlight",
+   "accent_words"
+  ],
+  "reference": {
+   "site": "MotionVid",
+   "titles": [
+    "Circled Key Words",
+    "Documentary Highlight Text"
+   ],
+   "urls": [
+    "https://motionvid.ai/templates/quote-hand-drawn-circles-L9ezVNnktUbDrEIcvFBO",
+    "https://motionvid.ai/templates/hand-drawn-circle-text-highlight-c28UkTBHjNd89F7McUlN"
+   ],
+   "observations": "Aged paper; serif paragraph typed on; phrases get a hand-drawn red circle / underline; small attribution."
+  }
+ },
+ {
+  "id": "dc-07",
+  "name": "Crossout Replace Captions",
+  "category": "dynamic-captions",
+  "description": "A spoken \"wrong\" word is struck through with a red X and replaced above by the corrected word",
+  "niches": [
+   "all short-form"
+  ],
+  "aspects": [
+   "9:16",
+   "16:9",
+   "1:1"
+  ],
+  "preview_aspect": "16:9",
+  "still": "templates/previews/dc-07.jpg",
+  "gif": "templates/previews/dc-07.gif",
+  "design": "templates/dynamic-captions/07-crossout-replace-captions.json",
+  "content_fields": [
+   "title",
+   "subtitle",
+   "items",
+   "unit",
+   "left",
+   "right"
+  ],
+  "reference": {
+   "site": "MotionVid",
+   "titles": [
+    "Marker Cross-Out",
+    "Who Gets Rich Off the Poor"
+   ],
+   "urls": [
+    "https://motionvid.ai/templates/cross-out-text-animation-aZ3AR36JPyBr016mM7ZQ",
+    "https://motionvid.ai/templates/redacted-list-reveal-animation-Z2IWLuyMFXMITqG8GFgp"
+   ],
+   "observations": "Footage; stacked bold white words at centre-left; one word gets a red strike and scribble, then a circled replacement."
+  }
+ },
+ {
+  "id": "dc-08",
+  "name": "Caption Stack",
+  "category": "dynamic-captions",
+  "description": "Last three caption lines stacked; the newest line is largest, older lines shrink and dim",
+  "niches": [
+   "all short-form"
+  ],
+  "aspects": [
+   "9:16",
+   "16:9",
+   "1:1"
+  ],
+  "preview_aspect": "16:9",
+  "still": "templates/previews/dc-08.jpg",
+  "gif": "templates/previews/dc-08.gif",
+  "design": "templates/dynamic-captions/08-caption-stack.json",
+  "content_fields": [
+   "words",
+   "minItems",
+   "max_per_chunk",
+   "anchor_y"
+  ],
+  "reference": {
+   "site": "independent",
+   "titles": [],
+   "urls": [],
+   "observations": "Independent variation: a three-line stack of captions on translucent bars; new lines push old ones up."
+  }
+ },
+ {
+  "id": "dc-09",
+  "name": "Sentiment Colour Captions",
+  "category": "dynamic-captions",
+  "description": "Word colour follows a per-word emphasis score (no emojis): calm white, important accent, emotional warm",
+  "niches": [
+   "all short-form"
+  ],
+  "aspects": [
+   "9:16",
+   "16:9",
+   "1:1"
+  ],
+  "preview_aspect": "16:9",
+  "still": "templates/previews/dc-09.jpg",
+  "gif": "templates/previews/dc-09.gif",
+  "design": "templates/dynamic-captions/09-sentiment-colour-captions.json",
+  "content_fields": [
+   "words",
+   "minItems",
+   "max_per_chunk",
+   "anchor_y"
+  ],
+  "reference": {
+   "site": "independent",
+   "titles": [],
+   "urls": [],
+   "observations": "Independent variation of Word by Word Captions: word colour follows sentiment (green positive, red negative, yellow key)."
+  }
+ },
+ {
+  "id": "dc-10",
+  "name": "Bilingual Captions",
+  "category": "dynamic-captions",
+  "description": "Two-line captions: Hindi/Devanagari or Hinglish line over an English line, current word highlighted on both",
+  "niches": [
+   "all short-form"
+  ],
+  "aspects": [
+   "9:16",
+   "16:9",
+   "1:1"
+  ],
+  "preview_aspect": "16:9",
+  "still": "templates/previews/dc-10.jpg",
+  "gif": "templates/previews/dc-10.gif",
+  "design": "templates/dynamic-captions/10-bilingual-captions.json",
+  "content_fields": [
+   "lines",
+   "anchor_y"
+  ],
+  "reference": {
+   "site": "independent",
+   "titles": [],
+   "urls": [],
+   "observations": "Independent: two-line bilingual captions (original above, translation below on a translucent bar)."
+  }
+ },
+ {
+  "id": "ci-01",
+  "name": "Cinematic Intro",
+  "category": "cinematic",
+  "description": "Letter-spaced serif title fades in over a darkened, slightly pushed-in frame; subtitle line follows",
+  "niches": [
+   "all short-form"
+  ],
+  "aspects": [
+   "9:16",
+   "16:9",
+   "1:1"
+  ],
+  "preview_aspect": "16:9",
+  "still": "templates/previews/ci-01.jpg",
+  "gif": "templates/previews/ci-01.gif",
+  "design": "templates/cinematic/01-cinematic-intro.json",
+  "content_fields": [
+   "name",
+   "role",
+   "tag"
+  ],
+  "reference": {
+   "site": "MotionVid",
+   "titles": [
+    "Serif Chapter Title",
+    "Aura Cinematic Brand Reveal"
+   ],
+   "urls": [
+    "https://motionvid.ai/templates/cinematic-title-animation-j64X0kd8w030wrw5sCe0",
+    "https://motionvid.ai/templates/minimal-logo-animation-qBPCBJv4FWqVC6QZH868"
+   ],
+   "observations": "Dark teal footage; letter-spaced serif title appears letter by letter; a navy lower-third tag follows."
+  }
+ },
+ {
+  "id": "ci-02",
+  "name": "Chapter Card",
+  "category": "cinematic",
+  "description": "Lavender graph-paper card with a soft rotating icon shape; a black band sweeps in as a blurred stroke, then the chapter title types on above it with a small chapter label inside the band.",
+  "niches": [
+   "documentary",
+   "educational",
+   "storytelling",
+   "tutorial"
+  ],
+  "aspects": [
+   "9:16",
+   "16:9",
+   "1:1"
+  ],
+  "preview_aspect": "16:9",
+  "still": "templates/previews/ci-02.jpg",
+  "gif": "templates/previews/ci-02.gif",
+  "design": "templates/cinematic/02-chapter-card.json",
+  "content_fields": [
+   "title",
+   "chapter_label"
+  ],
+  "reference": {
+   "site": "MotionVid",
+   "titles": [
+    "Chapter Ribbon",
+    "Serif Chapter Title"
+   ],
+   "urls": [
+    "https://motionvid.ai/templates/chapter-title-card-animation-0FcT76ys6FiPNRh9lV0D",
+    "https://motionvid.ai/templates/cinematic-title-animation-j64X0kd8w030wrw5sCe0"
+   ],
+   "observations": "Measured 2026-12-28 from the public preview (1280x720, 4.0 s): background #D7DFF0 with faint grid and soft icon; black band at 49% height (~25 px) sweeps in by 0.33 s; title types on from ~1.0 s to 2.13 s; label 'CHAPTER 1' centred in the band."
+  }
+ },
+ {
+  "id": "ci-03",
+  "name": "Lower Third Cinematic",
+  "category": "cinematic",
+  "description": "Glass card lower third with a light sweep; name in serif, role in sans",
+  "niches": [
+   "all short-form"
+  ],
+  "aspects": [
+   "9:16",
+   "16:9",
+   "1:1"
+  ],
+  "preview_aspect": "16:9",
+  "still": "templates/previews/ci-03.jpg",
+  "gif": "templates/previews/ci-03.gif",
+  "design": "templates/cinematic/03-lower-third-cinematic.json",
+  "content_fields": [
+   "name",
+   "role",
+   "tag"
+  ],
+  "reference": {
+   "site": "MotionVid",
+   "titles": [
+    "Gold Glass Lower Thirds",
+    "Name Title"
+   ],
+   "urls": [
+    "https://motionvid.ai/templates/gold-glass-lower-thirds-gPrCvooDcG584z4S2v7D",
+    "https://motionvid.ai/templates/name-lower-third-animation-XAhniob2pgM29avXEJd9"
+   ],
+   "observations": "Black card with thin gold border; serif name and small letter-spaced role; slides in from the left."
+  }
+ },
+ {
+  "id": "ci-04",
+  "name": "Documentary Quote",
+  "category": "cinematic",
+  "description": "Cream paper card with a typewriter quote and attribution, slight paper shadow",
+  "niches": [
+   "all short-form"
+  ],
+  "aspects": [
+   "9:16",
+   "16:9",
+   "1:1"
+  ],
+  "preview_aspect": "16:9",
+  "still": "templates/previews/ci-04.jpg",
+  "gif": "templates/previews/ci-04.gif",
+  "design": "templates/cinematic/04-documentary-quote.json",
+  "content_fields": [
+   "quote",
+   "author",
+   "role",
+   "highlight",
+   "accent_words"
+  ],
+  "reference": {
+   "site": "MotionVid",
+   "titles": [
+    "Documentary Quote",
+    "Quote Strike Panel"
+   ],
+   "urls": [
+    "https://motionvid.ai/templates/typewriter-effect-quote-jKkigFaQUjVEWNeCIi7M",
+    "https://motionvid.ai/templates/quote-text-animation-jrQF8owpYNrTJG8zp211"
+   ],
+   "observations": "Slightly rotated paper card on black; typewriter quote; large quote mark; attribution."
+  }
+ },
+ {
+  "id": "ci-05",
+  "name": "Headline Reveal",
+  "category": "cinematic",
+  "description": "Serif headline on newsprint; key phrase receives a red highlight sweep; hairline rules",
+  "niches": [
+   "all short-form"
+  ],
+  "aspects": [
+   "9:16",
+   "16:9",
+   "1:1"
+  ],
+  "preview_aspect": "16:9",
+  "still": "templates/previews/ci-05.jpg",
+  "gif": "templates/previews/ci-05.gif",
+  "design": "templates/cinematic/05-headline-reveal.json",
+  "content_fields": [
+   "lines",
+   "title",
+   "subtitle"
+  ],
+  "reference": {
+   "site": "MotionVid",
+   "titles": [
+    "Newspaper Headline Reveal",
+    "News Headline Announcement"
+   ],
+   "urls": [
+    "https://motionvid.ai/templates/newspaper-highlight-animation-CqiNtPOtLGaTH1DE6HUP",
+    "https://motionvid.ai/templates/news-headline-animation-ybXwfRHBl0Xr8qQCn4eN"
+   ],
+   "observations": "Sepia newspaper page zooming slowly; black text on yellow strips wipes in; second line smaller."
+  }
+ },
+ {
+  "id": "ci-06",
+  "name": "Paper Strip Title",
+  "category": "cinematic",
+  "description": "Torn paper strips with black text appear word by word over the footage; one accent strip",
+  "niches": [
+   "all short-form"
+  ],
+  "aspects": [
+   "9:16",
+   "16:9",
+   "1:1"
+  ],
+  "preview_aspect": "16:9",
+  "still": "templates/previews/ci-06.jpg",
+  "gif": "templates/previews/ci-06.gif",
+  "design": "templates/cinematic/06-paper-strip-title.json",
+  "content_fields": [
+   "lines",
+   "title",
+   "subtitle"
+  ],
+  "reference": {
+   "site": "MotionVid",
+   "titles": [
+    "Paper Strip Title"
+   ],
+   "urls": [
+    "https://motionvid.ai/templates/torn-paper-text-title-4Usrm04jABDwQ7bWnD18"
+   ],
+   "observations": "Dark blurred footage; torn-paper strips carry bold text; the second strip is highlighted yellow; small red marks."
+  }
+ },
+ {
+  "id": "ci-07",
+  "name": "Glitch Card",
+  "category": "cinematic",
+  "description": "Text card breaks up with RGB-split glitch, cuts to black, returns with a status chip",
+  "niches": [
+   "all short-form"
+  ],
+  "aspects": [
+   "9:16",
+   "16:9",
+   "1:1"
+  ],
+  "preview_aspect": "16:9",
+  "still": "templates/previews/ci-07.jpg",
+  "gif": "templates/previews/ci-07.gif",
+  "design": "templates/cinematic/07-glitch-card.json",
+  "content_fields": [
+   "lines",
+   "title",
+   "subtitle"
+  ],
+  "reference": {
+   "site": "MotionVid",
+   "titles": [
+    "Glitch Text"
+   ],
+   "urls": [
+    "https://motionvid.ai/templates/glitch-text-effect-3jpHTdjAMYBiVLvrw5cE"
+   ],
+   "observations": "Heavy condensed headline with RGB-split glitch blocks; mono cyan status line; swaps to a second headline."
+  }
+ },
+ {
+  "id": "ci-08",
+  "name": "Day Counter",
+  "category": "cinematic",
+  "description": "Filmstrip border, large \"DAY 05\" counter and handwritten-style sub-line",
+  "niches": [
+   "all short-form"
+  ],
+  "aspects": [
+   "9:16",
+   "16:9",
+   "1:1"
+  ],
+  "preview_aspect": "16:9",
+  "still": "templates/previews/ci-08.jpg",
+  "gif": "templates/previews/ci-08.gif",
+  "design": "templates/cinematic/08-day-counter.json",
+  "content_fields": [
+   "day",
+   "label",
+   "total",
+   "seconds"
+  ],
+  "reference": {
+   "site": "MotionVid",
+   "titles": [
+    "Vlog Day Counter"
+   ],
+   "urls": [
+    "https://motionvid.ai/templates/vlog-day-counter-title-card-OF7Tfa0trOsvyJarqjrl"
+   ],
+   "observations": "Film-strip perforations top and bottom; huge 'DAY 05'; handwritten label; dotted progress and timecode."
+  }
+ },
+ {
+  "id": "tr-01",
+  "name": "Accent Wipe",
+  "category": "transitions",
+  "description": "Accent-coloured band wipes across; outgoing and incoming shots slide with it",
+  "niches": [
+   "all short-form"
+  ],
+  "aspects": [
+   "9:16",
+   "16:9",
+   "1:1"
+  ],
+  "preview_aspect": "16:9",
+  "still": "templates/previews/tr-01.jpg",
+  "gif": "templates/previews/tr-01.gif",
+  "design": "templates/transitions/01-accent-wipe.json",
+  "content_fields": [
+   "text",
+   "subtitle"
+  ],
+  "reference": {
+   "site": "independent",
+   "titles": [],
+   "urls": [],
+   "observations": "Accent-coloured band wipes across; outgoing and incoming shots slide with it. Apply at a cut (clip 0.6 s either side)."
+  }
+ },
+ {
+  "id": "tr-02",
+  "name": "Split Slide",
+  "category": "transitions",
+  "description": "Frame splits horizontally; panels slide out revealing the next shot",
+  "niches": [
+   "all short-form"
+  ],
+  "aspects": [
+   "9:16",
+   "16:9",
+   "1:1"
+  ],
+  "preview_aspect": "16:9",
+  "still": "templates/previews/tr-02.jpg",
+  "gif": "templates/previews/tr-02.gif",
+  "design": "templates/transitions/02-split-slide.json",
+  "content_fields": [],
+  "reference": {
+   "site": "independent",
+   "titles": [],
+   "urls": [],
+   "observations": "Two panels split from the centre revealing the next shot."
+  }
+ },
+ {
+  "id": "tr-03",
+  "name": "Paper Tear",
+  "category": "transitions",
+  "description": "Torn-paper edge sweeps across with a paper shadow",
+  "niches": [
+   "all short-form"
+  ],
+  "aspects": [
+   "9:16",
+   "16:9",
+   "1:1"
+  ],
+  "preview_aspect": "16:9",
+  "still": "templates/previews/tr-03.jpg",
+  "gif": "templates/previews/tr-03.gif",
+  "design": "templates/transitions/03-paper-tear.json",
+  "content_fields": [],
+  "reference": {
+   "site": "independent",
+   "titles": [],
+   "urls": [],
+   "observations": "Paper sheet tears along a jagged edge and slides away."
+  }
+ },
+ {
+  "id": "tr-04",
+  "name": "Flap Flip",
+  "category": "transitions",
+  "description": "Rows of split-flap tiles flip to reveal the next shot",
+  "niches": [
+   "all short-form"
+  ],
+  "aspects": [
+   "9:16",
+   "16:9",
+   "1:1"
+  ],
+  "preview_aspect": "16:9",
+  "still": "templates/previews/tr-04.jpg",
+  "gif": "templates/previews/tr-04.gif",
+  "design": "templates/transitions/04-flap-flip.json",
+  "content_fields": [],
+  "reference": {
+   "site": "independent",
+   "titles": [],
+   "urls": [],
+   "observations": "Split-flap rows flip over to reveal the next shot between the panels."
+  }
+ },
+ {
+  "id": "tr-05",
+  "name": "Glitch Cut",
+  "category": "transitions",
+  "description": "Short RGB-split and horizontal slice offsets bridging two shots",
+  "niches": [
+   "all short-form"
+  ],
+  "aspects": [
+   "9:16",
+   "16:9",
+   "1:1"
+  ],
+  "preview_aspect": "16:9",
+  "still": "templates/previews/tr-05.jpg",
+  "gif": "templates/previews/tr-05.gif",
+  "design": "templates/transitions/05-glitch-cut.json",
+  "content_fields": [],
+  "reference": {
+   "site": "independent",
+   "titles": [],
+   "urls": [],
+   "observations": "RGB-split glitch with horizontal slice offsets for 0.4 s across a cut."
+  }
+ },
+ {
+  "id": "tr-06",
+  "name": "Zoom Through",
+  "category": "transitions",
+  "description": "Fast push into the outgoing shot, cut, pull back out of the next",
+  "niches": [
+   "all short-form"
+  ],
+  "aspects": [
+   "9:16",
+   "16:9",
+   "1:1"
+  ],
+  "preview_aspect": "16:9",
+  "still": "templates/previews/tr-06.jpg",
+  "gif": "templates/previews/tr-06.gif",
+  "design": "templates/transitions/06-zoom-through.json",
+  "content_fields": [],
+  "reference": {
+   "site": "independent",
+   "titles": [],
+   "urls": [],
+   "observations": "Rapid zoom through a bright opening into the next shot."
+  }
+ },
+ {
+  "id": "tr-07",
+  "name": "Whip Pan",
+  "category": "transitions",
+  "description": "Horizontal motion blur wipe in the cut direction",
+  "niches": [
+   "all short-form"
+  ],
+  "aspects": [
+   "9:16",
+   "16:9",
+   "1:1"
+  ],
+  "preview_aspect": "16:9",
+  "still": "templates/previews/tr-07.jpg",
+  "gif": "templates/previews/tr-07.gif",
+  "design": "templates/transitions/07-whip-pan.json",
+  "content_fields": [],
+  "reference": {
+   "site": "independent",
+   "titles": [],
+   "urls": [],
+   "observations": "Fast horizontal whip with motion blur between shots."
+  }
+ },
+ {
+  "id": "tr-08",
+  "name": "Light Streak",
+  "category": "transitions",
+  "description": "A light streak crosses the frame and flashes into the next shot",
+  "niches": [
+   "all short-form"
+  ],
+  "aspects": [
+   "9:16",
+   "16:9",
+   "1:1"
+  ],
+  "preview_aspect": "16:9",
+  "still": "templates/previews/tr-08.jpg",
+  "gif": "templates/previews/tr-08.gif",
+  "design": "templates/transitions/08-light-streak.json",
+  "content_fields": [
+   "name",
+   "role",
+   "tag"
+  ],
+  "reference": {
+   "site": "MotionVid",
+   "titles": [
+    "Logo Streak Reveal"
+   ],
+   "urls": [
+    "https://motionvid.ai/templates/light-streak-logo-animation-uLK9ZbSuF1eZFFu8VduF"
+   ],
+   "observations": "Light streaks draw toward the centre; glowing circle; icon and wordmark appear."
+  }
+ },
+ {
+  "id": "st-01",
+  "name": "Chapter List",
+  "category": "documentary-storytelling",
+  "description": "Vertical chapter list; each line is marker-highlighted as it is reached",
+  "niches": [
+   "all short-form"
+  ],
+  "aspects": [
+   "9:16",
+   "16:9",
+   "1:1"
+  ],
+  "preview_aspect": "16:9",
+  "still": "templates/previews/st-01.jpg",
+  "gif": "templates/previews/st-01.gif",
+  "design": "templates/documentary-storytelling/01-chapter-list.json",
+  "content_fields": [
+   "title",
+   "subtitle",
+   "items",
+   "unit",
+   "left",
+   "right"
+  ],
+  "reference": {
+   "site": "MotionVid",
+   "titles": [
+    "Chapter List Highlight"
+   ],
+   "urls": [
+    "https://motionvid.ai/templates/table-of-contents-chapter-list-MdP7K7h4INWSgqFDst5I"
+   ],
+   "observations": "Chapter list on aged paper; the active chapter is boxed black then highlighted yellow (shared renderer with dc-05)."
+  }
+ },
+ {
+  "id": "st-02",
+  "name": "Year Title",
+  "category": "documentary-storytelling",
+  "description": "Large year or number with a short caption, used as a story turning point",
+  "niches": [
+   "all short-form"
+  ],
+  "aspects": [
+   "9:16",
+   "16:9",
+   "1:1"
+  ],
+  "preview_aspect": "16:9",
+  "still": "templates/previews/st-02.jpg",
+  "gif": "templates/previews/st-02.gif",
+  "design": "templates/documentary-storytelling/02-year-title.json",
+  "content_fields": [
+   "value",
+   "start_value",
+   "prefix",
+   "suffix",
+   "decimals",
+   "label",
+   "sublabel",
+   "note"
+  ],
+  "reference": {
+   "site": "MotionVid",
+   "titles": [
+    "Big Stat Story"
+   ],
+   "urls": [
+    "https://motionvid.ai/templates/big-stat-story-n9DcxVfeeGLivzAl83Os"
+   ],
+   "observations": "Dark navy; a sentence at the top; lime speedometer arc sweeps; the number counts up."
+  }
+ },
+ {
+  "id": "st-03",
+  "name": "Map Spotlight",
+  "category": "documentary-storytelling",
+  "description": "Region highlighted with a glowing outline and a location pin with label",
+  "niches": [
+   "all short-form"
+  ],
+  "aspects": [
+   "9:16",
+   "16:9",
+   "1:1"
+  ],
+  "preview_aspect": "16:9",
+  "still": "templates/previews/st-03.jpg",
+  "gif": "templates/previews/st-03.gif",
+  "design": "templates/documentary-storytelling/03-map-spotlight.json",
+  "content_fields": [
+   "place",
+   "label",
+   "value",
+   "unit"
+  ],
+  "reference": {
+   "site": "MotionVid",
+   "titles": [
+    "Map Spotlight",
+    "Location Pin",
+    "Country Highlight Map"
+   ],
+   "urls": [
+    "https://motionvid.ai/templates/country-map-highlight-animation-rOWjLWTFsLc3qJdWQXcf",
+    "https://motionvid.ai/templates/location-pin-animation-p4HK89SoJcuutAjw60ns",
+    "https://motionvid.ai/templates/europe-map-country-highlight-GZCL0nvzCMNvd3ffdzmC"
+   ],
+   "observations": "Satellite map; golden glow traces and fills the country; a pin drops with a label. Needs a boundary outline (Natural Earth) for real countries."
+  }
+ },
+ {
+  "id": "st-04",
+  "name": "Timeline Marker",
+  "category": "documentary-storytelling",
+  "description": "Horizontal timeline; marker advances to each dated event with a label",
+  "niches": [
+   "all short-form"
+  ],
+  "aspects": [
+   "9:16",
+   "16:9",
+   "1:1"
+  ],
+  "preview_aspect": "16:9",
+  "still": "templates/previews/st-04.jpg",
+  "gif": "templates/previews/st-04.gif",
+  "design": "templates/documentary-storytelling/04-timeline-marker.json",
+  "content_fields": [
+   "title",
+   "steps",
+   "subtitle",
+   "footer"
+  ],
+  "reference": {
+   "site": "MotionVid",
+   "titles": [
+    "Arrow Timeline"
+   ],
+   "urls": [
+    "https://motionvid.ai/templates/arrow-timeline-animation-M4ezUl5fZ5GS8I50YK3Z"
+   ],
+   "observations": "Purple-tinted footage; numbered chevrons slide in one by one with labels underneath."
+  }
+ },
+ {
+  "id": "st-05",
+  "name": "Source Card",
+  "category": "documentary-storytelling",
+  "description": "Frosted card citing the source of a claim, lower third position",
+  "niches": [
+   "all short-form"
+  ],
+  "aspects": [
+   "9:16",
+   "16:9",
+   "1:1"
+  ],
+  "preview_aspect": "16:9",
+  "still": "templates/previews/st-05.jpg",
+  "gif": "templates/previews/st-05.gif",
+  "design": "templates/documentary-storytelling/05-source-card.json",
+  "content_fields": [
+   "title",
+   "subtitle",
+   "items",
+   "unit",
+   "left",
+   "right"
+  ],
+  "reference": {
+   "site": "MotionVid",
+   "titles": [
+    "Frosted List Card",
+    "Glass Side Panel"
+   ],
+   "urls": [
+    "https://motionvid.ai/templates/to-do-list-animation-PAaDFUo9snLfMGGwVlTM",
+    "https://motionvid.ai/templates/glass-side-panel-text-box-4NyxtuscepWZcd1dYsRq"
+   ],
+   "observations": "Blurred footage; frosted-glass side panel titled TO FIX with a bullet list that reveals line by line."
+  }
+ },
+ {
+  "id": "st-06",
+  "name": "Reveal List",
+  "category": "documentary-storytelling",
+  "description": "Numbered list where items are hidden by black bars that slide away in turn",
+  "niches": [
+   "all short-form"
+  ],
+  "aspects": [
+   "9:16",
+   "16:9",
+   "1:1"
+  ],
+  "preview_aspect": "16:9",
+  "still": "templates/previews/st-06.jpg",
+  "gif": "templates/previews/st-06.gif",
+  "design": "templates/documentary-storytelling/06-reveal-list.json",
+  "content_fields": [
+   "title",
+   "subtitle",
+   "items",
+   "unit",
+   "left",
+   "right"
+  ],
+  "reference": {
+   "site": "MotionVid",
+   "titles": [
+    "Who Gets Rich Off the Poor"
+   ],
+   "urls": [
+    "https://motionvid.ai/templates/redacted-list-reveal-animation-Z2IWLuyMFXMITqG8GFgp"
+   ],
+   "observations": "Off-white paper; heavy condensed title; numbered list where black bars uncover each line progressively."
+  }
+ },
+ {
+  "id": "st-07",
+  "name": "Clipping Zoom",
+  "category": "documentary-storytelling",
+  "description": "Newspaper clipping pushes in while hand-drawn circles mark key phrases",
+  "niches": [
+   "all short-form"
+  ],
+  "aspects": [
+   "9:16",
+   "16:9",
+   "1:1"
+  ],
+  "preview_aspect": "16:9",
+  "still": "templates/previews/st-07.jpg",
+  "gif": "templates/previews/st-07.gif",
+  "design": "templates/documentary-storytelling/07-clipping-zoom.json",
+  "content_fields": [
+   "headline",
+   "body",
+   "highlight"
+  ],
+  "reference": {
+   "site": "MotionVid",
+   "titles": [
+    "Marker Callouts",
+    "Breaking News Story"
+   ],
+   "urls": [
+    "https://motionvid.ai/templates/newspaper-clipping-red-circle-callout-Ll6no8E0Xp1jlZjfu2Mw",
+    "https://motionvid.ai/templates/breaking-news-article-card-BJ2Ot7tUd1Wrz3zvC6pc"
+   ],
+   "observations": "Sepia newspaper clipping zooming; red arrow and a hand-drawn circle annotate a paragraph."
+  }
+ },
+ {
+  "id": "st-08",
+  "name": "Contrast Arrow",
+  "category": "documentary-storytelling",
+  "description": "Two labels joined by a hand-drawn arrow that draws itself",
+  "niches": [
+   "all short-form"
+  ],
+  "aspects": [
+   "9:16",
+   "16:9",
+   "1:1"
+  ],
+  "preview_aspect": "16:9",
+  "still": "templates/previews/st-08.jpg",
+  "gif": "templates/previews/st-08.gif",
+  "design": "templates/documentary-storytelling/08-contrast-arrow.json",
+  "content_fields": [
+   "left",
+   "right"
+  ],
+  "reference": {
+   "site": "MotionVid",
+   "titles": [
+    "Contrast Arrow",
+    "Arrow Fan Checklist"
+   ],
+   "urls": [
+    "https://motionvid.ai/templates/arrow-text-animation-gyGbb0b4eSPzU4sAMFnm",
+    "https://motionvid.ai/templates/hand-drawn-arrow-animation-ZBqYy04CRHWhd133nBXe"
+   ],
+   "observations": "Blurred footage; 'Busy work' left, 'Deep work' right in colour; a hand-drawn white arrow arcs between them."
+  }
+ },
+ {
+  "id": "gm-01",
+  "name": "Kill Feed",
+  "category": "gaming-esports",
+  "description": "HUD-style entry slides in from the right and stacks, fading after a few seconds",
+  "niches": [
+   "all short-form"
+  ],
+  "aspects": [
+   "9:16",
+   "16:9",
+   "1:1"
+  ],
+  "preview_aspect": "16:9",
+  "still": "templates/previews/gm-01.jpg",
+  "gif": "templates/previews/gm-01.gif",
+  "design": "templates/gaming-esports/01-kill-feed.json",
+  "content_fields": [
+   "events"
+  ],
+  "reference": {
+   "site": "independent",
+   "titles": [],
+   "urls": [],
+   "observations": "HUD-style entries slide in from the right, stack, and fade after a few seconds (independent HUD design)."
+  }
+ },
+ {
+  "id": "gm-02",
+  "name": "Scoreboard Bar",
+  "category": "gaming-esports",
+  "description": "Top bar with team names and scores that update at marked moments",
+  "niches": [
+   "all short-form"
+  ],
+  "aspects": [
+   "9:16",
+   "16:9",
+   "1:1"
+  ],
+  "preview_aspect": "16:9",
+  "still": "templates/previews/gm-02.jpg",
+  "gif": "templates/previews/gm-02.gif",
+  "design": "templates/gaming-esports/02-scoreboard-bar.json",
+  "content_fields": [
+   "a",
+   "b",
+   "status",
+   "ta",
+   "tb"
+  ],
+  "reference": {
+   "site": "MotionVid",
+   "titles": [
+    "Flight Progress Card",
+    "Ranked List Highlight"
+   ],
+   "urls": [
+    "https://motionvid.ai/templates/flight-tracker-card-animation-A3O1JFL8DqiqohrJY41d",
+    "https://motionvid.ai/templates/ranking-video-Jugm2YvzBQ9pzIStqvIm"
+   ],
+   "observations": "Dark travel card: city codes either side, an arc draws between them, status tag, timecodes."
+  }
+ },
+ {
+  "id": "gm-03",
+  "name": "Stat Card",
+  "category": "gaming-esports",
+  "description": "Player statistic card with count-up numbers",
+  "niches": [
+   "all short-form"
+  ],
+  "aspects": [
+   "9:16",
+   "16:9",
+   "1:1"
+  ],
+  "preview_aspect": "16:9",
+  "still": "templates/previews/gm-03.jpg",
+  "gif": "templates/previews/gm-03.gif",
+  "design": "templates/gaming-esports/03-stat-card.json",
+  "content_fields": [
+   "value",
+   "start_value",
+   "prefix",
+   "suffix",
+   "decimals",
+   "label",
+   "sublabel",
+   "note"
+  ],
+  "reference": {
+   "site": "MotionVid",
+   "titles": [
+    "Stat Card Count-Up",
+    "Profile Stats Card"
+   ],
+   "urls": [
+    "https://motionvid.ai/templates/stat-card-number-counter-2910Y2wrI00nF5GaaXS0",
+    "https://motionvid.ai/templates/follower-count-profile-card-LwrJ8kcLeDOzKAgvl8Ax"
+   ],
+   "observations": "Dark card; dollar figure counts up; green +45% underneath; small label (shared renderer with in-01)."
+  }
+ },
+ {
+  "id": "gm-04",
+  "name": "Moment Zoom",
+  "category": "gaming-esports",
+  "description": "Punch-in on the action with a ring highlight and a short label",
+  "niches": [
+   "all short-form"
+  ],
+  "aspects": [
+   "9:16",
+   "16:9",
+   "1:1"
+  ],
+  "preview_aspect": "16:9",
+  "still": "templates/previews/gm-04.jpg",
+  "gif": "templates/previews/gm-04.gif",
+  "design": "templates/gaming-esports/04-moment-zoom.json",
+  "content_fields": [
+   "value",
+   "start_value",
+   "prefix",
+   "suffix",
+   "decimals",
+   "label",
+   "sublabel",
+   "note"
+  ],
+  "reference": {
+   "site": "MotionVid",
+   "titles": [
+    "Stat Pop"
+   ],
+   "urls": [
+    "https://motionvid.ai/templates/percentage-counter-animation-rK6REYdJDoh3XkBcTqZU"
+   ],
+   "observations": "Footage; one huge white statistic pops to centre (Stat Pop)."
+  }
+ },
+ {
+  "id": "gm-05",
+  "name": "Round Timer",
+  "category": "gaming-esports",
+  "description": "Countdown ring with numeric timer",
+  "niches": [
+   "all short-form"
+  ],
+  "aspects": [
+   "9:16",
+   "16:9",
+   "1:1"
+  ],
+  "preview_aspect": "16:9",
+  "still": "templates/previews/gm-05.jpg",
+  "gif": "templates/previews/gm-05.gif",
+  "design": "templates/gaming-esports/05-round-timer.json",
+  "content_fields": [
+   "question",
+   "count_from"
+  ],
+  "reference": {
+   "site": "MotionVid",
+   "titles": [
+    "Quiz Question Timer",
+    "Drop Countdown Sticker"
+   ],
+   "urls": [
+    "https://motionvid.ai/templates/quiz-question-timer-xz0VIRodL42az7uzwQBs",
+    "https://motionvid.ai/templates/drop-countdown-sticker-pmdHSgr7GqSVIPjnlWOf"
+   ],
+   "observations": "Dark purple card; question in bold; a ring counts down 3-2-1-0 changing colour."
+  }
+ },
+ {
+  "id": "gm-06",
+  "name": "Meter Fill",
+  "category": "gaming-esports",
+  "description": "Horizontal meter fills in steps with a level label",
+  "niches": [
+   "all short-form"
+  ],
+  "aspects": [
+   "9:16",
+   "16:9",
+   "1:1"
+  ],
+  "preview_aspect": "16:9",
+  "still": "templates/previews/gm-06.jpg",
+  "gif": "templates/previews/gm-06.gif",
+  "design": "templates/gaming-esports/06-meter-fill.json",
+  "content_fields": [
+   "label",
+   "value",
+   "done"
+  ],
+  "reference": {
+   "site": "MotionVid",
+   "titles": [
+    "Loading Progress Bar",
+    "Premium Gauge Progress"
+   ],
+   "urls": [
+    "https://motionvid.ai/templates/loading-progress-bar-animation-bgV2ZXAvCqhnjuOEtsVA",
+    "https://motionvid.ai/templates/fundraising-goal-gauge-animation-qSw9jHPEQ3mKRMaDg3aC"
+   ],
+   "observations": "White card; label and percentage; purple progress bar fills; 'Ready!' with a blue check."
+  }
+ },
+ {
+  "id": "gm-07",
+  "name": "Pixel Score",
+  "category": "gaming-esports",
+  "description": "Retro pixel score pop with scanline backdrop",
+  "niches": [
+   "all short-form"
+  ],
+  "aspects": [
+   "9:16",
+   "16:9",
+   "1:1"
+  ],
+  "preview_aspect": "16:9",
+  "still": "templates/previews/gm-07.jpg",
+  "gif": "templates/previews/gm-07.gif",
+  "design": "templates/gaming-esports/07-pixel-score.json",
+  "content_fields": [
+   "lines",
+   "title",
+   "subtitle"
+  ],
+  "reference": {
+   "site": "MotionVid",
+   "titles": [
+    "Pixel Type",
+    "Retro Error Popups"
+   ],
+   "urls": [
+    "https://motionvid.ai/templates/pixel-8-bit-text-animation-9mHCEBc2cP58N6WbGjDn",
+    "https://motionvid.ai/templates/retro-windows-error-popups-LEexO6eXkyL38ricjo8i"
+   ],
+   "observations": "Pixel-font score card with glitch (shared renderer with kt-10)."
+  }
+ },
+ {
+  "id": "gm-08",
+  "name": "Versus Card",
+  "category": "gaming-esports",
+  "description": "Split screen with two names sliding in and a centre \"VS\" badge",
+  "niches": [
+   "all short-form"
+  ],
+  "aspects": [
+   "9:16",
+   "16:9",
+   "1:1"
+  ],
+  "preview_aspect": "16:9",
+  "still": "templates/previews/gm-08.jpg",
+  "gif": "templates/previews/gm-08.gif",
+  "design": "templates/gaming-esports/08-versus-card.json",
+  "content_fields": [
+   "left",
+   "right",
+   "left_items",
+   "right_items"
+  ],
+  "reference": {
+   "site": "MotionVid",
+   "titles": [
+    "Versus Sticker Lists",
+    "Butterfly Compare Bars"
+   ],
+   "urls": [
+    "https://motionvid.ai/templates/this-vs-that-comparison-tiba4e6t9yoV0NXnxpps",
+    "https://motionvid.ai/templates/butterfly-chart-animation-iPQYgQBFMllFmDonB49Q"
+   ],
+   "observations": "Two sticker strips ('Wasters 🚫' / 'Savers ✅') over footage; items stack under each side."
+  }
+ },
+ {
+  "id": "pc-01",
+  "name": "Speaker Lower Third",
+  "category": "podcast",
+  "description": "Avatar, name and role slide in as a clean card, stay 4 s, fade",
+  "niches": [
+   "all short-form"
+  ],
+  "aspects": [
+   "9:16",
+   "16:9",
+   "1:1"
+  ],
+  "preview_aspect": "16:9",
+  "still": "templates/previews/pc-01.jpg",
+  "gif": "templates/previews/pc-01.gif",
+  "design": "templates/podcast/01-speaker-lower-third.json",
+  "content_fields": [
+   "name",
+   "role",
+   "tag"
+  ],
+  "reference": {
+   "site": "MotionVid",
+   "titles": [
+    "Simple Profile Lower Thirds",
+    "Name Title"
+   ],
+   "urls": [
+    "https://motionvid.ai/templates/simple-profile-lower-thirds-OLVkHyvce1dUdajDdwkG",
+    "https://motionvid.ai/templates/name-lower-third-animation-XAhniob2pgM29avXEJd9"
+   ],
+   "observations": "Black; white pill with an avatar circle, name and small role; slides in from the left."
+  }
+ },
+ {
+  "id": "pc-02",
+  "name": "Handle Pill",
+  "category": "podcast",
+  "description": "Glass pill with the speaker's handle and a follow chip",
+  "niches": [
+   "all short-form"
+  ],
+  "aspects": [
+   "9:16",
+   "16:9",
+   "1:1"
+  ],
+  "preview_aspect": "16:9",
+  "still": "templates/previews/pc-02.jpg",
+  "gif": "templates/previews/pc-02.gif",
+  "design": "templates/podcast/02-handle-pill.json",
+  "content_fields": [
+   "handle",
+   "name",
+   "sub",
+   "button"
+  ],
+  "reference": {
+   "site": "MotionVid",
+   "titles": [
+    "Glass Follow Pill",
+    "Simple Handle Lower Thirds"
+   ],
+   "urls": [
+    "https://motionvid.ai/templates/instagram-lower-third-cOhZSmVN95U8klY02L97",
+    "https://motionvid.ai/templates/simple-handle-lower-thirds-udmRpYi0gSbTjvwj4lH4"
+   ],
+   "observations": "Footage; glass pill starts as an icon and expands to handle + name + Follow button."
+  }
+ },
+ {
+  "id": "pc-03",
+  "name": "Audiogram",
+  "category": "podcast",
+  "description": "Waveform bars driven by the real audio level under a quote line",
+  "niches": [
+   "all short-form"
+  ],
+  "aspects": [
+   "9:16",
+   "16:9",
+   "1:1"
+  ],
+  "preview_aspect": "16:9",
+  "still": "templates/previews/pc-03.jpg",
+  "gif": "templates/previews/pc-03.gif",
+  "design": "templates/podcast/03-audiogram.json",
+  "content_fields": [
+   "title",
+   "subtitle",
+   "total"
+  ],
+  "reference": {
+   "site": "MotionVid",
+   "titles": [
+    "Audio Visualizer",
+    "Podcast Clip Audiogram"
+   ],
+   "urls": [
+    "https://motionvid.ai/templates/audio-visualizer-template-gherPTXXon2ahA2k3Upy",
+    "https://motionvid.ai/templates/podcast-clip-audiogram-cuLNoWVPBfAwRLyJH9WU"
+   ],
+   "observations": "Dark gradient; purple-to-pink waveform bars; title and subtitle; thin progress bar with timecodes."
+  }
+ },
+ {
+  "id": "pc-04",
+  "name": "Quote Card",
+  "category": "podcast",
+  "description": "Quote card with large quotation mark and attribution appears beside the speaker",
+  "niches": [
+   "all short-form"
+  ],
+  "aspects": [
+   "9:16",
+   "16:9",
+   "1:1"
+  ],
+  "preview_aspect": "16:9",
+  "still": "templates/previews/pc-04.jpg",
+  "gif": "templates/previews/pc-04.gif",
+  "design": "templates/podcast/04-quote-card.json",
+  "content_fields": [
+   "quote",
+   "author",
+   "role",
+   "highlight",
+   "accent_words"
+  ],
+  "reference": {
+   "site": "MotionVid",
+   "titles": [
+    "Modern Quote Card"
+   ],
+   "urls": [
+    "https://motionvid.ai/templates/testimonial-video-B0sLzKrMogXvX7N4Urzc"
+   ],
+   "observations": "Purple gradient; white rounded card; blue quote mark; sentence types on; avatar, name, role, stars."
+  }
+ },
+ {
+  "id": "pc-05",
+  "name": "Punch In Caption",
+  "category": "podcast",
+  "description": "Punch-in zoom on key phrases with boxed-keyword captions",
+  "niches": [
+   "all short-form"
+  ],
+  "aspects": [
+   "9:16",
+   "16:9",
+   "1:1"
+  ],
+  "preview_aspect": "16:9",
+  "still": "templates/previews/pc-05.jpg",
+  "gif": "templates/previews/pc-05.gif",
+  "design": "templates/podcast/05-punch-in-caption.json",
+  "content_fields": [
+   "words",
+   "minItems",
+   "max_per_chunk"
+  ],
+  "reference": {
+   "site": "independent",
+   "titles": [],
+   "urls": [],
+   "observations": "Independent: punchy two-word caption groups pop in time with speech."
+  }
+ },
+ {
+  "id": "pc-06",
+  "name": "Progress Bar",
+  "category": "podcast",
+  "description": "Thin progress bar with chapter ticks along the top edge",
+  "niches": [
+   "all short-form"
+  ],
+  "aspects": [
+   "9:16",
+   "16:9",
+   "1:1"
+  ],
+  "preview_aspect": "16:9",
+  "still": "templates/previews/pc-06.jpg",
+  "gif": "templates/previews/pc-06.gif",
+  "design": "templates/podcast/06-progress-bar.json",
+  "content_fields": [
+   "label",
+   "progress"
+  ],
+  "reference": {
+   "site": "independent",
+   "titles": [],
+   "urls": [],
+   "observations": "Independent: thin progress bar with chapter label at the bottom of the frame."
+  }
+ },
+ {
+  "id": "ed-01",
+  "name": "Numbered Steps",
+  "category": "educational",
+  "description": "Numbered nodes appear along a line; the active node enlarges and is recoloured",
+  "niches": [
+   "all short-form"
+  ],
+  "aspects": [
+   "9:16",
+   "16:9",
+   "1:1"
+  ],
+  "preview_aspect": "16:9",
+  "still": "templates/previews/ed-01.jpg",
+  "gif": "templates/previews/ed-01.gif",
+  "design": "templates/educational/01-numbered-steps.json",
+  "content_fields": [
+   "title",
+   "steps",
+   "subtitle",
+   "footer"
+  ],
+  "reference": {
+   "site": "MotionVid",
+   "titles": [
+    "Premium Process Diagram",
+    "Step by Step Circle Process"
+   ],
+   "urls": [
+    "https://motionvid.ai/templates/how-it-works-steps-animation-ci74tv1CN4HmkUHGkDOI",
+    "https://motionvid.ai/templates/circular-process-cycle-animation-rzUed2lGnmBo3DFvNtL3"
+   ],
+   "observations": "Off-white card; serif title; numbered circles connect left to right with labels appearing in sequence."
+  }
+ },
+ {
+  "id": "ed-02",
+  "name": "Definition Card",
+  "category": "educational",
+  "description": "Dictionary-style card types a term, part of speech and a highlighted definition",
+  "niches": [
+   "all short-form"
+  ],
+  "aspects": [
+   "9:16",
+   "16:9",
+   "1:1"
+  ],
+  "preview_aspect": "16:9",
+  "still": "templates/previews/ed-02.jpg",
+  "gif": "templates/previews/ed-02.gif",
+  "design": "templates/educational/02-definition-card.json",
+  "content_fields": [
+   "word",
+   "kind",
+   "definition",
+   "highlight"
+  ],
+  "reference": {
+   "site": "MotionVid",
+   "titles": [
+    "Definition Card"
+   ],
+   "urls": [
+    "https://motionvid.ai/templates/dictionary-definition-animation-S74OsP1jWLKUI5Q0QiNE"
+   ],
+   "observations": "Off-white grid paper with a blue-grey block; lowercase word; NOUN tag; definition types on; a phrase gets yellow highlight."
+  }
+ },
+ {
+  "id": "ed-03",
+  "name": "Checklist Card",
+  "category": "educational",
+  "description": "Card with items ticked and struck through as the speaker reaches them",
+  "niches": [
+   "all short-form"
+  ],
+  "aspects": [
+   "9:16",
+   "16:9",
+   "1:1"
+  ],
+  "preview_aspect": "16:9",
+  "still": "templates/previews/ed-03.jpg",
+  "gif": "templates/previews/ed-03.gif",
+  "design": "templates/educational/03-checklist-card.json",
+  "content_fields": [
+   "title",
+   "items"
+  ],
+  "reference": {
+   "site": "MotionVid",
+   "titles": [
+    "Notes Checklist",
+    "Frosted List Card"
+   ],
+   "urls": [
+    "https://motionvid.ai/templates/checklist-to-do-animation-LJOWYssC7uqicVajzlK4",
+    "https://motionvid.ai/templates/to-do-list-animation-PAaDFUo9snLfMGGwVlTM"
+   ],
+   "observations": "White card; title; checkbox items tick one by one; the last is struck through with a red 'Later' tag."
+  }
+ },
+ {
+  "id": "ed-04",
+  "name": "Versus Lists",
+  "category": "educational",
+  "description": "Two sticker-labelled columns; items appear alternately with ticks and crosses",
+  "niches": [
+   "all short-form"
+  ],
+  "aspects": [
+   "9:16",
+   "16:9",
+   "1:1"
+  ],
+  "preview_aspect": "16:9",
+  "still": "templates/previews/ed-04.jpg",
+  "gif": "templates/previews/ed-04.gif",
+  "design": "templates/educational/04-versus-lists.json",
+  "content_fields": [
+   "left",
+   "right",
+   "left_items",
+   "right_items"
+  ],
+  "reference": {
+   "site": "MotionVid",
+   "titles": [
+    "Versus Sticker Lists",
+    "Butterfly Compare Bars"
+   ],
+   "urls": [
+    "https://motionvid.ai/templates/this-vs-that-comparison-tiba4e6t9yoV0NXnxpps",
+    "https://motionvid.ai/templates/butterfly-chart-animation-iPQYgQBFMllFmDonB49Q"
+   ],
+   "observations": "Versus sticker lists over footage (shared renderer with gm-08)."
+  }
+ },
+ {
+  "id": "ed-05",
+  "name": "Sticky Notes",
+  "category": "educational",
+  "description": "Pastel notes scatter, then gather around one central accent note",
+  "niches": [
+   "all short-form"
+  ],
+  "aspects": [
+   "9:16",
+   "16:9",
+   "1:1"
+  ],
+  "preview_aspect": "16:9",
+  "still": "templates/previews/ed-05.jpg",
+  "gif": "templates/previews/ed-05.gif",
+  "design": "templates/educational/05-sticky-notes.json",
+  "content_fields": [
+   "centre",
+   "notes"
+  ],
+  "reference": {
+   "site": "MotionVid",
+   "titles": [
+    "Sticky Notes"
+   ],
+   "urls": [
+    "https://motionvid.ai/templates/sticky-notes-animation-rq5QTnF3nQ1lKGrLZUO5"
+   ],
+   "observations": "Cork board; pastel sticky notes drop in around a big yellow centre note with handwritten text."
+  }
+ },
+ {
+  "id": "ed-06",
+  "name": "Top List",
+  "category": "educational",
+  "description": "Numbered list where a highlight bar moves to each entry in turn",
+  "niches": [
+   "all short-form"
+  ],
+  "aspects": [
+   "9:16",
+   "16:9",
+   "1:1"
+  ],
+  "preview_aspect": "16:9",
+  "still": "templates/previews/ed-06.jpg",
+  "gif": "templates/previews/ed-06.gif",
+  "design": "templates/educational/06-top-list.json",
+  "content_fields": [
+   "title",
+   "subtitle",
+   "items",
+   "unit",
+   "left",
+   "right"
+  ],
+  "reference": {
+   "site": "MotionVid",
+   "titles": [
+    "Top 5 Countdown List",
+    "Quick Tips List"
+   ],
+   "urls": [
+    "https://motionvid.ai/templates/top-5-countdown-list-u3xZ7e0JPVDUnoNkPTuY",
+    "https://motionvid.ai/templates/quick-tips-list-1I11TOLgL2HO4JVP2Yac"
+   ],
+   "observations": "Off-white; title left; ranked rows slide in one by one; the first row turns orange with a pin icon."
+  }
+ },
+ {
+  "id": "sm-01",
+  "name": "Hook Title",
+  "category": "social-media",
+  "description": "Vertical title card: short hook line with one highlighted phrase over the first frame",
+  "niches": [
+   "all short-form"
+  ],
+  "aspects": [
+   "9:16",
+   "16:9",
+   "1:1"
+  ],
+  "preview_aspect": "16:9",
+  "still": "templates/previews/sm-01.jpg",
+  "gif": "templates/previews/sm-01.gif",
+  "design": "templates/social-media/01-hook-title.json",
+  "content_fields": [
+   "lines",
+   "title",
+   "subtitle"
+  ],
+  "reference": {
+   "site": "MotionVid",
+   "titles": [
+    "Hook Title Card"
+   ],
+   "urls": [
+    "https://motionvid.ai/templates/hook-title-card-Wlp3f81s0Z7QvpZWg0iz"
+   ],
+   "observations": "Black; thin red progress bar at the top; big bold lines slide up through the bottom edge."
+  }
+ },
+ {
+  "id": "sm-02",
+  "name": "Subscribe Cta",
+  "category": "social-media",
+  "description": "Subscribe bar and bell icon animate; the button depresses and changes colour",
+  "niches": [
+   "all short-form"
+  ],
+  "aspects": [
+   "9:16",
+   "16:9",
+   "1:1"
+  ],
+  "preview_aspect": "16:9",
+  "still": "templates/previews/sm-02.jpg",
+  "gif": "templates/previews/sm-02.gif",
+  "design": "templates/social-media/02-subscribe-cta.json",
+  "content_fields": [
+   "button",
+   "sub"
+  ],
+  "reference": {
+   "site": "MotionVid",
+   "titles": [
+    "Subscribe Bar Click",
+    "Link in Bio End Card"
+   ],
+   "urls": [
+    "https://motionvid.ai/templates/like-and-subscribe-animation-afMlXx591f2JywaFx5Qn",
+    "https://motionvid.ai/templates/link-in-bio-end-card-XeQNZrTxSSi1sdmy4cKo"
+   ],
+   "observations": "Footage; white pill '👍 Subscribe 🔔'; red bar slides in beneath; cursor click; pill turns red."
+  }
+ },
+ {
+  "id": "sm-03",
+  "name": "Comment Reply",
+  "category": "social-media",
+  "description": "Comment bubble appears, then the reply bubble pops in beneath",
+  "niches": [
+   "all short-form"
+  ],
+  "aspects": [
+   "9:16",
+   "16:9",
+   "1:1"
+  ],
+  "preview_aspect": "16:9",
+  "still": "templates/previews/sm-03.jpg",
+  "gif": "templates/previews/sm-03.gif",
+  "design": "templates/social-media/03-comment-reply.json",
+  "content_fields": [
+   "comment",
+   "user",
+   "likes",
+   "reply"
+  ],
+  "reference": {
+   "site": "MotionVid",
+   "titles": [
+    "Comment Reply Bubble",
+    "Chat Message Reveal"
+   ],
+   "urls": [
+    "https://motionvid.ai/templates/comment-reply-bubble-9WWhll0CiphzTX8j3RdD",
+    "https://motionvid.ai/templates/chat-bubble-animation-Bs1hihyYnVATgDiGEuKA"
+   ],
+   "observations": "Black; white chat bubble with avatar, bold key words, like count and a tail; pops in; reply appears."
+  }
+ },
+ {
+  "id": "sm-04",
+  "name": "Poll Sticker",
+  "category": "social-media",
+  "description": "Poll with two options and animated percentage bars",
+  "niches": [
+   "all short-form"
+  ],
+  "aspects": [
+   "9:16",
+   "16:9",
+   "1:1"
+  ],
+  "preview_aspect": "16:9",
+  "still": "templates/previews/sm-04.jpg",
+  "gif": "templates/previews/sm-04.gif",
+  "design": "templates/social-media/04-poll-sticker.json",
+  "content_fields": [
+   "question",
+   "options"
+  ],
+  "reference": {
+   "site": "MotionVid",
+   "titles": [
+    "Story Poll Sticker",
+    "Quiz Question Timer"
+   ],
+   "urls": [
+    "https://motionvid.ai/templates/story-poll-sticker-edUhALSOXc2yZnYZKTFK",
+    "https://motionvid.ai/templates/quiz-question-timer-xz0VIRodL42az7uzwQBs"
+   ],
+   "observations": "Purple poll sticker pops in at the bottom; two option pills follow."
+  }
+ },
+ {
+  "id": "sm-05",
+  "name": "Milestone Counter",
+  "category": "social-media",
+  "description": "Card with a count-up to a round number and a confetti-free accent flash",
+  "niches": [
+   "all short-form"
+  ],
+  "aspects": [
+   "9:16",
+   "16:9",
+   "1:1"
+  ],
+  "preview_aspect": "16:9",
+  "still": "templates/previews/sm-05.jpg",
+  "gif": "templates/previews/sm-05.gif",
+  "design": "templates/social-media/05-milestone-counter.json",
+  "content_fields": [
+   "name",
+   "value",
+   "start_value",
+   "unit"
+  ],
+  "reference": {
+   "site": "MotionVid",
+   "titles": [
+    "3D Milestone Card",
+    "Heart Like Burst"
+   ],
+   "urls": [
+    "https://motionvid.ai/templates/subscriber-count-milestone-Zal1zlp1lj2O6rLQlH1Y",
+    "https://motionvid.ai/templates/like-button-animation-9LfWoGjacvgSC7jFJL0y"
+   ],
+   "observations": "Dark card with purple glow; subscriber count climbs to a gold 1,000,000."
+  }
+ },
+ {
+  "id": "sm-06",
+  "name": "Panel Reveal",
+  "category": "social-media",
+  "description": "Photo panels slide in one by one like a carousel delivered as a reel",
+  "niches": [
+   "all short-form"
+  ],
+  "aspects": [
+   "9:16",
+   "16:9",
+   "1:1"
+  ],
+  "preview_aspect": "16:9",
+  "still": "templates/previews/sm-06.jpg",
+  "gif": "templates/previews/sm-06.gif",
+  "design": "templates/social-media/06-panel-reveal.json",
+  "content_fields": [
+   "title",
+   "subtitle",
+   "captions"
+  ],
+  "reference": {
+   "site": "MotionVid",
+   "titles": [
+    "Story Frames",
+    "Phone Carousel"
+   ],
+   "urls": [
+    "https://motionvid.ai/templates/instagram-story-mockup-mAa4eGb0VUmlEtPsJ8wN",
+    "https://motionvid.ai/templates/3d-phone-mockup-animation-sc2mU7vxJIpONrFEbDrd"
+   ],
+   "observations": "Footage; header 'Sophie makes' + 'A week in the studio'; stacked photo panels slide in with small captions."
+  }
+ },
+ {
+  "id": "in-01",
+  "name": "Count Up Stat",
+  "category": "infographics",
+  "description": "Large number counts up with a unit and a caption",
+  "niches": [
+   "all short-form"
+  ],
+  "aspects": [
+   "9:16",
+   "16:9",
+   "1:1"
+  ],
+  "preview_aspect": "16:9",
+  "still": "templates/previews/in-01.jpg",
+  "gif": "templates/previews/in-01.gif",
+  "design": "templates/infographics/01-count-up-stat.json",
+  "content_fields": [
+   "value",
+   "start_value",
+   "prefix",
+   "suffix",
+   "decimals",
+   "label",
+   "sublabel",
+   "note"
+  ],
+  "reference": {
+   "site": "MotionVid",
+   "titles": [
+    "Stat Card Count-Up",
+    "Big Stat Story",
+    "Stat Pop"
+   ],
+   "urls": [
+    "https://motionvid.ai/templates/stat-card-number-counter-2910Y2wrI00nF5GaaXS0",
+    "https://motionvid.ai/templates/big-stat-story-n9DcxVfeeGLivzAl83Os",
+    "https://motionvid.ai/templates/percentage-counter-animation-rK6REYdJDoh3XkBcTqZU"
+   ],
+   "observations": "Count-up stat card (shared renderer with gm-03)."
+  }
+ },
+ {
+  "id": "in-02",
+  "name": "Bar Chart",
+  "category": "infographics",
+  "description": "Horizontal bars grow with labels and percentages",
+  "niches": [
+   "all short-form"
+  ],
+  "aspects": [
+   "9:16",
+   "16:9",
+   "1:1"
+  ],
+  "preview_aspect": "16:9",
+  "still": "templates/previews/in-02.jpg",
+  "gif": "templates/previews/in-02.gif",
+  "design": "templates/infographics/02-bar-chart.json",
+  "content_fields": [
+   "title",
+   "subtitle",
+   "items",
+   "unit",
+   "left",
+   "right"
+  ],
+  "reference": {
+   "site": "MotionVid",
+   "titles": [
+    "Documentary Bar Chart",
+    "Butterfly Compare Bars"
+   ],
+   "urls": [
+    "https://motionvid.ai/templates/horizontal-bar-chart-animation-YQ1fasc3ClN4hD4gBsdl",
+    "https://motionvid.ai/templates/butterfly-chart-animation-iPQYgQBFMllFmDonB49Q"
+   ],
+   "observations": "Paper; serif title and subtitle; horizontal brown bars grow with % labels; the top one circled with a note."
+  }
+ },
+ {
+  "id": "in-03",
+  "name": "Ring Progress",
+  "category": "infographics",
+  "description": "Ring or donut sweeps to a percentage with a centre label",
+  "niches": [
+   "all short-form"
+  ],
+  "aspects": [
+   "9:16",
+   "16:9",
+   "1:1"
+  ],
+  "preview_aspect": "16:9",
+  "still": "templates/previews/in-03.jpg",
+  "gif": "templates/previews/in-03.gif",
+  "design": "templates/infographics/03-ring-progress.json",
+  "content_fields": [
+   "title",
+   "options",
+   "tag"
+  ],
+  "reference": {
+   "site": "MotionVid",
+   "titles": [
+    "Documentary Data Rings",
+    "Pie Chart Marketing Spend"
+   ],
+   "urls": [
+    "https://motionvid.ai/templates/circular-progress-comparison-3lZreZUZtCXTmvMAYejo",
+    "https://motionvid.ai/templates/donut-pie-chart-animation-36Xx6vWZC9HLoSYDI6YL"
+   ],
+   "observations": "Black; title; two rings fill white with counts; a 'leads' tag under the winner."
+  }
+ },
+ {
+  "id": "in-04",
+  "name": "Line Chart",
+  "category": "infographics",
+  "description": "Line draws left to right with an annotation at the peak",
+  "niches": [
+   "all short-form"
+  ],
+  "aspects": [
+   "9:16",
+   "16:9",
+   "1:1"
+  ],
+  "preview_aspect": "16:9",
+  "still": "templates/previews/in-04.jpg",
+  "gif": "templates/previews/in-04.gif",
+  "design": "templates/infographics/04-line-chart.json",
+  "content_fields": [
+   "title",
+   "subtitle",
+   "points",
+   "years",
+   "tag",
+   "source"
+  ],
+  "reference": {
+   "site": "MotionVid",
+   "titles": [
+    "Documentary Line Chart",
+    "Premium Line Chart"
+   ],
+   "urls": [
+    "https://motionvid.ai/templates/documentary-area-chart-animation-wkcIhV4lOcRcjbZERCnF",
+    "https://motionvid.ai/templates/revenue-line-chart-animation-NVWEbfNQKb77o9mLTLH5"
+   ],
+   "observations": "Paper; serif title and subtitle; a line chart draws with an area fill; a black 'Peak' tag; source line."
+  }
+ },
+ {
+  "id": "mi-01",
+  "name": "Centered Type",
+  "category": "minimalist",
+  "description": "Centred type with hairline rules above and below, slow fade",
+  "niches": [
+   "all short-form"
+  ],
+  "aspects": [
+   "9:16",
+   "16:9",
+   "1:1"
+  ],
+  "preview_aspect": "16:9",
+  "still": "templates/previews/mi-01.jpg",
+  "gif": "templates/previews/mi-01.gif",
+  "design": "templates/minimalist/01-centered-type.json",
+  "content_fields": [
+   "name",
+   "role",
+   "tag"
+  ],
+  "reference": {
+   "site": "MotionVid",
+   "titles": [
+    "Simple Centered Lower Thirds",
+    "Serif Chapter Title"
+   ],
+   "urls": [
+    "https://motionvid.ai/templates/simple-centered-lower-thirds-FOhBpPd5jLm8GxzT0H3U",
+    "https://motionvid.ai/templates/cinematic-title-animation-j64X0kd8w030wrw5sCe0"
+   ],
+   "observations": "Black; serif name centred; thin rule under it; tiny letter-spaced role; slow fade."
+  }
+ },
+ {
+  "id": "mi-02",
+  "name": "Line Lower Third",
+  "category": "minimalist",
+  "description": "Thin vertical line, name and role; no box",
+  "niches": [
+   "all short-form"
+  ],
+  "aspects": [
+   "9:16",
+   "16:9",
+   "1:1"
+  ],
+  "preview_aspect": "16:9",
+  "still": "templates/previews/mi-02.jpg",
+  "gif": "templates/previews/mi-02.gif",
+  "design": "templates/minimalist/02-line-lower-third.json",
+  "content_fields": [
+   "name",
+   "role",
+   "tag"
+  ],
+  "reference": {
+   "site": "MotionVid",
+   "titles": [
+    "Simple Line Lower Thirds"
+   ],
+   "urls": [
+    "https://motionvid.ai/templates/simple-line-lower-thirds-9fjd9XegI61zKjJcZFs2"
+   ],
+   "observations": "Black; vertical accent line; bold sans name and small role; slides in from the left."
+  }
+ },
+ {
+  "id": "mi-03",
+  "name": "Paper Quote",
+  "category": "minimalist",
+  "description": "Cream paper texture with a serif quote; one italic word emphasised",
+  "niches": [
+   "all short-form"
+  ],
+  "aspects": [
+   "9:16",
+   "16:9",
+   "1:1"
+  ],
+  "preview_aspect": "16:9",
+  "still": "templates/previews/mi-03.jpg",
+  "gif": "templates/previews/mi-03.gif",
+  "design": "templates/minimalist/03-paper-quote.json",
+  "content_fields": [
+   "quote",
+   "author",
+   "role",
+   "highlight",
+   "accent_words"
+  ],
+  "reference": {
+   "site": "MotionVid",
+   "titles": [
+    "Documentary Highlight",
+    "Editorial Science Intro"
+   ],
+   "urls": [
+    "https://motionvid.ai/templates/elegant-serif-text-animation-J8QqW6BXn3CTfQfi409o",
+    "https://motionvid.ai/templates/editorial-chapter-title-card-S6eQ0IxwxF9nopFW6Sy4"
+   ],
+   "observations": "Terracotta card; serif sentence; the key word in italic with a hand-drawn ellipse."
+  }
+ },
+ {
+  "id": "ex-01",
+  "name": "Neon Sign",
+  "category": "experimental",
+  "description": "Neon tube letters flicker on with a soft glow, dark brick backdrop",
+  "niches": [
+   "all short-form"
+  ],
+  "aspects": [
+   "9:16",
+   "16:9",
+   "1:1"
+  ],
+  "preview_aspect": "16:9",
+  "still": "templates/previews/ex-01.jpg",
+  "gif": "templates/previews/ex-01.gif",
+  "design": "templates/experimental/01-neon-sign.json",
+  "content_fields": [
+   "text",
+   "subtitle"
+  ],
+  "reference": {
+   "site": "MotionVid",
+   "titles": [
+    "Neon Sign"
+   ],
+   "urls": [
+    "https://motionvid.ai/templates/neon-sign-animation-a2Rxi8650k7NcPngpVFu"
+   ],
+   "observations": "Dark brick wall; cyan script 'welcome to the'; pink neon tube letters inside a rounded frame flicker on with glow."
+  }
+ },
+ {
+  "id": "ex-02",
+  "name": "Blob Title",
+  "category": "experimental",
+  "description": "Soft gradient blobs morph behind a sans title",
+  "niches": [
+   "all short-form"
+  ],
+  "aspects": [
+   "9:16",
+   "16:9",
+   "1:1"
+  ],
+  "preview_aspect": "16:9",
+  "still": "templates/previews/ex-02.jpg",
+  "gif": "templates/previews/ex-02.gif",
+  "design": "templates/experimental/02-blob-title.json",
+  "content_fields": [
+   "lines",
+   "title",
+   "subtitle"
+  ],
+  "reference": {
+   "site": "MotionVid",
+   "titles": [
+    "Morphing Blob Title"
+   ],
+   "urls": [
+    "https://motionvid.ai/templates/morphing-blob-text-animation-gObreFrtULWvA8yXrBP2"
+   ],
+   "observations": "Dark; orange and purple blurred blobs morph; bold white title swaps once."
+  }
+ },
+ {
+  "id": "ex-03",
+  "name": "Text Cylinder",
+  "category": "experimental",
+  "description": "Words wrap around a rotating cylinder and settle into a flat title",
+  "niches": [
+   "all short-form"
+  ],
+  "aspects": [
+   "9:16",
+   "16:9",
+   "1:1"
+  ],
+  "preview_aspect": "16:9",
+  "still": "templates/previews/ex-03.jpg",
+  "gif": "templates/previews/ex-03.gif",
+  "design": "templates/experimental/03-text-cylinder.json",
+  "content_fields": [
+   "text",
+   "subtitle"
+  ],
+  "reference": {
+   "site": "MotionVid",
+   "titles": [
+    "Spinning Text Cylinder"
+   ],
+   "urls": [
+    "https://motionvid.ai/templates/3d-spinning-text-animation-5QupmuiwRGYfOuLHemrh"
+   ],
+   "observations": "Blue card; the text repeats on a rotating cylinder that settles into one flat line with a subtitle."
+  }
+ }
+]

@@ -30,6 +30,10 @@ class Gfx(Renderer):
         return img
 
     # ---- helpers ----
+    def ay(self, default: float) -> float:
+        """Vertical anchor (px) for caption blocks: the content's face-aware `anchor_y` when the plan set one."""
+        return float(self.c.content.get("anchor_y", default)) * self.h
+
     def px(self, ratio: float) -> float:
         """Ratio of the 1280-unit grid -> pixels."""
         return ratio * self.unit * 1280

@@ -1,134 +1,134 @@
 {
- "schema_version": 1,
- "id": "mi-02",
- "name": "Line Lower Third",
- "category": "minimalist",
- "version": "1.0.0",
- "description": "Thin vertical line, name and role; no box",
- "reference": {
-  "site": "MotionVid",
-  "titles": [
-   "Simple Line Lower Thirds"
+  "schema_version": 1,
+  "id": "mi-02",
+  "name": "Line Lower Third",
+  "category": "minimalist",
+  "version": "1.0.0",
+  "description": "Thin vertical line, name and role; no box",
+  "reference": {
+    "site": "MotionVid",
+    "titles": [
+      "Simple Line Lower Thirds"
+    ],
+    "urls": [
+      "https://motionvid.ai/templates/simple-line-lower-thirds-9fjd9XegI61zKjJcZFs2"
+    ],
+    "observations": "Black; vertical accent line; bold sans name and small role; slides in from the left."
+  },
+  "research": {
+    "classification": "E",
+    "date": "2026-12-29"
+  },
+  "niches": [
+    "all short-form"
   ],
-  "urls": [
-   "https://motionvid.ai/templates/simple-line-lower-thirds-9fjd9XegI61zKjJcZFs2"
+  "aspects": [
+    "9:16",
+    "16:9",
+    "1:1"
   ],
-  "observations": "Black; vertical accent line; bold sans name and small role; slides in from the left."
- },
- "research": {
-  "classification": "E",
-  "date": "2026-12-29"
- },
- "niches": [
-  "all short-form"
- ],
- "aspects": [
-  "9:16",
-  "16:9",
-  "1:1"
- ],
- "duration": {
-  "min": 2.4,
-  "default": 4.0,
-  "max": 12.0
- },
- "typography": {
-  "family": "Inter",
-  "weight": "semibold",
-  "case": "asis"
- },
- "palette": {
-  "text": "#FFFFFF",
-  "background": "#050505",
-  "line": "#F2D64B",
-  "sub": "#B8B8B8"
- },
- "animation": {
-  "portrait_scale": 1.4,
-  "font_start": 0.055,
-  "sub_size": 0.024,
-  "x": 0.06,
-  "y": 0.74,
-  "line_h": 0.09,
-  "slide": 0.45
- },
- "timing": {
-  "fps": 30,
-  "default_duration": 4.0
- },
- "easing": {
-  "default": "out_expo"
- },
- "transition": {
-  "in": "cut",
-  "out": "cut"
- },
- "layers": {
-  "graphics": "Pillow RGBA layer",
-  "ass": null,
-  "video": "none"
- },
- "sound_effects": [],
- "rendering": {
-  "renderer": "mi02_line_lower_third"
- },
- "customization": [
-  {
-   "slot": "text fields",
-   "type": "see content_schema",
-   "description": "words and numbers"
+  "duration": {
+    "min": 2.4,
+    "default": 4.0,
+    "max": 12.0
   },
-  {
-   "slot": "colors.*",
-   "type": "colour",
-   "description": "override any palette key"
-  }
- ],
- "storyboard": [
-  {
-   "t": 0.0,
-   "beat": "background"
+  "typography": {
+    "family": "Inter",
+    "weight": "semibold",
+    "case": "asis"
   },
-  {
-   "t": 0.3,
-   "beat": "elements enter"
+  "palette": {
+    "text": "#FFFFFF",
+    "background": "#050505",
+    "line": "#F2D64B",
+    "sub": "#B8B8B8"
   },
-  {
-   "t": 3.0,
-   "beat": "hold"
-  }
- ],
- "preview": {
-  "reference_preview": "https://motionvid.ai/templates/simple-line-lower-thirds-9fjd9XegI61zKjJcZFs2"
- },
- "content_schema": {
-  "type": "object",
-  "properties": {
-   "template_id": {
-    "type": "string"
-   },
-   "topic": {
-    "type": "string"
-   },
-   "colors": {
-    "type": "object",
-    "additionalProperties": {
-     "type": "string",
-     "pattern": "^#[0-9A-Fa-f]{6}$"
+  "animation": {
+    "portrait_scale": 1.4,
+    "font_start": 0.055,
+    "sub_size": 0.024,
+    "x": 0.06,
+    "y": 0.76,
+    "line_h": 0.09,
+    "slide": 0.45
+  },
+  "timing": {
+    "fps": 30,
+    "default_duration": 4.0
+  },
+  "easing": {
+    "default": "out_expo"
+  },
+  "transition": {
+    "in": "cut",
+    "out": "cut"
+  },
+  "layers": {
+    "graphics": "Pillow RGBA layer",
+    "ass": null,
+    "video": "none"
+  },
+  "sound_effects": [],
+  "rendering": {
+    "renderer": "mi02_line_lower_third"
+  },
+  "customization": [
+    {
+      "slot": "text fields",
+      "type": "see content_schema",
+      "description": "words and numbers"
+    },
+    {
+      "slot": "colors.*",
+      "type": "colour",
+      "description": "override any palette key"
     }
-   },
-   "name": {
-    "type": "string"
-   },
-   "role": {
-    "type": "string"
-   },
-   "tag": {
-    "type": "string"
-   }
+  ],
+  "storyboard": [
+    {
+      "t": 0.0,
+      "beat": "background"
+    },
+    {
+      "t": 0.3,
+      "beat": "elements enter"
+    },
+    {
+      "t": 3.0,
+      "beat": "hold"
+    }
+  ],
+  "preview": {
+    "reference_preview": "https://motionvid.ai/templates/simple-line-lower-thirds-9fjd9XegI61zKjJcZFs2"
   },
-  "required": [
-   "name"
-  ]
- }
+  "content_schema": {
+    "type": "object",
+    "properties": {
+      "template_id": {
+        "type": "string"
+      },
+      "topic": {
+        "type": "string"
+      },
+      "colors": {
+        "type": "object",
+        "additionalProperties": {
+          "type": "string",
+          "pattern": "^#[0-9A-Fa-f]{6}$"
+        }
+      },
+      "name": {
+        "type": "string"
+      },
+      "role": {
+        "type": "string"
+      },
+      "tag": {
+        "type": "string"
+      }
+    },
+    "required": [
+      "name"
+    ]
+  }
 }

@@ -59,6 +59,7 @@ def _parser() -> argparse.ArgumentParser:
     pl.add_argument("--selections", help="build: JSON list of {template, start, end, content?, reason?}")
     pl.add_argument("--faces", help="build: faces.json from the faces command")
     pl.add_argument("--aspect", default="9:16", choices=["9:16", "16:9", "1:1"])
+    pl.add_argument("--platform", default="all", choices=["all", "instagram", "tiktok", "shorts"], help="build: keep captions inside this platform's safe zone")
     pl.add_argument("--plan", help="approve/render/deliver: edit-plan JSON")
     pl.add_argument("--out", help="build: edit-plan path · render/deliver: output MP4 (deliver: output directory)")
     pl.add_argument("--final", help="deliver: final MP4 to package")
@@ -150,7 +151,7 @@ def main(argv=None) -> int:
                 return env.EXIT_OK
             if args.action == "build":
                 sels = json.load(open(args.selections, encoding="utf-8"))
-                plan.build(args.input, args.transcript, sels, args.out or "edit-plan.json", args.aspect, 30, args.faces)
+                plan.build(args.input, args.transcript, sels, args.out or "edit-plan.json", args.aspect, 30, args.faces, args.platform)
                 return env.EXIT_OK
             if args.action == "approve":
                 plan.approve(args.plan)

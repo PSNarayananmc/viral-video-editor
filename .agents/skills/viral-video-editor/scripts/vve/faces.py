@@ -71,18 +71,37 @@ def detect(path: str, start: float = 0.0, end: float | None = None, step: float 
             "experimental": True}
 
 
-def caption_anchor(faces: dict, start: float, end: float) -> dict:
-    """Suggest where captions should sit in a scene: 'bottom' unless faces occupy the lower third."""
+# Platform UI keep-clear zones for 1080x1920 (published safe-area figures; same values ghost-editor uses).
+SAFE_ZONES = {"instagram": (220, 420, 130), "tiktok": (160, 480, 150), "shorts": (140, 380, 140), "all": (220, 480, 150), "none": (0, 0, 0)}
+
+
+def safe_zone(platform: str = "all") -> dict:
+    """Fractions of a 9:16 frame that platform UI (top bar, captions/buttons, right-hand button column) leaves clear."""
+    top, bottom, right = SAFE_ZONES.get(platform, SAFE_ZONES["all"])
+    return {"top": top / 1920, "bottom": 1 - bottom / 1920, "right": 1 - right / 1080}
+
+
+def caption_anchor(faces: dict, start: float, end: float, platform: str = "all", block_h: float = 0.11) -> dict:
+    """Where captions should sit in a scene (anchor = vertical centre of the caption block, as a fraction of H).
+
+    Same rule ghost-editor applies: below the chin near reading height, else above the head, else as low as
+    the platform allows on a backing — never over the eyes or mouth, and always inside the platform safe zone.
+    """
+    zone = safe_zone(platform)
     in_scene = [b for b in faces.get("boxes", []) if start <= b["t"] <= end]
+    lo, hi = zone["top"] + block_h / 2, zone["bottom"] - block_h / 2
     if not in_scene:
-        return {"anchor_y": 0.66, "reason": "no faces detected in this scene"}
-    lower = sum(1 for b in in_scene if b["y0"] > 0.55)
-    upper = sum(1 for b in in_scene if b["y1"] < 0.5)
-    if lower > len(in_scene) * 0.5:
-        return {"anchor_y": 0.3, "reason": f"{lower}/{len(in_scene)} samples show a face in the lower third"}
-    if upper > len(in_scene) * 0.5:
-        return {"anchor_y": 0.72, "reason": f"faces stay in the upper half ({upper}/{len(in_scene)} samples)"}
-    return {"anchor_y": 0.66, "reason": f"faces present ({len(in_scene)} samples) but clear of the caption band"}
+        return {"anchor_y": round(min(0.66, hi), 3), "zone": "bottom", "reason": "no faces detected in this scene"}
+    chins = sorted(b["y1"] for b in in_scene)
+    tops = sorted(b["y0"] for b in in_scene)
+    chin, top = chins[len(chins) // 2], tops[len(tops) // 2]
+    below = chin + 0.06 + block_h / 2
+    if below <= min(0.7, hi):
+        return {"anchor_y": round(max(0.45, below), 3), "zone": "below-chin", "reason": f"face ends at {chin:.2f} H in {len(in_scene)} samples; captions sit under the chin"}
+    above = top - 0.06 - block_h / 2
+    if above - block_h / 2 >= zone["top"]:
+        return {"anchor_y": round(above, 3), "zone": "above-head", "reason": f"face occupies the lower frame (top at {top:.2f} H); captions go above the head"}
+    return {"anchor_y": round(hi, 3), "zone": "low", "reason": f"face fills the frame (top {top:.2f} H, chin {chin:.2f} H); captions as low as the {platform} safe zone allows"}
 
 
 def save(faces: dict, path: str) -> None:

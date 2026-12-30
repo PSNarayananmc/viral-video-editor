@@ -1,153 +1,155 @@
 {
- "schema_version": 1,
- "id": "dc-04",
- "name": "Word Pop Captions",
- "category": "dynamic-captions",
- "version": "1.0.0",
- "description": "Each word pops (scale 0.8→1 with quick settle) exactly on its timestamp",
- "reference": {
-  "site": "independent",
-  "titles": [],
-  "urls": [],
-  "observations": "Independent variation of Word by Word Captions: one word per beat pops to full centre and exits by zoom."
- },
- "research": {
-  "classification": "T",
-  "date": "2026-12-29"
- },
- "niches": [
-  "all short-form"
- ],
- "aspects": [
-  "9:16"
- ],
- "duration": {
-  "min": 2.2,
-  "default": 3.6,
-  "max": 10.8
- },
- "typography": {
-  "family": "Poppins",
-  "weight": "extrabold",
-  "case": "upper"
- },
- "palette": {
-  "text": "#FFFFFF",
-  "background": "#000000",
-  "accent": "#F2D64B"
- },
- "animation": {
-  "portrait_scale": 1.7,
-  "font_start": 0.11,
-  "pop_dur": 0.28,
-  "hold_scale": 1.0
- },
- "timing": {
-  "fps": 30,
-  "default_duration": 3.6
- },
- "easing": {
-  "default": "out_expo"
- },
- "transition": {
-  "in": "cut",
-  "out": "cut"
- },
- "layers": {
-  "graphics": "Pillow RGBA layer",
-  "ass": null,
-  "video": "none"
- },
- "sound_effects": [],
- "rendering": {
-  "renderer": "dc04_word_pop"
- },
- "customization": [
-  {
-   "slot": "text fields",
-   "type": "see content_schema",
-   "description": "words and numbers"
+  "schema_version": 1,
+  "id": "dc-04",
+  "name": "Word Pop Captions",
+  "category": "dynamic-captions",
+  "version": "1.0.0",
+  "description": "Each word pops (scale 0.8→1 with quick settle) exactly on its timestamp",
+  "reference": {
+    "site": "independent",
+    "titles": [],
+    "urls": [],
+    "observations": "Independent variation of Word by Word Captions: one word per beat pops to full centre and exits by zoom."
   },
-  {
-   "slot": "colors.*",
-   "type": "colour",
-   "description": "override any palette key"
-  }
- ],
- "storyboard": [
-  {
-   "t": 0.0,
-   "beat": "background"
+  "research": {
+    "classification": "T",
+    "date": "2026-12-29"
   },
-  {
-   "t": 0.3,
-   "beat": "elements enter"
+  "niches": [
+    "all short-form"
+  ],
+  "aspects": [
+    "9:16",
+    "16:9",
+    "1:1"
+  ],
+  "duration": {
+    "min": 2.2,
+    "default": 3.6,
+    "max": 10.8
   },
-  {
-   "t": 2.6,
-   "beat": "hold"
-  }
- ],
- "preview": {
-  "reference_preview": null
- },
- "content_schema": {
-  "type": "object",
-  "properties": {
-   "template_id": {
-    "type": "string"
-   },
-   "topic": {
-    "type": "string"
-   },
-   "colors": {
+  "typography": {
+    "family": "Poppins",
+    "weight": "extrabold",
+    "case": "upper"
+  },
+  "palette": {
+    "text": "#FFFFFF",
+    "background": "#000000",
+    "accent": "#F2D64B"
+  },
+  "animation": {
+    "portrait_scale": 1.7,
+    "font_start": 0.11,
+    "pop_dur": 0.28,
+    "hold_scale": 1.0
+  },
+  "timing": {
+    "fps": 30,
+    "default_duration": 3.6
+  },
+  "easing": {
+    "default": "out_expo"
+  },
+  "transition": {
+    "in": "cut",
+    "out": "cut"
+  },
+  "layers": {
+    "graphics": "Pillow RGBA layer",
+    "ass": null,
+    "video": "none"
+  },
+  "sound_effects": [],
+  "rendering": {
+    "renderer": "dc04_word_pop"
+  },
+  "customization": [
+    {
+      "slot": "text fields",
+      "type": "see content_schema",
+      "description": "words and numbers"
+    },
+    {
+      "slot": "colors.*",
+      "type": "colour",
+      "description": "override any palette key"
+    }
+  ],
+  "storyboard": [
+    {
+      "t": 0.0,
+      "beat": "background"
+    },
+    {
+      "t": 0.3,
+      "beat": "elements enter"
+    },
+    {
+      "t": 2.6,
+      "beat": "hold"
+    }
+  ],
+  "preview": {
+    "reference_preview": null
+  },
+  "content_schema": {
     "type": "object",
-    "additionalProperties": {
-     "type": "string",
-     "pattern": "^#[0-9A-Fa-f]{6}$"
-    }
-   },
-   "words": {
-    "type": "array",
-    "items": {
-     "type": "object",
-     "required": [
-      "text",
-      "start",
-      "end"
-     ],
-     "properties": {
-      "text": {
-       "type": "string"
+    "properties": {
+      "template_id": {
+        "type": "string"
       },
-      "start": {
-       "type": "number"
+      "topic": {
+        "type": "string"
       },
-      "end": {
-       "type": "number"
+      "colors": {
+        "type": "object",
+        "additionalProperties": {
+          "type": "string",
+          "pattern": "^#[0-9A-Fa-f]{6}$"
+        }
       },
-      "emphasis": {
-       "type": "string",
-       "enum": [
-        "accent",
-        "strong",
-        "box",
-        "cross",
-        "replace"
-       ]
+      "words": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "required": [
+            "text",
+            "start",
+            "end"
+          ],
+          "properties": {
+            "text": {
+              "type": "string"
+            },
+            "start": {
+              "type": "number"
+            },
+            "end": {
+              "type": "number"
+            },
+            "emphasis": {
+              "type": "string",
+              "enum": [
+                "accent",
+                "strong",
+                "box",
+                "cross",
+                "replace"
+              ]
+            }
+          }
+        }
+      },
+      "minItems": {
+        "type": "integer"
+      },
+      "max_per_chunk": {
+        "type": "integer"
       }
-     }
-    }
-   },
-   "minItems": {
-    "type": "integer"
-   },
-   "max_per_chunk": {
-    "type": "integer"
-   }
-  },
-  "required": [
-   "words"
-  ]
- }
+    },
+    "required": [
+      "words"
+    ]
+  }
 }

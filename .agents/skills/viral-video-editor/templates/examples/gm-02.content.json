@@ -1,8 +1,11 @@
 {
  "a": "BCN",
  "b": "CPH",
- "status": "oversold",
+ "status": "In flight",
  "ta": "09:40",
  "tb": "12:20",
- "topic": "flight"
+ "topic": "flight",
+ "a_name": "Barcelona",
+ "b_name": "Copenhagen",
+ "remaining": "3m"
 }

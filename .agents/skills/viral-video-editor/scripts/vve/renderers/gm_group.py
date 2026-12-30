@@ -41,62 +41,115 @@ class KillFeed(Gfx):
 
 @register("gm02_scoreboard_bar")
 class ScoreboardBar(Gfx):
+    """Flight-style travel card: navy card with a dotted texture, status pill, big airport codes with city
+    names, an orange arc flying from A to B, and a depart / remaining / arrive row (reference: Flight Progress Card)."""
+
     def setup(self):
         c, p = self.c, self.p
-        fnt, self.size = self.fit_font(max(c.content.get("a", "BCN"), c.content.get("b", "CPH")), 0.075, 0.3 * self.w, 0.03, "JetBrains Mono", "bold")
-        self.a, self.b = self.sprite(str(c.content.get("a", "BCN")), fnt, self.pal("text")), self.sprite(str(c.content.get("b", "CPH")), fnt, self.pal("text"))
-        sf = self.font(self.px(p["tag_size"]), "JetBrains Mono", "medium")
-        self.status = self.sprite("● " + str(c.content.get("status", "on schedule")), sf, self.pal("ok" if "time" in str(c.content.get("status")) else "warn"))
-        self.ta, self.tb = self.sprite(str(c.content.get("ta", "09:40")), sf, self.pal("text")), self.sprite(str(c.content.get("tb", "12:20")), sf, self.pal("dim"))
-        self.cw, self.ch = p["card_w"] * self.w, p["card_h"] * self.h * (0.75 if self.h > self.w else 1.0)
+        self.a, self.b = str(c.content.get("a", "BCN")).upper(), str(c.content.get("b", "CPH")).upper()
+        self.an, self.bn = str(c.content.get("a_name", "")), str(c.content.get("b_name", ""))
+        self.status = str(c.content.get("status", "In flight"))
+        self.ta, self.tb, self.tr = str(c.content.get("ta", "09:40")), str(c.content.get("tb", "12:25")), str(c.content.get("remaining", "3m"))
+        self.cw, self.ch = p["card_w"] * self.w, p["card_h"] * self.h * (0.72 if self.h > self.w else 1.0)
+        if self.h > self.w:
+            self.cw = min(self.cw, 0.92 * self.w)
+        fnt, self.size = self.fit_font(max(self.a, self.b), 0.2, 0.2 * self.cw, 0.03, "Poppins", "bold")
+        self.a_s, self.b_s = self.sprite(self.a, fnt, self.pal("text")), self.sprite(self.b, fnt, self.pal("text"))
+        self.b_hot = self.sprite(self.b, fnt, self.pal("accent"))
+        sf = self.font(self.ch * p["tag_size"], "Inter", "medium")
+        self.an_s = self.sprite(self.an, sf, self.pal("dim")) if self.an else None
+        self.bn_s = self.sprite(self.bn, sf, self.pal("dim")) if self.bn else None
+        self.status_s = self.sprite("●  " + self.status, sf, self.pal("accent"))
+        lf = self.font(self.ch * 0.042, "Inter", "semibold")
+        self.labs = [self.sprite(s, lf, self.pal("dim"), tracking=0.1) for s in ("DEPARTED", "REMAINING", "ARRIVED")]
+        tf = self.font(self.ch * 0.075, "Inter", "semibold")
+        self.tfs = [self.sprite(self.ta, tf, self.pal("text")), self.sprite(self.tr, tf, self.pal("accent")), self.sprite(self.tb, tf, self.pal("text"))]
+        self.tb_hot = self.sprite(self.tb, tf, self.pal("accent"))
+        self.x_s = self.sprite("×", self.font(self.ch * 0.09, "Inter", "regular"), self.pal("dim"))
+
+    def _dots(self):
+        d = G.canvas(int(self.cw), int(self.ch)); dr = ImageDraw.Draw(d)
+        step = max(6, int(self.cw * 0.018))
+        for y in range(step // 2, int(self.ch), step):
+            for x in range(step // 2, int(self.cw), step):
+                dr.point((x, y), fill=(255, 255, 255, 26))
+        return d
 
     def draw(self, t, img):
         p = self.p
         x0, y0 = (self.w - self.cw) / 2, (self.h - self.ch) / 2
-        card(img, x0, y0, self.cw, self.ch, self.pal("card"), self.px(0.03), 1.0)
-        card(img, x0, y0, self.cw, self.ch * 0.1, self.pal("accent"), self.px(0.03), 1.0)
-        cy = y0 + self.ch * 0.5
-        ax, bx = x0 + self.cw * 0.17, x0 + self.cw * 0.83
-        self.put(img, self.a, ax, cy, **S.anim(t, 0.1, "fade", 0.3))
-        self.put(img, self.b, bx, cy, **S.anim(t, 0.1, "fade", 0.3))
+        a = S.anim(t, 0.0, "zoom", 0.5, from_scale=0.92)
+        if a.get("alpha", 1) <= 0:
+            return
+        card(img, x0, y0, self.cw, self.ch, self.pal("card"), self.px(0.03), a.get("alpha", 1))
+        dots = self._dots()
+        dots.putalpha(dots.getchannel("A").point(lambda v: int(v * a.get("alpha", 1))))
+        G.over(img, dots, (int(x0), int(y0)))
+        pil = G.canvas(int(self.cw), int(self.ch)); pd = ImageDraw.Draw(pil)
+        pw = self.status_s.w + self.ch * 0.06
+        pd.rounded_rectangle([self.cw * 0.035, self.ch * 0.07, self.cw * 0.035 + pw, self.ch * 0.07 + self.ch * 0.11], radius=self.ch * 0.055, fill=self.pal("accent") + (46,))
+        G.over(img, pil, (int(x0), int(y0)))
+        S.place(img, _left(self.status_s), x0 + self.cw * 0.035 + self.ch * 0.03, y0 + self.ch * 0.125, alpha=a.get("alpha", 1))
+        S.place(img, self.x_s, x0 + self.cw - self.ch * 0.07, y0 + self.ch * 0.125, alpha=a.get("alpha", 1))
+        cy = y0 + self.ch * 0.44
+        ax, bx = x0 + self.cw * 0.1, x0 + self.cw * 0.9
+        fa = S.anim(t, 0.15, "fade", 0.4)
+        S.place(img, _left(self.a_s), ax, cy, **fa)
+        S.place(img, self.b_hot if t >= p["arc_dur"] + 0.3 else self.b_s, bx, cy, **fa)
+        if self.an_s:
+            S.place(img, _left(self.an_s), ax + self.size * 0.04, cy + self.size * 0.32, **fa)
+        if self.bn_s:
+            S.place(img, self.bn_s, bx - self.size * 0.04, cy + self.size * 0.32, **fa)
         k = E.out_cubic(E.progress(t, 0.3, 0.3 + p["arc_dur"]))
-        pts = []
-        for i in range(41):
-            u = i / 40 * k
-            pts.append((E.mix(ax, bx, u), cy - self.size * 0.9 * math.sin(u * math.pi)))
+        px0, px1 = ax + self.a_s.w + self.size * 0.25, bx - self.b_s.w - self.size * 0.25
+        pts = [(E.mix(px0, px1, i / 40 * k), cy - self.size * 0.15 - self.ch * 0.26 * math.sin((i / 40 * k) * math.pi)) for i in range(41)]
         if k > 0:
-            SH.line_at(img, pts, self.pal("accent") + (255,), max(2, int(self.px(0.0025))))
+            SH.line_at(img, pts, self.pal("accent") + (255,), max(2, int(self.px(0.002))), 1.0)
             G.over(img, SH.circle(int(self.px(0.006)), self.pal("accent") + (255,)), (int(pts[-1][0] - self.px(0.003)), int(pts[-1][1] - self.px(0.003))))
-        self.put(img, self.status, (ax + bx) / 2, cy + self.size * 0.9, **S.anim(t, 0.8, "fade", 0.4))
-        self.put(img, self.ta, ax, cy + self.size * 1.6, **S.anim(t, 0.4, "fade", 0.4))
-        self.put(img, self.tb, bx, cy + self.size * 1.6, **S.anim(t, 0.4, "fade", 0.4))
-
+        ly = y0 + self.ch * 0.78
+        cols = (x0 + self.cw * 0.1, x0 + self.cw * 0.5, x0 + self.cw * 0.9)
+        for i, (lab, val) in enumerate(zip(self.labs, self.tfs)):
+            al = S.anim(t, 0.4 + i * 0.15, "fade", 0.4)
+            S.place(img, lab, cols[i], ly, **al)
+            S.place(img, self.tb_hot if (i == 2 and t >= p["arc_dur"] + 0.3) else val, cols[i], ly + self.ch * 0.085, **al)
+        SH.dashed_line(img, (cols[0], ly + self.ch * 0.14), (cols[2], ly + self.ch * 0.14), self.pal("dim") + (120,), max(1, int(self.px(0.0015))), 6, 5)
+        SH.line_at(img, [(cols[0], ly + self.ch * 0.14), (E.mix(cols[0], cols[2], min(1.0, t / (p["arc_dur"] + 0.3))), ly + self.ch * 0.14)], self.pal("accent") + (255,), max(2, int(self.px(0.002))))
 
 @register("in01_count_up_stat")
 class CountUpStat(Gfx):
+    """Dark stat card: label on top in the accent colour, three dots top-right, huge value counting up,
+    delta below (reference: Stat Card Count-Up; gm-03 shares this renderer)."""
+
     def setup(self):
         c, p = self.c, self.p
         self.v, self.v0 = float(c.content.get("value", 0)), float(c.content.get("start_value", 0))
         self.dec = int(c.content.get("decimals", 0))
         self.prefix, self.suffix = str(c.content.get("prefix", "")), str(c.content.get("suffix", ""))
         self.label, self.sub = str(c.content.get("label", "")), str(c.content.get("sublabel", ""))
-        fnt, self.size = self.fit_font(self.prefix + f"{self.v:,.{self.dec}f}" + self.suffix, p["font_start"], p["card_w"] * self.w * 0.9, 0.04, "Inter", "bold")
+        fnt, self.size = self.fit_font(self.prefix + f"{self.v:,.{self.dec}f}" + self.suffix, p["font_start"], p["card_w"] * self.w * 0.86, 0.04, "Poppins", "bold")
         self.fnt = fnt
-        self.lab = self.sprite(self.label, self.font(self.px(0.03), "Inter", "medium"), self.pal("label")) if self.label else None
-        self.sub_s = self.sprite(self.sub, self.font(self.px(p["delta_size"]), "Inter", "bold"), self.pal("accent")) if self.sub else None
-        self.cw, self.ch = p["card_w"] * self.w, p["card_h"] * self.h * (0.75 if self.h > self.w else 1.0)
+        self.lab = self.sprite(self.label, self.font(self.ch_h() * 0.075, "Inter", "medium"), self.pal("accent")) if self.label else None
+        self.sub_s = self.sprite(self.sub, self.font(self.ch_h() * p["delta_size"], "Inter", "semibold"), self.pal("accent")) if self.sub else None
+        self.cw, self.ch = p["card_w"] * self.w, self.ch_h()
+
+    def ch_h(self):
+        p = self.p
+        return p["card_h"] * self.h * (0.62 if self.h > self.w else 1.0)
 
     def draw(self, t, img):
         p = self.p
         x0, y0 = (self.w - self.cw) / 2, (self.h - self.ch) / 2
-        card(img, x0, y0, self.cw, self.ch, self.pal("card"), self.px(0.03), 1.0)
+        a = S.anim(t, 0.0, "zoom", 0.5, from_scale=0.94)
+        card(img, x0, y0, self.cw, self.ch, self.pal("card"), self.px(0.03), a.get("alpha", 1))
         if self.lab:
-            self.put(img, self.lab, self.w / 2, y0 + self.ch * 0.22, **S.anim(t, 0.1, "fade", 0.3))
+            self.put(img, self.lab, self.w / 2, y0 + self.ch * 0.17, **S.anim(t, 0.1, "fade", 0.3))
+            r = max(2, int(self.ch * 0.008))
+            for i in range(3):
+                G.over(img, SH.circle(int(r * 2), self.pal("accent") + (int(200 * E.progress(t, 0.3, 0.6)),)), (int(x0 + self.cw - self.ch * 0.1 - i * r * 3.5), int(y0 + self.ch * 0.16 - r)))
         v = E.mix(self.v0, self.v, E.out_cubic(E.progress(t, 0.2, 0.2 + p["count_dur"])))
-        self.put(img, self.sprite(self.prefix + f"{v:,.{self.dec}f}" + self.suffix, self.fnt, self.pal("text")), self.w / 2, y0 + self.ch * 0.55)
+        self.put(img, self.sprite(self.prefix + f"{v:,.{self.dec}f}" + self.suffix, self.fnt, self.pal("text")), self.w / 2, y0 + self.ch * 0.54)
         if self.sub_s:
-            self.put(img, self.sub_s, self.w / 2, y0 + self.ch * 0.8, **S.anim(t, 0.2 + p["count_dur"] * 0.7, "rise", 0.4))
-
+            self.put(img, self.sub_s, self.w / 2, y0 + self.ch * 0.76, **S.anim(t, 0.2 + p["count_dur"] * 0.7, "rise", 0.4))
 
 @register("gm04_moment_zoom")
 class MomentZoom(Gfx):
@@ -212,43 +265,45 @@ class BarChart(Gfx):
 
 @register("in03_ring_progress")
 class RingProgress(Gfx):
+    """Black card, small title on top, one large and one smaller white progress ring with label + value,
+    and a white pill under the leader (reference: Documentary Data Rings)."""
+
     def setup(self):
         c, p = self.c, self.p
         self.title = str(c.content.get("title", ""))
         self.opts = c.content["options"]
         self.tag = str(c.content.get("tag", ""))
-        tf, self.ts = self.fit_font(self.title, p["title_size"], 0.86 * self.w, 0.02, "Inter", "semibold")
+        tf, self.ts = self.fit_font(self.title, p["title_size"], 0.86 * self.w, 0.02, "Inter", "bold")
         self.title_s = self.sprite(self.title, tf, self.pal("text"))
-        self.r = self.px(p["ring_r"]) * 1.6
-        self.labs = [self.sprite(str(o["label"]), self.font(self.r * 0.17, "Inter", "semibold"), self.pal("text")) for o in self.opts]
-        self.nums = [self.sprite(f"{int(round(float(o['value'])))}%", self.font(self.r * 0.3, "Inter", "semibold"), self.pal("text")) for o in self.opts]
-        self.tag_s = self.sprite(self.tag, self.font(self.r * 0.15, "Inter", "semibold"), self.pal("tag_text")) if self.tag else None
+        big = min(self.h * 0.5, self.w * 0.36)
+        self.radii = [big / 2 * (1.0 if i == 0 else (0.58 if len(self.opts) > 1 else 1.0)) for i in range(len(self.opts))]
+        self.labs = [self.sprite(str(o["label"]), self.font(r * 0.15, "Inter", "semibold"), self.pal("dim"), tracking=0.12) for o, r in zip(self.opts, self.radii)]
+        self.tag_s = self.sprite(self.tag, self.font(self.h * 0.03, "Inter", "semibold"), self.pal("tag_text")) if self.tag else None
 
     def draw(self, t, img):
         p = self.p
         G.over(img, self.bg_frame(self.pal("background")))
-        self.put(img, self.title_s, self.w / 2, self.h * 0.2, **S.anim(t, 0.0, "fade", 0.4))
+        self.put(img, self.title_s, self.w / 2, self.h * 0.1, **S.anim(t, 0.0, "fade", 0.4))
         n = len(self.opts)
-        rw = self.r * 2
-        gap = self.w * 0.12
-        total = n * rw + (n - 1) * gap
-        x = self.w / 2 - total / 2 + rw / 2
-        cy = self.h * 0.5
-        for i, o in enumerate(self.opts):
-            k = E.out_cubic(E.progress(t, 0.4, 0.4 + p["count_dur"]))
-            G.over(img, SH.ring(int(rw), self.pal("track") + (255,), int(self.px(p["ring_w"]))), (int(x - rw / 2), int(cy - rw / 2)))
-            G.over(img, SH.ring(int(rw), self.pal("ring") + (255,), int(self.px(p["ring_w"])), float(o["value"]) / 100 * k), (int(x - rw / 2), int(cy - rw / 2)))
-            self.put(img, self.labs[i], x, cy - self.r * 0.25, **S.anim(t, 0.2 + i * 0.2, "fade", 0.3))
-            self.put(img, self.sprite(f"{int(round(float(o['value']) * k))}%", self.font(self.r * 0.3, "Inter", "semibold"), self.pal("text")), x, cy + self.r * 0.2)
-            x += rw + gap
+        total = sum(self.radii) * 2 + (n - 1) * self.w * 0.05
+        x = self.w / 2 - total / 2
+        cy = self.h * 0.56
+        k = E.out_cubic(E.progress(t, 0.4, 0.4 + p["count_dur"]))
+        for i, (o, r) in enumerate(zip(self.opts, self.radii)):
+            rw = int(r * 2)
+            G.over(img, SH.ring(rw, self.pal("track") + (255,), int(self.px(p["ring_w"])), ss=3), (int(x), int(cy - r)))
+            G.over(img, SH.ring(rw, self.pal("ring") + (255,), int(self.px(p["ring_w"])), float(o["value"]) / 100 * k, ss=3), (int(x), int(cy - r)))
+            self.put(img, self.labs[i], x + r, cy - r * 0.25, **S.anim(t, 0.2 + i * 0.2, "fade", 0.3))
+            self.put(img, self.sprite(f"{int(round(float(o['value']) * k))}%", self.font(r * 0.5, "Inter", "bold"), self.pal("text")), x + r, cy + r * 0.2)
+            x += rw + self.w * 0.05
         if self.tag_s:
             best = max(range(n), key=lambda j: float(self.opts[j]["value"]))
-            bx = self.w / 2 - total / 2 + best * (rw + gap) + rw / 2
+            bx = self.w / 2 - total / 2 + sum(self.radii[:best]) * 2 + best * self.w * 0.05 + self.radii[best]
             a = S.anim(t, p["tag_start"], "pop", 0.35)
             if a.get("alpha", 1) > 0:
-                G.over(img, SH.pill(self.tag_s.w + self.r * 0.3, self.tag_s.h + self.r * 0.1, self.pal("tag") + (int(255 * a.get("alpha", 1)),)), (int(bx - (self.tag_s.w + self.r * 0.3) / 2), int(cy + rw / 2 + self.r * 0.05)))
-                self.put(img, self.tag_s, bx, cy + rw / 2 + self.r * 0.05 + (self.tag_s.h + self.r * 0.1) / 2, alpha=a.get("alpha", 1))
-
+                pw, ph = self.tag_s.w + self.h * 0.04, self.tag_s.h + self.h * 0.022
+                G.over(img, SH.pill(int(pw), int(ph), self.pal("tag") + (int(255 * a.get("alpha", 1)),)), (int(bx - pw / 2 * a.get("scale", 1)), int(cy + self.radii[best] + self.h * 0.03 - (ph / 2) * (a.get("scale", 1) - 1))))
+                self.put(img, self.tag_s, bx, cy + self.radii[best] + self.h * 0.03 + ph / 2, **a)
 
 @register("in04_line_chart")
 class LineChart(Gfx):

@@ -1,162 +1,171 @@
 {
- "schema_version": 1,
- "id": "dc-02",
- "name": "Boxed Keyword Captions",
- "category": "dynamic-captions",
- "version": "1.0.0",
- "description": "Bold uppercase captions; key phrase gets a solid accent box that pops in when spoken",
- "reference": {
-  "site": "MotionVid",
-  "titles": [
-   "Word Box Highlights"
+  "schema_version": 1,
+  "id": "dc-02",
+  "name": "Boxed Keyword Captions",
+  "category": "dynamic-captions",
+  "version": "1.0.0",
+  "description": "Word-timed caption block with blue keyword boxes and yellow accent underlines (reference: Word Box Highlights).",
+  "reference": {
+    "site": "MotionVid",
+    "titles": [
+      "Word Box Highlights"
+    ],
+    "urls": [
+      "https://motionvid.ai/templates/text-highlight-animation-S8X8wqFBII0NgmFaijKb"
+    ],
+    "observations": "Uppercase bold white caption block on a translucent black rounded bar; keywords in a blue box, others underlined yellow."
+  },
+  "research": {
+    "classification": "T",
+    "date": "2026-12-29"
+  },
+  "niches": [
+    "all short-form"
   ],
-  "urls": [
-   "https://motionvid.ai/templates/text-highlight-animation-S8X8wqFBII0NgmFaijKb"
+  "aspects": [
+    "9:16",
+    "16:9"
   ],
-  "observations": "Uppercase bold white caption block on a translucent black rounded bar; keywords in a blue box, others underlined yellow."
- },
- "research": {
-  "classification": "T",
-  "date": "2026-12-29"
- },
- "niches": [
-  "all short-form"
- ],
- "aspects": [
-  "9:16",
-  "16:9"
- ],
- "duration": {
-  "min": 3.0,
-  "default": 5.0,
-  "max": 15.0
- },
- "typography": {
-  "family": "Poppins",
-  "weight": "bold",
-  "case": "upper"
- },
- "palette": {
-  "text": "#FFFFFF",
-  "background": "#000000",
-  "box": "#3B45D6",
-  "underline": "#F2D64B",
-  "bar": "#000000"
- },
- "animation": {
-  "portrait_scale": 1.9,
-  "font_start": 0.042,
-  "line_gap": 1.22,
-  "max_width": 0.8,
-  "bar_alpha": 0.55,
-  "bar_pad": 0.05
- },
- "timing": {
-  "fps": 30,
-  "default_duration": 5.0
- },
- "easing": {
-  "default": "out_expo"
- },
- "transition": {
-  "in": "cut",
-  "out": "cut"
- },
- "layers": {
-  "graphics": "Pillow RGBA layer",
-  "ass": null,
-  "video": "none"
- },
- "sound_effects": [],
- "rendering": {
-  "renderer": "dc02_boxed_keywords"
- },
- "customization": [
-  {
-   "slot": "text fields",
-   "type": "see content_schema",
-   "description": "words and numbers"
+  "duration": {
+    "min": 3.0,
+    "default": 5.0,
+    "max": 15.0
   },
-  {
-   "slot": "colors.*",
-   "type": "colour",
-   "description": "override any palette key"
-  }
- ],
- "storyboard": [
-  {
-   "t": 0.0,
-   "beat": "background"
+  "typography": {
+    "family": "Poppins",
+    "weight": "extrabold",
+    "case": "upper"
   },
-  {
-   "t": 0.3,
-   "beat": "elements enter"
+  "palette": {
+    "text": "#FFFFFF",
+    "background": "#000000",
+    "box": "#2230D8",
+    "underline": "#F2D64B",
+    "bar": "#000000"
   },
-  {
-   "t": 4.0,
-   "beat": "hold"
-  }
- ],
- "preview": {
-  "reference_preview": "https://motionvid.ai/templates/text-highlight-animation-S8X8wqFBII0NgmFaijKb"
- },
- "content_schema": {
-  "type": "object",
-  "properties": {
-   "template_id": {
-    "type": "string"
-   },
-   "topic": {
-    "type": "string"
-   },
-   "colors": {
+  "animation": {
+    "portrait_scale": 1.9,
+    "font_start": 0.042,
+    "line_gap": 1.3,
+    "max_width": 0.8,
+    "bar_alpha": 0.0,
+    "bar_pad": 0.05,
+    "block_w": 0.66,
+    "anchor_y": 0.5,
+    "max_lines": 4
+  },
+  "timing": {
+    "fps": 30,
+    "default_duration": 5.0
+  },
+  "easing": {
+    "default": "out_expo"
+  },
+  "transition": {
+    "in": "cut",
+    "out": "cut"
+  },
+  "layers": {
+    "graphics": "Pillow RGBA layer",
+    "ass": null,
+    "video": "none"
+  },
+  "sound_effects": [],
+  "rendering": {
+    "renderer": "dc02_boxed_keywords"
+  },
+  "customization": [
+    {
+      "slot": "text fields",
+      "type": "see content_schema",
+      "description": "words and numbers"
+    },
+    {
+      "slot": "colors.*",
+      "type": "colour",
+      "description": "override any palette key"
+    }
+  ],
+  "storyboard": [
+    {
+      "t": 0.0,
+      "beat": "background"
+    },
+    {
+      "t": 0.3,
+      "beat": "elements enter"
+    },
+    {
+      "t": 4.0,
+      "beat": "hold"
+    }
+  ],
+  "preview": {
+    "reference_preview": "https://motionvid.ai/templates/text-highlight-animation-S8X8wqFBII0NgmFaijKb"
+  },
+  "content_schema": {
     "type": "object",
-    "additionalProperties": {
-     "type": "string",
-     "pattern": "^#[0-9A-Fa-f]{6}$"
-    }
-   },
-   "words": {
-    "type": "array",
-    "items": {
-     "type": "object",
-     "required": [
-      "text",
-      "start",
-      "end"
-     ],
-     "properties": {
-      "text": {
-       "type": "string"
+    "properties": {
+      "template_id": {
+        "type": "string"
       },
-      "start": {
-       "type": "number"
+      "topic": {
+        "type": "string"
       },
-      "end": {
-       "type": "number"
+      "colors": {
+        "type": "object",
+        "additionalProperties": {
+          "type": "string",
+          "pattern": "^#[0-9A-Fa-f]{6}$"
+        }
       },
-      "emphasis": {
-       "type": "string",
-       "enum": [
-        "accent",
-        "strong",
-        "box",
-        "cross",
-        "replace"
-       ]
+      "words": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "required": [
+            "text",
+            "start",
+            "end"
+          ],
+          "properties": {
+            "text": {
+              "type": "string"
+            },
+            "start": {
+              "type": "number"
+            },
+            "end": {
+              "type": "number"
+            },
+            "emphasis": {
+              "type": "string",
+              "enum": [
+                "accent",
+                "strong",
+                "box",
+                "cross",
+                "replace"
+              ]
+            }
+          }
+        }
+      },
+      "minItems": {
+        "type": "integer"
+      },
+      "max_per_chunk": {
+        "type": "integer"
+      },
+      "anchor_y": {
+        "type": "number",
+        "minimum": 0.2,
+        "maximum": 0.9,
+        "description": "Vertical centre of the caption block as a fraction of the frame height (set by the plan from face detection)."
       }
-     }
-    }
-   },
-   "minItems": {
-    "type": "integer"
-   },
-   "max_per_chunk": {
-    "type": "integer"
-   }
-  },
-  "required": [
-   "words"
-  ]
- }
+    },
+    "required": [
+      "words"
+    ]
+  }
 }

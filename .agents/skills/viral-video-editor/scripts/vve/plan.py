@@ -85,7 +85,7 @@ def _auto_content(design: dict, words: list[dict], provided: dict, t0: float, t1
     return content
 
 
-def build(source: str, transcript_path: str, selections: list[dict], out: str, aspect: str = "9:16", fps: float = 30, faces_path: str | None = None, log=print) -> dict:
+def build(source: str, transcript_path: str, selections: list[dict], out: str, aspect: str = "9:16", fps: float = 30, faces_path: str | None = None, platform: str = "all", log=print) -> dict:
     tr = json.load(open(transcript_path, encoding="utf-8"))
     words = tr.get("words", [])
     from . import analyze
@@ -101,7 +101,9 @@ def build(source: str, transcript_path: str, selections: list[dict], out: str, a
         design = tpl[tid][1]
         t0, t1 = float(sel["start"]), float(sel["end"])
         content = _auto_content(design, words, sel.get("content", {}), t0, t1, keywords)
-        anchor = faces.caption_anchor(fc, t0, t1)
+        anchor = faces.caption_anchor(fc, t0, t1, platform)
+        if fc.get("boxes") and "anchor_y" in design.get("content_schema", {}).get("properties", {}) and "anchor_y" not in content:
+            content["anchor_y"] = anchor["anchor_y"]  # face-aware caption height for caption templates
         scenes.append({"id": f"s{i + 1}", "template": tid, "template_name": design["name"], "start": t0, "end": t1,
                        "content": content, "reason": sel.get("reason", ""), "caption_anchor": anchor})
     plan = {"version": 1, "source": str(source), "aspect": aspect, "fps": fps, "scenes": scenes,

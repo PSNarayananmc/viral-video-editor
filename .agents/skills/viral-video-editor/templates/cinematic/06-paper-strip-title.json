@@ -1,139 +1,141 @@
 {
- "schema_version": 1,
- "id": "ci-06",
- "name": "Paper Strip Title",
- "category": "cinematic",
- "version": "1.0.0",
- "description": "Torn paper strips with black text appear word by word over the footage; one accent strip",
- "reference": {
-  "site": "MotionVid",
-  "titles": [
-   "Paper Strip Title"
+  "schema_version": 1,
+  "id": "ci-06",
+  "name": "Paper Strip Title",
+  "category": "cinematic",
+  "version": "1.0.0",
+  "description": "Torn paper strips with black text appear word by word over the footage; one accent strip",
+  "reference": {
+    "site": "MotionVid",
+    "titles": [
+      "Paper Strip Title"
+    ],
+    "urls": [
+      "https://motionvid.ai/templates/torn-paper-text-title-4Usrm04jABDwQ7bWnD18"
+    ],
+    "observations": "Dark blurred footage; torn-paper strips carry bold text; the second strip is highlighted yellow; small red marks."
+  },
+  "research": {
+    "classification": "E",
+    "date": "2026-12-29"
+  },
+  "niches": [
+    "all short-form"
   ],
-  "urls": [
-   "https://motionvid.ai/templates/torn-paper-text-title-4Usrm04jABDwQ7bWnD18"
+  "aspects": [
+    "9:16",
+    "16:9",
+    "1:1"
   ],
-  "observations": "Dark blurred footage; torn-paper strips carry bold text; the second strip is highlighted yellow; small red marks."
- },
- "research": {
-  "classification": "E",
-  "date": "2026-12-29"
- },
- "niches": [
-  "all short-form"
- ],
- "aspects": [
-  "9:16",
-  "16:9",
-  "1:1"
- ],
- "duration": {
-  "min": 2.4,
-  "default": 4.0,
-  "max": 12.0
- },
- "typography": {
-  "family": "Inter",
-  "weight": "bold",
-  "case": "asis"
- },
- "palette": {
-  "text": "#111111",
-  "background": "#000000",
-  "strip": "#F7F5EF",
-  "highlight": "#F5D93A",
-  "mark": "#E24A3B"
- },
- "animation": {
-  "portrait_scale": 2.2,
-  "font_start": 0.075,
-  "line_gap": 1.2,
-  "strip_pad": 0.2,
-  "wipe_dur": 0.45,
-  "blur": 14,
-  "x": 0.08
- },
- "timing": {
-  "fps": 30,
-  "default_duration": 4.0
- },
- "easing": {
-  "default": "out_expo"
- },
- "transition": {
-  "in": "cut",
-  "out": "cut"
- },
- "layers": {
-  "graphics": "paper strips",
-  "ass": null,
-  "video": "gblur on footage"
- },
- "sound_effects": [],
- "rendering": {
-  "renderer": "ci06_paper_strip_title"
- },
- "customization": [
-  {
-   "slot": "text fields",
-   "type": "see content_schema",
-   "description": "words and numbers"
+  "duration": {
+    "min": 2.4,
+    "default": 4.0,
+    "max": 12.0
   },
-  {
-   "slot": "colors.*",
-   "type": "colour",
-   "description": "override any palette key"
-  }
- ],
- "storyboard": [
-  {
-   "t": 0.0,
-   "beat": "background"
+  "typography": {
+    "family": "Source Serif 4",
+    "weight": "bold",
+    "case": "asis"
   },
-  {
-   "t": 0.3,
-   "beat": "elements enter"
+  "palette": {
+    "text": "#111111",
+    "background": "#000000",
+    "strip": "#F7F5EF",
+    "highlight": "#F5D93A",
+    "mark": "#E24A3B",
+    "pin": "#D23B2F"
   },
-  {
-   "t": 3.0,
-   "beat": "hold"
-  }
- ],
- "preview": {
-  "reference_preview": "https://motionvid.ai/templates/torn-paper-text-title-4Usrm04jABDwQ7bWnD18"
- },
- "content_schema": {
-  "type": "object",
-  "properties": {
-   "template_id": {
-    "type": "string"
-   },
-   "topic": {
-    "type": "string"
-   },
-   "colors": {
-    "type": "object",
-    "additionalProperties": {
-     "type": "string",
-     "pattern": "^#[0-9A-Fa-f]{6}$"
-    }
-   },
-   "lines": {
-    "type": "array",
-    "items": {
-     "type": "string"
+  "animation": {
+    "portrait_scale": 2.2,
+    "font_start": 0.08,
+    "line_gap": 1.2,
+    "strip_pad": 0.2,
+    "wipe_dur": 0.45,
+    "blur": 14,
+    "x": 0.08,
+    "strip_w": 0.6
+  },
+  "timing": {
+    "fps": 30,
+    "default_duration": 4.0
+  },
+  "easing": {
+    "default": "out_expo"
+  },
+  "transition": {
+    "in": "cut",
+    "out": "cut"
+  },
+  "layers": {
+    "graphics": "paper strips",
+    "ass": null,
+    "video": "gblur on footage"
+  },
+  "sound_effects": [],
+  "rendering": {
+    "renderer": "ci06_paper_strip_title"
+  },
+  "customization": [
+    {
+      "slot": "text fields",
+      "type": "see content_schema",
+      "description": "words and numbers"
     },
-    "minItems": 1
-   },
-   "title": {
-    "type": "string"
-   },
-   "subtitle": {
-    "type": "string"
-   }
+    {
+      "slot": "colors.*",
+      "type": "colour",
+      "description": "override any palette key"
+    }
+  ],
+  "storyboard": [
+    {
+      "t": 0.0,
+      "beat": "background"
+    },
+    {
+      "t": 0.3,
+      "beat": "elements enter"
+    },
+    {
+      "t": 3.0,
+      "beat": "hold"
+    }
+  ],
+  "preview": {
+    "reference_preview": "https://motionvid.ai/templates/torn-paper-text-title-4Usrm04jABDwQ7bWnD18"
   },
-  "required": [
-   "lines"
-  ]
- }
+  "content_schema": {
+    "type": "object",
+    "properties": {
+      "template_id": {
+        "type": "string"
+      },
+      "topic": {
+        "type": "string"
+      },
+      "colors": {
+        "type": "object",
+        "additionalProperties": {
+          "type": "string",
+          "pattern": "^#[0-9A-Fa-f]{6}$"
+        }
+      },
+      "lines": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        },
+        "minItems": 1
+      },
+      "title": {
+        "type": "string"
+      },
+      "subtitle": {
+        "type": "string"
+      }
+    },
+    "required": [
+      "lines"
+    ]
+  }
 }

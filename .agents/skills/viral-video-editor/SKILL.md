@@ -32,10 +32,10 @@ bash .agents/skills/viral-video-editor/scripts/doctor   # exit 0 = ready, 3 = en
 |---|---|---|
 | 1 Diagnose | `doctor`, `ffprobe` | environment + duration, resolution, fps, aspect, audio |
 | 2 Transcribe | `scripts/transcribe --input in.mp4 --out output/<name>/` | `transcript.json` (word timings, confidence, language), `transcript.txt`, `uncertain-words.md` |
-| 2b Faces (optional) | `scripts/faces --input in.mp4 --out output/<name>/faces.json` | where faces are over time → captions avoid them (experimental) |
+| 2b Faces (optional) | `scripts/faces --input in.mp4 --out output/<name>/faces.json` | face boxes over time → captions go under the chin, else above the head, else as low as the platform safe zone allows (experimental) |
 | 3 Analyse | `scripts/analyze --transcript … --out output/<name>/` | `analysis.md`: pace, pauses, silences, repeated words, keywords, hook candidates |
-| 4 Select templates | `scripts/plan --action recommend --niche gaming` | candidates with reference links; pick 1–3 per video and show the user the MotionVid reference pages |
-| 5 Storyboard | `scripts/plan --action build --input in.mp4 --transcript … --selections selections.json --out output/<name>/edit-plan.json [--faces …]` | `edit-plan.json` + `edit-plan.md` (table: time, template, layout, content, why) |
+| 4 Select templates | **look at the pictures**: `templates/index.json` → open `templates/previews/<id>.jpg` (or `.gif`) of each candidate; `scripts/plan --action recommend --niche gaming` shortlists | the chosen template ids; show the user the stills of your picks (1–3 templates per video) |
+| 5 Storyboard | `scripts/plan --action build --input in.mp4 --transcript … --selections selections.json --out output/<name>/edit-plan.json [--faces …] [--platform instagram\|tiktok\|shorts\|all]` | `edit-plan.json` + `edit-plan.md` (table: time, template, layout, content, why) |
 | 6 **Approval** | show `edit-plan.md` and **stop** | the user's explicit approval (or changes) |
 | 7 Preview | `scripts/render --plan … --output preview.mp4 --preview` | half-resolution preview (allowed before approval) |
 | 8 Final render | `scripts/plan --action approve --plan …` then `scripts/render --plan … --output final.mp4` | refused with exit 4 until approved and unchanged; audio normalised to −14 LUFS / −1 dBTP |
@@ -46,6 +46,18 @@ Single template renders (for trying a template): `scripts/render --template <des
 --content <content.json> --input <video> --output <mp4> [--preview] [--aspect 9:16|16:9|1:1]
 [--start S --end E]`. Example content: `templates/examples/<id>.content.json`.
 `scripts/_vve proof --output /tmp/render/proof.mp4` is the five-second pipeline self-test.
+
+### Picking a template by look
+
+The library is visual: **always choose from the previews in this repository**, never from memory.
+`templates/index.json` lists every template with `category`, `description`, `niches`, `aspects`,
+`content_fields`, the MotionVid `reference` it was modelled on, and its own preview files. Open
+`templates/previews/<id>.jpg` (a still of the finished state) or `templates/previews/<id>.gif`
+(the animation) with your image viewer before you decide, and paste those stills into the
+storyboard so the user sees what they will get. Match the user's words to a category first
+("captions" → dynamic-captions, "like MrBeast/Hormozi" → dc-01/kt-01, "documentary" →
+documentary-storytelling, "podcast clip" → podcast, "gaming" → gaming-esports), then pick the
+specific look. Each preview was rendered with the example content in `templates/examples/`.
 
 `selections.json` = `[{"template": "dc-01", "start": 0.5, "end": 5.5, "reason": "…", "content": {…optional…}}]`.
 Caption templates get their words from the transcript automatically; text templates need `content`
@@ -94,7 +106,9 @@ scripts/vve/  env · easing · textlayout · graphics · shapes · sprites · as
               renderers/ base · gfx · kt01 · ci02 · dc01 · kt_group · dc_group · ci_group · tr_group · st_group
                          gm_group · ed_group · pc_sm_group · mi_ex_group
 templates/ schema.json · <12 categories>/ (80 designs) · examples/ (87 content files)
-references/ template-format · template-fidelity · rendering-guide · edit-plan-schema · troubleshooting
+references/ template-format · template-fidelity · rendering-guide · edit-plan-schema · caption-styles · troubleshooting
+docs/ OTHER_REFERENCES.md (ghost-editor, easymotion, lottielab, uppbeat — studied, nothing copied)
+templates/ index.json · previews/ (<id>.jpg + <id>.gif for all 80) — what the agent looks at when it picks
 docs/ PLAN · RESEARCH · MOTIONVID_RESEARCH · TEMPLATE_MAP · SYSTEM_COMPATIBILITY · TEMPLATE_CATALOG ·
       TEMPLATE_FIDELITY_REPORT · TEST_RESULTS · LICENSES · KNOWN_ISSUES · PHASE2_READINESS
 ```

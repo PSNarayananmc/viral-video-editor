@@ -46,51 +46,54 @@ class NumberedSteps(Gfx):
 
 @register("ed02_definition_card")
 class DefinitionCard(Gfx):
+    """Glossary card: small source tag, a big lowercase term with its phonetics, the typed definition, grid
+    paper in the top-right corner and two soft blocks (reference: Definition Card)."""
+
     def setup(self):
         c, p = self.c, self.p
         self.word, self.kind, self.defn, self.hl = str(c.content.get("word", "")), str(c.content.get("kind", "")), str(c.content.get("definition", "")), str(c.content.get("highlight", ""))
-        wf, self.size = self.fit_font(self.word, p["font_start"], 0.7 * self.w, 0.03, "Inter", "semibold")
-        self.wf = wf
+        wf, self.size = self.fit_width(self.word, "Poppins", "bold", min(self.w * 0.5, self.h * 0.9), 0.03)
         self.ws = self.sprite(self.word, wf, self.pal("text"))
-        self.ks = self.sprite(self.kind, self.font(self.px(p["tag_size"]), "Inter", "semibold"), self.pal("tag"), tracking=0.2)
-        self.df = self.font(self.px(p["def_size"]), "Inter", "regular")
-        self.lines = self.wrapped(self.defn, self.df, 0.72 * self.w)
+        self.tag = self.sprite("◉  " + self.kind, self.font(self.h * p["tag_size"], "Inter", "semibold"), self.pal("tag"))
+        self.df = self.font(self.h * p["def_size"], "Inter", "regular")
+        self.lines = self.wrapped(self.defn, self.df, 0.78 * self.w)
+        self.flat = "".join(self.lines)
         self.step = p["grid_step"] * self.w
 
     def draw(self, t, img):
         p = self.p
         G.over(img, self.bg_frame(self.pal("background")))
         d = G.canvas(self.w, self.h); dr = ImageDraw.Draw(d)
-        x = 0
+        x = self.w * 0.68
         while x < self.w:
-            dr.line([(x, 0), (x, self.h)], fill=self.pal("grid") + (255,), width=1)
+            dr.line([(x, 0), (x, self.h * 0.26)], fill=self.pal("grid") + (255,), width=1)
             x += int(self.step)
         y = 0
-        while y < self.h:
-            dr.line([(0, y), (self.w, y)], fill=self.pal("grid") + (255,), width=1)
+        while y < self.h * 0.26:
+            dr.line([(self.w * 0.68, y), (self.w, y)], fill=self.pal("grid") + (255,), width=1)
             y += int(self.step)
-        dr.rounded_rectangle([self.w * 0.7, self.h * 0.12, self.w * 0.95, self.h * 0.3], radius=self.px(0.03), fill=self.pal("block") + (255,))
-        dr.rounded_rectangle([self.w * 0.05, self.h * 0.72, self.w * 0.22, self.h * 0.86], radius=self.px(0.03), fill=self.pal("block") + (255,))
+        dr.rounded_rectangle([self.w * 0.82, self.h * 0.05, self.w * 1.0, self.h * 0.19], radius=self.h * 0.05, fill=self.pal("block") + (255,))
+        dr.rounded_rectangle([self.w * 0.06, self.h * 0.82, self.w * 0.2, self.h * 0.95], radius=self.h * 0.04, fill=self.pal("block") + (255,))
         G.over(img, d)
-        self.put(img, self.ks, self.w * 0.08 + self.ks.w / 2, self.h * 0.22, **S.anim(t, 0.1, "fade", 0.4))
-        self.put(img, self.ws, self.w * 0.08 + self.ws.w / 2, self.h * 0.36, **S.anim(t, 0.2, "rise", 0.5))
-        shown = self.defn[: int(min(len(self.defn), max(0, t - 0.8) * p["cps"]))]
-        rem = shown
-        y = self.h * 0.5
+        lx = self.w * 0.035
+        S.place(img, _left(self.tag), lx, self.h * 0.3, **S.anim(t, 0.1, "fade", 0.4))
+        S.place(img, _left(self.ws), lx - self.size * 0.04, self.h * 0.49, **S.anim(t, 0.2, "rise", 0.5))
+        n = int(min(len(self.flat), max(0, t - 0.8) * p["cps"]))
+        shown = self.flat[:n]
+        y = self.h * 0.62
         for line in self.lines:
-            part = rem[:len(line)]; rem = rem[len(line):]
+            part = shown[:len(line)]; shown = shown[len(line):]
             if part:
-                S.place(img, _left(self.sprite(part, self.df, self.pal("text"))), self.w * 0.08, y)
-            y += self.px(p["def_size"]) * 1.6
-        if self.hl and shown.endswith(self.hl) or (self.hl and self.hl in shown):
-            k = E.out_cubic(E.progress(t, 0.8 + len(self.defn) / p["cps"], 0.8 + len(self.defn) / p["cps"] + 0.4))
-            for line in self.lines:
+                S.place(img, _left(self.sprite(part, self.df, self.pal("text"))), lx, y)
+            y += self.h * p["def_size"] * 1.6
+        if self.hl and self.hl in self.flat and n >= self.flat.find(self.hl) + len(self.hl):
+            k = E.out_cubic(E.progress(t, 0.8 + (self.flat.find(self.hl) + len(self.hl)) / p["cps"], 0.8 + (self.flat.find(self.hl) + len(self.hl)) / p["cps"] + 0.4))
+            for li, line in enumerate(self.lines):
                 if self.hl in line and k > 0:
                     j = line.find(self.hl)
-                    x0 = self.w * 0.08 + T.width(self.df, line[:j])
-                    G.over(img, SH.rect([0, 0, T.width(self.df, self.hl) * k, self.px(p["def_size"]) * 1.2], self.pal("highlight") + (255,), 1), (int(x0), int(y - self.px(p["def_size"]) * 1.6 * (len(self.lines) - self.lines.index(line)) + self.px(p["def_size"]) * 0.35)))
-                    S.place(img, _left(self.sprite(self.hl, self.df, self.pal("text"))), x0, y - self.px(p["def_size"]) * 1.6 * (len(self.lines) - self.lines.index(line)))
-
+                    x0 = lx + T.width(self.df, line[:j])
+                    yy = self.h * 0.62 + li * self.h * p["def_size"] * 1.6
+                    G.over(img, SH.rect([0, 0, T.width(self.df, self.hl) * k, self.h * p["def_size"] * 1.15], self.pal("highlight") + (255,), 1), (int(x0), int(yy - self.h * p["def_size"] * 0.75)))
 
 @register("ed03_checklist_card")
 class ChecklistCard(Gfx):
@@ -212,29 +215,64 @@ class StickyNotes(Gfx):
 
 @register("ed06_top_list")
 class TopList(Gfx):
+    """Two-column countdown: title with a small accent dash on the left, white rounded rows on the right;
+    the row that just arrived is the accent colour with a white number disc (reference: Top 5 Countdown List)."""
+
     def setup(self):
         c, p = self.c, self.p
         self.title = str(c.content.get("title", ""))
         self.items = c.content["items"]
-        tf, self.ts = self.fit_font(self.title, p["title_size"], 0.4 * self.w, 0.02, "Inter", "semibold")
-        self.title_s = self.sprite(self.title, tf, self.pal("text"))
-        fnt, self.size = self.fit_font(max(i["label"] for i in self.items), p["font_start"], 0.5 * self.w, 0.02, "Inter", "semibold")
-        self.rows = [(self.sprite(str(i.get("sub", k + 1)), self.font(self.size, "Inter", "semibold"), self.pal("num")), self.sprite(i["label"], fnt, self.pal("text"))) for k, i in enumerate(self.items)]
-        self.rh = p["row_h"] * self.h * (1.6 if self.h > self.w else 1.0)
+        self.portrait = self.h > self.w
+        tf, self.tsize, self.tlines = self.fit_block(self.title, "Poppins", "semibold", (0.86 if self.portrait else 0.3) * self.w, 3, start=p["title_size"])
+        self.ts = [self.sprite(l, tf, self.pal("text")) for l in self.tlines]
+        self.rx0 = self.w * (0.05 if self.portrait else 0.38)
+        self.rw = self.w * (0.9 if self.portrait else 0.56)
+        avail = self.h * (0.44 if self.portrait else 0.78)
+        self.n_rows = len(self.items)
+        self.rh = min(p["row_h"] * self.h, avail / self.n_rows)
+        self.row_h = self.rh * 0.86
+        fnt, self.size = self.fit_font(max(str(i["label"]) for i in self.items), 0.5, self.rw * 0.72, 0.02, "Inter", "semibold")
+        self.size = min(self.size, self.row_h * 0.42)
+        fnt = self.font(self.size, "Inter", "semibold")
+        self.fnt = fnt
+        self.rows = [(self.sprite(str(i.get("sub", k + 1)), self.font(self.size * 0.95, "Inter", "semibold"), self.pal("top")), self.sprite(str(i["label"]), fnt, self.pal("text"))) for k, i in enumerate(self.items)]
+        self.hot_rows = [self.sprite(str(i["label"]), fnt, (255, 255, 255)) for i in self.items]
+        self.hot_nums = [self.sprite(str(i.get("sub", k + 1)), self.font(self.size * 0.95, "Inter", "semibold"), self.pal("top")) for k, i in enumerate(self.items)]
+        self.ty = (self.h * 0.1 + th_h(self.ts)) if self.portrait else self.h / 2
+
+    def _arrival(self, i):
+        return 0.3 + i * self.p["stagger"] + self.p["slide"]
 
     def draw(self, t, img):
         p = self.p
         G.over(img, self.bg_frame(self.pal("background")))
-        S.place(img, _left(self.title_s), self.w * 0.07, self.h * 0.3, **S.anim(t, 0.0, "fade", 0.4))
-        y = self.h * 0.18
-        x0 = self.w * (0.1 if self.h > self.w else 0.45)
-        for i, (num, lab) in enumerate(self.rows):
+        th = th_h(self.ts)
+        y = self.ty - th / 2
+        x = self.w * (0.05 if self.portrait else 0.035)
+        if not self.portrait:
+            SH.line_at(img, [(x, y - self.h * 0.035), (x + self.w * 0.02, y - self.h * 0.035)], self.pal("top") + (255,), max(2, int(self.h * 0.006)))
+        for sp in self.ts:
+            S.place(img, _left(sp), x, y + sp.h * 0.8, **S.anim(t, 0.0, "fade", 0.4))
+            y += sp.h * 0.8 * 1.15
+        top_y = self.ty + th / 2 + self.h * 0.02 if self.portrait else self.h / 2 - self.rh * self.n_rows / 2 + self.rh * 0.07
+        cur = -1
+        for i in range(self.n_rows):
+            if t >= self._arrival(i):
+                cur = i
+        for i in range(self.n_rows):
             a = S.anim(t, 0.3 + i * p["stagger"], "slide_r", p["slide"], dist=self.w * 0.2)
             if a.get("alpha", 1) <= 0:
-                y += self.rh; continue
-            top = i == 0
-            G.over(img, SH.rect([0, 0, self.w * 0.86, self.rh * 0.82], (self.pal("top") if top else self.pal("row")) + (int(255 * a.get("alpha", 1)),), self.rh * 0.14), (int(self.w * 0.07 + a.get("dx", 0)), int(y)))
-            col = (255, 255, 255) if top else self.pal("num")
-            S.place(img, _left(self.sprite(num.img and str(self.items[i].get("sub", i + 1)), self.font(self.size, "Inter", "semibold"), col)), self.w * 0.1 + a.get("dx", 0), y + self.rh * 0.41)
-            S.place(img, _left(self.sprite(lab.img and self.items[i]["label"], self.font(self.size, "Inter", "semibold"), (255, 255, 255) if top else self.pal("text"))), self.w * 0.16 + a.get("dx", 0), y + self.rh * 0.41)
-            y += self.rh
+                continue
+            yy = top_y + i * self.rh
+            hot = i == cur
+            al = a.get("alpha", 1)
+            G.over(img, SH.rect([0, 0, self.rw, self.row_h], (self.pal("top") if hot else self.pal("row")) + (int(255 * al),), self.row_h * 0.3), (int(self.rx0 + a.get("dx", 0)), int(yy)))
+            r = self.row_h * 0.26
+            cx = self.rx0 + self.row_h * 0.5 + a.get("dx", 0)
+            G.over(img, SH.circle(int(r * 2), (255, 255, 255, int(255 * al)) if hot else self.pal("top") + (int(45 * al),)), (int(cx - r), int(yy + self.row_h / 2 - r)))
+            S.place(img, (self.hot_nums[i] if hot else self.rows[i][0]), cx, yy + self.row_h / 2, alpha=al)
+            S.place(img, _left(self.hot_rows[i] if hot else self.rows[i][1]), self.rx0 + self.row_h * 1.05 + a.get("dx", 0), yy + self.row_h / 2, alpha=al)
+
+
+def th_h(sprites):
+    return sum(sp.h * 0.8 * 1.15 for sp in sprites)

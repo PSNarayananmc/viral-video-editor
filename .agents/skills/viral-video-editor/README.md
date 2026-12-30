@@ -19,6 +19,10 @@ bash scripts/plan --action deliver --plan output/name/edit-plan.json --final out
 Exit codes: `0` ok · `1` runtime failure · `2` invalid arguments/template · `3` environment not ready ·
 `4` plan not approved. `--help` works on every script.
 
-Docs: `SKILL.md` (workflow and rules) · `docs/TEMPLATE_CATALOG.md` (all 80 templates with reference
+Pick a template by looking: `templates/index.json` lists all 80 with their own preview still and GIF in
+`templates/previews/<id>.jpg|gif` (never from memory). dc-01 captions have five looks
+(`caption_style`: box · karaoke · highlighter · neo-minimal · line-focus, see `references/caption-styles.md`).
+
+Docs: `SKILL.md` (workflow and rules) · `docs/OTHER_REFERENCES.md` (ghost-editor and other catalogues studied) · `docs/TEMPLATE_CATALOG.md` (all 80 templates with reference
 links) · `docs/TEMPLATE_FIDELITY_REPORT.md` · `docs/TEST_RESULTS.md` · `docs/KNOWN_ISSUES.md` ·
 `docs/LICENSES.md`. Companion skill: `motion-prompt-creator` (MotionVid-style video briefs).

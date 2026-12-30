@@ -129,3 +129,44 @@ tint over the user's footage; secondary elements (frames, corner marks, grain) a
 `OpenDesign`/HyperFrames (HTML + GSAP rendered in headless Chrome) is now in the repository under
 `third-party/` as the next engine candidate; this sandbox has no Chrome binary, so the Python
 engine remains the one in use.
+
+---
+
+## Fidelity pass 2 — geometry fixes after reviewing all 80 comparisons (2026-12-30)
+
+All eight reference-vs-ours sheets (`scripts/research/fit_sheet.py`; reference frames are research
+material and are not in the repository) were reviewed and the deviations rebuilt:
+
+| Templates | What changed | Now |
+|---|---|---|
+| dc-02 | `fit_block` into a 4-line uppercase block at 0.66 W, no dark bar, blue boxes behind `box` words with white text, yellow underline under `accent` words | matches the 4-line boxed layout of "Word Box Highlights" |
+| dc-03, dc-06 | typing slices the wrapped lines (no inter-line spaces) so partial words never split mid-typing | fixed |
+| dc-05 / st-01 | serif list sized from the reference (0.046), previous lines dim when the next one starts, one highlighted line at a time | matches "Chapter List Highlight" |
+| dc-04, dc-07 | 16:9 and 1:1 added | render at the reference aspect |
+| ci-02 | title 0.058 regular weight, 1–2 lines, band at 0.54 H, short default example | matches "Chapter Ribbon" |
+| ci-06 | serif strips sized to 0.6 W with red pins | matches "Paper Strip Title" |
+| ci-08 | warm brown gradient + glow + orange underline under the script line | matches "Vlog Day Counter" |
+| st-03 | real map: Natural Earth **50m** outlines, neighbouring land dimmed, pale sand fill, orange border glow, `#1 ITALY` tag + caption (projection sign bug fixed — north is up) | matches "Map Spotlight" |
+| st-04 | chevrons 0.11 H, labels alternate above / below with descriptions | matches "Arrow Timeline" |
+| st-05 | frosted side card 0.28 × 0.78 at the right, bold title, items typed one after another | matches "Frosted List Card" |
+| st-06 | headline `fit_block` (0.6 W, 2 lines), rows sized to the space left, black wipe reveal | matches "Who Gets Rich Off the Poor" |
+| st-07 | tilted clipping card with a 3-line underlined headline and two body columns; red hand ellipse around the highlighted line, red arrow | matches "Marker Callouts" |
+| gm-02 | flight card: dotted navy card, status pill, codes + city names, orange arc, depart / remaining / arrive row | matches "Flight Progress Card" |
+| in-01 / gm-03 | label on top in accent, three dots, huge value, delta below | matches "Stat Card Count-Up" |
+| in-03 | small title, large + small white rings, label/value inside, white pill under the leader | matches "Documentary Data Rings" |
+| pc-01 | centred condensed uppercase name + letter-spaced accent role | matches "Simple Profile Lower Thirds" |
+| pc-03 | 0.92 W waveform with reflection, title bottom-left, progress bar | matches "Audio Visualizer" |
+| pc-04 | quote in the upper card, avatar + name + role + stars along the bottom | matches "Modern Quote Card" |
+| ed-01 | dark number discs | matches "Premium Process Diagram" |
+| ed-02 | big lowercase term sized from the reference height, phonetics line, definition at 0.62 H, grid only top-right | matches "Definition Card" |
+| ed-06 | two columns: dash + title left, white rounded rows right, active row in accent with white disc | matches "Top 5 Countdown List" |
+| mi-01, mi-02 | small serif name in the lower third with rule; plain bottom-left name/role | match the "Simple … Lower Thirds" references |
+| ex-01, ex-02 | glowing cyan tube frame around pink neon; crisp morphing ellipses | match "Neon Sign" and "Morphing Blob Title" |
+
+Also new in this pass (ideas from ghost-editor, see `docs/OTHER_REFERENCES.md`): sentence/clause/
+pause-aware caption grouping with automatic one-keyword-per-group, four extra `caption_style`
+looks for dc-01, and face-aware caption placement inside platform safe zones
+(`references/caption-styles.md`).
+
+**Still different:** OFL stand-in fonts rather than the originals; footage-backed tints instead of
+stock footage; procedural paper, brick and newspaper textures; transitions are overlays only.

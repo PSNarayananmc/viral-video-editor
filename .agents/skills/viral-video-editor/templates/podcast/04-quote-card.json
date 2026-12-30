@@ -1,148 +1,149 @@
 {
- "schema_version": 1,
- "id": "pc-04",
- "name": "Quote Card",
- "category": "podcast",
- "version": "1.0.0",
- "description": "Quote card with large quotation mark and attribution appears beside the speaker",
- "reference": {
-  "site": "MotionVid",
-  "titles": [
-   "Modern Quote Card"
+  "schema_version": 1,
+  "id": "pc-04",
+  "name": "Quote Card",
+  "category": "podcast",
+  "version": "1.0.0",
+  "description": "Quote card with large quotation mark and attribution appears beside the speaker",
+  "reference": {
+    "site": "MotionVid",
+    "titles": [
+      "Modern Quote Card"
+    ],
+    "urls": [
+      "https://motionvid.ai/templates/testimonial-video-B0sLzKrMogXvX7N4Urzc"
+    ],
+    "observations": "Purple gradient; white rounded card; blue quote mark; sentence types on; avatar, name, role, stars."
+  },
+  "research": {
+    "classification": "E",
+    "date": "2026-12-29"
+  },
+  "niches": [
+    "all short-form"
   ],
-  "urls": [
-   "https://motionvid.ai/templates/testimonial-video-B0sLzKrMogXvX7N4Urzc"
+  "aspects": [
+    "9:16",
+    "16:9",
+    "1:1"
   ],
-  "observations": "Purple gradient; white rounded card; blue quote mark; sentence types on; avatar, name, role, stars."
- },
- "research": {
-  "classification": "E",
-  "date": "2026-12-29"
- },
- "niches": [
-  "all short-form"
- ],
- "aspects": [
-  "9:16",
-  "16:9",
-  "1:1"
- ],
- "duration": {
-  "min": 2.7,
-  "default": 4.5,
-  "max": 13.5
- },
- "typography": {
-  "family": "Inter",
-  "weight": "semibold",
-  "case": "asis"
- },
- "palette": {
-  "text": "#111111",
-  "background": "#5A3FD1",
-  "bg_b": "#A34BC9",
-  "card": "#FFFFFF",
-  "mark": "#2F6BFF",
-  "sub": "#6A6A6A",
-  "star": "#F2B01E",
-  "avatar": "#D8A27A"
- },
- "animation": {
-  "portrait_scale": 1.2,
-  "font_start": 0.048,
-  "card_w": 0.8,
-  "cps": 18,
-  "card_pad": 0.07
- },
- "timing": {
-  "fps": 30,
-  "default_duration": 4.5
- },
- "easing": {
-  "default": "out_expo"
- },
- "transition": {
-  "in": "cut",
-  "out": "cut"
- },
- "layers": {
-  "graphics": "Pillow RGBA layer",
-  "ass": null,
-  "video": "none"
- },
- "sound_effects": [],
- "rendering": {
-  "renderer": "pc04_quote_card"
- },
- "customization": [
-  {
-   "slot": "text fields",
-   "type": "see content_schema",
-   "description": "words and numbers"
+  "duration": {
+    "min": 2.7,
+    "default": 4.5,
+    "max": 13.5
   },
-  {
-   "slot": "colors.*",
-   "type": "colour",
-   "description": "override any palette key"
-  }
- ],
- "storyboard": [
-  {
-   "t": 0.0,
-   "beat": "background"
+  "typography": {
+    "family": "Inter",
+    "weight": "semibold",
+    "case": "asis"
   },
-  {
-   "t": 0.3,
-   "beat": "elements enter"
+  "palette": {
+    "text": "#111111",
+    "background": "#5A3FD1",
+    "bg_b": "#A34BC9",
+    "card": "#FFFFFF",
+    "mark": "#2F6BFF",
+    "sub": "#6A6A6A",
+    "star": "#F2B01E",
+    "avatar": "#D8A27A"
   },
-  {
-   "t": 3.5,
-   "beat": "hold"
-  }
- ],
- "preview": {
-  "reference_preview": "https://motionvid.ai/templates/testimonial-video-B0sLzKrMogXvX7N4Urzc"
- },
- "content_schema": {
-  "type": "object",
-  "properties": {
-   "template_id": {
-    "type": "string"
-   },
-   "topic": {
-    "type": "string"
-   },
-   "colors": {
+  "animation": {
+    "portrait_scale": 1.2,
+    "font_start": 0.05,
+    "card_w": 0.56,
+    "cps": 18,
+    "card_pad": 0.07,
+    "card_h": 0.62
+  },
+  "timing": {
+    "fps": 30,
+    "default_duration": 4.5
+  },
+  "easing": {
+    "default": "out_expo"
+  },
+  "transition": {
+    "in": "cut",
+    "out": "cut"
+  },
+  "layers": {
+    "graphics": "Pillow RGBA layer",
+    "ass": null,
+    "video": "none"
+  },
+  "sound_effects": [],
+  "rendering": {
+    "renderer": "pc04_quote_card"
+  },
+  "customization": [
+    {
+      "slot": "text fields",
+      "type": "see content_schema",
+      "description": "words and numbers"
+    },
+    {
+      "slot": "colors.*",
+      "type": "colour",
+      "description": "override any palette key"
+    }
+  ],
+  "storyboard": [
+    {
+      "t": 0.0,
+      "beat": "background"
+    },
+    {
+      "t": 0.3,
+      "beat": "elements enter"
+    },
+    {
+      "t": 3.5,
+      "beat": "hold"
+    }
+  ],
+  "preview": {
+    "reference_preview": "https://motionvid.ai/templates/testimonial-video-B0sLzKrMogXvX7N4Urzc"
+  },
+  "content_schema": {
     "type": "object",
-    "additionalProperties": {
-     "type": "string",
-     "pattern": "^#[0-9A-Fa-f]{6}$"
-    }
-   },
-   "quote": {
-    "type": "string"
-   },
-   "author": {
-    "type": "string"
-   },
-   "role": {
-    "type": "string"
-   },
-   "highlight": {
-    "type": "array",
-    "items": {
-     "type": "string"
-    }
-   },
-   "accent_words": {
-    "type": "array",
-    "items": {
-     "type": "string"
-    }
-   }
-  },
-  "required": [
-   "quote"
-  ]
- }
+    "properties": {
+      "template_id": {
+        "type": "string"
+      },
+      "topic": {
+        "type": "string"
+      },
+      "colors": {
+        "type": "object",
+        "additionalProperties": {
+          "type": "string",
+          "pattern": "^#[0-9A-Fa-f]{6}$"
+        }
+      },
+      "quote": {
+        "type": "string"
+      },
+      "author": {
+        "type": "string"
+      },
+      "role": {
+        "type": "string"
+      },
+      "highlight": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      },
+      "accent_words": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      }
+    },
+    "required": [
+      "quote"
+    ]
+  }
 }

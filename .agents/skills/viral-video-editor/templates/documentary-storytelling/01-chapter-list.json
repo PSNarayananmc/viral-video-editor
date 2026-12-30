@@ -1,163 +1,164 @@
 {
- "schema_version": 1,
- "id": "st-01",
- "name": "Chapter List",
- "category": "documentary-storytelling",
- "version": "1.0.0",
- "description": "Vertical chapter list; each line is marker-highlighted as it is reached",
- "reference": {
-  "site": "MotionVid",
-  "titles": [
-   "Chapter List Highlight"
+  "schema_version": 1,
+  "id": "st-01",
+  "name": "Chapter List",
+  "category": "documentary-storytelling",
+  "version": "1.0.0",
+  "description": "Vertical chapter list; each line is marker-highlighted as it is reached",
+  "reference": {
+    "site": "MotionVid",
+    "titles": [
+      "Chapter List Highlight"
+    ],
+    "urls": [
+      "https://motionvid.ai/templates/table-of-contents-chapter-list-MdP7K7h4INWSgqFDst5I"
+    ],
+    "observations": "Chapter list on aged paper; the active chapter is boxed black then highlighted yellow (shared renderer with dc-05)."
+  },
+  "research": {
+    "classification": "E",
+    "date": "2026-12-29"
+  },
+  "niches": [
+    "all short-form"
   ],
-  "urls": [
-   "https://motionvid.ai/templates/table-of-contents-chapter-list-MdP7K7h4INWSgqFDst5I"
+  "aspects": [
+    "9:16",
+    "16:9",
+    "1:1"
   ],
-  "observations": "Chapter list on aged paper; the active chapter is boxed black then highlighted yellow (shared renderer with dc-05)."
- },
- "research": {
-  "classification": "E",
-  "date": "2026-12-29"
- },
- "niches": [
-  "all short-form"
- ],
- "aspects": [
-  "9:16",
-  "16:9",
-  "1:1"
- ],
- "duration": {
-  "min": 3.0,
-  "default": 5.0,
-  "max": 15.0
- },
- "typography": {
-  "family": "Source Serif 4",
-  "weight": "semibold",
-  "case": "asis"
- },
- "palette": {
-  "text": "#2B2B2B",
-  "background": "#F4EFE5",
-  "dim": "#9A948A",
-  "box": "#111111",
-  "highlight": "#F5E04A"
- },
- "animation": {
-  "portrait_scale": 1.9,
-  "font_start": 0.06,
-  "line_gap": 1.7,
-  "type_dur": 0.9,
-  "box_dur": 0.8,
-  "author_size": 0.022
- },
- "timing": {
-  "fps": 30,
-  "default_duration": 5.0
- },
- "easing": {
-  "default": "out_expo"
- },
- "transition": {
-  "in": "cut",
-  "out": "cut"
- },
- "layers": {
-  "graphics": "Pillow RGBA layer",
-  "ass": null,
-  "video": "none"
- },
- "sound_effects": [],
- "rendering": {
-  "renderer": "dc05_marker_list"
- },
- "customization": [
-  {
-   "slot": "text fields",
-   "type": "see content_schema",
-   "description": "words and numbers"
+  "duration": {
+    "min": 3.0,
+    "default": 5.0,
+    "max": 15.0
   },
-  {
-   "slot": "colors.*",
-   "type": "colour",
-   "description": "override any palette key"
-  }
- ],
- "storyboard": [
-  {
-   "t": 0.0,
-   "beat": "background"
+  "typography": {
+    "family": "Source Serif 4",
+    "weight": "semibold",
+    "case": "asis"
   },
-  {
-   "t": 0.3,
-   "beat": "elements enter"
+  "palette": {
+    "text": "#2B2B2B",
+    "background": "#F4EFE5",
+    "dim": "#9A948A",
+    "box": "#111111",
+    "highlight": "#F5E04A"
   },
-  {
-   "t": 4.0,
-   "beat": "hold"
-  }
- ],
- "preview": {
-  "reference_preview": "https://motionvid.ai/templates/table-of-contents-chapter-list-MdP7K7h4INWSgqFDst5I"
- },
- "content_schema": {
-  "type": "object",
-  "properties": {
-   "template_id": {
-    "type": "string"
-   },
-   "topic": {
-    "type": "string"
-   },
-   "colors": {
+  "animation": {
+    "portrait_scale": 1.9,
+    "font_start": 0.046,
+    "line_gap": 1.65,
+    "type_dur": 0.9,
+    "box_dur": 0.8,
+    "author_size": 0.022,
+    "max_width": 0.6
+  },
+  "timing": {
+    "fps": 30,
+    "default_duration": 5.0
+  },
+  "easing": {
+    "default": "out_expo"
+  },
+  "transition": {
+    "in": "cut",
+    "out": "cut"
+  },
+  "layers": {
+    "graphics": "Pillow RGBA layer",
+    "ass": null,
+    "video": "none"
+  },
+  "sound_effects": [],
+  "rendering": {
+    "renderer": "dc05_marker_list"
+  },
+  "customization": [
+    {
+      "slot": "text fields",
+      "type": "see content_schema",
+      "description": "words and numbers"
+    },
+    {
+      "slot": "colors.*",
+      "type": "colour",
+      "description": "override any palette key"
+    }
+  ],
+  "storyboard": [
+    {
+      "t": 0.0,
+      "beat": "background"
+    },
+    {
+      "t": 0.3,
+      "beat": "elements enter"
+    },
+    {
+      "t": 4.0,
+      "beat": "hold"
+    }
+  ],
+  "preview": {
+    "reference_preview": "https://motionvid.ai/templates/table-of-contents-chapter-list-MdP7K7h4INWSgqFDst5I"
+  },
+  "content_schema": {
     "type": "object",
-    "additionalProperties": {
-     "type": "string",
-     "pattern": "^#[0-9A-Fa-f]{6}$"
-    }
-   },
-   "title": {
-    "type": "string"
-   },
-   "subtitle": {
-    "type": "string"
-   },
-   "items": {
-    "type": "array",
-    "items": {
-     "type": "object",
-     "properties": {
-      "label": {
-       "type": "string"
+    "properties": {
+      "template_id": {
+        "type": "string"
       },
-      "value": {
-       "type": "number"
+      "topic": {
+        "type": "string"
       },
-      "sub": {
-       "type": "string"
+      "colors": {
+        "type": "object",
+        "additionalProperties": {
+          "type": "string",
+          "pattern": "^#[0-9A-Fa-f]{6}$"
+        }
       },
-      "note": {
-       "type": "string"
+      "title": {
+        "type": "string"
+      },
+      "subtitle": {
+        "type": "string"
+      },
+      "items": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "label": {
+              "type": "string"
+            },
+            "value": {
+              "type": "number"
+            },
+            "sub": {
+              "type": "string"
+            },
+            "note": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "label"
+          ]
+        }
+      },
+      "unit": {
+        "type": "string"
+      },
+      "left": {
+        "type": "string"
+      },
+      "right": {
+        "type": "string"
       }
-     },
-     "required": [
-      "label"
-     ]
-    }
-   },
-   "unit": {
-    "type": "string"
-   },
-   "left": {
-    "type": "string"
-   },
-   "right": {
-    "type": "string"
-   }
-  },
-  "required": [
-   "title"
-  ]
- }
+    },
+    "required": [
+      "title"
+    ]
+  }
 }

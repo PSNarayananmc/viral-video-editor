@@ -3,19 +3,23 @@
  "steps": [
   {
    "label": "Research",
-   "sub": "01"
+   "sub": "01",
+   "desc": "Find the real problem."
   },
   {
    "label": "Strategy",
-   "sub": "02"
+   "sub": "02",
+   "desc": "Pick the one move that matters."
   },
   {
    "label": "Execution",
-   "sub": "03"
+   "sub": "03",
+   "desc": "Sketch it before you build."
   },
   {
    "label": "Launch",
-   "sub": "04"
+   "sub": "04",
+   "desc": "Test it on real people."
   }
  ]
 }

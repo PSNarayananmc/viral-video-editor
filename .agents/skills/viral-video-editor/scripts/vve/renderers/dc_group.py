@@ -36,47 +36,46 @@ def rows_of(text: str, fnt, color, max_w: float, sp_class, gap_w: float):
 
 @register("dc02_boxed_keywords")
 class BoxedKeywords(Gfx):
+    """Word-timed uppercase caption block; `emphasis: box` words get a blue box (white text),
+    `emphasis: accent` words a yellow underline (reference: Word Box Highlights)."""
+
     def setup(self):
         c, p = self.c, self.p
-        self.chunks = chunks(c.content["words"], int(c.content.get("max_per_chunk", 14)))
-        fnt, self.size = self.fit_font(" ".join(w["text"] for w in c.content["words"])[:40], p["font_start"], 0.78 * self.w, 0.025)
+        self.flat = list(c.content["words"])
+        text = " ".join(w["text"] for w in self.flat).upper()
+        fam, wt = self.typo["family"], self.typo["weight"]
+        fnt, self.size, self.lines = self.fit_block(text, fam, wt, p.get("block_w", 0.62) * self.w, int(p.get("max_lines", 4)))
         self.fnt = fnt
         self.gap = fnt.getlength(" ")
-        text = " ".join(w["text"].upper() for w in c.content["words"])
-        self.lines = self.wrapped(text, fnt, 0.74 * self.w)
         self.rows = [self.word_sprites(l, fnt, self.pal("text")) for l in self.lines]
-        self.flat = [w for w in c.content["words"]]
-        self.kw = {w["text"].upper(): w.get("emphasis") for w in self.flat}
+        self.white = []
+        for l in self.lines:
+            self.white.append([self.sprite(wd, fnt, (255, 255, 255)) for wd in l.split(" ")])
         self.line_h = self.size * p["line_gap"]
         self.maxw = max(T.width(fnt, l) for l in self.lines)
 
     def draw(self, t, img):
+        p = self.p
         n = len(self.rows)
-        top = self.h * 0.62 - (n - 1) * self.line_h / 2
-        bw = self.maxw + self.px(self.p["bar_pad"] * 2)
-        bar_a = S.anim(t, self.flat[0]["start"], "fade", 0.3).get("alpha", 1.0)
-        bh = n * self.line_h + self.px(self.p["bar_pad"] * 2)
-        G.over(img, SH.rect([self.w / 2 - bw / 2, top - bh / 2 + self.line_h / 2 - self.size * 0.05, self.w / 2 + bw / 2, top - bh / 2 + self.line_h / 2 - self.size * 0.05 + bh],
-                            (0, 0, 0, int(255 * self.p["bar_alpha"] * bar_a)), self.size * 0.25), (int(self.w / 2 - bw / 2), int(top - bh / 2 + self.line_h / 2 - self.size * 0.05)))
+        top = self.ay(p.get("anchor_y", 0.5)) - (n - 1) * self.line_h / 2
+        x0 = self.w / 2 - self.maxw / 2
         k = 0
         for li, row in enumerate(self.rows):
             y = top + li * self.line_h
-            x = self.w / 2 - self.maxw / 2
+            x = x0
             for sp, _ in row:
                 w = self.flat[k] if k < len(self.flat) else {"start": 0}
                 k += 1
-                a = S.anim(t, w["start"], "pop", 0.25)
-                if a.get("alpha", 1) <= 0:
-                    x += sp.w + self.gap
-                    continue
+                a = S.anim(t, w.get("start", 0), "pop", 0.25)
+                vis = a.get("alpha", 1) > 0
                 em = w.get("emphasis")
-                if em == "box":
-                    G.over(img, SH.rect([0, 0, sp.w + self.size * 0.16, sp.h + self.size * 0.1], self.pal("box") + (255,), self.size * 0.08), (int(x - self.size * 0.08), int(y - sp.h * sp.ay - self.size * 0.06)))
-                elif em == "accent":
-                    SH.strikethrough(img, x, x + sp.w, y + self.size * 0.1, self.pal("underline"), max(3, int(self.size * 0.06)), 1.0)
-                S.place(img, _left(sp), x, y, **a)
+                if vis and em == "box":
+                    G.over(img, SH.rect([0, 0, sp.w + self.size * 0.3, sp.h + self.size * 0.16], self.pal("box") + (255,), self.size * 0.1), (int(x - self.size * 0.12), int(y - sp.h * sp.ay - self.size * 0.1)))
+                if vis:
+                    S.place(img, _left(self.white[li][k - 1] if em == "box" else sp), x, y, **a)
+                    if em == "accent":
+                        SH.strikethrough(img, x, x + sp.w, y + self.size * 0.14, self.pal("underline"), max(3, int(self.size * 0.07)), 1.0)
                 x += sp.w + self.gap
-
 
 def _left(sp):
     from ..sprites import Sprite
@@ -91,6 +90,7 @@ class TypedHighlight(Gfx):
         fnt, self.size = self.fit_width(self.text, "Inter", "regular", self.ref_w(0.86), 0.03)
         self.fnt = fnt
         self.lines = self.wrapped(self.text, fnt, 0.86 * self.w)
+        self.flat = "".join(self.lines)
         self.last = self.text.split(" ")[-1]
         self.acc = self.sprite(self.last, fnt, (255, 255, 255))
         self.line_h = self.size * 1.4
@@ -104,8 +104,8 @@ class TypedHighlight(Gfx):
             s = self.px(0.06) * (1 - k) + 4
             dr.polygon([(self.w, 0), (self.w - s, 0), (self.w, s)], fill=(200, 200, 200, 255))
             G.over(img, d)
-        n = min(len(self.text), int(max(0, t - 0.2) * p["cps"]))
-        shown = self.text[:n]
+        n = min(len(self.flat), int(max(0, t - 0.2) * p["cps"]))
+        shown = self.flat[:n]
         for li, line in enumerate(self.lines):
             part = shown[:len(line)]; shown = shown[len(line):]
             if not part:
@@ -145,11 +145,15 @@ class WordPop(Gfx):
 
 @register("dc05_marker_list")
 class MarkerList(Gfx):
+    """Centred serif list: each line gets a dark box, then a marker highlight, then dims
+    when the next line starts (reference: Chapter List Highlight; st-01 shares this renderer)."""
+
     def setup(self):
         c, p = self.c, self.p
         self.items = [str(i["label"]) for i in c.content["items"]]
         self.author = str(c.content.get("subtitle", ""))
-        fnt, self.size = self.fit_font(max(self.items, key=len), p["font_start"], 0.8 * self.w, 0.03)
+        fam, wt = self.typo["family"], self.typo["weight"]
+        fnt, self.size, _ = self.fit_block(max(self.items, key=len), fam, wt, p.get("max_width", 0.6) * self.w, 1, minimum=0.02, start=p["font_start"])
         self.fnt = fnt
         self.spr = [self.sprite(s, fnt, self.pal("text")) for s in self.items]
         self.lh = self.size * p["line_gap"]
@@ -160,22 +164,25 @@ class MarkerList(Gfx):
         G.over(img, self.bg_frame(self.pal("background")))
         n = len(self.spr)
         top = self.h / 2 - (n - 1) * self.lh / 2 - self.size * 0.1
+        starts = [0.4 + i * (p["type_dur"] + p["box_dur"] + 0.3) for i in range(n)]
         for i, sp in enumerate(self.spr):
-            t0 = 0.4 + i * (p["type_dur"] + p["box_dur"] + 0.3)
+            t0 = starts[i]
+            t1 = starts[i + 1] if i + 1 < n else t0 + p["box_dur"] + 1.2
             y = top + i * self.lh
-            self.put(img, sp, self.w / 2, y, alpha=0.35)
-            bx = E.out_cubic(E.progress(t, t0, t0 + 0.25))
-            hl = E.out_cubic(E.progress(t, t0 + p["box_dur"], t0 + p["box_dur"] + 0.35))
-            if bx > 0 and hl < 1:
+            bx = E.out_cubic(E.progress(t, t0, t0 + 0.3)) * (1 - E.in_quad(E.progress(t, t1, t1 + 0.3)))
+            hl = E.out_cubic(E.progress(t, t0 + p["box_dur"], t0 + p["box_dur"] + 0.35)) * (1 - E.in_quad(E.progress(t, t1, t1 + 0.3)))
+            if bx <= 0 and hl <= 0:
+                self.put(img, sp, self.w / 2, y, alpha=0.3)
+                continue
+            if bx > 0:
                 bw = (sp.w + self.size * 0.5) * bx
-                G.over(img, SH.rect([0, 0, bw, sp.h + self.size * 0.2], self.pal("box") + (255,), 2), (int(self.w / 2 - bw / 2), int(y - sp.h * sp.ay - self.size * 0.1)))
-                self.put(img, self.sprite(self.items[i], self.fnt, (255, 255, 255)), self.w / 2, y, alpha=bx)
+                G.over(img, SH.rect([0, 0, bw, sp.h + self.size * 0.2], self.pal("box") + (int(255 * min(1.0, 1.4 - hl)),), 2), (int(self.w / 2 - bw / 2), int(y - sp.h * sp.ay - self.size * 0.1)))
+                self.put(img, self.sprite(self.items[i], self.fnt, (255, 255, 255)), self.w / 2, y, alpha=bx * (1 - hl))
             if hl > 0:
                 G.over(img, SH.rect([0, 0, (sp.w + self.size * 0.4) * hl, sp.h * 0.95], self.pal("highlight") + (255,), 2), (int(self.w / 2 - (sp.w + self.size * 0.4) * hl / 2), int(y - sp.h * sp.ay + self.size * 0.02)))
                 self.put(img, sp, self.w / 2, y, alpha=hl)
         if self.auth:
             self.put(img, self.auth, self.w * 0.86, top + n * self.lh + self.size * 0.4, **S.anim(t, 0.8, "fade", 0.6))
-
 
 @register("dc06_circled_quote")
 class CircledQuote(Gfx):
@@ -187,6 +194,7 @@ class CircledQuote(Gfx):
         fnt, self.size = self.fit_font(self.quote[:30], p["font_start"], p.get("max_width", 0.78) * self.w, 0.02)
         self.fnt = fnt
         self.lines = self.wrapped(self.quote, fnt, 0.78 * self.w)
+        self.flat = "".join(self.lines)
         self.lh = self.size * p["line_gap"]
         self.auth = self.sprite(self.author, self.font(self.px(p["author_size"]), "Source Serif 4", "regular"), self.pal("dim")) if self.author else None
 
@@ -207,9 +215,9 @@ class CircledQuote(Gfx):
         G.over(img, self.bg_frame(self.pal("background")))
         n = len(self.lines)
         top = self.h / 2 - (n - 1) * self.lh / 2 - self.size * 0.1
-        total = len(self.quote)
+        total = len(self.flat)
         n_chars = int(min(total, max(0, t - 0.3) / p["type_dur"] * total))
-        shown = self.quote[:n_chars]
+        shown = self.flat[:n_chars]
         for li, line in enumerate(self.lines):
             part = shown[:len(line)]; shown = shown[len(line):]
             if not part:
@@ -284,7 +292,7 @@ class CaptionStack(Gfx):
         last = visible[-1]
         shift = E.out_expo(E.progress(t, last[0], last[0] + self.p["shift_dur"]))
         stack = visible[-3:]
-        base = self.h * 0.72
+        base = self.ay(0.72)
         for i, (start, words, gap) in enumerate(stack):
             is_new = i == len(stack) - 1
             y = base - (len(stack) - 1 - i) * self.lh - (self.lh * (1 - shift) if is_new and len(stack) > 1 else 0)
@@ -317,7 +325,7 @@ class SentimentColour(Gfx):
             width = sum(w.w for w in words) + gap * (len(words) - 1)
             x = self.w / 2 - width / 2
             for w in words:
-                S.place(img, _left(w), x, self.h * 0.64, **a)
+                S.place(img, _left(w), x, self.ay(0.64), **a)
                 x += w.w + gap
 
 
@@ -342,7 +350,7 @@ class Bilingual(Gfx):
             an = S.anim(t, s, "rise", 0.35)
             n = len(a) + len(b)
             lh = self.size * self.p["line_gap"]
-            y = self.h * 0.66 - (n - 1) * lh / 2
+            y = self.ay(0.66) - (n - 1) * lh / 2
             for li, sp in enumerate(a + b):
                 is_b = li >= len(a)
                 if is_b:
