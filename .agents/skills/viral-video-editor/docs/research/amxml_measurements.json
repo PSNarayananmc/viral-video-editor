@@ -1,0 +1,5448 @@
+[
+ {
+  "file": "Cinematic Animation.xml",
+  "title": "Cinematic Animation",
+  "width": 1920,
+  "height": 1080,
+  "fps": 60.0,
+  "frames": 1365.0,
+  "duration_s": 22.75,
+  "layers": [
+   {
+    "kind": "shape",
+    "label": "Rectangle Copy",
+    "start": 0.0,
+    "end": 1365.0,
+    "location": [
+     {
+      "t": 0.631632,
+      "v": "987.973450,74.352539,0.000000",
+      "e": "cubicBezier 0.0 0.0 0.0 1.0"
+     },
+     {
+      "t": 0.005012,
+      "v": "987.973450,-199.500000,0.000000",
+      "e": null
+     },
+     {
+      "t": 0.689377,
+      "v": "987.973450,74.352539,0.000000",
+      "e": null
+     },
+     {
+      "t": 0.994872,
+      "v": "987.973450,-208.374023,0.000000",
+      "e": "cubicBezier 0.77 0.46 0.39 0.82"
+     }
+    ],
+    "scale": "10.200009,1.995000",
+    "fillType": "color",
+    "s": ".rect",
+    "fill": {
+     "rgb": [
+      0,
+      0,
+      0
+     ],
+     "alpha": 0.502
+    }
+   },
+   {
+    "kind": "shape",
+    "label": "Rectangle ",
+    "start": 0.0,
+    "end": 1365.0,
+    "location": [
+     {
+      "t": 0.631632,
+      "v": "960.000000,994.668945,0.000000",
+      "e": "cubicBezier 0.0 0.0 0.0 1.0"
+     },
+     {
+      "t": 0.005012,
+      "v": "960.000000,1296.957031,0.000000",
+      "e": null
+     },
+     {
+      "t": 0.689377,
+      "v": "960.000000,994.668945,0.000000",
+      "e": null
+     },
+     {
+      "t": 0.994872,
+      "v": "960.000000,1308.045898,0.000000",
+      "e": "cubicBezier 0.77 0.46 0.39 0.82"
+     }
+    ],
+    "scale": "11.560005,1.995000",
+    "fillType": "color",
+    "s": ".rect",
+    "fill": {
+     "rgb": [
+      0,
+      0,
+      0
+     ],
+     "alpha": 0.502
+    }
+   },
+   {
+    "kind": "text",
+    "label": "",
+    "start": 0.0,
+    "end": 1352.0,
+    "location": [
+     {
+      "t": 0.696006,
+      "v": "956.557617,520.877930,0.000000",
+      "e": null
+     },
+     {
+      "t": 0.991864,
+      "v": "956.557617,520.877930,0.000000",
+      "e": null
+     }
+    ],
+    "scale": [
+     {
+      "t": 0.696006,
+      "v": "1.106494,1.106494",
+      "e": null
+     },
+     {
+      "t": 0.991864,
+      "v": "0.000000,0.000000",
+      "e": "cubicBezier 0.76880634 0.46089676 0.38621932 0.8203501"
+     }
+    ],
+    "text": "Your Font",
+    "size": "96.000000",
+    "font": "imported?name=KOMIKAX_.ttf",
+    "align": "center",
+    "wrapWidth": "1925",
+    "fillType": "gradient",
+    "fill": {
+     "rgb": [
+      255,
+      144,
+      0
+     ],
+     "alpha": 1.0
+    },
+    "gradient": {
+     "type": "linear",
+     "start": {
+      "rgb": [
+       0,
+       127,
+       255
+      ],
+      "alpha": 1.0
+     },
+     "end": {
+      "rgb": [
+       0,
+       141,
+       255
+      ],
+      "alpha": 1.0
+     },
+     "start_xy": [
+      0.517586,
+      0.173863
+     ],
+     "end_xy": [
+      0.493487,
+      0.635019
+     ]
+    },
+    "effects": [
+     {
+      "id": "transform2",
+      "props": {
+       "posx": [
+        {
+         "t": 0.700444,
+         "v": "0.000000",
+         "e": "cubicBezier 0.0 0.0 0.34244287 1.0"
+        },
+        {
+         "t": 0.0,
+         "v": "795.500000",
+         "e": null
+        }
+       ],
+       "posy": 0.0,
+       "angle": 0.0
+      }
+     },
+     {
+      "id": "texttransform",
+      "props": {
+       "start": [
+        {
+         "t": 0.502219,
+         "v": "1.000000",
+         "e": "cubicBezier 0.0 0.0 1.0 1.0"
+        },
+        {
+         "t": 0.0,
+         "v": "0.005000",
+         "e": null
+        }
+       ],
+       "end": 1.0,
+       "phase": 0.0,
+       "offset": "0.000000,57.000000",
+       "angle": 90.0,
+       "scale": -1.0,
+       "stretch": 0.0,
+       "alpha": -1.0,
+       "overlap": 10.0,
+       "shape": 0.0,
+       "seed": 0.0
+      }
+     },
+     {
+      "id": "longshadow2",
+      "props": {
+       "size": 0.005,
+       "angle": 270.0,
+       "color": {
+        "rgb": [
+         255,
+         255,
+         255
+        ],
+        "alpha": 1.0
+       },
+       "alpha": 1.0,
+       "solidity": 1.0,
+       "fill": 1.0
+      }
+     },
+     {
+      "id": "longshadow2",
+      "props": {
+       "size": 0.015,
+       "angle": 90.0,
+       "color": {
+        "rgb": [
+         0,
+         50,
+         67
+        ],
+        "alpha": 1.0
+       },
+       "alpha": 1.0,
+       "solidity": 1.0,
+       "fill": 1.0
+      }
+     },
+     {
+      "id": "deepglow",
+      "props": {
+       "strength": 1.385,
+       "color": {
+        "rgb": [
+         250,
+         233,
+         101
+        ],
+        "alpha": 1.0
+       }
+      }
+     },
+     {
+      "id": "motionblur4",
+      "props": {
+       "tune": 1.0
+      }
+     }
+    ]
+   }
+  ],
+  "summary": {
+   "texts": [
+    {
+     "text": "Your Font",
+     "size": 96.0,
+     "font": "imported?name=KOMIKAX_.ttf",
+     "fill": {
+      "rgb": [
+       255,
+       144,
+       0
+      ],
+      "alpha": 1.0
+     },
+     "gradient": {
+      "type": "linear",
+      "start": {
+       "rgb": [
+        0,
+        127,
+        255
+       ],
+       "alpha": 1.0
+      },
+      "end": {
+       "rgb": [
+        0,
+        141,
+        255
+       ],
+       "alpha": 1.0
+      },
+      "start_xy": [
+       0.517586,
+       0.173863
+      ],
+      "end_xy": [
+       0.493487,
+       0.635019
+      ]
+     },
+     "long_shadows": [
+      {
+       "id": "longshadow2",
+       "props": {
+        "size": 0.005,
+        "angle": 270.0,
+        "color": {
+         "rgb": [
+          255,
+          255,
+          255
+         ],
+         "alpha": 1.0
+        },
+        "alpha": 1.0,
+        "solidity": 1.0,
+        "fill": 1.0
+       }
+      },
+      {
+       "id": "longshadow2",
+       "props": {
+        "size": 0.015,
+        "angle": 90.0,
+        "color": {
+         "rgb": [
+          0,
+          50,
+          67
+         ],
+         "alpha": 1.0
+        },
+        "alpha": 1.0,
+        "solidity": 1.0,
+        "fill": 1.0
+       }
+      }
+     ],
+     "glow": {
+      "id": "deepglow",
+      "props": {
+       "strength": 1.385,
+       "color": {
+        "rgb": [
+         250,
+         233,
+         101
+        ],
+        "alpha": 1.0
+       }
+      }
+     },
+     "char_anim": {
+      "id": "texttransform",
+      "props": {
+       "start": [
+        {
+         "t": 0.502219,
+         "v": "1.000000",
+         "e": "cubicBezier 0.0 0.0 1.0 1.0"
+        },
+        {
+         "t": 0.0,
+         "v": "0.005000",
+         "e": null
+        }
+       ],
+       "end": 1.0,
+       "phase": 0.0,
+       "offset": "0.000000,57.000000",
+       "angle": 90.0,
+       "scale": -1.0,
+       "stretch": 0.0,
+       "alpha": -1.0,
+       "overlap": 10.0,
+       "shape": 0.0,
+       "seed": 0.0
+      }
+     }
+    }
+   ],
+   "shapes": [
+    {
+     "label": "Rectangle Copy",
+     "fill": {
+      "rgb": [
+       0,
+       0,
+       0
+      ],
+      "alpha": 0.502
+     },
+     "scale": "10.200009,1.995000"
+    },
+    {
+     "label": "Rectangle ",
+     "fill": {
+      "rgb": [
+       0,
+       0,
+       0
+      ],
+      "alpha": 0.502
+     },
+     "scale": "11.560005,1.995000"
+    }
+   ]
+  }
+ },
+ {
+  "file": "Intro Smooth Animation.xml",
+  "title": "Intro Smooth Animation",
+  "width": 1920,
+  "height": 1080,
+  "fps": 60.0,
+  "frames": 1282.0,
+  "duration_s": 21.37,
+  "layers": [
+   {
+    "kind": "embedScene",
+    "label": "Group 4",
+    "start": 0.0,
+    "end": 1282.0,
+    "location": "954.500000,466.070801,0.000000",
+    "scale": "0.713888,0.713888",
+    "fillType": "intrinsic",
+    "fill": {
+     "rgb": [
+      0,
+      0,
+      0
+     ],
+     "alpha": 1.0
+    }
+   },
+   {
+    "kind": "embedScene",
+    "label": "Group 3",
+    "start": 0.0,
+    "end": 1282.0,
+    "location": [
+     {
+      "t": 0.078003,
+      "v": "4315.370117,1462.357178,0.000000",
+      "e": null
+     },
+     {
+      "t": 0.481279,
+      "v": "2294.386719,1454.456787,0.000000",
+      "e": "elastic 0.5 1.0 0.0 0.24453866"
+     }
+    ],
+    "pivot": "10.076294,-36.440796",
+    "scale": "1.088593,1.088593",
+    "rotation": [
+     {
+      "t": 0.481279,
+      "v": "0.000000",
+      "e": "cubicBezier 0.0 0.0 0.0 1.0"
+     },
+     {
+      "t": 0.078003,
+      "v": "80.121948",
+      "e": null
+     }
+    ],
+    "fillType": "intrinsic",
+    "fill": {
+     "rgb": [
+      0,
+      0,
+      0
+     ],
+     "alpha": 1.0
+    },
+    "effects": [
+     {
+      "id": "deepglow",
+      "props": {
+       "strength": 0.655,
+       "color": {
+        "rgb": [
+         170,
+         0,
+         0
+        ],
+        "alpha": 1.0
+       }
+      }
+     },
+     {
+      "id": "transform2",
+      "props": {
+       "posx": 0.0,
+       "posy": [
+        {
+         "t": 0.357254,
+         "v": "0.000000",
+         "e": null
+        },
+        {
+         "t": 0.897036,
+         "v": "-998.000000",
+         "e": "cubicBezier 0.4521647 0.0 0.10933268 1.0"
+        }
+       ],
+       "angle": 0.0
+      }
+     }
+    ]
+   },
+   {
+    "kind": "text",
+    "label": "",
+    "start": 0.0,
+    "end": 1282.0,
+    "location": "1290.076294,683.559204,0.000000",
+    "scale": "2.958984,2.958984",
+    "text": "SO HEYY!! ",
+    "size": "40.000000",
+    "font": "imported?name=Burbank Big Condensed Font.ttf",
+    "align": "center",
+    "wrapWidth": "407",
+    "fillType": "color",
+    "fill": {
+     "rgb": [
+      244,
+      180,
+      70
+     ],
+     "alpha": 1.0
+    },
+    "effects": [
+     {
+      "id": "longshadow2",
+      "props": {
+       "size": 0.026,
+       "angle": 63.5,
+       "color": {
+        "rgb": [
+         0,
+         0,
+         0
+        ],
+        "alpha": 1.0
+       },
+       "alpha": 1.0,
+       "solidity": 1.0,
+       "fill": 1.0
+      }
+     },
+     {
+      "id": "longshadow2",
+      "props": {
+       "size": 0.008,
+       "angle": 223.0,
+       "color": {
+        "rgb": [
+         255,
+         255,
+         255
+        ],
+        "alpha": 1.0
+       },
+       "alpha": 1.0,
+       "solidity": 1.0,
+       "fill": 1.0
+      }
+     }
+    ]
+   },
+   {
+    "kind": "text",
+    "label": "SO HEYY!! Copy",
+    "start": 0.0,
+    "end": 1282.0,
+    "location": "1290.076294,683.559204,0.000000",
+    "scale": "2.958984,2.958984",
+    "text": "SO HEYY!! ",
+    "size": "40.000000",
+    "font": "imported?name=Burbank Big Condensed Font.ttf",
+    "align": "center",
+    "wrapWidth": "407",
+    "fillType": "color"
+   },
+   {
+    "kind": "embedScene",
+    "label": "Group 2",
+    "start": 158.0,
+    "end": 1282.0,
+    "location": [
+     {
+      "t": 0.044484,
+      "v": "477.035156,1126.058350,0.000000",
+      "e": null
+     },
+     {
+      "t": 0.504448,
+      "v": "2093.681152,1171.483154,0.000000",
+      "e": "elastic 0.45566568 1.0 0.0 0.24453866"
+     }
+    ],
+    "pivot": "18.000000,231.371704",
+    "scale": "0.957611,0.957611",
+    "rotation": [
+     {
+      "t": 0.504448,
+      "v": "0.000000",
+      "e": "cubicBezier 0.46099934 0.0 0.0 1.0"
+     },
+     {
+      "t": 0.044484,
+      "v": "76.829269",
+      "e": null
+     }
+    ],
+    "fillType": "intrinsic",
+    "fill": {
+     "rgb": [
+      0,
+      0,
+      0
+     ],
+     "alpha": 1.0
+    },
+    "effects": [
+     {
+      "id": "deepglow",
+      "props": {
+       "strength": 0.325,
+       "color": {
+        "rgb": [
+         170,
+         0,
+         0
+        ],
+        "alpha": 1.0
+       }
+      }
+     },
+     {
+      "id": "transform2",
+      "props": {
+       "posx": 0.0,
+       "posy": [
+        {
+         "t": 0.282028,
+         "v": "0.000000",
+         "e": null
+        },
+        {
+         "t": 0.978648,
+         "v": "-998.000000",
+         "e": "cubicBezier 0.83033204 0.0 0.32400066 1.0"
+        }
+       ],
+       "angle": 0.0
+      }
+     }
+    ]
+   },
+   {
+    "kind": "text",
+    "label": "",
+    "start": 0.0,
+    "end": 966.0,
+    "location": "1525.419067,866.559082,0.000000",
+    "scale": "2.712891,2.712891",
+    "text": "GUYS!! ",
+    "size": "64.000000",
+    "font": "imported?name=Burbank Big Condensed Font.ttf",
+    "align": "center",
+    "wrapWidth": "1128",
+    "fillType": "color",
+    "fill": {
+     "rgb": [
+      23,
+      225,
+      225
+     ],
+     "alpha": 1.0
+    },
+    "effects": [
+     {
+      "id": "longshadow2",
+      "props": {
+       "size": 0.026,
+       "angle": 63.5,
+       "color": {
+        "rgb": [
+         0,
+         0,
+         0
+        ],
+        "alpha": 1.0
+       },
+       "alpha": 1.0,
+       "solidity": 1.0,
+       "fill": 1.0
+      }
+     },
+     {
+      "id": "longshadow2",
+      "props": {
+       "size": 0.008,
+       "angle": 223.0,
+       "color": {
+        "rgb": [
+         255,
+         255,
+         255
+        ],
+        "alpha": 1.0
+       },
+       "alpha": 1.0,
+       "solidity": 1.0,
+       "fill": 1.0
+      }
+     }
+    ]
+   },
+   {
+    "kind": "text",
+    "label": "GUYS!! Copy",
+    "start": 0.0,
+    "end": 966.0,
+    "location": "1525.419067,866.559082,0.000000",
+    "scale": "2.712891,2.712891",
+    "text": "GUYS!! ",
+    "size": "64.000000",
+    "font": "imported?name=Burbank Big Condensed Font.ttf",
+    "align": "center",
+    "wrapWidth": "999",
+    "fillType": "color",
+    "fill": {
+     "rgb": [
+      255,
+      226,
+      0
+     ],
+     "alpha": 1.0
+    }
+   },
+   {
+    "kind": "embedScene",
+    "label": "Group 1",
+    "start": 466.0,
+    "end": 1265.0,
+    "location": [
+     {
+      "t": 0.574468,
+      "v": "2330.580566,1649.537842,0.000000",
+      "e": null
+     },
+     {
+      "t": 0.991239,
+      "v": "2330.580566,510.368103,0.000000",
+      "e": "cubicBezier 0.6774351 0.38229656 0.4359686 0.61673737"
+     }
+    ],
+    "pivot": "75.548828,-184.399414",
+    "scale": [
+     {
+      "t": 0.052566,
+      "v": "0.000000,0.000000",
+      "e": null
+     },
+     {
+      "t": 0.51189,
+      "v": "1.093396,1.093396",
+      "e": "cubicBezier 0.64 0.54 0.34 0.75"
+     }
+    ],
+    "rotation": [
+     {
+      "t": 0.637046,
+      "v": "0.000000",
+      "e": "cubicBezier 0.022835255 0.27485207 0.41216803 1.0"
+     },
+     {
+      "t": 0.052566,
+      "v": "80.121948",
+      "e": null
+     }
+    ],
+    "fillType": "intrinsic",
+    "fill": {
+     "rgb": [
+      0,
+      0,
+      0
+     ],
+     "alpha": 1.0
+    },
+    "effects": [
+     {
+      "id": "deepglow",
+      "props": {
+       "strength": 0.555,
+       "color": {
+        "rgb": [
+         170,
+         0,
+         0
+        ],
+        "alpha": 1.0
+       }
+      }
+     },
+     {
+      "id": "transform2",
+      "props": {
+       "posx": 0.0,
+       "posy": [
+        {
+         "t": 0.574468,
+         "v": "0.000000",
+         "e": null
+        },
+        {
+         "t": 1.0,
+         "v": "-1164.500000",
+         "e": "cubicBezier 0.47358286 0.0 0.5836816 1.0"
+        }
+       ],
+       "angle": 0.0
+      }
+     }
+    ]
+   },
+   {
+    "kind": "text",
+    "label": "",
+    "start": 0.0,
+    "end": 799.0,
+    "location": "1355.548828,535.600586,0.000000",
+    "scale": "4.140625,4.140625",
+    "text": "WELCOME",
+    "size": "40.000000",
+    "font": "imported?name=Burbank Big Condensed Font.ttf",
+    "align": "center",
+    "wrapWidth": "512",
+    "fillType": "color",
+    "fill": {
+     "rgb": [
+      255,
+      135,
+      0
+     ],
+     "alpha": 1.0
+    },
+    "effects": [
+     {
+      "id": "longshadow2",
+      "props": {
+       "size": 0.026,
+       "angle": 36.5,
+       "color": {
+        "rgb": [
+         0,
+         0,
+         0
+        ],
+        "alpha": 1.0
+       },
+       "alpha": 1.0,
+       "solidity": 1.0,
+       "fill": 1.0
+      }
+     },
+     {
+      "id": "longshadow2",
+      "props": {
+       "size": 0.013,
+       "angle": 223.0,
+       "color": {
+        "rgb": [
+         255,
+         255,
+         255
+        ],
+        "alpha": 1.0
+       },
+       "alpha": 1.0,
+       "solidity": 1.0,
+       "fill": 1.0
+      }
+     }
+    ]
+   },
+   {
+    "kind": "text",
+    "label": "WELCOME Copy",
+    "start": 0.0,
+    "end": 799.0,
+    "location": "1355.548828,535.600586,0.000000",
+    "scale": "4.140625,4.140625",
+    "text": "WELCOME ",
+    "size": "40.000000",
+    "font": "imported?name=Burbank Big Condensed Font.ttf",
+    "align": "center",
+    "wrapWidth": "512",
+    "fillType": "color",
+    "fill": {
+     "rgb": [
+      255,
+      0,
+      0
+     ],
+     "alpha": 1.0
+    }
+   }
+  ],
+  "summary": {
+   "texts": [
+    {
+     "text": "SO HEYY!! ",
+     "size": 40.0,
+     "font": "imported?name=Burbank Big Condensed Font.ttf",
+     "fill": {
+      "rgb": [
+       244,
+       180,
+       70
+      ],
+      "alpha": 1.0
+     },
+     "gradient": null,
+     "long_shadows": [
+      {
+       "id": "longshadow2",
+       "props": {
+        "size": 0.026,
+        "angle": 63.5,
+        "color": {
+         "rgb": [
+          0,
+          0,
+          0
+         ],
+         "alpha": 1.0
+        },
+        "alpha": 1.0,
+        "solidity": 1.0,
+        "fill": 1.0
+       }
+      },
+      {
+       "id": "longshadow2",
+       "props": {
+        "size": 0.008,
+        "angle": 223.0,
+        "color": {
+         "rgb": [
+          255,
+          255,
+          255
+         ],
+         "alpha": 1.0
+        },
+        "alpha": 1.0,
+        "solidity": 1.0,
+        "fill": 1.0
+       }
+      }
+     ],
+     "glow": null,
+     "char_anim": null
+    },
+    {
+     "text": "SO HEYY!! ",
+     "size": 40.0,
+     "font": "imported?name=Burbank Big Condensed Font.ttf",
+     "fill": null,
+     "gradient": null,
+     "long_shadows": [],
+     "glow": null,
+     "char_anim": null
+    },
+    {
+     "text": "GUYS!! ",
+     "size": 64.0,
+     "font": "imported?name=Burbank Big Condensed Font.ttf",
+     "fill": {
+      "rgb": [
+       23,
+       225,
+       225
+      ],
+      "alpha": 1.0
+     },
+     "gradient": null,
+     "long_shadows": [
+      {
+       "id": "longshadow2",
+       "props": {
+        "size": 0.026,
+        "angle": 63.5,
+        "color": {
+         "rgb": [
+          0,
+          0,
+          0
+         ],
+         "alpha": 1.0
+        },
+        "alpha": 1.0,
+        "solidity": 1.0,
+        "fill": 1.0
+       }
+      },
+      {
+       "id": "longshadow2",
+       "props": {
+        "size": 0.008,
+        "angle": 223.0,
+        "color": {
+         "rgb": [
+          255,
+          255,
+          255
+         ],
+         "alpha": 1.0
+        },
+        "alpha": 1.0,
+        "solidity": 1.0,
+        "fill": 1.0
+       }
+      }
+     ],
+     "glow": null,
+     "char_anim": null
+    },
+    {
+     "text": "GUYS!! ",
+     "size": 64.0,
+     "font": "imported?name=Burbank Big Condensed Font.ttf",
+     "fill": {
+      "rgb": [
+       255,
+       226,
+       0
+      ],
+      "alpha": 1.0
+     },
+     "gradient": null,
+     "long_shadows": [],
+     "glow": null,
+     "char_anim": null
+    },
+    {
+     "text": "WELCOME",
+     "size": 40.0,
+     "font": "imported?name=Burbank Big Condensed Font.ttf",
+     "fill": {
+      "rgb": [
+       255,
+       135,
+       0
+      ],
+      "alpha": 1.0
+     },
+     "gradient": null,
+     "long_shadows": [
+      {
+       "id": "longshadow2",
+       "props": {
+        "size": 0.026,
+        "angle": 36.5,
+        "color": {
+         "rgb": [
+          0,
+          0,
+          0
+         ],
+         "alpha": 1.0
+        },
+        "alpha": 1.0,
+        "solidity": 1.0,
+        "fill": 1.0
+       }
+      },
+      {
+       "id": "longshadow2",
+       "props": {
+        "size": 0.013,
+        "angle": 223.0,
+        "color": {
+         "rgb": [
+          255,
+          255,
+          255
+         ],
+         "alpha": 1.0
+        },
+        "alpha": 1.0,
+        "solidity": 1.0,
+        "fill": 1.0
+       }
+      }
+     ],
+     "glow": null,
+     "char_anim": null
+    },
+    {
+     "text": "WELCOME ",
+     "size": 40.0,
+     "font": "imported?name=Burbank Big Condensed Font.ttf",
+     "fill": {
+      "rgb": [
+       255,
+       0,
+       0
+      ],
+      "alpha": 1.0
+     },
+     "gradient": null,
+     "long_shadows": [],
+     "glow": null,
+     "char_anim": null
+    }
+   ],
+   "shapes": []
+  }
+ },
+ {
+  "file": "Intro Text Animation 1.xml",
+  "title": "Intro Text Animation 1",
+  "width": 1920,
+  "height": 1080,
+  "fps": 60.0,
+  "frames": 2033.0,
+  "duration_s": 33.88,
+  "layers": [
+   {
+    "kind": "embedScene",
+    "label": "Group 1 Copy",
+    "start": 0.0,
+    "end": 2033.0,
+    "location": [
+     {
+      "t": 0.863787,
+      "v": "2557.969727,449.223267,0.000000",
+      "e": "cubicBezier 0.42 0.0 0.58 1.0"
+     },
+     {
+      "t": 0.521763,
+      "v": "824.196289,531.310547,0.000000",
+      "e": "cubicBezier 0.0 0.51 0.14 1.0"
+     },
+     {
+      "t": 0.008217,
+      "v": "824.196289,1433.380127,0.000000",
+      "e": null
+     }
+    ],
+    "pivot": "172.722290,40.260864",
+    "rotation": [
+     {
+      "t": 0.28245,
+      "v": "9.878049",
+      "e": "cubicBezier 0.0 0.5148542 0.14318407 1.0"
+     },
+     {
+      "t": 0.863787,
+      "v": "-15.365845",
+      "e": "cubicBezier 0.42 0.0 0.58 1.0"
+     },
+     {
+      "t": 0.008217,
+      "v": "28.536585",
+      "e": null
+     }
+    ],
+    "fillType": "intrinsic",
+    "fill": {
+     "rgb": [
+      0,
+      0,
+      0
+     ],
+     "alpha": 1.0
+    },
+    "effects": [
+     {
+      "id": "motionblur4",
+      "props": {
+       "tune": 1.0
+      }
+     },
+     {
+      "id": "deepglow2",
+      "props": {
+       "strength": 0.03
+      }
+     }
+    ]
+   },
+   {
+    "kind": "text",
+    "label": "GUYS Copy",
+    "start": 0.0,
+    "end": 2033.0,
+    "location": "1132.722290,588.271606,0.000000",
+    "text": "Guys",
+    "size": "96.000000",
+    "font": "imported?name=Wicked Mouse Demo.otf",
+    "align": "center",
+    "wrapWidth": "1373",
+    "fillType": "color",
+    "fill": {
+     "rgb": [
+      68,
+      68,
+      68
+     ],
+     "alpha": 1.0
+    },
+    "gradient": {
+     "type": "linear",
+     "start": {
+      "rgb": [
+       148,
+       0,
+       148
+      ],
+      "alpha": 1.0
+     },
+     "end": {
+      "rgb": [
+       148,
+       0,
+       148
+      ],
+      "alpha": 1.0
+     },
+     "start_xy": [
+      0.365839,
+      0.266299
+     ],
+     "end_xy": [
+      0.414302,
+      0.993158
+     ]
+    },
+    "effects": [
+     {
+      "id": "longshadow2",
+      "props": {
+       "size": 0.023,
+       "angle": 248.5,
+       "color": {
+        "rgb": [
+         255,
+         255,
+         255
+        ],
+        "alpha": 1.0
+       },
+       "alpha": 1.0,
+       "solidity": 1.0,
+       "fill": 1.0
+      }
+     }
+    ]
+   },
+   {
+    "kind": "text",
+    "label": "GUYS",
+    "start": 0.0,
+    "end": 2033.0,
+    "location": "1132.722290,572.250122,0.000000",
+    "text": "Guys",
+    "size": "96.000000",
+    "font": "imported?name=Wicked Mouse Demo.otf",
+    "align": "center",
+    "wrapWidth": "1373",
+    "fillType": "color",
+    "gradient": {
+     "type": "linear",
+     "start": {
+      "rgb": [
+       255,
+       0,
+       255
+      ],
+      "alpha": 1.0
+     },
+     "end": {
+      "rgb": [
+       255,
+       0,
+       193
+      ],
+      "alpha": 1.0
+     },
+     "start_xy": [
+      0.365839,
+      0.266299
+     ],
+     "end_xy": [
+      0.414302,
+      0.993158
+     ]
+    }
+   },
+   {
+    "kind": "embedScene",
+    "label": "Group 1",
+    "start": 0.0,
+    "end": 2033.0,
+    "location": [
+     {
+      "t": 0.521763,
+      "v": "824.196289,531.310547,0.000000",
+      "e": "cubicBezier 0.0 0.51 0.14 1.0"
+     },
+     {
+      "t": 0.008217,
+      "v": "824.196289,-377.186279,0.000000",
+      "e": null
+     },
+     {
+      "t": 0.863787,
+      "v": "-784.885742,540.000000,0.000000",
+      "e": "cubicBezier 0.42 0.0 0.58 1.0"
+     }
+    ],
+    "pivot": "172.722290,40.260864",
+    "rotation": [
+     {
+      "t": 0.28245,
+      "v": "9.878049",
+      "e": "cubicBezier 0.0 0.5148542 0.14318407 1.0"
+     },
+     {
+      "t": 0.863787,
+      "v": "-15.365845",
+      "e": "cubicBezier 0.42 0.0 0.58 1.0"
+     },
+     {
+      "t": 0.008217,
+      "v": "28.536585",
+      "e": null
+     }
+    ],
+    "fillType": "intrinsic",
+    "fill": {
+     "rgb": [
+      0,
+      0,
+      0
+     ],
+     "alpha": 1.0
+    },
+    "effects": [
+     {
+      "id": "motionblur4",
+      "props": {
+       "tune": 1.0
+      }
+     },
+     {
+      "id": "deepglow2",
+      "props": {
+       "strength": 0.03
+      }
+     }
+    ]
+   },
+   {
+    "kind": "text",
+    "label": "HELLO Copy",
+    "start": 0.0,
+    "end": 2033.0,
+    "location": "1129.821899,592.316528,0.000000",
+    "text": "HELLO",
+    "size": "96.000000",
+    "font": "imported?name=Wicked Mouse Demo.otf",
+    "align": "center",
+    "wrapWidth": "1373",
+    "fillType": "color",
+    "fill": {
+     "rgb": [
+      0,
+      142,
+      142
+     ],
+     "alpha": 1.0
+    },
+    "gradient": {
+     "type": "linear",
+     "start": {
+      "rgb": [
+       148,
+       0,
+       148
+      ],
+      "alpha": 1.0
+     },
+     "end": {
+      "rgb": [
+       148,
+       0,
+       148
+      ],
+      "alpha": 1.0
+     },
+     "start_xy": [
+      0.365839,
+      0.266299
+     ],
+     "end_xy": [
+      0.414302,
+      0.993158
+     ]
+    },
+    "effects": [
+     {
+      "id": "longshadow2",
+      "props": {
+       "size": 0.023,
+       "angle": 248.5,
+       "color": {
+        "rgb": [
+         255,
+         255,
+         255
+        ],
+        "alpha": 1.0
+       },
+       "alpha": 1.0,
+       "solidity": 1.0,
+       "fill": 1.0
+      }
+     }
+    ]
+   },
+   {
+    "kind": "text",
+    "label": "HELLO",
+    "start": 0.0,
+    "end": 2033.0,
+    "location": "1132.722290,572.250122,0.000000",
+    "text": "HEllo",
+    "size": "96.000000",
+    "font": "imported?name=Wicked Mouse Demo.otf",
+    "align": "center",
+    "wrapWidth": "1373",
+    "fillType": "color",
+    "fill": {
+     "rgb": [
+      23,
+      225,
+      225
+     ],
+     "alpha": 1.0
+    },
+    "gradient": {
+     "type": "linear",
+     "start": {
+      "rgb": [
+       255,
+       0,
+       255
+      ],
+      "alpha": 1.0
+     },
+     "end": {
+      "rgb": [
+       255,
+       0,
+       193
+      ],
+      "alpha": 1.0
+     },
+     "start_xy": [
+      0.365839,
+      0.266299
+     ],
+     "end_xy": [
+      0.414302,
+      0.993158
+     ]
+    }
+   }
+  ],
+  "summary": {
+   "texts": [
+    {
+     "text": "Guys",
+     "size": 96.0,
+     "font": "imported?name=Wicked Mouse Demo.otf",
+     "fill": {
+      "rgb": [
+       68,
+       68,
+       68
+      ],
+      "alpha": 1.0
+     },
+     "gradient": {
+      "type": "linear",
+      "start": {
+       "rgb": [
+        148,
+        0,
+        148
+       ],
+       "alpha": 1.0
+      },
+      "end": {
+       "rgb": [
+        148,
+        0,
+        148
+       ],
+       "alpha": 1.0
+      },
+      "start_xy": [
+       0.365839,
+       0.266299
+      ],
+      "end_xy": [
+       0.414302,
+       0.993158
+      ]
+     },
+     "long_shadows": [
+      {
+       "id": "longshadow2",
+       "props": {
+        "size": 0.023,
+        "angle": 248.5,
+        "color": {
+         "rgb": [
+          255,
+          255,
+          255
+         ],
+         "alpha": 1.0
+        },
+        "alpha": 1.0,
+        "solidity": 1.0,
+        "fill": 1.0
+       }
+      }
+     ],
+     "glow": null,
+     "char_anim": null
+    },
+    {
+     "text": "Guys",
+     "size": 96.0,
+     "font": "imported?name=Wicked Mouse Demo.otf",
+     "fill": null,
+     "gradient": {
+      "type": "linear",
+      "start": {
+       "rgb": [
+        255,
+        0,
+        255
+       ],
+       "alpha": 1.0
+      },
+      "end": {
+       "rgb": [
+        255,
+        0,
+        193
+       ],
+       "alpha": 1.0
+      },
+      "start_xy": [
+       0.365839,
+       0.266299
+      ],
+      "end_xy": [
+       0.414302,
+       0.993158
+      ]
+     },
+     "long_shadows": [],
+     "glow": null,
+     "char_anim": null
+    },
+    {
+     "text": "HELLO",
+     "size": 96.0,
+     "font": "imported?name=Wicked Mouse Demo.otf",
+     "fill": {
+      "rgb": [
+       0,
+       142,
+       142
+      ],
+      "alpha": 1.0
+     },
+     "gradient": {
+      "type": "linear",
+      "start": {
+       "rgb": [
+        148,
+        0,
+        148
+       ],
+       "alpha": 1.0
+      },
+      "end": {
+       "rgb": [
+        148,
+        0,
+        148
+       ],
+       "alpha": 1.0
+      },
+      "start_xy": [
+       0.365839,
+       0.266299
+      ],
+      "end_xy": [
+       0.414302,
+       0.993158
+      ]
+     },
+     "long_shadows": [
+      {
+       "id": "longshadow2",
+       "props": {
+        "size": 0.023,
+        "angle": 248.5,
+        "color": {
+         "rgb": [
+          255,
+          255,
+          255
+         ],
+         "alpha": 1.0
+        },
+        "alpha": 1.0,
+        "solidity": 1.0,
+        "fill": 1.0
+       }
+      }
+     ],
+     "glow": null,
+     "char_anim": null
+    },
+    {
+     "text": "HEllo",
+     "size": 96.0,
+     "font": "imported?name=Wicked Mouse Demo.otf",
+     "fill": {
+      "rgb": [
+       23,
+       225,
+       225
+      ],
+      "alpha": 1.0
+     },
+     "gradient": {
+      "type": "linear",
+      "start": {
+       "rgb": [
+        255,
+        0,
+        255
+       ],
+       "alpha": 1.0
+      },
+      "end": {
+       "rgb": [
+        255,
+        0,
+        193
+       ],
+       "alpha": 1.0
+      },
+      "start_xy": [
+       0.365839,
+       0.266299
+      ],
+      "end_xy": [
+       0.414302,
+       0.993158
+      ]
+     },
+     "long_shadows": [],
+     "glow": null,
+     "char_anim": null
+    }
+   ],
+   "shapes": []
+  }
+ },
+ {
+  "file": "Intro Text Animation 2.xml",
+  "title": "Intro Text Animation 2",
+  "width": 1920,
+  "height": 1080,
+  "fps": 60.0,
+  "frames": 1865.0,
+  "duration_s": 31.08,
+  "layers": [
+   {
+    "kind": "embedScene",
+    "label": "Group 1",
+    "start": 0.0,
+    "end": 1865.0,
+    "location": [
+     {
+      "t": 0.010724,
+      "v": "-272.605591,350.466919,0.000000",
+      "e": null
+     },
+     {
+      "t": 0.524799,
+      "v": "960.394409,540.466919,0.000000",
+      "e": "elastic 0.5 1.0 0.0 0.27647054"
+     }
+    ],
+    "scale": "1.574790,1.574790",
+    "rotation": [
+     {
+      "t": 0.524799,
+      "v": "0.000000",
+      "e": "elastic 0.46760255 1.0 0.0 0.29029405"
+     },
+     {
+      "t": 0.010724,
+      "v": "106.463417",
+      "e": null
+     }
+    ],
+    "fillType": "intrinsic",
+    "fill": {
+     "rgb": [
+      0,
+      0,
+      0
+     ],
+     "alpha": 1.0
+    },
+    "effects": [
+     {
+      "id": "transform2",
+      "props": {
+       "posx": 0.0,
+       "posy": [
+        {
+         "t": 0.345843,
+         "v": "0.000000",
+         "e": null
+        },
+        {
+         "t": 0.859921,
+         "v": "-710.000000",
+         "e": "cubicBezier 0.6 0.0 0.21 0.99"
+        }
+       ],
+       "angle": 0.0
+      }
+     },
+     {
+      "id": "motionblur4",
+      "props": {
+       "tune": 0.4
+      }
+     },
+     {
+      "id": "deepglow2",
+      "props": {
+       "strength": 0.25
+      }
+     }
+    ]
+   },
+   {
+    "kind": "text",
+    "label": "WELCOME Copy",
+    "start": 0.0,
+    "end": 1280.0,
+    "location": "960.000000,540.000000,0.000000",
+    "text": "WELCOME",
+    "size": "56.000000",
+    "font": "imported?name=Dinosaur.ttf",
+    "align": "center",
+    "wrapWidth": "1190",
+    "fillType": "color",
+    "fill": {
+     "rgb": [
+      127,
+      127,
+      127
+     ],
+     "alpha": 1.0
+    },
+    "effects": [
+     {
+      "id": "dropshadow",
+      "props": {
+       "strength": 0.0,
+       "alpha": 3.24
+      }
+     }
+    ]
+   },
+   {
+    "kind": "text",
+    "label": "",
+    "start": 0.0,
+    "end": 1280.0,
+    "location": "960.000000,540.000000,0.000000",
+    "text": "WELCOME",
+    "size": "56.000000",
+    "font": "imported?name=Dinosaur.ttf",
+    "align": "center",
+    "wrapWidth": "1190",
+    "fillType": "gradient",
+    "fill": {
+     "rgb": [
+      127,
+      127,
+      127
+     ],
+     "alpha": 1.0
+    },
+    "gradient": {
+     "type": "linear",
+     "start": {
+      "rgb": [
+       23,
+       225,
+       225
+      ],
+      "alpha": 1.0
+     },
+     "end": {
+      "rgb": [
+       0,
+       216,
+       255
+      ],
+      "alpha": 1.0
+     },
+     "start_xy": [
+      0.520794,
+      0.325547
+     ],
+     "end_xy": [
+      0.549343,
+      0.729833
+     ]
+    }
+   },
+   {
+    "kind": "embedScene",
+    "label": "Group 1 Copy",
+    "start": 200.0,
+    "end": 1865.0,
+    "location": [
+     {
+      "t": 0.012011,
+      "v": "2108.394531,328.466919,0.000000",
+      "e": null
+     },
+     {
+      "t": 0.587734,
+      "v": "960.394409,625.966919,0.000000",
+      "e": "elastic 0.5 1.0 0.0 0.27647054"
+     }
+    ],
+    "scale": "1.463025,1.463025",
+    "rotation": [
+     {
+      "t": 0.587734,
+      "v": "0.000000",
+      "e": "elastic 0.46760255 1.0 0.0 0.29029405"
+     },
+     {
+      "t": 0.012011,
+      "v": "-107.560974",
+      "e": null
+     }
+    ],
+    "fillType": "intrinsic",
+    "fill": {
+     "rgb": [
+      0,
+      0,
+      0
+     ],
+     "alpha": 1.0
+    },
+    "effects": [
+     {
+      "id": "deepglow2",
+      "props": {
+       "strength": 0.81
+      }
+     },
+     {
+      "id": "transform2",
+      "props": {
+       "posx": 0.0,
+       "posy": [
+        {
+         "t": 0.387318,
+         "v": "0.000000",
+         "e": null
+        },
+        {
+         "t": 0.963044,
+         "v": "646.000000",
+         "e": "cubicBezier 0.5974935 0.0 0.2123387 0.9907253"
+        }
+       ],
+       "angle": 0.0
+      }
+     },
+     {
+      "id": "motionblur4",
+      "props": {
+       "tune": 0.4
+      }
+     }
+    ]
+   },
+   {
+    "kind": "text",
+    "label": "Back Copy",
+    "start": 0.0,
+    "end": 906.0,
+    "location": "960.000000,540.000000,0.000000",
+    "text": "BACK",
+    "size": "56.000000",
+    "font": "imported?name=Dinosaur.ttf",
+    "align": "center",
+    "wrapWidth": "1190",
+    "fillType": "color",
+    "fill": {
+     "rgb": [
+      127,
+      127,
+      127
+     ],
+     "alpha": 1.0
+    },
+    "effects": [
+     {
+      "id": "dropshadow",
+      "props": {
+       "strength": 0.0,
+       "alpha": 3.24
+      }
+     }
+    ]
+   },
+   {
+    "kind": "text",
+    "label": "",
+    "start": 0.0,
+    "end": 906.0,
+    "location": "967.467041,538.583313,0.000000",
+    "text": "Back",
+    "size": "56.000000",
+    "font": "imported?name=Dinosaur.ttf",
+    "align": "center",
+    "wrapWidth": "1190",
+    "fillType": "gradient",
+    "fill": {
+     "rgb": [
+      127,
+      127,
+      127
+     ],
+     "alpha": 1.0
+    },
+    "gradient": {
+     "type": "linear",
+     "start": {
+      "rgb": [
+       255,
+       255,
+       255
+      ],
+      "alpha": 1.0
+     },
+     "end": {
+      "rgb": [
+       255,
+       255,
+       255
+      ],
+      "alpha": 1.0
+     },
+     "start_xy": [
+      0.521168,
+      0.108637
+     ],
+     "end_xy": [
+      0.549343,
+      0.729833
+     ]
+    }
+   }
+  ],
+  "summary": {
+   "texts": [
+    {
+     "text": "WELCOME",
+     "size": 56.0,
+     "font": "imported?name=Dinosaur.ttf",
+     "fill": {
+      "rgb": [
+       127,
+       127,
+       127
+      ],
+      "alpha": 1.0
+     },
+     "gradient": null,
+     "long_shadows": [],
+     "glow": null,
+     "char_anim": null
+    },
+    {
+     "text": "WELCOME",
+     "size": 56.0,
+     "font": "imported?name=Dinosaur.ttf",
+     "fill": {
+      "rgb": [
+       127,
+       127,
+       127
+      ],
+      "alpha": 1.0
+     },
+     "gradient": {
+      "type": "linear",
+      "start": {
+       "rgb": [
+        23,
+        225,
+        225
+       ],
+       "alpha": 1.0
+      },
+      "end": {
+       "rgb": [
+        0,
+        216,
+        255
+       ],
+       "alpha": 1.0
+      },
+      "start_xy": [
+       0.520794,
+       0.325547
+      ],
+      "end_xy": [
+       0.549343,
+       0.729833
+      ]
+     },
+     "long_shadows": [],
+     "glow": null,
+     "char_anim": null
+    },
+    {
+     "text": "BACK",
+     "size": 56.0,
+     "font": "imported?name=Dinosaur.ttf",
+     "fill": {
+      "rgb": [
+       127,
+       127,
+       127
+      ],
+      "alpha": 1.0
+     },
+     "gradient": null,
+     "long_shadows": [],
+     "glow": null,
+     "char_anim": null
+    },
+    {
+     "text": "Back",
+     "size": 56.0,
+     "font": "imported?name=Dinosaur.ttf",
+     "fill": {
+      "rgb": [
+       127,
+       127,
+       127
+      ],
+      "alpha": 1.0
+     },
+     "gradient": {
+      "type": "linear",
+      "start": {
+       "rgb": [
+        255,
+        255,
+        255
+       ],
+       "alpha": 1.0
+      },
+      "end": {
+       "rgb": [
+        255,
+        255,
+        255
+       ],
+       "alpha": 1.0
+      },
+      "start_xy": [
+       0.521168,
+       0.108637
+      ],
+      "end_xy": [
+       0.549343,
+       0.729833
+      ]
+     },
+     "long_shadows": [],
+     "glow": null,
+     "char_anim": null
+    }
+   ],
+   "shapes": []
+  }
+ },
+ {
+  "file": "Intro Text Animation 3.xml",
+  "title": "Intro Text Animation 3",
+  "width": 1920,
+  "height": 1080,
+  "fps": 60.0,
+  "frames": 1750.0,
+  "duration_s": 29.17,
+  "layers": [
+   {
+    "kind": "embedScene",
+    "label": "Group 1",
+    "start": 0.0,
+    "end": 1750.0,
+    "location": [
+     {
+      "t": 0.480571,
+      "v": "960.000000,-23.449020,0.000000",
+      "e": "cubicBezier 0.10666667 0.4213235 0.07666666 0.89411765"
+     },
+     {
+      "t": 0.004571,
+      "v": "2604.500000,-58.292770,0.000000",
+      "e": null
+     }
+    ],
+    "pivot": "0.000000,397.300598",
+    "scale": "0.995261,0.995261",
+    "rotation": [
+     {
+      "t": 0.528571,
+      "v": "0.000000",
+      "e": "cubicBezier 0.106666654 0.48088235 0.17000002 0.8897059"
+     },
+     {
+      "t": 0.004571,
+      "v": "-62.560974",
+      "e": null
+     }
+    ],
+    "fillType": "intrinsic",
+    "fill": {
+     "rgb": [
+      0,
+      0,
+      0
+     ],
+     "alpha": 1.0
+    },
+    "effects": [
+     {
+      "id": "motionblur4",
+      "props": {
+       "tune": 0.5
+      }
+     },
+     {
+      "id": "shake2",
+      "props": {
+       "seed": 0.0,
+       "angle": 45.0
+      }
+     },
+     {
+      "id": "swing2",
+      "props": {
+       "phase": 0.0
+      }
+     },
+     {
+      "id": "transform2",
+      "props": {
+       "posx": 0.0,
+       "posy": [
+        {
+         "t": 0.385714,
+         "v": "0.000000",
+         "e": null
+        },
+        {
+         "t": 0.861714,
+         "v": "1141.500000",
+         "e": "cubicBezier 0.80833334 0.096617654 0.72 0.93"
+        }
+       ],
+       "angle": [
+        {
+         "t": 0.385714,
+         "v": "0.000000",
+         "e": null
+        },
+        {
+         "t": 0.871429,
+         "v": "5.500000",
+         "e": "cubicBezier 0.83 0.09 0.72 0.93"
+        }
+       ]
+      }
+     },
+     {
+      "id": "deepglow",
+      "props": {
+       "strength": 0.285,
+       "color": {
+        "rgb": [
+         170,
+         0,
+         0
+        ],
+        "alpha": 1.0
+       }
+      }
+     }
+    ]
+   },
+   {
+    "kind": "text",
+    "label": "Your Copy",
+    "start": 0.0,
+    "end": 1750.0,
+    "location": "960.000000,937.300598,0.000000",
+    "scale": "1.219653,1.219653",
+    "text": "YOUR",
+    "size": "64.000000",
+    "font": "imported?name=KOMIKAX_.ttf",
+    "align": "center",
+    "wrapWidth": "1557",
+    "fillType": "color",
+    "effects": [
+     {
+      "id": "longshadow2",
+      "props": {
+       "size": 0.008,
+       "angle": 225.0,
+       "color": {
+        "rgb": [
+         255,
+         255,
+         255
+        ],
+        "alpha": 1.0
+       },
+       "alpha": 1.0,
+       "solidity": 1.0,
+       "fill": 1.0
+      }
+     }
+    ]
+   },
+   {
+    "kind": "text",
+    "label": "",
+    "start": 0.0,
+    "end": 1750.0,
+    "location": "960.000000,937.300598,0.000000",
+    "scale": "1.219653,1.219653",
+    "text": "Your",
+    "size": "64.000000",
+    "font": "imported?name=KOMIKAX_.ttf",
+    "align": "center",
+    "wrapWidth": "1557",
+    "fillType": "color",
+    "fill": {
+     "rgb": [
+      0,
+      141,
+      255
+     ],
+     "alpha": 1.0
+    },
+    "gradient": {
+     "type": "radial",
+     "start": {
+      "rgb": [
+       23,
+       225,
+       225
+      ],
+      "alpha": 1.0
+     },
+     "end": {
+      "rgb": [
+       0,
+       21,
+       255
+      ],
+      "alpha": 1.0
+     },
+     "start_xy": [
+      0.519094,
+      0.548091
+     ],
+     "end_xy": [
+      1.0,
+      1.374357
+     ]
+    },
+    "effects": [
+     {
+      "id": "deepglow",
+      "props": {
+       "strength": 0.285,
+       "color": {
+        "rgb": [
+         170,
+         0,
+         0
+        ],
+        "alpha": 1.0
+       }
+      }
+     }
+    ]
+   },
+   {
+    "kind": "embedScene",
+    "label": "Group 1 Copy",
+    "start": 166.0,
+    "end": 1749.0,
+    "location": [
+     {
+      "t": 0.53127,
+      "v": "960.000000,139.050980,0.000000",
+      "e": "cubicBezier 0.07333334 0.48441175 0.07 0.9164706"
+     },
+     {
+      "t": 0.005054,
+      "v": "-389.500000,192.707245,0.000000",
+      "e": null
+     }
+    ],
+    "pivot": "0.000000,397.300598",
+    "scale": "0.995261,0.995261",
+    "rotation": [
+     {
+      "t": 0.584333,
+      "v": "0.000000",
+      "e": "cubicBezier 0.106666654 0.48088235 0.17000002 0.8897059"
+     },
+     {
+      "t": 0.005054,
+      "v": "-62.560974",
+      "e": null
+     }
+    ],
+    "fillType": "intrinsic",
+    "fill": {
+     "rgb": [
+      0,
+      0,
+      0
+     ],
+     "alpha": 1.0
+    },
+    "effects": [
+     {
+      "id": "motionblur4",
+      "props": {
+       "tune": 0.5
+      }
+     },
+     {
+      "id": "shake2",
+      "props": {
+       "seed": 0.0,
+       "angle": 45.0
+      }
+     },
+     {
+      "id": "swing2",
+      "props": {
+       "phase": 0.0
+      }
+     },
+     {
+      "id": "transform2",
+      "props": {
+       "posx": 0.0,
+       "posy": [
+        {
+         "t": 0.331649,
+         "v": "0.000000",
+         "e": null
+        },
+        {
+         "t": 0.857866,
+         "v": "1141.500000",
+         "e": "cubicBezier 0.83 0.09 0.72 0.93"
+        }
+       ],
+       "angle": [
+        {
+         "t": 0.331649,
+         "v": "0.000000",
+         "e": null
+        },
+        {
+         "t": 0.857866,
+         "v": "5.500000",
+         "e": "cubicBezier 0.83 0.09 0.72 0.93"
+        }
+       ]
+      }
+     },
+     {
+      "id": "deepglow",
+      "props": {
+       "strength": 0.285,
+       "color": {
+        "rgb": [
+         170,
+         0,
+         0
+        ],
+        "alpha": 1.0
+       }
+      }
+     }
+    ]
+   },
+   {
+    "kind": "text",
+    "label": "Text Copy",
+    "start": 0.0,
+    "end": 1417.0,
+    "location": "960.000000,937.300598,0.000000",
+    "scale": "1.219653,1.219653",
+    "text": "TEXT",
+    "size": "64.000000",
+    "font": "imported?name=KOMIKAX_.ttf",
+    "align": "center",
+    "wrapWidth": "1557",
+    "fillType": "color",
+    "effects": [
+     {
+      "id": "longshadow2",
+      "props": {
+       "size": 0.008,
+       "angle": 225.0,
+       "color": {
+        "rgb": [
+         255,
+         255,
+         255
+        ],
+        "alpha": 1.0
+       },
+       "alpha": 1.0,
+       "solidity": 1.0,
+       "fill": 1.0
+      }
+     }
+    ]
+   },
+   {
+    "kind": "text",
+    "label": "Text",
+    "start": 0.0,
+    "end": 1417.0,
+    "location": "960.000000,937.300598,0.000000",
+    "scale": "1.219653,1.219653",
+    "text": "Text",
+    "size": "64.000000",
+    "font": "imported?name=KOMIKAX_.ttf",
+    "align": "center",
+    "wrapWidth": "1557",
+    "fillType": "color",
+    "fill": {
+     "rgb": [
+      255,
+      120,
+      0
+     ],
+     "alpha": 1.0
+    },
+    "effects": [
+     {
+      "id": "deepglow",
+      "props": {
+       "strength": 0.285,
+       "color": {
+        "rgb": [
+         170,
+         0,
+         0
+        ],
+        "alpha": 1.0
+       }
+      }
+     }
+    ]
+   }
+  ],
+  "summary": {
+   "texts": [
+    {
+     "text": "YOUR",
+     "size": 64.0,
+     "font": "imported?name=KOMIKAX_.ttf",
+     "fill": null,
+     "gradient": null,
+     "long_shadows": [
+      {
+       "id": "longshadow2",
+       "props": {
+        "size": 0.008,
+        "angle": 225.0,
+        "color": {
+         "rgb": [
+          255,
+          255,
+          255
+         ],
+         "alpha": 1.0
+        },
+        "alpha": 1.0,
+        "solidity": 1.0,
+        "fill": 1.0
+       }
+      }
+     ],
+     "glow": null,
+     "char_anim": null
+    },
+    {
+     "text": "Your",
+     "size": 64.0,
+     "font": "imported?name=KOMIKAX_.ttf",
+     "fill": {
+      "rgb": [
+       0,
+       141,
+       255
+      ],
+      "alpha": 1.0
+     },
+     "gradient": {
+      "type": "radial",
+      "start": {
+       "rgb": [
+        23,
+        225,
+        225
+       ],
+       "alpha": 1.0
+      },
+      "end": {
+       "rgb": [
+        0,
+        21,
+        255
+       ],
+       "alpha": 1.0
+      },
+      "start_xy": [
+       0.519094,
+       0.548091
+      ],
+      "end_xy": [
+       1.0,
+       1.374357
+      ]
+     },
+     "long_shadows": [],
+     "glow": {
+      "id": "deepglow",
+      "props": {
+       "strength": 0.285,
+       "color": {
+        "rgb": [
+         170,
+         0,
+         0
+        ],
+        "alpha": 1.0
+       }
+      }
+     },
+     "char_anim": null
+    },
+    {
+     "text": "TEXT",
+     "size": 64.0,
+     "font": "imported?name=KOMIKAX_.ttf",
+     "fill": null,
+     "gradient": null,
+     "long_shadows": [
+      {
+       "id": "longshadow2",
+       "props": {
+        "size": 0.008,
+        "angle": 225.0,
+        "color": {
+         "rgb": [
+          255,
+          255,
+          255
+         ],
+         "alpha": 1.0
+        },
+        "alpha": 1.0,
+        "solidity": 1.0,
+        "fill": 1.0
+       }
+      }
+     ],
+     "glow": null,
+     "char_anim": null
+    },
+    {
+     "text": "Text",
+     "size": 64.0,
+     "font": "imported?name=KOMIKAX_.ttf",
+     "fill": {
+      "rgb": [
+       255,
+       120,
+       0
+      ],
+      "alpha": 1.0
+     },
+     "gradient": null,
+     "long_shadows": [],
+     "glow": {
+      "id": "deepglow",
+      "props": {
+       "strength": 0.285,
+       "color": {
+        "rgb": [
+         170,
+         0,
+         0
+        ],
+        "alpha": 1.0
+       }
+      }
+     },
+     "char_anim": null
+    }
+   ],
+   "shapes": []
+  }
+ },
+ {
+  "file": "Open Up Subtitles.xml",
+  "title": "Open Up Subtitles",
+  "width": 1920,
+  "height": 1080,
+  "fps": 30.0,
+  "frames": 2532.0,
+  "duration_s": 84.4,
+  "layers": [
+   {
+    "kind": "embedScene",
+    "label": "Group 1",
+    "start": 0.0,
+    "end": 2532.0,
+    "location": "960.000000,907.500000,0.000000",
+    "pivot": "-12.000000,0.000000",
+    "fillType": "intrinsic",
+    "fill": {
+     "rgb": [
+      0,
+      0,
+      0
+     ],
+     "alpha": 1.0
+    },
+    "effects": [
+     {
+      "id": "deepglow2",
+      "props": {
+       "strength": 0.59
+      }
+     },
+     {
+      "id": "stretch2",
+      "props": {
+       "scale": [
+        {
+         "t": 0.203791,
+         "v": "1.000000",
+         "e": "cubicBezier 0.0 0.8117647 0.2333333 1.0"
+        },
+        {
+         "t": 0.006319,
+         "v": "0.400000",
+         "e": null
+        }
+       ],
+       "angle": 0.0
+      }
+     },
+     {
+      "id": "transform2",
+      "props": {
+       "posx": 0.0,
+       "posy": [
+        {
+         "t": 0.006319,
+         "v": "0.000000",
+         "e": null
+        },
+        {
+         "t": 0.296208,
+         "v": "241.000000",
+         "e": "cubicBezier 1.0 0.0 0.56 1.0"
+        }
+       ],
+       "angle": 0.0
+      }
+     }
+    ]
+   },
+   {
+    "kind": "text",
+    "label": "Hello Copy",
+    "start": 0.0,
+    "end": 2032.0,
+    "location": "943.500000,540.000000,0.000000",
+    "text": "Hello",
+    "size": "56.000000",
+    "font": "imported?name=Burbank Big Condensed Font.ttf",
+    "align": "center",
+    "wrapWidth": "1239",
+    "fillType": "color",
+    "fill": {
+     "rgb": [
+      127,
+      127,
+      127
+     ],
+     "alpha": 1.0
+    }
+   },
+   {
+    "kind": "text",
+    "label": "Hello",
+    "start": 0.0,
+    "end": 2032.0,
+    "location": "943.500000,539.145508,0.000000",
+    "text": "Hello",
+    "size": "56.000000",
+    "font": "imported?name=Burbank Big Condensed Font.ttf",
+    "align": "center",
+    "wrapWidth": "1239",
+    "fillType": "color",
+    "gradient": {
+     "type": "linear",
+     "start": {
+      "rgb": [
+       255,
+       68,
+       68
+      ],
+      "alpha": 1.0
+     },
+     "end": {
+      "rgb": [
+       225,
+       0,
+       0
+      ],
+      "alpha": 1.0
+     },
+     "start_xy": [
+      0.534882,
+      0.353248
+     ],
+     "end_xy": [
+      0.539514,
+      0.843636
+     ]
+    }
+   },
+   {
+    "kind": "embedScene",
+    "label": "Group 1 Copy",
+    "start": 500.0,
+    "end": 2532.0,
+    "location": "960.000000,907.500000,0.000000",
+    "pivot": "-12.000000,0.000000",
+    "fillType": "intrinsic",
+    "fill": {
+     "rgb": [
+      0,
+      0,
+      0
+     ],
+     "alpha": 1.0
+    },
+    "effects": [
+     {
+      "id": "deepglow2",
+      "props": {
+       "strength": 0.59
+      }
+     },
+     {
+      "id": "stretch2",
+      "props": {
+       "scale": [
+        {
+         "t": 0.253937,
+         "v": "1.000000",
+         "e": "cubicBezier 0.0 0.8117647 0.2333333 1.0"
+        },
+        {
+         "t": 0.007874,
+         "v": "0.400000",
+         "e": null
+        }
+       ],
+       "angle": 0.0
+      }
+     },
+     {
+      "id": "transform2",
+      "props": {
+       "posx": 0.0,
+       "posy": [
+        {
+         "t": 0.007874,
+         "v": "0.000000",
+         "e": null
+        },
+        {
+         "t": 0.369094,
+         "v": "241.000000",
+         "e": "cubicBezier 1.0 0.0 0.56 1.0"
+        }
+       ],
+       "angle": 0.0
+      }
+     }
+    ]
+   },
+   {
+    "kind": "text",
+    "label": "Hello Copy",
+    "start": 0.0,
+    "end": 2032.0,
+    "location": "943.500000,540.000000,0.000000",
+    "text": "Friends",
+    "size": "56.000000",
+    "font": "imported?name=Burbank Big Condensed Font.ttf",
+    "align": "center",
+    "wrapWidth": "1239",
+    "fillType": "color",
+    "fill": {
+     "rgb": [
+      127,
+      127,
+      127
+     ],
+     "alpha": 1.0
+    }
+   },
+   {
+    "kind": "text",
+    "label": "Hello",
+    "start": 0.0,
+    "end": 2032.0,
+    "location": "943.500000,539.145508,0.000000",
+    "text": "Friends",
+    "size": "56.000000",
+    "font": "imported?name=Burbank Big Condensed Font.ttf",
+    "align": "center",
+    "wrapWidth": "1239",
+    "fillType": "color",
+    "gradient": {
+     "type": "linear",
+     "start": {
+      "rgb": [
+       189,
+       62,
+       225
+      ],
+      "alpha": 1.0
+     },
+     "end": {
+      "rgb": [
+       255,
+       255,
+       255
+      ],
+      "alpha": 1.0
+     },
+     "start_xy": [
+      0.534882,
+      0.353248
+     ],
+     "end_xy": [
+      0.539514,
+      0.843636
+     ]
+    }
+   },
+   {
+    "kind": "embedScene",
+    "label": "Group 1 Copy 2",
+    "start": 1000.0,
+    "end": 2532.0,
+    "location": "960.000000,907.500000,0.000000",
+    "pivot": "-12.000000,0.000000",
+    "fillType": "intrinsic",
+    "fill": {
+     "rgb": [
+      0,
+      0,
+      0
+     ],
+     "alpha": 1.0
+    },
+    "effects": [
+     {
+      "id": "deepglow2",
+      "props": {
+       "strength": 0.59
+      }
+     },
+     {
+      "id": "stretch2",
+      "props": {
+       "scale": [
+        {
+         "t": 0.336815,
+         "v": "1.000000",
+         "e": "cubicBezier 0.0 0.8117647 0.2333333 1.0"
+        },
+        {
+         "t": 0.010444,
+         "v": "0.400000",
+         "e": null
+        }
+       ],
+       "angle": 0.0
+      }
+     },
+     {
+      "id": "transform2",
+      "props": {
+       "posx": 0.0,
+       "posy": [
+        {
+         "t": 0.010444,
+         "v": "0.000000",
+         "e": null
+        },
+        {
+         "t": 0.489555,
+         "v": "241.000000",
+         "e": "cubicBezier 1.0 0.0 0.56 1.0"
+        }
+       ],
+       "angle": 0.0
+      }
+     }
+    ]
+   },
+   {
+    "kind": "text",
+    "label": "Hello Copy",
+    "start": 0.0,
+    "end": 1032.0,
+    "location": "943.500000,540.000000,0.000000",
+    "text": "Kaise Ho",
+    "size": "56.000000",
+    "font": "imported?name=Burbank Big Condensed Font.ttf",
+    "align": "center",
+    "wrapWidth": "1239",
+    "fillType": "color",
+    "fill": {
+     "rgb": [
+      127,
+      127,
+      127
+     ],
+     "alpha": 1.0
+    }
+   },
+   {
+    "kind": "text",
+    "label": "Hello",
+    "start": 0.0,
+    "end": 1032.0,
+    "location": "943.500000,539.145508,0.000000",
+    "text": "Kaise Ho",
+    "size": "56.000000",
+    "font": "imported?name=Burbank Big Condensed Font.ttf",
+    "align": "center",
+    "wrapWidth": "1239",
+    "fillType": "color",
+    "gradient": {
+     "type": "linear",
+     "start": {
+      "rgb": [
+       189,
+       62,
+       225
+      ],
+      "alpha": 1.0
+     },
+     "end": {
+      "rgb": [
+       255,
+       255,
+       255
+      ],
+      "alpha": 1.0
+     },
+     "start_xy": [
+      0.534882,
+      0.353248
+     ],
+     "end_xy": [
+      0.539514,
+      0.843636
+     ]
+    }
+   }
+  ],
+  "summary": {
+   "texts": [
+    {
+     "text": "Hello",
+     "size": 56.0,
+     "font": "imported?name=Burbank Big Condensed Font.ttf",
+     "fill": {
+      "rgb": [
+       127,
+       127,
+       127
+      ],
+      "alpha": 1.0
+     },
+     "gradient": null,
+     "long_shadows": [],
+     "glow": null,
+     "char_anim": null
+    },
+    {
+     "text": "Hello",
+     "size": 56.0,
+     "font": "imported?name=Burbank Big Condensed Font.ttf",
+     "fill": null,
+     "gradient": {
+      "type": "linear",
+      "start": {
+       "rgb": [
+        255,
+        68,
+        68
+       ],
+       "alpha": 1.0
+      },
+      "end": {
+       "rgb": [
+        225,
+        0,
+        0
+       ],
+       "alpha": 1.0
+      },
+      "start_xy": [
+       0.534882,
+       0.353248
+      ],
+      "end_xy": [
+       0.539514,
+       0.843636
+      ]
+     },
+     "long_shadows": [],
+     "glow": null,
+     "char_anim": null
+    },
+    {
+     "text": "Friends",
+     "size": 56.0,
+     "font": "imported?name=Burbank Big Condensed Font.ttf",
+     "fill": {
+      "rgb": [
+       127,
+       127,
+       127
+      ],
+      "alpha": 1.0
+     },
+     "gradient": null,
+     "long_shadows": [],
+     "glow": null,
+     "char_anim": null
+    },
+    {
+     "text": "Friends",
+     "size": 56.0,
+     "font": "imported?name=Burbank Big Condensed Font.ttf",
+     "fill": null,
+     "gradient": {
+      "type": "linear",
+      "start": {
+       "rgb": [
+        189,
+        62,
+        225
+       ],
+       "alpha": 1.0
+      },
+      "end": {
+       "rgb": [
+        255,
+        255,
+        255
+       ],
+       "alpha": 1.0
+      },
+      "start_xy": [
+       0.534882,
+       0.353248
+      ],
+      "end_xy": [
+       0.539514,
+       0.843636
+      ]
+     },
+     "long_shadows": [],
+     "glow": null,
+     "char_anim": null
+    },
+    {
+     "text": "Kaise Ho",
+     "size": 56.0,
+     "font": "imported?name=Burbank Big Condensed Font.ttf",
+     "fill": {
+      "rgb": [
+       127,
+       127,
+       127
+      ],
+      "alpha": 1.0
+     },
+     "gradient": null,
+     "long_shadows": [],
+     "glow": null,
+     "char_anim": null
+    },
+    {
+     "text": "Kaise Ho",
+     "size": 56.0,
+     "font": "imported?name=Burbank Big Condensed Font.ttf",
+     "fill": null,
+     "gradient": {
+      "type": "linear",
+      "start": {
+       "rgb": [
+        189,
+        62,
+        225
+       ],
+       "alpha": 1.0
+      },
+      "end": {
+       "rgb": [
+        255,
+        255,
+        255
+       ],
+       "alpha": 1.0
+      },
+      "start_xy": [
+       0.534882,
+       0.353248
+      ],
+      "end_xy": [
+       0.539514,
+       0.843636
+      ]
+     },
+     "long_shadows": [],
+     "glow": null,
+     "char_anim": null
+    }
+   ],
+   "shapes": []
+  }
+ },
+ {
+  "file": "Pop in Subtitles.xml",
+  "title": "Pop in Subtitles",
+  "width": 1920,
+  "height": 1080,
+  "fps": 60.0,
+  "frames": 1081.0,
+  "duration_s": 18.02,
+  "layers": [
+   {
+    "kind": "embedScene",
+    "label": "Group 1",
+    "start": 0.0,
+    "end": 365.0,
+    "location": "948.578125,572.400391,0.000000",
+    "pivot": "0.000000,407.500000",
+    "scale": [
+     {
+      "t": 0.980822,
+      "v": "0.940409,0.940409",
+      "e": "elastic 0.33247718 1.0 0.0 0.25352955"
+     },
+     {
+      "t": 0.021918,
+      "v": "0.000000,0.000000",
+      "e": null
+     }
+    ],
+    "fillType": "intrinsic",
+    "fill": {
+     "rgb": [
+      0,
+      0,
+      0
+     ],
+     "alpha": 1.0
+    },
+    "effects": [
+     {
+      "id": "deepglow2",
+      "props": {
+       "strength": 0.285
+      }
+     }
+    ]
+   },
+   {
+    "kind": "text",
+    "label": "hello copy",
+    "start": 0.0,
+    "end": 365.0,
+    "location": "960.000000,947.500000,0.000000",
+    "scale": "0.900735,0.900735",
+    "text": "hello",
+    "size": "56.000000",
+    "font": "imported?name=Super Waffles.ttf",
+    "align": "center",
+    "wrapWidth": "1360",
+    "fillType": "color"
+   },
+   {
+    "kind": "text",
+    "label": "hello",
+    "start": 0.0,
+    "end": 365.0,
+    "location": "960.000000,947.500000,0.000000",
+    "scale": "0.900735,0.900735",
+    "text": "hello",
+    "size": "56.000000",
+    "font": "imported?name=Super Waffles.ttf",
+    "align": "center",
+    "wrapWidth": "1360",
+    "fillType": "color"
+   },
+   {
+    "kind": "embedScene",
+    "label": "Group 1 Copy",
+    "start": 366.0,
+    "end": 731.0,
+    "location": "948.578125,572.400391,0.000000",
+    "pivot": "0.000000,407.500000",
+    "scale": [
+     {
+      "t": 0.980822,
+      "v": "0.940409,0.940409",
+      "e": "elastic 0.33247718 1.0 0.0 0.25352955"
+     },
+     {
+      "t": 0.021918,
+      "v": "0.000000,0.000000",
+      "e": null
+     }
+    ],
+    "fillType": "intrinsic",
+    "fill": {
+     "rgb": [
+      0,
+      0,
+      0
+     ],
+     "alpha": 1.0
+    },
+    "effects": [
+     {
+      "id": "deepglow2",
+      "props": {
+       "strength": 0.285
+      }
+     }
+    ]
+   },
+   {
+    "kind": "text",
+    "label": "hello copy",
+    "start": 0.0,
+    "end": 365.0,
+    "location": "960.000000,947.500000,0.000000",
+    "scale": "0.900735,0.900735",
+    "text": "friends",
+    "size": "56.000000",
+    "font": "imported?name=Super Waffles.ttf",
+    "align": "center",
+    "wrapWidth": "1360",
+    "fillType": "color"
+   },
+   {
+    "kind": "text",
+    "label": "hello",
+    "start": 0.0,
+    "end": 365.0,
+    "location": "960.000000,947.500000,0.000000",
+    "scale": "0.900735,0.900735",
+    "text": "friends",
+    "size": "56.000000",
+    "font": "imported?name=Super Waffles.ttf",
+    "align": "center",
+    "wrapWidth": "1360",
+    "fillType": "color"
+   },
+   {
+    "kind": "embedScene",
+    "label": "Group 1 Copy 2",
+    "start": 716.0,
+    "end": 1081.0,
+    "location": "948.578125,572.400391,0.000000",
+    "pivot": "0.000000,407.500000",
+    "scale": [
+     {
+      "t": 0.980822,
+      "v": "0.940409,0.940409",
+      "e": "elastic 0.33247718 1.0 0.0 0.25352955"
+     },
+     {
+      "t": 0.021918,
+      "v": "0.000000,0.000000",
+      "e": null
+     }
+    ],
+    "fillType": "intrinsic",
+    "fill": {
+     "rgb": [
+      0,
+      0,
+      0
+     ],
+     "alpha": 1.0
+    },
+    "effects": [
+     {
+      "id": "deepglow2",
+      "props": {
+       "strength": 0.285
+      }
+     }
+    ]
+   },
+   {
+    "kind": "text",
+    "label": "hello copy",
+    "start": 0.0,
+    "end": 365.0,
+    "location": "960.000000,947.500000,0.000000",
+    "scale": "0.900735,0.900735",
+    "text": "kaise ho",
+    "size": "56.000000",
+    "font": "imported?name=Super Waffles.ttf",
+    "align": "center",
+    "wrapWidth": "1360",
+    "fillType": "color"
+   },
+   {
+    "kind": "text",
+    "label": "hello",
+    "start": 0.0,
+    "end": 365.0,
+    "location": "960.000000,947.500000,0.000000",
+    "scale": "0.900735,0.900735",
+    "text": "kaise ho",
+    "size": "56.000000",
+    "font": "imported?name=Super Waffles.ttf",
+    "align": "center",
+    "wrapWidth": "1360",
+    "fillType": "color"
+   }
+  ],
+  "summary": {
+   "texts": [
+    {
+     "text": "hello",
+     "size": 56.0,
+     "font": "imported?name=Super Waffles.ttf",
+     "fill": null,
+     "gradient": null,
+     "long_shadows": [],
+     "glow": null,
+     "char_anim": null
+    },
+    {
+     "text": "hello",
+     "size": 56.0,
+     "font": "imported?name=Super Waffles.ttf",
+     "fill": null,
+     "gradient": null,
+     "long_shadows": [],
+     "glow": null,
+     "char_anim": null
+    },
+    {
+     "text": "friends",
+     "size": 56.0,
+     "font": "imported?name=Super Waffles.ttf",
+     "fill": null,
+     "gradient": null,
+     "long_shadows": [],
+     "glow": null,
+     "char_anim": null
+    },
+    {
+     "text": "friends",
+     "size": 56.0,
+     "font": "imported?name=Super Waffles.ttf",
+     "fill": null,
+     "gradient": null,
+     "long_shadows": [],
+     "glow": null,
+     "char_anim": null
+    },
+    {
+     "text": "kaise ho",
+     "size": 56.0,
+     "font": "imported?name=Super Waffles.ttf",
+     "fill": null,
+     "gradient": null,
+     "long_shadows": [],
+     "glow": null,
+     "char_anim": null
+    },
+    {
+     "text": "kaise ho",
+     "size": 56.0,
+     "font": "imported?name=Super Waffles.ttf",
+     "fill": null,
+     "gradient": null,
+     "long_shadows": [],
+     "glow": null,
+     "char_anim": null
+    }
+   ],
+   "shapes": []
+  }
+ },
+ {
+  "file": "Slide Up Subtitles.xml",
+  "title": "Slide Up Subtitles",
+  "width": 1920,
+  "height": 1080,
+  "fps": 30.0,
+  "frames": 2098.0,
+  "duration_s": 69.93,
+  "layers": [
+   {
+    "kind": "embedScene",
+    "label": "Group 3 (Storytelling)",
+    "start": 0.0,
+    "end": 965.0,
+    "location": [
+     {
+      "t": 0.466321,
+      "v": "1472.463867,716.500000,0.000000",
+      "e": "cubicBezier 0.0 1.0 1.0 1.0"
+     },
+     {
+      "t": 0.01658,
+      "v": "1472.463867,920.214355,0.000000",
+      "e": null
+     },
+     {
+      "t": 0.984456,
+      "v": "1472.463867,1016.500000,0.000000",
+      "e": "cubicBezier 1.0 0.0 1.0 1.0"
+     }
+    ],
+    "pivot": "-512.000000,214.460693",
+    "scale": "1.239051,1.239051",
+    "rotation": [
+     {
+      "t": 0.466321,
+      "v": "0.000000",
+      "e": null
+     }
+    ],
+    "fillType": "intrinsic",
+    "fill": {
+     "rgb": [
+      0,
+      0,
+      0
+     ],
+     "alpha": 1.0
+    },
+    "effects": [
+     {
+      "id": "deepglow",
+      "props": {
+       "strength": 0.15,
+       "color": {
+        "rgb": [
+         170,
+         0,
+         0
+        ],
+        "alpha": 1.0
+       }
+      }
+     },
+     {
+      "id": "motionblur4",
+      "props": {
+       "tune": 1.0
+      }
+     }
+    ]
+   },
+   {
+    "kind": "text",
+    "label": "Hello Copy",
+    "start": 0.0,
+    "end": 965.0,
+    "location": "448.000000,754.460693,0.000000",
+    "scale": "1.070313,1.070313",
+    "text": "Hello",
+    "size": "24.000000",
+    "font": "imported?name=Minecraft.ttf",
+    "align": "center",
+    "wrapWidth": "512",
+    "fillType": "color",
+    "effects": [
+     {
+      "id": "longshadow2",
+      "props": {
+       "size": 0.006,
+       "angle": 205.5,
+       "color": {
+        "rgb": [
+         255,
+         255,
+         255
+        ],
+        "alpha": 1.0
+       },
+       "alpha": 1.0,
+       "solidity": 1.0,
+       "fill": 1.0
+      }
+     }
+    ]
+   },
+   {
+    "kind": "text",
+    "label": "Hello",
+    "start": 0.0,
+    "end": 965.0,
+    "location": "448.000000,754.460693,0.000000",
+    "scale": "1.070313,1.070313",
+    "text": "Hello",
+    "size": "24.000000",
+    "font": "imported?name=Minecraft.ttf",
+    "align": "center",
+    "wrapWidth": "512",
+    "fillType": "color",
+    "gradient": {
+     "type": "linear",
+     "start": {
+      "rgb": [
+       23,
+       225,
+       225
+      ],
+      "alpha": 1.0
+     },
+     "end": {
+      "rgb": [
+       61,
+       76,
+       245
+      ],
+      "alpha": 1.0
+     },
+     "start_xy": [
+      0.254417,
+      -0.708293
+     ],
+     "end_xy": [
+      0.285313,
+      1.668755
+     ]
+    }
+   },
+   {
+    "kind": "embedScene",
+    "label": "Group 3 (Storytelling) Copy",
+    "start": 600.0,
+    "end": 1565.0,
+    "location": [
+     {
+      "t": 0.466321,
+      "v": "1472.463867,716.500000,0.000000",
+      "e": "cubicBezier 0.0 1.0 1.0 1.0"
+     },
+     {
+      "t": 0.01658,
+      "v": "1472.463867,920.214355,0.000000",
+      "e": null
+     },
+     {
+      "t": 0.984456,
+      "v": "1472.463867,1016.500000,0.000000",
+      "e": "cubicBezier 1.0 0.0 1.0 1.0"
+     }
+    ],
+    "pivot": "-512.000000,214.460693",
+    "scale": "1.239051,1.239051",
+    "rotation": [
+     {
+      "t": 0.466321,
+      "v": "0.000000",
+      "e": null
+     }
+    ],
+    "fillType": "intrinsic",
+    "fill": {
+     "rgb": [
+      0,
+      0,
+      0
+     ],
+     "alpha": 1.0
+    },
+    "effects": [
+     {
+      "id": "deepglow",
+      "props": {
+       "strength": 0.15,
+       "color": {
+        "rgb": [
+         170,
+         0,
+         0
+        ],
+        "alpha": 1.0
+       }
+      }
+     },
+     {
+      "id": "motionblur4",
+      "props": {
+       "tune": 1.0
+      }
+     }
+    ]
+   },
+   {
+    "kind": "text",
+    "label": "Hello Copy",
+    "start": 0.0,
+    "end": 965.0,
+    "location": "448.000000,754.460693,0.000000",
+    "scale": "1.070313,1.070313",
+    "text": "Friends",
+    "size": "24.000000",
+    "font": "imported?name=Minecraft.ttf",
+    "align": "center",
+    "wrapWidth": "512",
+    "fillType": "color",
+    "effects": [
+     {
+      "id": "longshadow2",
+      "props": {
+       "size": 0.006,
+       "angle": 205.5,
+       "color": {
+        "rgb": [
+         255,
+         255,
+         255
+        ],
+        "alpha": 1.0
+       },
+       "alpha": 1.0,
+       "solidity": 1.0,
+       "fill": 1.0
+      }
+     }
+    ]
+   },
+   {
+    "kind": "text",
+    "label": "Hello",
+    "start": 0.0,
+    "end": 965.0,
+    "location": "448.000000,754.460693,0.000000",
+    "scale": "1.070313,1.070313",
+    "text": "Friends",
+    "size": "24.000000",
+    "font": "imported?name=Minecraft.ttf",
+    "align": "center",
+    "wrapWidth": "512",
+    "fillType": "color",
+    "gradient": {
+     "type": "linear",
+     "start": {
+      "rgb": [
+       23,
+       225,
+       225
+      ],
+      "alpha": 1.0
+     },
+     "end": {
+      "rgb": [
+       61,
+       76,
+       245
+      ],
+      "alpha": 1.0
+     },
+     "start_xy": [
+      0.254417,
+      -0.708293
+     ],
+     "end_xy": [
+      0.285313,
+      1.668755
+     ]
+    }
+   },
+   {
+    "kind": "embedScene",
+    "label": "Group 3 (Storytelling) Copy 2",
+    "start": 1133.0,
+    "end": 2098.0,
+    "location": [
+     {
+      "t": 0.466321,
+      "v": "1472.463867,716.500000,0.000000",
+      "e": "cubicBezier 0.0 1.0 1.0 1.0"
+     },
+     {
+      "t": 0.01658,
+      "v": "1472.463867,920.214355,0.000000",
+      "e": null
+     },
+     {
+      "t": 0.984456,
+      "v": "1472.463867,1016.500000,0.000000",
+      "e": "cubicBezier 1.0 0.0 1.0 1.0"
+     }
+    ],
+    "pivot": "-512.000000,214.460693",
+    "scale": "1.239051,1.239051",
+    "rotation": [
+     {
+      "t": 0.466321,
+      "v": "0.000000",
+      "e": null
+     }
+    ],
+    "fillType": "intrinsic",
+    "fill": {
+     "rgb": [
+      0,
+      0,
+      0
+     ],
+     "alpha": 1.0
+    },
+    "effects": [
+     {
+      "id": "deepglow",
+      "props": {
+       "strength": 0.15,
+       "color": {
+        "rgb": [
+         170,
+         0,
+         0
+        ],
+        "alpha": 1.0
+       }
+      }
+     },
+     {
+      "id": "motionblur4",
+      "props": {
+       "tune": 1.0
+      }
+     }
+    ]
+   },
+   {
+    "kind": "text",
+    "label": "Hello Copy",
+    "start": 0.0,
+    "end": 965.0,
+    "location": "448.000000,754.460693,0.000000",
+    "scale": "1.070313,1.070313",
+    "text": "Kaise Ho",
+    "size": "24.000000",
+    "font": "imported?name=Minecraft.ttf",
+    "align": "center",
+    "wrapWidth": "512",
+    "fillType": "color",
+    "effects": [
+     {
+      "id": "longshadow2",
+      "props": {
+       "size": 0.006,
+       "angle": 205.5,
+       "color": {
+        "rgb": [
+         255,
+         255,
+         255
+        ],
+        "alpha": 1.0
+       },
+       "alpha": 1.0,
+       "solidity": 1.0,
+       "fill": 1.0
+      }
+     }
+    ]
+   },
+   {
+    "kind": "text",
+    "label": "Hello",
+    "start": 0.0,
+    "end": 965.0,
+    "location": "448.000000,754.460693,0.000000",
+    "scale": "1.070313,1.070313",
+    "text": "Kaise Ho",
+    "size": "24.000000",
+    "font": "imported?name=Minecraft.ttf",
+    "align": "center",
+    "wrapWidth": "512",
+    "fillType": "color",
+    "gradient": {
+     "type": "linear",
+     "start": {
+      "rgb": [
+       23,
+       225,
+       225
+      ],
+      "alpha": 1.0
+     },
+     "end": {
+      "rgb": [
+       61,
+       76,
+       245
+      ],
+      "alpha": 1.0
+     },
+     "start_xy": [
+      0.254417,
+      -0.708293
+     ],
+     "end_xy": [
+      0.285313,
+      1.668755
+     ]
+    }
+   }
+  ],
+  "summary": {
+   "texts": [
+    {
+     "text": "Hello",
+     "size": 24.0,
+     "font": "imported?name=Minecraft.ttf",
+     "fill": null,
+     "gradient": null,
+     "long_shadows": [
+      {
+       "id": "longshadow2",
+       "props": {
+        "size": 0.006,
+        "angle": 205.5,
+        "color": {
+         "rgb": [
+          255,
+          255,
+          255
+         ],
+         "alpha": 1.0
+        },
+        "alpha": 1.0,
+        "solidity": 1.0,
+        "fill": 1.0
+       }
+      }
+     ],
+     "glow": null,
+     "char_anim": null
+    },
+    {
+     "text": "Hello",
+     "size": 24.0,
+     "font": "imported?name=Minecraft.ttf",
+     "fill": null,
+     "gradient": {
+      "type": "linear",
+      "start": {
+       "rgb": [
+        23,
+        225,
+        225
+       ],
+       "alpha": 1.0
+      },
+      "end": {
+       "rgb": [
+        61,
+        76,
+        245
+       ],
+       "alpha": 1.0
+      },
+      "start_xy": [
+       0.254417,
+       -0.708293
+      ],
+      "end_xy": [
+       0.285313,
+       1.668755
+      ]
+     },
+     "long_shadows": [],
+     "glow": null,
+     "char_anim": null
+    },
+    {
+     "text": "Friends",
+     "size": 24.0,
+     "font": "imported?name=Minecraft.ttf",
+     "fill": null,
+     "gradient": null,
+     "long_shadows": [
+      {
+       "id": "longshadow2",
+       "props": {
+        "size": 0.006,
+        "angle": 205.5,
+        "color": {
+         "rgb": [
+          255,
+          255,
+          255
+         ],
+         "alpha": 1.0
+        },
+        "alpha": 1.0,
+        "solidity": 1.0,
+        "fill": 1.0
+       }
+      }
+     ],
+     "glow": null,
+     "char_anim": null
+    },
+    {
+     "text": "Friends",
+     "size": 24.0,
+     "font": "imported?name=Minecraft.ttf",
+     "fill": null,
+     "gradient": {
+      "type": "linear",
+      "start": {
+       "rgb": [
+        23,
+        225,
+        225
+       ],
+       "alpha": 1.0
+      },
+      "end": {
+       "rgb": [
+        61,
+        76,
+        245
+       ],
+       "alpha": 1.0
+      },
+      "start_xy": [
+       0.254417,
+       -0.708293
+      ],
+      "end_xy": [
+       0.285313,
+       1.668755
+      ]
+     },
+     "long_shadows": [],
+     "glow": null,
+     "char_anim": null
+    },
+    {
+     "text": "Kaise Ho",
+     "size": 24.0,
+     "font": "imported?name=Minecraft.ttf",
+     "fill": null,
+     "gradient": null,
+     "long_shadows": [
+      {
+       "id": "longshadow2",
+       "props": {
+        "size": 0.006,
+        "angle": 205.5,
+        "color": {
+         "rgb": [
+          255,
+          255,
+          255
+         ],
+         "alpha": 1.0
+        },
+        "alpha": 1.0,
+        "solidity": 1.0,
+        "fill": 1.0
+       }
+      }
+     ],
+     "glow": null,
+     "char_anim": null
+    },
+    {
+     "text": "Kaise Ho",
+     "size": 24.0,
+     "font": "imported?name=Minecraft.ttf",
+     "fill": null,
+     "gradient": {
+      "type": "linear",
+      "start": {
+       "rgb": [
+        23,
+        225,
+        225
+       ],
+       "alpha": 1.0
+      },
+      "end": {
+       "rgb": [
+        61,
+        76,
+        245
+       ],
+       "alpha": 1.0
+      },
+      "start_xy": [
+       0.254417,
+       -0.708293
+      ],
+      "end_xy": [
+       0.285313,
+       1.668755
+      ]
+     },
+     "long_shadows": [],
+     "glow": null,
+     "char_anim": null
+    }
+   ],
+   "shapes": []
+  }
+ },
+ {
+  "file": "Smooth PopUp Subtitles.xml",
+  "title": "Smooth PopUp Subtitles",
+  "width": 1920,
+  "height": 1080,
+  "fps": 60.0,
+  "frames": 1427.0,
+  "duration_s": 23.78,
+  "layers": [
+   {
+    "kind": "text",
+    "label": "text popup",
+    "start": 0.0,
+    "end": 761.0,
+    "location": [
+     {
+      "t": 1.859396,
+      "v": "925.258911,502.560028,0.000000",
+      "e": "cubicBezier 0.23 0.0 1.0 0.75"
+     },
+     {
+      "t": 3.897503,
+      "v": "925.258911,491.877411,0.000000",
+      "e": "cubicBezier 0.24333334 0.0 1.0 0.73071146"
+     },
+     {
+      "t": 2.959264,
+      "v": "925.258911,565.365234,0.000000",
+      "e": "cubicBezier 0.0 0.28088236 0.7266667 1.0"
+     },
+     {
+      "t": 0.973719,
+      "v": "924.202515,1174.642090,0.000000",
+      "e": "cubicBezier 0.69353235 0.0 0.33014923 1.0"
+     },
+     {
+      "t": 0.448095,
+      "v": "924.202515,914.922302,0.000000",
+      "e": "cubicBezier 0.0 0.31176472 0.75666666 1.0"
+     },
+     {
+      "t": 0.015769,
+      "v": "925.258911,812.393005,0.000000",
+      "e": null
+     }
+    ],
+    "scale": [
+     {
+      "t": 0.448095,
+      "v": "3.232182,3.232182",
+      "e": "elastic 0.5 1.0 0.0 0.080735445"
+     },
+     {
+      "t": 2.927727,
+      "v": "3.232182,3.232182",
+      "e": null
+     },
+     {
+      "t": 0.026281,
+      "v": "0.526217,0.526217",
+      "e": null
+     },
+     {
+      "t": 3.897503,
+      "v": "0.259568,0.259568",
+      "e": "elastic 0.5 1.0 0.0 0.07382369"
+     }
+    ],
+    "rotation": [
+     {
+      "t": 1.859396,
+      "v": "0.000000",
+      "e": "cubicBezier 0.26999998 0.0 1.0 0.6970588"
+     },
+     {
+      "t": 2.959264,
+      "v": "7.682927",
+      "e": "cubicBezier 0.0 0.28970587 0.75 1.0"
+     },
+     {
+      "t": 0.015769,
+      "v": "-2.195129",
+      "e": null
+     },
+     {
+      "t": 3.897503,
+      "v": "3.292683",
+      "e": "cubicBezier 1.0 0.0 1.0 1.0"
+     },
+     {
+      "t": 0.985545,
+      "v": "-1.097565",
+      "e": null
+     }
+    ],
+    "text": "Hello",
+    "size": "18.000000",
+    "font": "imported?name=Hey Comic.otf",
+    "align": "center",
+    "wrapWidth": "512",
+    "fillType": "color",
+    "effects": [
+     {
+      "id": "dropshadow",
+      "props": {
+       "strength": 0.0,
+       "alpha": 1.0
+      }
+     },
+     {
+      "id": "deepglow2",
+      "props": {
+       "strength": 0.23
+      }
+     }
+    ]
+   },
+   {
+    "kind": "text",
+    "label": "text popup Copy",
+    "start": 333.0,
+    "end": 1094.0,
+    "location": [
+     {
+      "t": 1.859396,
+      "v": "925.258911,502.560028,0.000000",
+      "e": "cubicBezier 0.23 0.0 1.0 0.75"
+     },
+     {
+      "t": 3.897503,
+      "v": "925.258911,491.877411,0.000000",
+      "e": "cubicBezier 0.24333334 0.0 1.0 0.73071146"
+     },
+     {
+      "t": 2.959264,
+      "v": "925.258911,565.365234,0.000000",
+      "e": "cubicBezier 0.0 0.28088236 0.7266667 1.0"
+     },
+     {
+      "t": 0.973719,
+      "v": "924.202515,1174.642090,0.000000",
+      "e": "cubicBezier 0.69353235 0.0 0.33014923 1.0"
+     },
+     {
+      "t": 0.448095,
+      "v": "924.202515,914.922302,0.000000",
+      "e": "cubicBezier 0.0 0.31176472 0.75666666 1.0"
+     },
+     {
+      "t": 0.015769,
+      "v": "925.258911,812.706482,0.000000",
+      "e": null
+     }
+    ],
+    "scale": [
+     {
+      "t": 0.448095,
+      "v": "3.232182,3.232182",
+      "e": "elastic 0.5 1.0 0.0 0.080735445"
+     },
+     {
+      "t": 2.927727,
+      "v": "3.232182,3.232182",
+      "e": null
+     },
+     {
+      "t": 0.026281,
+      "v": "0.526217,0.526217",
+      "e": null
+     },
+     {
+      "t": 3.897503,
+      "v": "0.259568,0.259568",
+      "e": "elastic 0.5 1.0 0.0 0.07382369"
+     }
+    ],
+    "rotation": [
+     {
+      "t": 1.859396,
+      "v": "0.000000",
+      "e": "cubicBezier 0.26999998 0.0 1.0 0.6970588"
+     },
+     {
+      "t": 2.959264,
+      "v": "7.682927",
+      "e": "cubicBezier 0.0 0.28970587 0.75 1.0"
+     },
+     {
+      "t": 0.015769,
+      "v": "-2.195129",
+      "e": null
+     },
+     {
+      "t": 3.897503,
+      "v": "3.292683",
+      "e": "cubicBezier 1.0 0.0 1.0 1.0"
+     },
+     {
+      "t": 0.985545,
+      "v": "-1.097565",
+      "e": null
+     }
+    ],
+    "text": "Friends",
+    "size": "18.000000",
+    "font": "imported?name=Hey Comic.otf",
+    "align": "center",
+    "wrapWidth": "512",
+    "fillType": "color",
+    "effects": [
+     {
+      "id": "dropshadow",
+      "props": {
+       "strength": 0.0,
+       "alpha": 1.0
+      }
+     },
+     {
+      "id": "deepglow2",
+      "props": {
+       "strength": 0.23
+      }
+     }
+    ]
+   },
+   {
+    "kind": "text",
+    "label": "text popup Copy 2",
+    "start": 666.0,
+    "end": 1427.0,
+    "location": [
+     {
+      "t": 1.859396,
+      "v": "925.258911,502.560028,0.000000",
+      "e": "cubicBezier 0.23 0.0 1.0 0.75"
+     },
+     {
+      "t": 3.897503,
+      "v": "925.258911,491.877411,0.000000",
+      "e": "cubicBezier 0.24333334 0.0 1.0 0.73071146"
+     },
+     {
+      "t": 2.959264,
+      "v": "925.258911,565.365234,0.000000",
+      "e": "cubicBezier 0.0 0.28088236 0.7266667 1.0"
+     },
+     {
+      "t": 0.973719,
+      "v": "924.202515,1174.642090,0.000000",
+      "e": "cubicBezier 0.69353235 0.0 0.33014923 1.0"
+     },
+     {
+      "t": 0.448095,
+      "v": "924.202515,914.922302,0.000000",
+      "e": "cubicBezier 0.0 0.31176472 0.75666666 1.0"
+     },
+     {
+      "t": 0.015769,
+      "v": "925.258911,812.706482,0.000000",
+      "e": null
+     }
+    ],
+    "scale": [
+     {
+      "t": 0.448095,
+      "v": "3.232182,3.232182",
+      "e": "elastic 0.5 1.0 0.0 0.080735445"
+     },
+     {
+      "t": 2.927727,
+      "v": "3.232182,3.232182",
+      "e": null
+     },
+     {
+      "t": 0.026281,
+      "v": "0.526217,0.526217",
+      "e": null
+     },
+     {
+      "t": 3.897503,
+      "v": "0.259568,0.259568",
+      "e": "elastic 0.5 1.0 0.0 0.07382369"
+     }
+    ],
+    "rotation": [
+     {
+      "t": 1.859396,
+      "v": "0.000000",
+      "e": "cubicBezier 0.26999998 0.0 1.0 0.6970588"
+     },
+     {
+      "t": 2.959264,
+      "v": "7.682927",
+      "e": "cubicBezier 0.0 0.28970587 0.75 1.0"
+     },
+     {
+      "t": 0.015769,
+      "v": "-2.195129",
+      "e": null
+     },
+     {
+      "t": 3.897503,
+      "v": "3.292683",
+      "e": "cubicBezier 1.0 0.0 1.0 1.0"
+     },
+     {
+      "t": 0.985545,
+      "v": "-1.097565",
+      "e": null
+     }
+    ],
+    "text": "Kaise Ho",
+    "size": "18.000000",
+    "font": "imported?name=Hey Comic.otf",
+    "align": "center",
+    "wrapWidth": "512",
+    "fillType": "color",
+    "effects": [
+     {
+      "id": "dropshadow",
+      "props": {
+       "strength": 0.0,
+       "alpha": 1.0
+      }
+     },
+     {
+      "id": "deepglow2",
+      "props": {
+       "strength": 0.23
+      }
+     }
+    ]
+   }
+  ],
+  "summary": {
+   "texts": [
+    {
+     "text": "Hello",
+     "size": 18.0,
+     "font": "imported?name=Hey Comic.otf",
+     "fill": null,
+     "gradient": null,
+     "long_shadows": [],
+     "glow": {
+      "id": "deepglow2",
+      "props": {
+       "strength": 0.23
+      }
+     },
+     "char_anim": null
+    },
+    {
+     "text": "Friends",
+     "size": 18.0,
+     "font": "imported?name=Hey Comic.otf",
+     "fill": null,
+     "gradient": null,
+     "long_shadows": [],
+     "glow": {
+      "id": "deepglow2",
+      "props": {
+       "strength": 0.23
+      }
+     },
+     "char_anim": null
+    },
+    {
+     "text": "Kaise Ho",
+     "size": 18.0,
+     "font": "imported?name=Hey Comic.otf",
+     "fill": null,
+     "gradient": null,
+     "long_shadows": [],
+     "glow": {
+      "id": "deepglow2",
+      "props": {
+       "strength": 0.23
+      }
+     },
+     "char_anim": null
+    }
+   ],
+   "shapes": []
+  }
+ },
+ {
+  "file": "Text Rise Animation.xml",
+  "title": "Text Rise Animation",
+  "width": 1920,
+  "height": 1080,
+  "fps": 60.0,
+  "frames": 2015.0,
+  "duration_s": 33.58,
+  "layers": [
+   {
+    "kind": "text",
+    "label": "",
+    "start": 0.0,
+    "end": 2015.0,
+    "location": "953.337402,552.453491,0.000000",
+    "text": "WHAT'S UP",
+    "size": "64.000000",
+    "font": "imported?name=KOMIKAX_.ttf",
+    "align": "center",
+    "wrapWidth": "1650",
+    "fillType": "gradient",
+    "fill": {
+     "rgb": [
+      127,
+      127,
+      127
+     ],
+     "alpha": 1.0
+    },
+    "gradient": {
+     "type": "radial",
+     "start": {
+      "rgb": [
+       67,
+       255,
+       255
+      ],
+      "alpha": 1.0
+     },
+     "end": {
+      "rgb": [
+       0,
+       183,
+       255
+      ],
+      "alpha": 1.0
+     },
+     "start_xy": [
+      0.473861,
+      0.615694
+     ],
+     "end_xy": [
+      0.696101,
+      0.871848
+     ]
+    },
+    "effects": [
+     {
+      "id": "longshadow2",
+      "props": {
+       "size": 0.007,
+       "angle": 229.0,
+       "color": {
+        "rgb": [
+         255,
+         255,
+         255
+        ],
+        "alpha": 1.0
+       },
+       "alpha": 1.0,
+       "solidity": 1.0,
+       "fill": 1.0
+      }
+     },
+     {
+      "id": "longshadow2",
+      "props": {
+       "size": 0.012,
+       "angle": 45.0,
+       "color": {
+        "rgb": [
+         0,
+         98,
+         142
+        ],
+        "alpha": 1.0
+       },
+       "alpha": 1.0,
+       "solidity": 1.0,
+       "fill": 1.0
+      }
+     },
+     {
+      "id": "deepglow",
+      "props": {
+       "strength": 1.095,
+       "color": {
+        "rgb": [
+         170,
+         0,
+         0
+        ],
+        "alpha": 1.0
+       }
+      }
+     },
+     {
+      "id": "texttransform",
+      "props": {
+       "start": [
+        {
+         "t": 0.00397,
+         "v": "0.000000",
+         "e": null
+        },
+        {
+         "t": 0.384615,
+         "v": "1.000000",
+         "e": null
+        }
+       ],
+       "end": 1.0,
+       "phase": 0.0,
+       "offset": "0.000000,195.000000",
+       "angle": 60.0,
+       "scale": -1.0,
+       "stretch": 0.0,
+       "alpha": -1.0,
+       "overlap": 0.0,
+       "shape": 0.0,
+       "seed": 0.0
+      }
+     },
+     {
+      "id": "transform2",
+      "props": {
+       "posx": [
+        {
+         "t": 0.384615,
+         "v": "0.000000",
+         "e": "cubicBezier 0.0 0.0 0.26673272 1.0"
+        },
+        {
+         "t": 0.00397,
+         "v": "492.000000",
+         "e": null
+        }
+       ],
+       "posy": 0.0,
+       "angle": 0.0
+      }
+     }
+    ]
+   }
+  ],
+  "summary": {
+   "texts": [
+    {
+     "text": "WHAT'S UP",
+     "size": 64.0,
+     "font": "imported?name=KOMIKAX_.ttf",
+     "fill": {
+      "rgb": [
+       127,
+       127,
+       127
+      ],
+      "alpha": 1.0
+     },
+     "gradient": {
+      "type": "radial",
+      "start": {
+       "rgb": [
+        67,
+        255,
+        255
+       ],
+       "alpha": 1.0
+      },
+      "end": {
+       "rgb": [
+        0,
+        183,
+        255
+       ],
+       "alpha": 1.0
+      },
+      "start_xy": [
+       0.473861,
+       0.615694
+      ],
+      "end_xy": [
+       0.696101,
+       0.871848
+      ]
+     },
+     "long_shadows": [
+      {
+       "id": "longshadow2",
+       "props": {
+        "size": 0.007,
+        "angle": 229.0,
+        "color": {
+         "rgb": [
+          255,
+          255,
+          255
+         ],
+         "alpha": 1.0
+        },
+        "alpha": 1.0,
+        "solidity": 1.0,
+        "fill": 1.0
+       }
+      },
+      {
+       "id": "longshadow2",
+       "props": {
+        "size": 0.012,
+        "angle": 45.0,
+        "color": {
+         "rgb": [
+          0,
+          98,
+          142
+         ],
+         "alpha": 1.0
+        },
+        "alpha": 1.0,
+        "solidity": 1.0,
+        "fill": 1.0
+       }
+      }
+     ],
+     "glow": {
+      "id": "deepglow",
+      "props": {
+       "strength": 1.095,
+       "color": {
+        "rgb": [
+         170,
+         0,
+         0
+        ],
+        "alpha": 1.0
+       }
+      }
+     },
+     "char_anim": {
+      "id": "texttransform",
+      "props": {
+       "start": [
+        {
+         "t": 0.00397,
+         "v": "0.000000",
+         "e": null
+        },
+        {
+         "t": 0.384615,
+         "v": "1.000000",
+         "e": null
+        }
+       ],
+       "end": 1.0,
+       "phase": 0.0,
+       "offset": "0.000000,195.000000",
+       "angle": 60.0,
+       "scale": -1.0,
+       "stretch": 0.0,
+       "alpha": -1.0,
+       "overlap": 0.0,
+       "shape": 0.0,
+       "seed": 0.0
+      }
+     }
+    }
+   ],
+   "shapes": []
+  }
+ },
+ {
+  "file": "Wave Sub-Text.xml",
+  "title": "Wave Sub-Text",
+  "width": 1920,
+  "height": 1080,
+  "fps": 60.0,
+  "frames": 1850.0,
+  "duration_s": 30.83,
+  "layers": [
+   {
+    "kind": "embedScene",
+    "label": "Group 1 Copy 5",
+    "start": 0.0,
+    "end": 1850.0,
+    "location": [
+     {
+      "t": 0.170811,
+      "v": "959.858887,577.831055,0.000000",
+      "e": "cubicBezier 0.0 0.72548985 0.03225279 1.0"
+     },
+     {
+      "t": 0.008649,
+      "v": "3282.297363,577.831055,0.000000",
+      "e": null
+     }
+    ],
+    "pivot": "23.816406,341.923340",
+    "scale": "0.676148,0.676148",
+    "fillType": "intrinsic",
+    "fill": {
+     "rgb": [
+      0,
+      0,
+      0
+     ],
+     "alpha": 1.0
+    },
+    "effects": [
+     {
+      "id": "longshadow2",
+      "props": {
+       "size": 0.008,
+       "angle": 269.5,
+       "color": {
+        "rgb": [
+         255,
+         255,
+         255
+        ],
+        "alpha": 1.0
+       },
+       "alpha": 1.0,
+       "solidity": 1.0,
+       "fill": 1.0
+      }
+     },
+     {
+      "id": "deepglow",
+      "props": {
+       "strength": 0.365,
+       "color": {
+        "rgb": [
+         170,
+         0,
+         0
+        ],
+        "alpha": 1.0
+       }
+      }
+     },
+     {
+      "id": "wavewarp2",
+      "props": {
+       "phase": [
+        {
+         "t": 0.008649,
+         "v": "0.000000",
+         "e": null
+        },
+        {
+         "t": 0.878378,
+         "v": "0.000000",
+         "e": null
+        }
+       ],
+       "m1": [
+        {
+         "t": 0.008649,
+         "v": "71.300003",
+         "e": null
+        },
+        {
+         "t": 0.887027,
+         "v": "124.800003",
+         "e": null
+        }
+       ]
+      }
+     },
+     {
+      "id": "shake2",
+      "props": {
+       "seed": 0.0,
+       "angle": 45.0
+      }
+     },
+     {
+      "id": "motionblur4",
+      "props": {
+       "tune": 0.1
+      }
+     }
+    ]
+   },
+   {
+    "kind": "text",
+    "label": "",
+    "start": 0.0,
+    "end": 1850.0,
+    "location": "1388.392822,881.923340,0.000000",
+    "scale": "5.237344,5.237344",
+    "text": "Boizzzzzzzz",
+    "size": "18.000000",
+    "font": "googlefonts?name=Poppins&weight=900",
+    "align": "center",
+    "wrapWidth": "512",
+    "fillType": "color",
+    "fill": {
+     "rgb": [
+      0,
+      115,
+      255
+     ],
+     "alpha": 1.0
+    },
+    "effects": [
+     {
+      "id": "longshadow2",
+      "props": {
+       "size": 0.025,
+       "angle": 24.5,
+       "color": {
+        "rgb": [
+         0,
+         0,
+         0
+        ],
+        "alpha": 1.0
+       },
+       "alpha": 0.1,
+       "solidity": 1.0,
+       "fill": 1.0
+      }
+     }
+    ]
+   }
+  ],
+  "summary": {
+   "texts": [
+    {
+     "text": "Boizzzzzzzz",
+     "size": 18.0,
+     "font": "googlefonts?name=Poppins&weight=900",
+     "fill": {
+      "rgb": [
+       0,
+       115,
+       255
+      ],
+      "alpha": 1.0
+     },
+     "gradient": null,
+     "long_shadows": [
+      {
+       "id": "longshadow2",
+       "props": {
+        "size": 0.025,
+        "angle": 24.5,
+        "color": {
+         "rgb": [
+          0,
+          0,
+          0
+         ],
+         "alpha": 1.0
+        },
+        "alpha": 0.1,
+        "solidity": 1.0,
+        "fill": 1.0
+       }
+      }
+     ],
+     "glow": null,
+     "char_anim": null
+    }
+   ],
+   "shapes": []
+  }
+ },
+ {
+  "file": "Zoom In Subtitles.xml",
+  "title": "Zoom In Subtitles",
+  "width": 1920,
+  "height": 1080,
+  "fps": 60.0,
+  "frames": 1682.0,
+  "duration_s": 28.03,
+  "layers": [
+   {
+    "kind": "embedScene",
+    "label": "Group 1",
+    "start": 0.0,
+    "end": 1682.0,
+    "location": [
+     {
+      "t": 0.5,
+      "v": "960.000000,1256.500000,0.000000",
+      "e": "cubicBezier 0.96 0.07999998 0.6 0.89"
+     },
+     {
+      "t": 0.173009,
+      "v": "960.000000,962.319336,0.000000",
+      "e": null
+     }
+    ],
+    "scale": [
+     {
+      "t": 0.004756,
+      "v": "0.000000,0.000000",
+      "e": null
+     },
+     {
+      "t": 0.331748,
+      "v": "0.683760,0.683760",
+      "e": "cubicBezier 0.39916664 0.105932206 0.03601849 0.9194915"
+     }
+    ],
+    "fillType": "intrinsic",
+    "fill": {
+     "rgb": [
+      0,
+      0,
+      0
+     ],
+     "alpha": 1.0
+    },
+    "effects": [
+     {
+      "id": "motionblur4",
+      "props": {
+       "tune": 0.4
+      }
+     },
+     {
+      "id": "deepglow",
+      "props": {
+       "strength": 0.15,
+       "color": {
+        "rgb": [
+         170,
+         0,
+         0
+        ],
+        "alpha": 1.0
+       }
+      }
+     }
+    ]
+   },
+   {
+    "kind": "text",
+    "label": "hello copy",
+    "start": 0.0,
+    "end": 1665.0,
+    "location": "960.000000,540.000000,0.000000",
+    "scale": "0.633803,0.633803",
+    "text": "hello",
+    "size": "96.000000",
+    "font": "imported?name=Hey Comic.ttf",
+    "align": "center",
+    "wrapWidth": "1846",
+    "fillType": "color",
+    "effects": [
+     {
+      "id": "longshadow2",
+      "props": {
+       "size": 0.005,
+       "angle": 225.0,
+       "color": {
+        "rgb": [
+         255,
+         255,
+         255
+        ],
+        "alpha": 1.0
+       },
+       "alpha": 1.0,
+       "solidity": 1.0,
+       "fill": 1.0
+      }
+     }
+    ]
+   },
+   {
+    "kind": "text",
+    "label": "hello",
+    "start": 0.0,
+    "end": 1665.0,
+    "location": "960.000000,540.000000,0.000000",
+    "scale": "0.633803,0.633803",
+    "text": "hello",
+    "size": "96.000000",
+    "font": "imported?name=Hey Comic.ttf",
+    "align": "center",
+    "wrapWidth": "1846",
+    "fillType": "color"
+   },
+   {
+    "kind": "embedScene",
+    "label": "Group 1",
+    "start": 433.0,
+    "end": 1682.0,
+    "location": [
+     {
+      "t": 0.673338,
+      "v": "960.000000,1256.500000,0.000000",
+      "e": "cubicBezier 0.96 0.07999998 0.6 0.89"
+     },
+     {
+      "t": 0.232986,
+      "v": "960.000000,962.320007,0.000000",
+      "e": null
+     }
+    ],
+    "scale": [
+     {
+      "t": 0.006405,
+      "v": "0.000000,0.000000",
+      "e": null
+     },
+     {
+      "t": 0.446758,
+      "v": "0.683760,0.683760",
+      "e": "cubicBezier 0.39916664 0.105932206 0.03601849 0.9194915"
+     }
+    ],
+    "fillType": "intrinsic",
+    "fill": {
+     "rgb": [
+      0,
+      0,
+      0
+     ],
+     "alpha": 1.0
+    },
+    "effects": [
+     {
+      "id": "motionblur4",
+      "props": {
+       "tune": 0.4
+      }
+     },
+     {
+      "id": "deepglow",
+      "props": {
+       "strength": 0.15,
+       "color": {
+        "rgb": [
+         170,
+         0,
+         0
+        ],
+        "alpha": 1.0
+       }
+      }
+     }
+    ]
+   },
+   {
+    "kind": "text",
+    "label": "friends Copy ",
+    "start": 0.0,
+    "end": 865.0,
+    "location": "960.000000,540.000000,0.000000",
+    "scale": "0.633803,0.633803",
+    "text": "friends",
+    "size": "96.000000",
+    "font": "imported?name=Hey Comic.ttf",
+    "align": "center",
+    "wrapWidth": "1846",
+    "fillType": "color",
+    "effects": [
+     {
+      "id": "longshadow2",
+      "props": {
+       "size": 0.005,
+       "angle": 225.0,
+       "color": {
+        "rgb": [
+         255,
+         255,
+         255
+        ],
+        "alpha": 1.0
+       },
+       "alpha": 1.0,
+       "solidity": 1.0,
+       "fill": 1.0
+      }
+     }
+    ]
+   },
+   {
+    "kind": "text",
+    "label": "friends",
+    "start": 0.0,
+    "end": 865.0,
+    "location": "960.000000,540.000000,0.000000",
+    "scale": "0.633803,0.633803",
+    "text": "friends",
+    "size": "96.000000",
+    "font": "imported?name=Hey Comic.ttf",
+    "align": "center",
+    "wrapWidth": "1846",
+    "fillType": "color"
+   },
+   {
+    "kind": "embedScene",
+    "label": "Group 1",
+    "start": 833.0,
+    "end": 849.0,
+    "location": [
+     {
+      "t": 52.562492,
+      "v": "960.000000,1256.500000,0.000000",
+      "e": "cubicBezier 0.96 0.07999998 0.6 0.89"
+     },
+     {
+      "t": 18.18749,
+      "v": "960.000000,962.320007,0.000000",
+      "e": null
+     }
+    ],
+    "scale": [
+     {
+      "t": 0.499955,
+      "v": "0.000000,0.000000",
+      "e": null
+     },
+     {
+      "t": 34.874958,
+      "v": "0.683760,0.683760",
+      "e": "cubicBezier 0.39916664 0.105932206 0.03601849 0.9194915"
+     }
+    ],
+    "fillType": "intrinsic",
+    "fill": {
+     "rgb": [
+      0,
+      0,
+      0
+     ],
+     "alpha": 1.0
+    },
+    "effects": [
+     {
+      "id": "deepglow",
+      "props": {
+       "strength": 0.15,
+       "color": {
+        "rgb": [
+         170,
+         0,
+         0
+        ],
+        "alpha": 1.0
+       }
+      }
+     },
+     {
+      "id": "motionblur4",
+      "props": {
+       "tune": 0.4
+      }
+     }
+    ]
+   },
+   {
+    "kind": "text",
+    "label": "kaise ho copy",
+    "start": 0.0,
+    "end": 849.0,
+    "location": "960.000000,540.000000,0.000000",
+    "scale": "0.633803,0.633803",
+    "text": "kaise ho",
+    "size": "96.000000",
+    "font": "imported?name=Hey Comic.ttf",
+    "align": "center",
+    "wrapWidth": "1846",
+    "fillType": "color",
+    "effects": [
+     {
+      "id": "longshadow2",
+      "props": {
+       "size": 0.005,
+       "angle": 225.0,
+       "color": {
+        "rgb": [
+         255,
+         255,
+         255
+        ],
+        "alpha": 1.0
+       },
+       "alpha": 1.0,
+       "solidity": 1.0,
+       "fill": 1.0
+      }
+     }
+    ]
+   },
+   {
+    "kind": "text",
+    "label": "",
+    "start": 0.0,
+    "end": 849.0,
+    "location": "960.000000,540.000000,0.000000",
+    "scale": "0.633803,0.633803",
+    "text": "kaise ho",
+    "size": "96.000000",
+    "font": "imported?name=Hey Comic.ttf",
+    "align": "center",
+    "wrapWidth": "1846",
+    "fillType": "color"
+   }
+  ],
+  "summary": {
+   "texts": [
+    {
+     "text": "hello",
+     "size": 96.0,
+     "font": "imported?name=Hey Comic.ttf",
+     "fill": null,
+     "gradient": null,
+     "long_shadows": [
+      {
+       "id": "longshadow2",
+       "props": {
+        "size": 0.005,
+        "angle": 225.0,
+        "color": {
+         "rgb": [
+          255,
+          255,
+          255
+         ],
+         "alpha": 1.0
+        },
+        "alpha": 1.0,
+        "solidity": 1.0,
+        "fill": 1.0
+       }
+      }
+     ],
+     "glow": null,
+     "char_anim": null
+    },
+    {
+     "text": "hello",
+     "size": 96.0,
+     "font": "imported?name=Hey Comic.ttf",
+     "fill": null,
+     "gradient": null,
+     "long_shadows": [],
+     "glow": null,
+     "char_anim": null
+    },
+    {
+     "text": "friends",
+     "size": 96.0,
+     "font": "imported?name=Hey Comic.ttf",
+     "fill": null,
+     "gradient": null,
+     "long_shadows": [
+      {
+       "id": "longshadow2",
+       "props": {
+        "size": 0.005,
+        "angle": 225.0,
+        "color": {
+         "rgb": [
+          255,
+          255,
+          255
+         ],
+         "alpha": 1.0
+        },
+        "alpha": 1.0,
+        "solidity": 1.0,
+        "fill": 1.0
+       }
+      }
+     ],
+     "glow": null,
+     "char_anim": null
+    },
+    {
+     "text": "friends",
+     "size": 96.0,
+     "font": "imported?name=Hey Comic.ttf",
+     "fill": null,
+     "gradient": null,
+     "long_shadows": [],
+     "glow": null,
+     "char_anim": null
+    },
+    {
+     "text": "kaise ho",
+     "size": 96.0,
+     "font": "imported?name=Hey Comic.ttf",
+     "fill": null,
+     "gradient": null,
+     "long_shadows": [
+      {
+       "id": "longshadow2",
+       "props": {
+        "size": 0.005,
+        "angle": 225.0,
+        "color": {
+         "rgb": [
+          255,
+          255,
+          255
+         ],
+         "alpha": 1.0
+        },
+        "alpha": 1.0,
+        "solidity": 1.0,
+        "fill": 1.0
+       }
+      }
+     ],
+     "glow": null,
+     "char_anim": null
+    },
+    {
+     "text": "kaise ho",
+     "size": 96.0,
+     "font": "imported?name=Hey Comic.ttf",
+     "fill": null,
+     "gradient": null,
+     "long_shadows": [],
+     "glow": null,
+     "char_anim": null
+    }
+   ],
+   "shapes": []
+  }
+ }
+]

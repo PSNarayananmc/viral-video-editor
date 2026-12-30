@@ -1,5 +1,20 @@
 # Test results
 
+## With the Alight Motion pack (2026-12-30, evening run)
+
+Same temporary environment as below (system Python 3.12, Pillow 11.3, FFmpeg 7.1.6; fonts in
+`/tmp/vve-home`). The library is now **87 templates** (80 MotionVid-modelled + li-01…li-06 and
+dc-11 from the owner's AM preset pack).
+
+| Check | Result |
+|---|---|
+| Full library test `scripts/tests/run_all.sh` — previews of all 87 templates | **87 / 87 rendered, 0 failed** |
+| Final renders — kt-03, dc-02, **dc-11**, ci-07, st-06, gm-05, pc-03, ed-05, sm-05, in-04, mi-03, ex-01, tr-08, **li-01** | **14 / 14**; `verify` all PASS |
+| Both aspects for all 87 (`scripts/research/render_all.py`, 16:9 + 9:16) | 174 / 174 rendered |
+| AM template sources | parsed from `third-party/alight-motion-pack/` (12 XML files) via `vve/amxml.py` → `docs/research/amxml_measurements.json`; `scripts/amxml <file.xml>` re-extracts one |
+| dc-11 caption styles | `pop · open · slide · zoom · popup · wave` each rendered on the "hello friends kaise ho" example and inspected (stills in `download/pipeline-test`-style crops) |
+| Comparison sheets | `download/fidelity/compare_1…9.jpg` (80 vs MotionVid references, li-* vs their AM preset specs) |
+
 ## Re-run after fidelity pass 2 (2026-12-30, later the same day)
 
 The sandbox had been recycled again, so this run used a **temporary environment**: system Python 3.12

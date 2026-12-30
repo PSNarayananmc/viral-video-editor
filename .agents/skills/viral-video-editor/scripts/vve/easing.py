@@ -85,3 +85,33 @@ def ease(name: str, x: float) -> float:
     if not fn:
         raise ValueError(f"unknown easing '{name}' (available: {', '.join(EASINGS)})")
     return fn(clamp01(x))
+
+
+def bezier(x: float, x1: float, y1: float, x2: float, y2: float) -> float:
+    """CSS-style cubic-bezier easing (the format Alight Motion exports)."""
+    x = clamp01(x)
+    lo, hi = 0.0, 1.0
+    for _ in range(24):
+        mid = (lo + hi) / 2
+        t = mid
+        cx = 3 * t * (1 - t) ** 2 * x1 + 3 * t * t * (1 - t) * x2 + t ** 3
+        if cx < x:
+            lo = mid
+        else:
+            hi = mid
+    t = (lo + hi) / 2
+    return 3 * t * (1 - t) ** 2 * y1 + 3 * t * t * (1 - t) * y2 + t ** 3
+
+
+def am_ease(spec: str | None):
+    """Alight Motion easing string -> callable p->value, or None (linear/hard cut)."""
+    if not spec:
+        return None
+    parts = spec.split()
+    if parts[0] == "cubicBezier" and len(parts) == 5:
+        x1, y1, x2, y2 = (float(v) for v in parts[1:])
+        return lambda p: bezier(p, x1, y1, x2, y2)
+    if parts[0] == "elastic":
+        amp = float(parts[1]) if len(parts) > 1 else 0.5
+        return lambda p: mix(p, out_elastic(p), min(1.0, amp * 2))  # elastic settle, amplitude-scaled
+    return None

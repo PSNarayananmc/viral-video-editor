@@ -1,0 +1,27 @@
+{
+ "template_id": "dc-11",
+ "topic": "captions",
+ "style": "pop",
+ "words": [
+  {
+   "w": "hello",
+   "start": 0.4,
+   "end": 1.0
+  },
+  {
+   "w": "friends",
+   "start": 1.0,
+   "end": 1.7
+  },
+  {
+   "w": "kaise",
+   "start": 1.7,
+   "end": 2.1
+  },
+  {
+   "w": "ho",
+   "start": 2.1,
+   "end": 2.6
+  }
+ ]
+}

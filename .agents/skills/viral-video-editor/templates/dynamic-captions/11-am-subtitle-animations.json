@@ -1,0 +1,164 @@
+{
+ "schema_version": 1,
+ "id": "dc-11",
+ "name": "AM Subtitle Animations",
+ "category": "dynamic-captions",
+ "version": "1.0.0",
+ "description": "Word-timed captions in the owner's Alight Motion preset styles: pop, open, slide, zoom, popup and wave \u2014 gradient/glow look with long shadows.",
+ "reference": {
+  "site": "Alight Motion pack (owner-provided)",
+  "titles": [
+   "Pop in Subtitles",
+   "Open Up Subtitles",
+   "Slide Up Subtitles",
+   "Zoom In Subtitles",
+   "Smooth PopUp Subtitles",
+   "Wave Sub-Text"
+  ],
+  "urls": [],
+  "observations": "Per-word patterns from the preset XML (elastic pop, vertical open, rise+drop, rise+zoom, overshoot popup, wave), re-timed to word timestamps."
+ },
+ "research": {
+  "classification": "E",
+  "date": "2026-12-30",
+  "source": "third-party/alight-motion-pack/"
+ },
+ "niches": [
+  "captions",
+  "vlogs",
+  "gaming",
+  "podcast clips"
+ ],
+ "aspects": [
+  "9:16",
+  "16:9",
+  "1:1"
+ ],
+ "typography": {
+  "family": "Poppins",
+  "weight": "extrabold",
+  "case": "upper"
+ },
+ "palette": {
+  "text": "#FFFFFF",
+  "background": "#000000",
+  "glow_rgb": "#AA0000"
+ },
+ "animation": {
+  "max_w": 0.8,
+  "anchor_y": 0.8,
+  "anim_dur": 0.5,
+  "hold": 1.2,
+  "glow": 0.28,
+  "shadow_angle": 225.0,
+  "shadow_len": 0.006,
+  "wave_amp": 0.012,
+  "wave_speed": 7.0,
+  "portrait_scale": 1.0
+ },
+ "timing": {
+  "fps": 30,
+  "default_duration": 5.0
+ },
+ "easing": {
+  "from_pack": "AM elastic / cubic-bezier strings via vve.easing.am_ease"
+ },
+ "transition": {
+  "in": "cut",
+  "out": "cut"
+ },
+ "layers": {
+  "graphics": "per-word (and per-character) AM-styled sprites (Pillow)",
+  "ass": null,
+  "video": "none"
+ },
+ "sound_effects": [],
+ "rendering": {
+  "renderer": "dc11_am_subtitles"
+ },
+ "customization": [
+  {
+   "slot": "style",
+   "type": "string",
+   "description": "pop \u00b7 open \u00b7 slide \u00b7 zoom \u00b7 popup \u00b7 wave"
+  }
+ ],
+ "storyboard": [
+  {
+   "t": 0.0,
+   "beat": "each word runs the preset on its timestamp"
+  }
+ ],
+ "preview": {
+  "reference_preview": null
+ },
+ "content_schema": {
+  "type": "object",
+  "required": [
+   "words"
+  ],
+  "properties": {
+   "template_id": {
+    "type": "string"
+   },
+   "topic": {
+    "type": "string"
+   },
+   "language": {
+    "type": "string"
+   },
+   "words": {
+    "type": "array",
+    "minItems": 1,
+    "items": {
+     "type": "object",
+     "required": [
+      "w",
+      "start",
+      "end"
+     ],
+     "properties": {
+      "w": {
+       "type": "string",
+       "minLength": 1
+      },
+      "start": {
+       "type": "number",
+       "minimum": 0
+      },
+      "end": {
+       "type": "number",
+       "minimum": 0
+      },
+      "emphasis": {
+       "type": "boolean"
+      }
+     }
+    }
+   },
+   "style": {
+    "type": "string",
+    "enum": [
+     "pop",
+     "open",
+     "slide",
+     "zoom",
+     "popup",
+     "wave"
+    ]
+   },
+   "anchor_y": {
+    "type": "number",
+    "minimum": 0.2,
+    "maximum": 0.9
+   },
+   "colors": {
+    "type": "object",
+    "additionalProperties": {
+     "type": "string",
+     "pattern": "^#[0-9A-Fa-f]{6}$"
+    }
+   }
+  }
+ }
+}

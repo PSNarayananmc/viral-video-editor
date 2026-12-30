@@ -52,3 +52,7 @@ video, poster, font, music or logo from MotionVid is included. Comparison sheets
 evaluation are for the user's review only. The `motion-prompt-creator` companion skill quotes four
 example prompts published on the public MotionVid pages for instruction and mirrors the field names
 of its public API documentation; it claims no affiliation.
+
+- `third-party/alight-motion-pack/` — twelve Alight Motion XML exports provided by the repository
+  owner (not an open-source licence). Design reference only; never executed. The fonts referenced
+  inside them are **not** redistributed; the templates use the OFL stand-ins listed above.

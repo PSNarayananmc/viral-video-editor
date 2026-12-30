@@ -17,7 +17,7 @@ def grab(path, t, w=None):
     o = subprocess.run(["/usr/bin/ffmpeg", "-v", "error", "-ss", f"{t:.3f}", "-i", str(path), "-frames:v", "1", "-vf", vf, "-f", "image2pipe", "-vcodec", "png", "-"], capture_output=True).stdout
     return Image.open(io.BytesIO(o)).convert("RGB") if o else None
 def dur(p): return float(subprocess.run(["/usr/bin/ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", str(p)], capture_output=True, text=True).stdout.strip() or 4)
-ORDER = ["kt", "dc", "ci", "tr", "st", "gm", "pc", "ed", "sm", "in", "mi", "ex"]
+ORDER = ["kt", "dc", "ci", "tr", "st", "gm", "pc", "ed", "sm", "in", "mi", "ex", "li"]
 designs = []
 for p in glob.glob(str(SK / "templates/*/*.json")):
     if p.endswith("schema.json") or ".content." in p: continue
@@ -41,7 +41,8 @@ for d in designs:
     H = 250
     a = refimg.resize((int(refimg.width * H / refimg.height), H)) if refimg else Image.new("RGB", (300, H), (40, 40, 40))
     b = ours.resize((int(ours.width * H / ours.height), H)) if ours else Image.new("RGB", (300, H), (255, 0, 255))
-    rows.append((tid, d["name"], ref["title"] if ref else "independent design (no reference)", a, b))
+    label = ref["title"] if ref else (("Alight Motion preset: " + d["reference"]["titles"][0]) if str(d["reference"].get("site", "")).startswith("Alight") else "independent design (no reference)")
+    rows.append((tid, d["name"], label, a, b))
 per = 10
 for n in range(0, len(rows), per):
     chunk = rows[n:n + per]

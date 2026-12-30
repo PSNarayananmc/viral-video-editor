@@ -1,8 +1,9 @@
 # Viral Video Editor — Antigravity skill
 
-Turns an uploaded video into a viral-ready short with 80 motion-graphics templates modelled on the
+Turns an uploaded video into a viral-ready short with 87 motion-graphics templates — 80 modelled on the
 public MotionVid catalogue, using only local tooling (Python 3.11 via uv, static FFmpeg with libass,
-Pillow, faster-whisper, OpenCV). No web app, no external AI APIs, no changes to system packages.
+Pillow, faster-whisper, OpenCV) plus six long-form intro templates and six AM subtitle styles rebuilt
+from the owner's Alight Motion preset pack. No web app, no external AI APIs, no changes to system packages.
 
 ```
 bash install.sh                         # per-user install into ~/.local/share/viral-video-editor
@@ -23,6 +24,6 @@ Pick a template by looking: `templates/index.json` lists all 80 with their own p
 `templates/previews/<id>.jpg|gif` (never from memory). dc-01 captions have five looks
 (`caption_style`: box · karaoke · highlighter · neo-minimal · line-focus, see `references/caption-styles.md`).
 
-Docs: `SKILL.md` (workflow and rules) · `docs/OTHER_REFERENCES.md` (ghost-editor and other catalogues studied) · `docs/TEMPLATE_CATALOG.md` (all 80 templates with reference
-links) · `docs/TEMPLATE_FIDELITY_REPORT.md` · `docs/TEST_RESULTS.md` · `docs/KNOWN_ISSUES.md` ·
+Docs: `SKILL.md` (workflow and rules) · `docs/OTHER_REFERENCES.md` (ghost-editor and other catalogues studied) · `docs/TEMPLATE_CATALOG.md` (all 87 templates with reference
+links), `docs/OTHER_REFERENCES.md` (the Alight Motion pack) · `docs/TEMPLATE_FIDELITY_REPORT.md` · `docs/TEST_RESULTS.md` · `docs/KNOWN_ISSUES.md` ·
 `docs/LICENSES.md`. Companion skill: `motion-prompt-creator` (MotionVid-style video briefs).

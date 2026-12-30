@@ -1,0 +1,283 @@
+<?xml version='1.0' encoding='UTF-8' ?><!--
+Created by Alight Motion (http://alightmotion.com)
+Exported: 2026-12-24 12:14 PM
+5.0.273.1028417 (1028417)
+e3844be (Mar 6, 2026 3:14:40 PM)
+-->
+<scene title="Intro Smooth Animation" width="1920" height="1080" exportWidth="1920" exportHeight="1080" precompose="dynamicResolution" bgcolor="#00000000" totalTime="1282" fps="60" modifiedTime="1798094663238" amver="1028417" ffver="106" am="com.alightcreative.motion/5.0.273.1028417" amplatform="android" retime="freeze" retimeAdaptFPS="false">
+  <embedScene id="1400000047637" label="Group 4" startTime="0" endTime="1282" fillType="intrinsic" outTime="1282" mediaFillMode="fill">
+    <transform>
+      <location value="954.500000,466.070801,0.000000" />
+      <scale value="0.713888,0.713888" />
+    </transform>
+    <fillColor value="#ff000000" />
+    <scene title="" width="4666" height="2583" exportWidth="4666" exportHeight="2583" precompose="dynamicResolution" bgcolor="#00000000" totalTime="1282" fps="60" modifiedTime="0" amver="1028417" ffver="106" am="com.alightcreative.motion/5.0.273.1028417" amplatform="android" retime="off" retimeAdaptFPS="false">
+      <embedScene id="1400000047634" label="Group 3" startTime="0" endTime="1282" fillType="intrinsic" outTime="1282" mediaFillMode="fill">
+        <transform>
+          <location>
+            <kf t="0.078003" v="4315.370117,1462.357178,0.000000" />
+            <kf t="0.481279" v="2294.386719,1454.456787,0.000000" e="elastic 0.5 1.0 0.0 0.24453866" />
+          </location>
+          <pivot value="10.076294,-36.440796" />
+          <scale value="1.088593,1.088593" />
+          <rotation>
+            <kf t="0.481279" v="0.000000" e="cubicBezier 0.0 0.0 0.0 1.0" />
+            <kf t="0.078003" v="80.121948" />
+          </rotation>
+        </transform>
+        <fillColor value="#ff000000" />
+        <effect id="com.alightcreative.effects.deepglow" locallyApplied="true">
+          <property name="strength" type="float" value="0.655000" />
+          <property name="rrr" type="float" value="1.590000" />
+          <property name="satvib" type="vec2" value="0.000000,1.000000" />
+          <property name="hue" type="float" value="360.000000" />
+          <property name="oalpha" type="float" value="0.730000" />
+          <property name="calpha" type="float" value="1.000000" />
+          <property name="sshadow" type="bool" value="false" />
+          <property name="power" type="float" value="0.150000" />
+          <property name="alphaa" type="float" value="0.750000" />
+          <property name="cblend" type="bool" value="false" />
+          <property name="color" type="color" value="#ffaa0000" />
+          <property name="alpb" type="float" value="0.500000" />
+          <property name="thrs" type="bool" value="false" />
+          <property name="lowThreshold" type="float" value="0.000000" />
+          <property name="highThreshold" type="float" value="1.000000" />
+          <property name="feather" type="float" value="3.000000" />
+          <property name="iter" type="float" value="1.000000" />
+        </effect>
+        <effect id="com.alightcreative.effects.transform2" locallyApplied="true">
+          <property name="posz" type="float" value="1.000000" />
+          <property name="posx" type="float" value="0.000000" />
+          <property name="posy" type="float">
+            <kf t="0.357254" v="0.000000" />
+            <kf t="0.897036" v="-998.000000" e="cubicBezier 0.4521647 0.0 0.10933268 1.0" />
+          </property>
+          <property name="angle" type="float" value="0.000000" />
+          <property name="zinv" type="bool" value="false" />
+          <property name="xinv" type="bool" value="false" />
+          <property name="yinv" type="bool" value="false" />
+          <property name="ainv" type="bool" value="false" />
+        </effect>
+        <scene title="" width="2560" height="1440" exportWidth="2560" exportHeight="1440" precompose="dynamicResolution" bgcolor="#00000000" totalTime="1282" fps="60" modifiedTime="0" amver="1028417" ffver="106" am="com.alightcreative.motion/5.0.273.1028417" amplatform="android" retime="off" retimeAdaptFPS="false">
+          <text id="1400000047331" startTime="0" endTime="1282" fillType="color" mediaFillMode="fill" size="40.000000" font="imported?name=Burbank Big Condensed Font.ttf" wrapWidth="407" align="center">
+            <transform>
+              <location value="1290.076294,683.559204,0.000000" />
+              <scale value="2.958984,2.958984" />
+            </transform>
+            <fillColor value="#fff4b446" />
+            <effect id="com.alightcreative.effects.longshadow2" locallyApplied="true">
+              <property name="size" type="float" value="0.026000" />
+              <property name="angle" type="float" value="63.500000" />
+              <property name="color" type="color" value="#ff000000" />
+              <property name="alpha" type="float" value="1.000000" />
+              <property name="solidity" type="float" value="1.000000" />
+              <property name="fill" type="float" value="1.000000" />
+              <property name="fade" type="float" value="0.000000" />
+              <property name="fadeType" type="int" value="0" />
+            </effect>
+            <effect id="com.alightcreative.effects.longshadow2" locallyApplied="true">
+              <property name="size" type="float" value="0.008000" />
+              <property name="angle" type="float" value="223.000000" />
+              <property name="color" type="color" value="#ffffffff" />
+              <property name="alpha" type="float" value="1.000000" />
+              <property name="solidity" type="float" value="1.000000" />
+              <property name="fill" type="float" value="1.000000" />
+              <property name="fade" type="float" value="0.000000" />
+              <property name="fadeType" type="int" value="0" />
+            </effect>
+            <path-stroke direction="centered" end-size="1.500000">
+              <size value="25.500000" />
+            </path-stroke>
+            <content>SO HEYY!! </content>
+          </text>
+          <text id="1400000047338" label="SO HEYY!! Copy" startTime="0" endTime="1282" fillType="color" mediaFillMode="fill" size="40.000000" font="imported?name=Burbank Big Condensed Font.ttf" wrapWidth="407" align="center">
+            <transform>
+              <location value="1290.076294,683.559204,0.000000" />
+              <scale value="2.958984,2.958984" />
+            </transform>
+            <content>SO HEYY!! </content>
+          </text>
+        </scene>
+      </embedScene>
+      <embedScene id="1400000047635" label="Group 2" startTime="158" endTime="1282" fillType="intrinsic" outTime="1124" mediaFillMode="fill">
+        <transform>
+          <location>
+            <kf t="0.044484" v="477.035156,1126.058350,0.000000" />
+            <kf t="0.504448" v="2093.681152,1171.483154,0.000000" e="elastic 0.45566568 1.0 0.0 0.24453866" />
+          </location>
+          <pivot value="18.000000,231.371704" />
+          <scale value="0.957611,0.957611" />
+          <rotation>
+            <kf t="0.504448" v="0.000000" e="cubicBezier 0.46099934 0.0 0.0 1.0" />
+            <kf t="0.044484" v="76.829269" />
+          </rotation>
+        </transform>
+        <fillColor value="#ff000000" />
+        <effect id="com.alightcreative.effects.deepglow" locallyApplied="true">
+          <property name="strength" type="float" value="0.325000" />
+          <property name="rrr" type="float" value="1.450000" />
+          <property name="satvib" type="vec2" value="0.000000,1.000000" />
+          <property name="hue" type="float" value="360.000000" />
+          <property name="oalpha" type="float" value="0.730000" />
+          <property name="calpha" type="float" value="1.000000" />
+          <property name="sshadow" type="bool" value="false" />
+          <property name="power" type="float" value="0.150000" />
+          <property name="alphaa" type="float" value="0.750000" />
+          <property name="cblend" type="bool" value="false" />
+          <property name="color" type="color" value="#ffaa0000" />
+          <property name="alpb" type="float" value="0.500000" />
+          <property name="thrs" type="bool" value="false" />
+          <property name="lowThreshold" type="float" value="0.000000" />
+          <property name="highThreshold" type="float" value="1.000000" />
+          <property name="feather" type="float" value="3.000000" />
+          <property name="iter" type="float" value="1.000000" />
+        </effect>
+        <effect id="com.alightcreative.effects.transform2" locallyApplied="true">
+          <property name="posz" type="float" value="1.000000" />
+          <property name="posx" type="float" value="0.000000" />
+          <property name="posy" type="float">
+            <kf t="0.282028" v="0.000000" />
+            <kf t="0.978648" v="-998.000000" e="cubicBezier 0.83033204 0.0 0.32400066 1.0" />
+          </property>
+          <property name="angle" type="float" value="0.000000" />
+          <property name="zinv" type="bool" value="false" />
+          <property name="xinv" type="bool" value="false" />
+          <property name="yinv" type="bool" value="false" />
+          <property name="ainv" type="bool" value="false" />
+        </effect>
+        <scene title="" width="2560" height="1440" exportWidth="2560" exportHeight="1440" precompose="dynamicResolution" bgcolor="#00000000" totalTime="966" fps="60" modifiedTime="0" amver="1028417" ffver="106" am="com.alightcreative.motion/5.0.273.1028417" amplatform="android" retime="off" retimeAdaptFPS="false">
+          <text id="1400000047332" startTime="0" endTime="966" fillType="color" mediaFillMode="fill" size="64.000000" font="imported?name=Burbank Big Condensed Font.ttf" wrapWidth="1128" align="center">
+            <transform>
+              <location value="1525.419067,866.559082,0.000000" />
+              <scale value="2.712891,2.712891" />
+            </transform>
+            <fillColor value="#ff17e1e1" />
+            <effect id="com.alightcreative.effects.longshadow2" locallyApplied="true">
+              <property name="size" type="float" value="0.026000" />
+              <property name="angle" type="float" value="63.500000" />
+              <property name="color" type="color" value="#ff000000" />
+              <property name="alpha" type="float" value="1.000000" />
+              <property name="solidity" type="float" value="1.000000" />
+              <property name="fill" type="float" value="1.000000" />
+              <property name="fade" type="float" value="0.000000" />
+              <property name="fadeType" type="int" value="0" />
+            </effect>
+            <effect id="com.alightcreative.effects.longshadow2" locallyApplied="true">
+              <property name="size" type="float" value="0.008000" />
+              <property name="angle" type="float" value="223.000000" />
+              <property name="color" type="color" value="#ffffffff" />
+              <property name="alpha" type="float" value="1.000000" />
+              <property name="solidity" type="float" value="1.000000" />
+              <property name="fill" type="float" value="1.000000" />
+              <property name="fade" type="float" value="0.000000" />
+              <property name="fadeType" type="int" value="0" />
+            </effect>
+            <path-stroke direction="centered" end-size="1.500000">
+              <size value="17.000000" />
+            </path-stroke>
+            <content>GUYS!! </content>
+          </text>
+          <text id="1400000047336" label="GUYS!! Copy" startTime="0" endTime="966" fillType="color" mediaFillMode="fill" size="64.000000" font="imported?name=Burbank Big Condensed Font.ttf" wrapWidth="999" align="center">
+            <transform>
+              <location value="1525.419067,866.559082,0.000000" />
+              <scale value="2.712891,2.712891" />
+            </transform>
+            <fillColor value="#ffffe200" />
+            <content>GUYS!! </content>
+          </text>
+        </scene>
+      </embedScene>
+      <embedScene id="1400000047636" label="Group 1" startTime="466" endTime="1265" fillType="intrinsic" outTime="799" mediaFillMode="fill">
+        <transform>
+          <location>
+            <kf t="0.574468" v="2330.580566,1649.537842,0.000000" />
+            <kf t="0.991239" v="2330.580566,510.368103,0.000000" e="cubicBezier 0.6774351 0.38229656 0.4359686 0.61673737" />
+          </location>
+          <pivot value="75.548828,-184.399414" />
+          <scale>
+            <kf t="0.052566" v="0.000000,0.000000" />
+            <kf t="0.511890" v="1.093396,1.093396" e="cubicBezier 0.64 0.54 0.34 0.75" />
+          </scale>
+          <rotation>
+            <kf t="0.637046" v="0.000000" e="cubicBezier 0.022835255 0.27485207 0.41216803 1.0" />
+            <kf t="0.052566" v="80.121948" />
+          </rotation>
+        </transform>
+        <fillColor value="#ff000000" />
+        <effect id="com.alightcreative.effects.deepglow" locallyApplied="true">
+          <property name="strength" type="float" value="0.555000" />
+          <property name="rrr" type="float" value="1.590000" />
+          <property name="satvib" type="vec2" value="0.000000,1.000000" />
+          <property name="hue" type="float" value="360.000000" />
+          <property name="oalpha" type="float" value="0.730000" />
+          <property name="calpha" type="float" value="1.000000" />
+          <property name="sshadow" type="bool" value="false" />
+          <property name="power" type="float" value="0.150000" />
+          <property name="alphaa" type="float" value="0.750000" />
+          <property name="cblend" type="bool" value="false" />
+          <property name="color" type="color" value="#ffaa0000" />
+          <property name="alpb" type="float" value="0.500000" />
+          <property name="thrs" type="bool" value="false" />
+          <property name="lowThreshold" type="float" value="0.000000" />
+          <property name="highThreshold" type="float" value="1.000000" />
+          <property name="feather" type="float" value="3.000000" />
+          <property name="iter" type="float" value="1.000000" />
+        </effect>
+        <effect id="com.alightcreative.effects.transform2" hidden="true" locallyApplied="true">
+          <property name="posz" type="float" value="1.000000" />
+          <property name="posx" type="float" value="0.000000" />
+          <property name="posy" type="float">
+            <kf t="0.574468" v="0.000000" />
+            <kf t="1.000000" v="-1164.500000" e="cubicBezier 0.47358286 0.0 0.5836816 1.0" />
+          </property>
+          <property name="angle" type="float" value="0.000000" />
+          <property name="zinv" type="bool" value="false" />
+          <property name="xinv" type="bool" value="false" />
+          <property name="yinv" type="bool" value="false" />
+          <property name="ainv" type="bool" value="false" />
+        </effect>
+        <scene title="" width="2560" height="1440" exportWidth="2560" exportHeight="1440" precompose="dynamicResolution" bgcolor="#00000000" totalTime="799" fps="60" modifiedTime="0" amver="1028417" ffver="106" am="com.alightcreative.motion/5.0.273.1028417" amplatform="android" retime="off" retimeAdaptFPS="false">
+          <text id="1400000047333" startTime="0" endTime="799" fillType="color" mediaFillMode="fill" size="40.000000" font="imported?name=Burbank Big Condensed Font.ttf" wrapWidth="512" align="center">
+            <transform>
+              <location value="1355.548828,535.600586,0.000000" />
+              <scale value="4.140625,4.140625" />
+            </transform>
+            <fillColor value="#ffff8700" />
+            <effect id="com.alightcreative.effects.longshadow2" locallyApplied="true">
+              <property name="size" type="float" value="0.026000" />
+              <property name="angle" type="float" value="36.500000" />
+              <property name="color" type="color" value="#ff000000" />
+              <property name="alpha" type="float" value="1.000000" />
+              <property name="solidity" type="float" value="1.000000" />
+              <property name="fill" type="float" value="1.000000" />
+              <property name="fade" type="float" value="0.000000" />
+              <property name="fadeType" type="int" value="0" />
+            </effect>
+            <effect id="com.alightcreative.effects.longshadow2" locallyApplied="true">
+              <property name="size" type="float" value="0.013000" />
+              <property name="angle" type="float" value="223.000000" />
+              <property name="color" type="color" value="#ffffffff" />
+              <property name="alpha" type="float" value="1.000000" />
+              <property name="solidity" type="float" value="1.000000" />
+              <property name="fill" type="float" value="1.000000" />
+              <property name="fade" type="float" value="0.000000" />
+              <property name="fadeType" type="int" value="0" />
+            </effect>
+            <path-stroke direction="centered" end-size="1.500000">
+              <size value="36.000000" />
+            </path-stroke>
+            <content>WELCOME</content>
+          </text>
+          <text id="1400000047334" label="WELCOME Copy" startTime="0" endTime="799" fillType="color" mediaFillMode="fill" size="40.000000" font="imported?name=Burbank Big Condensed Font.ttf" wrapWidth="512" align="center">
+            <transform>
+              <location value="1355.548828,535.600586,0.000000" />
+              <scale value="4.140625,4.140625" />
+            </transform>
+            <fillColor value="#ffff0000" />
+            <content>WELCOME </content>
+          </text>
+        </scene>
+      </embedScene>
+    </scene>
+  </embedScene>
+</scene>

@@ -682,6 +682,45 @@
   }
  },
  {
+  "id": "dc-11",
+  "name": "AM Subtitle Animations",
+  "category": "dynamic-captions",
+  "description": "Word-timed captions in the owner's Alight Motion preset styles: pop, open, slide, zoom, popup and wave — gradient/glow look with long shadows.",
+  "niches": [
+   "captions",
+   "vlogs",
+   "gaming",
+   "podcast clips"
+  ],
+  "aspects": [
+   "9:16",
+   "16:9",
+   "1:1"
+  ],
+  "preview_aspect": "16:9",
+  "still": "templates/previews/dc-11.jpg",
+  "gif": "templates/previews/dc-11.gif",
+  "design": "templates/dynamic-captions/11-am-subtitle-animations.json",
+  "content_fields": [
+   "words",
+   "style",
+   "anchor_y"
+  ],
+  "reference": {
+   "site": "Alight Motion pack (owner-provided)",
+   "titles": [
+    "Pop in Subtitles",
+    "Open Up Subtitles",
+    "Slide Up Subtitles",
+    "Zoom In Subtitles",
+    "Smooth PopUp Subtitles",
+    "Wave Sub-Text"
+   ],
+   "urls": [],
+   "observations": "Per-word patterns from the preset XML (elastic pop, vertical open, rise+drop, rise+zoom, overshoot popup, wave), re-timed to word timestamps."
+  }
+ },
+ {
   "id": "ci-01",
   "name": "Cinematic Intro",
   "category": "cinematic",
@@ -2711,6 +2750,191 @@
     "https://motionvid.ai/templates/3d-spinning-text-animation-5QupmuiwRGYfOuLHemrh"
    ],
    "observations": "Blue card; the text repeats on a rotating cylinder that settles into one flat line with a subtitle."
+  }
+ },
+ {
+  "id": "li-01",
+  "name": "Cinematic Bars Intro",
+  "category": "long-form-intros",
+  "description": "Two translucent bars sweep in; a blue gradient headline slides in character by character with white and navy long shadows and a warm glow, then scales out as the bars leave. Long-form YouTube intro.",
+  "niches": [
+   "long-form intros",
+   "YouTube",
+   "podcast openers"
+  ],
+  "aspects": [
+   "16:9",
+   "9:16",
+   "1:1"
+  ],
+  "preview_aspect": "16:9",
+  "still": "templates/previews/li-01.jpg",
+  "gif": "templates/previews/li-01.gif",
+  "design": "templates/long-form-intros/01-cinematic-bars-intro.json",
+  "content_fields": [
+   "text"
+  ],
+  "reference": {
+   "site": "Alight Motion pack (owner-provided)",
+   "titles": [
+    "Cinematic Animation"
+   ],
+   "urls": [],
+   "observations": "Rebuilt from the preset's exported XML (keyframes, gradients, long-shadow angles, glow). OFL stand-in fonts replace the pack's imported fonts."
+  }
+ },
+ {
+  "id": "li-02",
+  "name": "Swing Words Intro",
+  "category": "long-form-intros",
+  "description": "Up to three words swing in one after another — big rotation settling elastic from below — the last word also scaling up; white long shadow, warm glow.",
+  "niches": [
+   "long-form intros",
+   "vlogs",
+   "gaming"
+  ],
+  "aspects": [
+   "16:9",
+   "9:16",
+   "1:1"
+  ],
+  "preview_aspect": "16:9",
+  "still": "templates/previews/li-02.jpg",
+  "gif": "templates/previews/li-02.gif",
+  "design": "templates/long-form-intros/02-swing-words-intro.json",
+  "content_fields": [
+   "text"
+  ],
+  "reference": {
+   "site": "Alight Motion pack (owner-provided)",
+   "titles": [
+    "Intro Smooth Animation"
+   ],
+   "urls": [],
+   "observations": "Rebuilt from the preset's exported XML (keyframes, gradients, long-shadow angles, glow). OFL stand-in fonts replace the pack's imported fonts."
+  }
+ },
+ {
+  "id": "li-03",
+  "name": "Split Entry Intro",
+  "category": "long-form-intros",
+  "description": "Line one drops from the top, line two rises from the bottom, both rocking into place and flying out sideways; gradient fill and a long white shadow.",
+  "niches": [
+   "long-form intros",
+   "channel trailers"
+  ],
+  "aspects": [
+   "16:9",
+   "9:16",
+   "1:1"
+  ],
+  "preview_aspect": "16:9",
+  "still": "templates/previews/li-03.jpg",
+  "gif": "templates/previews/li-03.gif",
+  "design": "templates/long-form-intros/03-split-entry-intro.json",
+  "content_fields": [
+   "text"
+  ],
+  "reference": {
+   "site": "Alight Motion pack (owner-provided)",
+   "titles": [
+    "Intro Text Animation 1"
+   ],
+   "urls": [],
+   "observations": "Rebuilt from the preset's exported XML (keyframes, gradients, long-shadow angles, glow). OFL stand-in fonts replace the pack's imported fonts."
+  }
+ },
+ {
+  "id": "li-04",
+  "name": "Elastic Spin Intro",
+  "category": "long-form-intros",
+  "description": "Two lines spin in from the sides — rotation ±106° settling elastic — the second line delayed.",
+  "niches": [
+   "long-form intros",
+   "gaming",
+   "tech"
+  ],
+  "aspects": [
+   "16:9",
+   "9:16",
+   "1:1"
+  ],
+  "preview_aspect": "16:9",
+  "still": "templates/previews/li-04.jpg",
+  "gif": "templates/previews/li-04.gif",
+  "design": "templates/long-form-intros/04-elastic-spin-intro.json",
+  "content_fields": [
+   "text"
+  ],
+  "reference": {
+   "site": "Alight Motion pack (owner-provided)",
+   "titles": [
+    "Intro Text Animation 2"
+   ],
+   "urls": [],
+   "observations": "Rebuilt from the preset's exported XML (keyframes, gradients, long-shadow angles, glow). OFL stand-in fonts replace the pack's imported fonts."
+  }
+ },
+ {
+  "id": "li-05",
+  "name": "Impact Shake Intro",
+  "category": "long-form-intros",
+  "description": "Two lines slam in from left and right and wobble on impact; long white shadow and a red glow. Loud, energy intro.",
+  "niches": [
+   "long-form intros",
+   "gaming",
+   "sports"
+  ],
+  "aspects": [
+   "16:9",
+   "9:16",
+   "1:1"
+  ],
+  "preview_aspect": "16:9",
+  "still": "templates/previews/li-05.jpg",
+  "gif": "templates/previews/li-05.gif",
+  "design": "templates/long-form-intros/05-impact-shake-intro.json",
+  "content_fields": [
+   "text"
+  ],
+  "reference": {
+   "site": "Alight Motion pack (owner-provided)",
+   "titles": [
+    "Intro Text Animation 3"
+   ],
+   "urls": [],
+   "observations": "Rebuilt from the preset's exported XML (keyframes, gradients, long-shadow angles, glow). OFL stand-in fonts replace the pack's imported fonts."
+  }
+ },
+ {
+  "id": "li-06",
+  "name": "Char Rise Intro",
+  "category": "long-form-intros",
+  "description": "Every character rises into place from below with a 60° tilt, a radial cyan gradient, double long shadows and a glow.",
+  "niches": [
+   "long-form intros",
+   "music",
+   "streamers"
+  ],
+  "aspects": [
+   "16:9",
+   "9:16",
+   "1:1"
+  ],
+  "preview_aspect": "16:9",
+  "still": "templates/previews/li-06.jpg",
+  "gif": "templates/previews/li-06.gif",
+  "design": "templates/long-form-intros/06-char-rise-intro.json",
+  "content_fields": [
+   "text"
+  ],
+  "reference": {
+   "site": "Alight Motion pack (owner-provided)",
+   "titles": [
+    "Text Rise Animation"
+   ],
+   "urls": [],
+   "observations": "Rebuilt from the preset's exported XML (keyframes, gradients, long-shadow angles, glow). OFL stand-in fonts replace the pack's imported fonts."
   }
  }
 ]

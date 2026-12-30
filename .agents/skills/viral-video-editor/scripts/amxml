@@ -1,0 +1,12 @@
+#!/usr/bin/env bash
+# amxml — read Alight Motion XML exports into a design spec (colours, keyframes, effects).
+# Usage: amxml <file.xml> [more.xml ...]     (prints JSON; also see vve/amxml.py)
+set -euo pipefail
+HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+VVE_HOME="${VVE_HOME:-$HOME/.local/share/viral-video-editor}"
+exec "$VVE_HOME/venv/bin/python" -I -c '
+import json, sys
+sys.path.insert(0, sys.argv[1])
+from vve import amxml
+print(json.dumps([amxml.parse(p) for p in sys.argv[2:]], indent=1, ensure_ascii=False))
+' "$HERE" "$@"

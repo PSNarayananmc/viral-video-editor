@@ -1,0 +1,114 @@
+{
+ "schema_version": 1,
+ "id": "li-04",
+ "name": "Elastic Spin Intro",
+ "category": "long-form-intros",
+ "version": "1.0.0",
+ "description": "Two lines spin in from the sides \u2014 rotation \u00b1106\u00b0 settling elastic \u2014 the second line delayed.",
+ "reference": {
+  "site": "Alight Motion pack (owner-provided)",
+  "titles": [
+   "Intro Text Animation 2"
+  ],
+  "urls": [],
+  "observations": "Rebuilt from the preset's exported XML (keyframes, gradients, long-shadow angles, glow). OFL stand-in fonts replace the pack's imported fonts."
+ },
+ "research": {
+  "classification": "E",
+  "date": "2026-12-30",
+  "source": "third-party/alight-motion-pack/Intro Text Animation 2.xml"
+ },
+ "niches": [
+  "long-form intros",
+  "gaming",
+  "tech"
+ ],
+ "aspects": [
+  "16:9",
+  "9:16",
+  "1:1"
+ ],
+ "typography": {
+  "family": "Anton",
+  "weight": "regular",
+  "case": "upper"
+ },
+ "palette": {
+  "text": "#F4F6FA",
+  "glow_rgb": "#AA0000"
+ },
+ "animation": {
+  "text_w": 0.55,
+  "stagger": 0.5,
+  "enter": 0.55,
+  "rot": 106.0,
+  "glow": 0.6,
+  "portrait_scale": 1.0
+ },
+ "timing": {
+  "fps": 30,
+  "default_duration": 4.0
+ },
+ "easing": {
+  "from_pack": "Alight Motion cubic-bezier / elastic strings, evaluated by vve.easing.am_ease"
+ },
+ "transition": {
+  "in": "cut",
+  "out": "cut"
+ },
+ "layers": {
+  "graphics": "AM-styled text: gradient fill, long shadows, deep glow (Pillow)",
+  "ass": null,
+  "video": "none (over footage)"
+ },
+ "sound_effects": [
+  "whoosh on entry (name suggestion only)"
+ ],
+ "rendering": {
+  "renderer": "li04_elastic_spin"
+ },
+ "customization": [
+  {
+   "slot": "text",
+   "type": "string",
+   "description": "two lines separated by | (WELCOME|BACK)"
+  }
+ ],
+ "storyboard": [
+  {
+   "t": 0.0,
+   "beat": "entry from the preset"
+  },
+  {
+   "t": 0.5,
+   "beat": "settle"
+  },
+  {
+   "t": 0.85,
+   "beat": "exit"
+  }
+ ],
+ "preview": {
+  "reference_preview": null
+ },
+ "content_schema": {
+  "type": "object",
+  "required": [
+   "text"
+  ],
+  "properties": {
+   "template_id": {
+    "type": "string"
+   },
+   "topic": {
+    "type": "string"
+   },
+   "text": {
+    "type": "string",
+    "minLength": 1,
+    "description": "two lines separated by |"
+   }
+  },
+  "additionalProperties": false
+ }
+}

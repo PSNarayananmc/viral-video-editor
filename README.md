@@ -1,7 +1,7 @@
 <h1 align="center">Viral Video Editor</h1>
-<p align="center"><b>80 motion-graphics templates, modelled on the public MotionVid catalogue, that an agent applies to your video — fully local.</b></p>
+<p align="center"><b>87 motion-graphics templates — 80 modelled on the public MotionVid catalogue, 7 on the owner's Alight Motion preset pack — that an agent applies to your video. Fully local.</b></p>
 
-![Viral Video Editor — 80 motion-graphics templates](assets/hero.png)
+![Viral Video Editor — 87 motion-graphics templates](assets/hero.png)
 
 Two agent skills. **viral-video-editor** edits an uploaded video into a viral-ready short:
 transcribe → analyse → storyboard → **your approval** → render → verify → deliver.
@@ -65,7 +65,7 @@ Exit codes: `0` ok · `1` runtime failure · `2` invalid arguments · `3` enviro
 
 ## The template library
 
-![All 80 templates](assets/gallery-all.jpg)
+![All 87 templates](assets/gallery-all.jpg)
 
 Click a thumbnail to see the animation. Each preview was rendered with the example content in
 `templates/examples/<id>.content.json`.
@@ -91,7 +91,7 @@ Big words that move: impacts, marquees, magnifiers, split-flap boards. [Category
 </tr></table>
 
 
-### Dynamic captions (10)
+### Dynamic captions (11)
 
 Word-timed captions: boxes, typed highlights, pops, marker lists, bilingual lines. [Category sheet](assets/gallery-dynamic-captions.jpg)
 
@@ -108,6 +108,7 @@ Word-timed captions: boxes, typed highlights, pops, marker lists, bilingual line
 </tr><tr>
 <td width="25%" align="center"><a href=".agents/skills/viral-video-editor/templates/previews/dc-09.gif"><img src=".agents/skills/viral-video-editor/templates/previews/dc-09.jpg" alt="dc-09 Sentiment Colour Captions" width="180"></a><br/><sub><b>dc-09</b> Sentiment Colour Captions<br/>modelled on: independent design</sub></td>
 <td width="25%" align="center"><a href=".agents/skills/viral-video-editor/templates/previews/dc-10.gif"><img src=".agents/skills/viral-video-editor/templates/previews/dc-10.jpg" alt="dc-10 Bilingual Captions" width="180"></a><br/><sub><b>dc-10</b> Bilingual Captions<br/>modelled on: independent design</sub></td>
+<td width="25%" align="center"><a href=".agents/skills/viral-video-editor/templates/previews/dc-11.gif"><img src=".agents/skills/viral-video-editor/templates/previews/dc-11.jpg" alt="dc-11 AM Subtitle Animations" width="180"></a><br/><sub><b>dc-11</b> AM Subtitle Animations<br/>modelled on: Pop in Subtitles, Open Up Subtitles, Slide Up Subtitles, Zoom In Subtitles, Smooth PopUp Subtitles, Wave Sub-Text</sub></td>
 </tr></table>
 
 
@@ -258,9 +259,24 @@ Neon signs, blob titles, text cylinders. [Category sheet](assets/gallery-experim
 </tr></table>
 
 
+### Long-form intros (6)
+
+16:9 channel intros rebuilt from the owner's Alight Motion preset pack: cinematic bars, swinging words, split entry, elastic spin, impact shake and character rise; dc-11 adds the pack's AM subtitle styles. [Category sheet](assets/gallery-long-form-intros.jpg)
+
+<table><tr>
+<td width="25%" align="center"><a href=".agents/skills/viral-video-editor/templates/previews/li-01.gif"><img src=".agents/skills/viral-video-editor/templates/previews/li-01.jpg" alt="li-01 Cinematic Bars Intro" width="180"></a><br/><sub><b>li-01</b> Cinematic Bars Intro<br/>modelled on: Cinematic Animation</sub></td>
+<td width="25%" align="center"><a href=".agents/skills/viral-video-editor/templates/previews/li-02.gif"><img src=".agents/skills/viral-video-editor/templates/previews/li-02.jpg" alt="li-02 Swing Words Intro" width="180"></a><br/><sub><b>li-02</b> Swing Words Intro<br/>modelled on: Intro Smooth Animation</sub></td>
+<td width="25%" align="center"><a href=".agents/skills/viral-video-editor/templates/previews/li-03.gif"><img src=".agents/skills/viral-video-editor/templates/previews/li-03.jpg" alt="li-03 Split Entry Intro" width="180"></a><br/><sub><b>li-03</b> Split Entry Intro<br/>modelled on: Intro Text Animation 1</sub></td>
+<td width="25%" align="center"><a href=".agents/skills/viral-video-editor/templates/previews/li-04.gif"><img src=".agents/skills/viral-video-editor/templates/previews/li-04.jpg" alt="li-04 Elastic Spin Intro" width="180"></a><br/><sub><b>li-04</b> Elastic Spin Intro<br/>modelled on: Intro Text Animation 2</sub></td>
+</tr><tr>
+<td width="25%" align="center"><a href=".agents/skills/viral-video-editor/templates/previews/li-05.gif"><img src=".agents/skills/viral-video-editor/templates/previews/li-05.jpg" alt="li-05 Impact Shake Intro" width="180"></a><br/><sub><b>li-05</b> Impact Shake Intro<br/>modelled on: Intro Text Animation 3</sub></td>
+<td width="25%" align="center"><a href=".agents/skills/viral-video-editor/templates/previews/li-06.gif"><img src=".agents/skills/viral-video-editor/templates/previews/li-06.jpg" alt="li-06 Char Rise Intro" width="180"></a><br/><sub><b>li-06</b> Char Rise Intro<br/>modelled on: Text Rise Animation</sub></td>
+</tr></table>
+
+
 ### Caption looks (dc-01)
 
-`dc-01` takes a `caption_style`: `box` (MotionVid word-by-word highlight, default) · `karaoke`
+`dc-01` and `dc-11` take a look: dc-01 takes a `caption_style`: `box` (MotionVid word-by-word highlight, default) · `karaoke`
 (colour fill sweeps each word as it is spoken) · `highlighter` (marker swipe behind the keyword) ·
 `neo-minimal` (small letter-spaced lowercase with a hairline underline) · `line-focus` (lyrics roll).
 Caption groups are sentence/clause/pause aware and never leave a short word alone; with face data

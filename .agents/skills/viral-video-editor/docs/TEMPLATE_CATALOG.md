@@ -1,6 +1,6 @@
-# Template catalogue — 80 templates (2026-12-30)
+# Template catalogue — 87 templates (2026-12-30)
 
-Every template = validated design file + example content + renderer. 'Reference' links the public MotionVid page(s) it was modelled on; 'independent' designs have none. Classification: E evergreen · X experimental · T trend-based.
+Every template = validated design file + example content + renderer. 'Reference' links the public MotionVid page(s) it was modelled on; 'independent' designs have none. li-01…li-06 and dc-11 are rebuilt from the owner's Alight Motion preset pack (`third-party/alight-motion-pack/`). Classification: E evergreen · X experimental · T trend-based.
 
 ## Kinetic Typography (10)
 
@@ -142,3 +142,18 @@ Every template = validated design file + example content + renderer. 'Reference'
 | ex-02 | Blob Title | X | [Morphing Blob Title](https://motionvid.ai/templates/morphing-blob-text-animation-gObreFrtULWvA8yXrBP2) | Soft gradient blobs morph behind a sans title | `templates/experimental/02-blob-title.json` |
 | ex-03 | Text Cylinder | X | [Spinning Text Cylinder](https://motionvid.ai/templates/3d-spinning-text-animation-5QupmuiwRGYfOuLHemrh) | Words wrap around a rotating cylinder and settle into a flat title | `templates/experimental/03-text-cylinder.json` |
 
+
+## Long-Form Intros (6) — Alight Motion pack
+
+| ID | Name | Class | Reference (AM preset) | What it does | File |
+|---|---|---|---|---|---|
+| li-01 | Cinematic Bars Intro | E | Cinematic Animation | Two translucent bars sweep in; a blue gradient headline slides in character by character with white and navy long shadows and a warm glow, then scales out as the bars leave | `templates/long-form-intros/01-cinematic-bars-intro.json` |
+| li-02 | Swing Words Intro | E | Intro Smooth Animation | Up to three words swing in one after another — rotation ~80° settling elastic — the last word also scaling up | `templates/long-form-intros/02-swing-words-intro.json` |
+| li-03 | Split Entry Intro | E | Intro Text Animation 1 | Line one drops from the top, line two rises from the bottom, both rocking into place and flying out sideways; gradient fill and a long white shadow | `templates/long-form-intros/03-split-entry-intro.json` |
+| li-04 | Elastic Spin Intro | E | Intro Text Animation 2 | Two lines spin in from the sides (±106°) settling elastic, the second line delayed | `templates/long-form-intros/04-elastic-spin-intro.json` |
+| li-05 | Impact Shake Intro | E | Intro Text Animation 3 | Two lines slam in from left and right and wobble on impact; long white shadow and a red glow | `templates/long-form-intros/05-impact-shake-intro.json` |
+| li-06 | Char Rise Intro | E | Text Rise Animation | Every character rises into place from below with a 60° tilt, a radial cyan gradient, double long shadows and a glow | `templates/long-form-intros/06-char-rise-intro.json` |
+
+Plus **dc-11 AM Subtitle Animations** (dynamic captions): word-timed captions with the pack's
+subtitle presets — `style: pop` (elastic pop) · `open` (vertical char open) · `slide` (rise and
+drop) · `zoom` (rise + zoom) · `popup` (overshoot popup) · `wave` (per-character wave).

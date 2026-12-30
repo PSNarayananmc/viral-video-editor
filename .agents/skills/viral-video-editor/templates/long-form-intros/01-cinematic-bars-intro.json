@@ -1,0 +1,124 @@
+{
+ "schema_version": 1,
+ "id": "li-01",
+ "name": "Cinematic Bars Intro",
+ "category": "long-form-intros",
+ "version": "1.0.0",
+ "description": "Two translucent bars sweep in; a blue gradient headline slides in character by character with white and navy long shadows and a warm glow, then scales out as the bars leave. Long-form YouTube intro.",
+ "reference": {
+  "site": "Alight Motion pack (owner-provided)",
+  "titles": [
+   "Cinematic Animation"
+  ],
+  "urls": [],
+  "observations": "Rebuilt from the preset's exported XML (keyframes, gradients, long-shadow angles, glow). OFL stand-in fonts replace the pack's imported fonts."
+ },
+ "research": {
+  "classification": "E",
+  "date": "2026-12-30",
+  "source": "third-party/alight-motion-pack/Cinematic Animation.xml"
+ },
+ "niches": [
+  "long-form intros",
+  "YouTube",
+  "podcast openers"
+ ],
+ "aspects": [
+  "16:9",
+  "9:16",
+  "1:1"
+ ],
+ "typography": {
+  "family": "Anton",
+  "weight": "regular",
+  "case": "upper",
+  "tracking_em": 0.0
+ },
+ "palette": {
+  "text": "#F4F6FA",
+  "background": "#000000",
+  "grad_top": "#007FFF",
+  "grad_bottom": "#008DFF",
+  "glow_rgb": "#FAE965"
+ },
+ "animation": {
+  "text_w": 0.72,
+  "bar_h": 0.185,
+  "bar_in": 0.35,
+  "bar_out": 0.7,
+  "stagger": 0.07,
+  "slide_dur": 0.45,
+  "slide_dist": 0.42,
+  "text_out": 0.78,
+  "glow": 0.5,
+  "shadow_up": 270.0,
+  "shadow_dn": 90.0,
+  "portrait_scale": 1.0
+ },
+ "timing": {
+  "fps": 30,
+  "default_duration": 4.0
+ },
+ "easing": {
+  "from_pack": "Alight Motion cubic-bezier / elastic strings, evaluated by vve.easing.am_ease"
+ },
+ "transition": {
+  "in": "cut",
+  "out": "cut"
+ },
+ "layers": {
+  "graphics": "AM-styled text: gradient fill, long shadows, deep glow (Pillow)",
+  "ass": null,
+  "video": "none (over footage)"
+ },
+ "sound_effects": [
+  "whoosh on entry (name suggestion only)"
+ ],
+ "rendering": {
+  "renderer": "li01_cinematic_bars"
+ },
+ "customization": [
+  {
+   "slot": "text",
+   "type": "string",
+   "description": "intro headline (one line)"
+  }
+ ],
+ "storyboard": [
+  {
+   "t": 0.0,
+   "beat": "entry from the preset"
+  },
+  {
+   "t": 0.5,
+   "beat": "settle"
+  },
+  {
+   "t": 0.85,
+   "beat": "exit"
+  }
+ ],
+ "preview": {
+  "reference_preview": null
+ },
+ "content_schema": {
+  "type": "object",
+  "required": [
+   "text"
+  ],
+  "properties": {
+   "template_id": {
+    "type": "string"
+   },
+   "topic": {
+    "type": "string"
+   },
+   "text": {
+    "type": "string",
+    "minLength": 1,
+    "description": "intro headline"
+   }
+  },
+  "additionalProperties": false
+ }
+}

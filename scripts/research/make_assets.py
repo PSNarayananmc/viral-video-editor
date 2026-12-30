@@ -22,14 +22,14 @@ ASSETS.mkdir(parents=True, exist_ok=True); PREV.mkdir(parents=True, exist_ok=Tru
 FF, FP = "/usr/bin/ffmpeg", "/usr/bin/ffprobe"
 FD = Path("/tmp/vve-home/fonts")
 FONT = {"display": str(FD / "Anton-Regular.ttf"), "semi": str(FD / "Poppins-SemiBold.ttf"), "bold": str(FD / "Poppins-Bold.ttf"), "med": str(FD / "Inter-Medium.ttf")}
-ORDER = ["kinetic-typography", "dynamic-captions", "cinematic", "transitions", "documentary-storytelling", "gaming-esports", "podcast", "educational", "social-media", "infographics", "minimalist", "experimental"]
+ORDER = ["kinetic-typography", "dynamic-captions", "cinematic", "transitions", "documentary-storytelling", "gaming-esports", "podcast", "educational", "social-media", "infographics", "minimalist", "experimental", "long-form-intros"]
 CAT_TITLE = {"kinetic-typography": "Kinetic typography", "dynamic-captions": "Dynamic captions", "cinematic": "Cinematic", "transitions": "Transitions", "documentary-storytelling": "Documentary & storytelling",
-             "gaming-esports": "Gaming & esports", "podcast": "Podcast", "educational": "Educational", "social-media": "Social media", "infographics": "Infographics", "minimalist": "Minimalist", "experimental": "Experimental"}
+             "gaming-esports": "Gaming & esports", "podcast": "Podcast", "educational": "Educational", "social-media": "Social media", "infographics": "Infographics", "minimalist": "Minimalist", "experimental": "Experimental", "long-form-intros": "Long-form intros (Alight Motion pack)"}
 # frame that shows the finished state best (seconds); default = 78 % of the duration
 SHOT_T = {"dc-01": 2.6, "dc-02": 3.6, "dc-08": 1.6, "dc-09": 1.4, "dc-10": 1.0, "pc-02": 2.5, "pc-04": 4.0, "pc-06": 2.0, "sm-02": 2.6, "sm-03": 3.5, "sm-04": 1.5,
           "sm-05": 4.0, "sm-06": 3.5, "tr-01": 0.25, "tr-02": 0.9, "tr-03": 0.2, "tr-04": 0.1, "tr-05": 0.2, "tr-06": 0.25, "tr-07": 0.15, "tr-08": 2.0,
           "ci-01": 3.5, "ci-04": 4.0, "ci-06": 3.5, "kt-01": 3.8, "kt-02": 1.0, "kt-04": 3.6, "kt-05": 3.5, "kt-07": 3.5, "in-03": 3.2, "in-04": 4.5, "st-07": 4.0, "ed-02": 4.0, "ed-06": 2.4,
-          "gm-01": 2.0, "gm-06": 1.8, "ex-03": 3.5}
+          "gm-01": 2.0, "gm-06": 1.8, "ex-03": 3.5, "li-01": 2.5, "li-02": 3.0, "li-03": 2.6, "li-04": 2.9, "li-05": 2.0, "li-06": 2.0, "dc-11": 1.8}
 
 
 def fnt(kind, size):
@@ -133,7 +133,7 @@ hx.text((74, 570), "FFmpeg · libass · Pillow · faster-whisper — no cloud AI
 hx.text((74, 640), "antigravity · claude code · codex skill", fill=(120, 120, 130), font=fnt("med", 21))
 hx.text((74, 672), ".agents/skills/viral-video-editor", fill=(120, 120, 130), font=fnt("med", 21))
 CW, CH = 380, 214
-for k, x, y, rot in (("kt-01", 780, 60, -4), ("gm-02", 1110, 250, 3), ("ci-08", 760, 430, -2), ("ex-01", 1130, 530, 4), ("st-03", 900, 230, 2)):
+for k, x, y, rot in (("kt-01", 780, 60, -4), ("gm-02", 1110, 250, 3), ("li-01", 760, 430, -2), ("ex-01", 1130, 530, 4), ("st-03", 900, 230, 2)):
     if k not in SHOTS:
         continue
     fr, asp = SHOTS[k]

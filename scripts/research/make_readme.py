@@ -15,16 +15,17 @@ CATS = [("kinetic-typography", "Kinetic typography", "Big words that move: impac
         ("social-media", "Social media", "Hook titles, subscribe CTAs, comment replies, polls, milestones, panel reveals"),
         ("infographics", "Infographics", "Count-ups, bar / ring / line charts"),
         ("minimalist", "Minimalist", "Centred type, line lower thirds, paper quotes"),
-        ("experimental", "Experimental", "Neon signs, blob titles, text cylinders")]
+        ("experimental", "Experimental", "Neon signs, blob titles, text cylinders"),
+        ("long-form-intros", "Long-form intros", "16:9 channel intros rebuilt from the owner's Alight Motion preset pack: cinematic bars, swinging words, split entry, elastic spin, impact shake and character rise; dc-11 adds the pack's AM subtitle styles")]
 by = {}
 for t in idx:
     by.setdefault(t["category"], []).append(t)
 demos = [("demo-word-impact", "kt-01 Word impact"), ("demo-captions", "dc-01 Highlight captions"), ("demo-chapter-card", "ci-02 Chapter card"), ("demo-flight-card", "gm-02 Flight card"), ("demo-map", "st-03 Map spotlight")]
 out = []
 out.append('''<h1 align="center">Viral Video Editor</h1>
-<p align="center"><b>80 motion-graphics templates, modelled on the public MotionVid catalogue, that an agent applies to your video — fully local.</b></p>
+<p align="center"><b>87 motion-graphics templates — 80 modelled on the public MotionVid catalogue, 7 on the owner's Alight Motion preset pack — that an agent applies to your video. Fully local.</b></p>
 
-![Viral Video Editor — 80 motion-graphics templates](assets/hero.png)
+![Viral Video Editor — 87 motion-graphics templates](assets/hero.png)
 
 Two agent skills. **viral-video-editor** edits an uploaded video into a viral-ready short:
 transcribe → analyse → storyboard → **your approval** → render → verify → deliver.
@@ -88,7 +89,7 @@ Exit codes: `0` ok · `1` runtime failure · `2` invalid arguments · `3` enviro
 
 ## The template library
 
-![All 80 templates](assets/gallery-all.jpg)
+![All 87 templates](assets/gallery-all.jpg)
 
 Click a thumbnail to see the animation. Each preview was rendered with the example content in
 `templates/examples/<id>.content.json`.
@@ -108,7 +109,7 @@ for key, title, blurb in CATS:
 out.append('''
 ### Caption looks (dc-01)
 
-`dc-01` takes a `caption_style`: `box` (MotionVid word-by-word highlight, default) · `karaoke`
+`dc-01` and `dc-11` take a look: dc-01 takes a `caption_style`: `box` (MotionVid word-by-word highlight, default) · `karaoke`
 (colour fill sweeps each word as it is spoken) · `highlighter` (marker swipe behind the keyword) ·
 `neo-minimal` (small letter-spaced lowercase with a hairline underline) · `line-focus` (lyrics roll).
 Caption groups are sentence/clause/pause aware and never leave a short word alone; with face data

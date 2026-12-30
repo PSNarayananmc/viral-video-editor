@@ -1,0 +1,118 @@
+{
+ "schema_version": 1,
+ "id": "li-06",
+ "name": "Char Rise Intro",
+ "category": "long-form-intros",
+ "version": "1.0.0",
+ "description": "Every character rises into place from below with a 60\u00b0 tilt, a radial cyan gradient, double long shadows and a glow.",
+ "reference": {
+  "site": "Alight Motion pack (owner-provided)",
+  "titles": [
+   "Text Rise Animation"
+  ],
+  "urls": [],
+  "observations": "Rebuilt from the preset's exported XML (keyframes, gradients, long-shadow angles, glow). OFL stand-in fonts replace the pack's imported fonts."
+ },
+ "research": {
+  "classification": "E",
+  "date": "2026-12-30",
+  "source": "third-party/alight-motion-pack/Text Rise Animation.xml"
+ },
+ "niches": [
+  "long-form intros",
+  "music",
+  "streamers"
+ ],
+ "aspects": [
+  "16:9",
+  "9:16",
+  "1:1"
+ ],
+ "typography": {
+  "family": "Poppins",
+  "weight": "extrabold",
+  "case": "upper"
+ },
+ "palette": {
+  "text": "#F4F6FA",
+  "grad_a": "#43FFFF",
+  "grad_b": "#00B7FF",
+  "glow_rgb": "#AA0000"
+ },
+ "animation": {
+  "text_w": 0.55,
+  "stagger": 0.06,
+  "enter": 0.4,
+  "rise": 0.18,
+  "rot": 60.0,
+  "glow": 0.5,
+  "shadow1": 229.0,
+  "shadow2": 45.0,
+  "portrait_scale": 1.0
+ },
+ "timing": {
+  "fps": 30,
+  "default_duration": 3.0
+ },
+ "easing": {
+  "from_pack": "Alight Motion cubic-bezier / elastic strings, evaluated by vve.easing.am_ease"
+ },
+ "transition": {
+  "in": "cut",
+  "out": "cut"
+ },
+ "layers": {
+  "graphics": "AM-styled text: gradient fill, long shadows, deep glow (Pillow)",
+  "ass": null,
+  "video": "none (over footage)"
+ },
+ "sound_effects": [
+  "whoosh on entry (name suggestion only)"
+ ],
+ "rendering": {
+  "renderer": "li06_char_rise"
+ },
+ "customization": [
+  {
+   "slot": "text",
+   "type": "string",
+   "description": "headline (WHAT'S UP)"
+  }
+ ],
+ "storyboard": [
+  {
+   "t": 0.0,
+   "beat": "entry from the preset"
+  },
+  {
+   "t": 0.5,
+   "beat": "settle"
+  },
+  {
+   "t": 0.85,
+   "beat": "exit"
+  }
+ ],
+ "preview": {
+  "reference_preview": null
+ },
+ "content_schema": {
+  "type": "object",
+  "required": [
+   "text"
+  ],
+  "properties": {
+   "template_id": {
+    "type": "string"
+   },
+   "topic": {
+    "type": "string"
+   },
+   "text": {
+    "type": "string",
+    "minLength": 1
+   }
+  },
+  "additionalProperties": false
+ }
+}

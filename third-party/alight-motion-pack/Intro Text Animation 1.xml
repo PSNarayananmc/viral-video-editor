@@ -1,0 +1,151 @@
+<?xml version='1.0' encoding='UTF-8' ?><!--
+Created by Alight Motion (http://alightmotion.com)
+Exported: 2026-12-24 12:46 PM
+5.0.273.1028417 (1028417)
+e3844be (Mar 6, 2026 3:14:40 PM)
+-->
+<scene title="Intro Text Animation 1" width="1920" height="1080" exportWidth="1920" exportHeight="1080" precompose="dynamicResolution" bgcolor="#00000000" totalTime="2033" fps="60" modifiedTime="1798096609628" amver="1028417" ffver="106" am="com.alightcreative.motion/5.0.273.1028417" amplatform="android" retime="freeze" retimeAdaptFPS="false">
+  <embedScene id="1400000047640" label="Group 1 Copy" startTime="0" endTime="2033" fillType="intrinsic" outTime="2033" mediaFillMode="fill" presetId="f8091b2c-035f-4681-ba40-d226c2b82b8f">
+    <transform>
+      <location>
+        <kf t="0.863787" v="2557.969727,449.223267,0.000000" e="cubicBezier 0.42 0.0 0.58 1.0" />
+        <kf t="0.521763" v="824.196289,531.310547,0.000000" e="cubicBezier 0.0 0.51 0.14 1.0" />
+        <kf t="0.008217" v="824.196289,1433.380127,0.000000" />
+      </location>
+      <pivot value="172.722290,40.260864" />
+      <rotation>
+        <kf t="0.282450" v="9.878049" e="cubicBezier 0.0 0.5148542 0.14318407 1.0" />
+        <kf t="0.863787" v="-15.365845" e="cubicBezier 0.42 0.0 0.58 1.0" />
+        <kf t="0.008217" v="28.536585" />
+      </rotation>
+    </transform>
+    <fillColor value="#ff000000" />
+    <effect id="com.alightcreative.effects.motionblur4" locallyApplied="true">
+      <property name="tune" type="float" value="1.000000" />
+      <property name="usePos" type="bool" value="true" />
+      <property name="useScale" type="bool" value="true" />
+      <property name="useAngle" type="bool" value="true" />
+    </effect>
+    <effect id="com.alightcreative.effects.deepglow2" locallyApplied="true">
+      <property name="bmode" type="int" value="2" />
+      <property name="overd" type="bool" value="false" />
+      <property name="strength" type="float" value="0.030000" />
+      <property name="oalpha" type="float" value="0.390000" />
+      <property name="lowThreshold" type="float" value="0.100000" />
+      <property name="highThreshold" type="float" value="1.000000" />
+      <property name="feather" type="float" value="0.300000" />
+      <property name="satvib" type="vec2" value="0.000000,1.000000" />
+      <property name="hue" type="float" value="360.000000" />
+      <property name="calpha" type="float" value="1.000000" />
+      <property name="GCE" type="bool" value="false" />
+      <property name="CHROM" type="bool" value="false" />
+      <property name="strengthhh" type="float" value="0.150000" />
+      <property name="angleee" type="float" value="0.000000" />
+      <property name="centerChannel" type="int" value="1" />
+      <property name="cblend" type="bool" value="false" />
+      <property name="cmode" type="int" value="0" />
+      <property name="colblend" type="color" value="#ffffa800" />
+      <property name="alpb" type="float" value="0.500000" />
+      <property name="iter" type="float" value="1.000000" />
+    </effect>
+    <scene title="" width="1920" height="1080" exportWidth="1920" exportHeight="1080" precompose="dynamicResolution" bgcolor="#00000000" totalTime="2033" fps="60" modifiedTime="0" amver="1028417" ffver="106" am="com.alightcreative.motion/5.0.273.1028417" amplatform="android" retime="off" retimeAdaptFPS="false">
+      <text id="442" label="GUYS Copy" startTime="0" endTime="2033" fillType="color" mediaFillMode="fill" size="96.000000" font="imported?name=Wicked Mouse Demo.otf" wrapWidth="1373" align="center">
+        <transform>
+          <location value="1132.722290,588.271606,0.000000" />
+        </transform>
+        <fillColor value="#ff444444" />
+        <gradient type="linear" startColor="#ff940094" endColor="#ff940094" start="0.365839,0.266299" end="0.414302,0.993158" />
+        <effect id="com.alightcreative.effects.longshadow2" locallyApplied="true">
+          <property name="size" type="float" value="0.023000" />
+          <property name="angle" type="float" value="248.500000" />
+          <property name="color" type="color" value="#ffffffff" />
+          <property name="alpha" type="float" value="1.000000" />
+          <property name="solidity" type="float" value="1.000000" />
+          <property name="fill" type="float" value="1.000000" />
+          <property name="fade" type="float" value="0.000000" />
+          <property name="fadeType" type="int" value="0" />
+        </effect>
+        <content>Guys</content>
+      </text>
+      <text id="440" label="GUYS" startTime="0" endTime="2033" fillType="color" mediaFillMode="fill" size="96.000000" font="imported?name=Wicked Mouse Demo.otf" wrapWidth="1373" align="center">
+        <transform>
+          <location value="1132.722290,572.250122,0.000000" />
+        </transform>
+        <gradient type="linear" startColor="#ffff00ff" endColor="#ffff00c1" start="0.365839,0.266299" end="0.414302,0.993158" />
+        <content>Guys</content>
+      </text>
+    </scene>
+  </embedScene>
+  <embedScene id="443" label="Group 1" startTime="0" endTime="2033" fillType="intrinsic" outTime="2033" mediaFillMode="fill" presetId="f8091b2c-035f-4681-ba40-d226c2b82b8f">
+    <transform>
+      <location>
+        <kf t="0.521763" v="824.196289,531.310547,0.000000" e="cubicBezier 0.0 0.51 0.14 1.0" />
+        <kf t="0.008217" v="824.196289,-377.186279,0.000000" />
+        <kf t="0.863787" v="-784.885742,540.000000,0.000000" e="cubicBezier 0.42 0.0 0.58 1.0" />
+      </location>
+      <pivot value="172.722290,40.260864" />
+      <rotation>
+        <kf t="0.282450" v="9.878049" e="cubicBezier 0.0 0.5148542 0.14318407 1.0" />
+        <kf t="0.863787" v="-15.365845" e="cubicBezier 0.42 0.0 0.58 1.0" />
+        <kf t="0.008217" v="28.536585" />
+      </rotation>
+    </transform>
+    <fillColor value="#ff000000" />
+    <effect id="com.alightcreative.effects.motionblur4" locallyApplied="true">
+      <property name="tune" type="float" value="1.000000" />
+      <property name="usePos" type="bool" value="true" />
+      <property name="useScale" type="bool" value="true" />
+      <property name="useAngle" type="bool" value="true" />
+    </effect>
+    <effect id="com.alightcreative.effects.deepglow2" locallyApplied="true">
+      <property name="bmode" type="int" value="2" />
+      <property name="overd" type="bool" value="false" />
+      <property name="strength" type="float" value="0.030000" />
+      <property name="oalpha" type="float" value="0.390000" />
+      <property name="lowThreshold" type="float" value="0.100000" />
+      <property name="highThreshold" type="float" value="1.000000" />
+      <property name="feather" type="float" value="0.300000" />
+      <property name="satvib" type="vec2" value="0.000000,1.000000" />
+      <property name="hue" type="float" value="360.000000" />
+      <property name="calpha" type="float" value="1.000000" />
+      <property name="GCE" type="bool" value="false" />
+      <property name="CHROM" type="bool" value="false" />
+      <property name="strengthhh" type="float" value="0.150000" />
+      <property name="angleee" type="float" value="0.000000" />
+      <property name="centerChannel" type="int" value="1" />
+      <property name="cblend" type="bool" value="false" />
+      <property name="cmode" type="int" value="0" />
+      <property name="colblend" type="color" value="#ffffa800" />
+      <property name="alpb" type="float" value="0.500000" />
+      <property name="iter" type="float" value="1.000000" />
+    </effect>
+    <scene title="" width="1920" height="1080" exportWidth="1920" exportHeight="1080" precompose="dynamicResolution" bgcolor="#00000000" totalTime="2033" fps="60" modifiedTime="0" amver="1028417" ffver="106" am="com.alightcreative.motion/5.0.273.1028417" amplatform="android" retime="off" retimeAdaptFPS="false">
+      <text id="442" label="HELLO Copy" startTime="0" endTime="2033" fillType="color" mediaFillMode="fill" size="96.000000" font="imported?name=Wicked Mouse Demo.otf" wrapWidth="1373" align="center">
+        <transform>
+          <location value="1129.821899,592.316528,0.000000" />
+        </transform>
+        <fillColor value="#ff008e8e" />
+        <gradient type="linear" startColor="#ff940094" endColor="#ff940094" start="0.365839,0.266299" end="0.414302,0.993158" />
+        <effect id="com.alightcreative.effects.longshadow2" locallyApplied="true">
+          <property name="size" type="float" value="0.023000" />
+          <property name="angle" type="float" value="248.500000" />
+          <property name="color" type="color" value="#ffffffff" />
+          <property name="alpha" type="float" value="1.000000" />
+          <property name="solidity" type="float" value="1.000000" />
+          <property name="fill" type="float" value="1.000000" />
+          <property name="fade" type="float" value="0.000000" />
+          <property name="fadeType" type="int" value="0" />
+        </effect>
+        <content>HELLO</content>
+      </text>
+      <text id="440" label="HELLO" startTime="0" endTime="2033" fillType="color" mediaFillMode="fill" size="96.000000" font="imported?name=Wicked Mouse Demo.otf" wrapWidth="1373" align="center">
+        <transform>
+          <location value="1132.722290,572.250122,0.000000" />
+        </transform>
+        <fillColor value="#ff17e1e1" />
+        <gradient type="linear" startColor="#ffff00ff" endColor="#ffff00c1" start="0.365839,0.266299" end="0.414302,0.993158" />
+        <content>HEllo</content>
+      </text>
+    </scene>
+  </embedScene>
+</scene>

@@ -1,11 +1,11 @@
 ---
 name: viral-video-editor
 description: >-
-  Edits an uploaded video into a viral-ready short using 80 motion-graphics templates modelled on
+  Edits an uploaded video into a viral-ready short using 87 motion-graphics templates — 80 modelled on
   MotionVid — kinetic typography, word-timed dynamic captions (English, Hindi, Hinglish),
   cinematic chapter cards and lower thirds, transitions, documentary lists and quotes, gaming HUD
   overlays, podcast audiograms, educational explainers, social CTAs, charts, minimal titles and
-  experimental titles. Use when the user asks to "make this video viral", "add captions", "edit
+  experimental titles, plus six long-form intro templates and six AM subtitle styles rebuilt from the owner's Alight Motion preset pack. Use when the user asks to "make this video viral", "add captions", "edit
   this for Reels/Shorts", wants a MotionVid-style template applied, or asks for a storyboarded
   edit plan. Fully local: FFmpeg + libass + Pillow + faster-whisper on Python 3.11; no external
   AI APIs.
@@ -13,7 +13,7 @@ description: >-
 
 # Viral Video Editor
 
-**Status: complete library (2026-12-30).** All 80 templates render (`docs/TEMPLATE_CATALOG.md`),
+**Status: complete library (2026-12-30, updated with the Alight Motion pack).** All 87 templates render (`docs/TEMPLATE_CATALOG.md`),
 the pipeline (doctor → transcribe → faces → analyze → plan → approve → render → verify → deliver)
 works end to end, and `refresh-templates` reports catalogue changes without touching templates.
 Ubuntu 20.04 is the designed target but has only been tested on Debian 13 — see
@@ -41,6 +41,14 @@ bash .agents/skills/viral-video-editor/scripts/doctor   # exit 0 = ready, 3 = en
 | 8 Final render | `scripts/plan --action approve --plan …` then `scripts/render --plan … --output final.mp4` | refused with exit 4 until approved and unchanged; audio normalised to −14 LUFS / −1 dBTP |
 | 9 Verify | automatic after a plan render, or `scripts/verify --input final.mp4` | codec, resolution, drift, loudness, black segments |
 | 10 Deliver | `scripts/plan --action deliver --plan … --final final.mp4 --output output` | `output/<video-name>/` with `<name>.mp4`, `cover.jpg`, `edit-plan.json`, `suggestions.md` |
+
+### The Alight Motion pack (long-form intros and AM subtitles)
+
+The owner's AM preset XMLs live in `third-party/alight-motion-pack/`; their measured specs are in
+`docs/research/amxml_measurements.json` (`scripts/amxml <file.xml>` re-extracts one). From them:
+`li-01…li-06` (long-form 16:9 intros: cinematic bars, swing words, split entry, elastic spin, impact
+shake, character rise) and `dc-11` with `style: pop | open | slide | zoom | popup | wave`
+(word-timed AM subtitle looks). Fonts in the pack are not redistributed — OFL stand-ins are used.
 
 Single template renders (for trying a template): `scripts/render --template <design.json>
 --content <content.json> --input <video> --output <mp4> [--preview] [--aspect 9:16|16:9|1:1]
@@ -99,13 +107,13 @@ template are in `docs/TEMPLATE_FIDELITY_REPORT.md`.
 
 ```
 install.sh · requirements.txt · config/settings.json · SKILL.md · README.md
-scripts/  _vve · doctor · render · proof · transcribe · analyze · faces · plan · verify · refresh_templates
+scripts/  _vve · doctor · render · proof · transcribe · analyze · faces · plan · verify · refresh_templates · amxml
           tests/run_all.sh (80-template matrix) · dev/ (design generator, smoke sheets)
-scripts/vve/  env · easing · textlayout · graphics · shapes · sprites · asswriter · calib · templates · render
+scripts/vve/  env · easing · textlayout · graphics · shapes · sprites · asswriter · calib · templates · render · captions · amxml
               transcribe · analyze · faces · audio · verify · plan · refresh · geo · doctor · cli
               renderers/ base · gfx · kt01 · ci02 · dc01 · kt_group · dc_group · ci_group · tr_group · st_group
                          gm_group · ed_group · pc_sm_group · mi_ex_group
-templates/ schema.json · <12 categories>/ (80 designs) · examples/ (87 content files)
+templates/ schema.json · <13 categories>/ (87 designs) · examples/ (94 content files)
 references/ template-format · template-fidelity · rendering-guide · edit-plan-schema · caption-styles · troubleshooting
 docs/ OTHER_REFERENCES.md (ghost-editor, easymotion, lottielab, uppbeat — studied, nothing copied)
 templates/ index.json · previews/ (<id>.jpg + <id>.gif for all 80) — what the agent looks at when it picks

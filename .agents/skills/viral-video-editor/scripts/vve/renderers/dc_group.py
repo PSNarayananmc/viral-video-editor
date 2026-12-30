@@ -2,11 +2,14 @@
 st-01 shares dc-05's marker list)."""
 from __future__ import annotations
 
+import math
+
 from PIL import ImageDraw
 
 from .. import easing as E, graphics as G, shapes as SH, sprites as S, textlayout as T
 from .base import register
 from .gfx import Gfx
+from . import amlook as AM
 
 
 def chunks(words: list[dict], n: int, pause: float = 0.6) -> list[list[dict]]:
@@ -358,3 +361,95 @@ class Bilingual(Gfx):
                     G.over(img, SH.rect([0, 0, bw, self.size * 0.95], (0, 0, 0, int(255 * self.p["bar_alpha"])), self.size * 0.1), (int(self.w / 2 - bw / 2), int(y - self.size * 0.72)))
                 self.put(img, sp, self.w / 2, y, **an)
                 y += lh * (0.72 if is_b else 1.0)
+
+
+@register("dc11_am_subtitles")
+class AMSubtitles(Gfx):
+    """Word-timed captions with the owner's Alight Motion subtitle presets, rebuilt in Pillow
+    (spec source: third-party/alight-motion-pack, measured in docs/research/amxml_measurements.json).
+
+    `style` in the content picks the preset:
+      pop   — word pops up from its baseline with an elastic settle (Pop in Subtitles)
+      open  — characters open vertically into place (Open Up Subtitles)
+      slide — the line rises from below, holds, then drops out (Slide Up Subtitles)
+      zoom  — the word rises while zooming up from below (Zoom In Subtitles)
+      popup — enters from below with an overshoot, settles, drops off at the next word (Smooth PopUp)
+      wave  — slides in fast and waves on its characters (Wave Sub-Text)
+    """
+
+    STYLES = {"pop": ("Poppins", "extrabold", 0.075), "open": ("Anton", "regular", 0.07),
+              "slide": ("VT323", "regular", 0.085), "zoom": ("Poppins", "extrabold", 0.085),
+              "popup": ("Poppins", "extrabold", 0.06), "wave": ("Poppins", "extrabold", 0.075)}
+
+    def setup(self):
+        c, p = self.c, self.p
+        self.words = sorted(c.content["words"], key=lambda w: float(w["start"]))
+        self.style = str(c.content.get("style", "pop")).lower()
+        if self.style not in self.STYLES:
+            raise ValueError(f"dc-11 style '{self.style}' not in {sorted(self.STYLES)}")
+        fam, wt, base = self.STYLES[self.style]
+        fnt, self.size = self.fit_width(max(w["w"] for w in self.words).upper(), fam, wt, p["max_w"] * self.w, 0.03)
+        self.fnt = self.font(self.size, fam, wt)
+        self.spr = {w["w"]: self.sprite(w["w"].upper(), self.fnt, self.pal("text")) for w in self.words}
+        self.glow = (self.pal("glow_rgb"), p.get("glow", 0.28))
+        self.shadow = ((p.get("shadow_angle", 225.0), (255, 255, 255), self.w * p.get("shadow_len", 0.006), 1.0),)
+        self.elastic = E.am_ease("elastic 0.33247718 1.0 0.0 0.25352955")
+        self.bezier_in = E.am_ease("cubicBezier 0.0 0.0 0.0 1.0")
+        self.slide_out = E.am_ease("cubicBezier 1.0 0.0 1.0 1.0")
+
+    def _next_start(self, i):
+        return float(self.words[i + 1]["start"]) if i + 1 < len(self.words) else float(self.words[i]["end"]) + 0.8
+
+    def draw(self, t, img):
+        p = self.p
+        anchor = float(self.c.content.get("anchor_y", p.get("anchor_y", 0.8))) * self.h
+        for i, w in enumerate(self.words):
+            t0, t1 = float(w["start"]), self._next_start(i)
+            if t > t1 + 0.6 or t < t0:
+                continue
+            spr = self.spr[w["w"]]
+            x, y = self.w / 2, anchor
+            dur = p.get("anim_dur", 0.5)
+            k = E.progress(t, t0, t0 + dur)
+            exit_k = self.slide_out(E.progress(t, t1 - 0.25, t1))
+            fade = 1.0 - E.in_quad(E.progress(t, t1 - 0.22, t1))  # the pack shows one word at a time
+            if self.style == "pop":
+                s = self.elastic(k) if k > 0 else 0.0
+                AM.draw(img, spr, x, y, scale=max(0.01, s * 0.96), alpha=min(1.0, k * 3) * fade, glow=self.glow, shadows=self.shadow)
+            elif self.style == "open":
+                chars = AM.char_sprites(self, w["w"].upper(), self.fnt)
+                total = sum(sp.w for sp, _ in chars)
+                x0 = x - total / 2
+                for j, (sp, adv) in enumerate(chars):
+                    ck = E.out_cubic(E.progress(t, t0 + j * 0.02, t0 + j * 0.02 + dur * 0.8))
+                    AM.draw(img, sp, x0 + adv, y, sy=max(0.02, ck), alpha=min(1.0, ck * 3) * fade, glow=self.glow)
+            elif self.style == "slide":
+                k_in = self.bezier_in(k)
+                yy = y + (1 - k_in) * self.h * 0.2 + exit_k * self.h * 0.16
+                AM.draw(img, spr, x, yy, alpha=min(1.0, k_in * 2.5) * fade, glow=self.glow, shadows=self.shadow)
+            elif self.style == "zoom":
+                s = E.am_ease("cubicBezier 0.39916664 0.105932206 0.03601849 0.9194915")(k)
+                yy = y + (1 - s) * self.h * 0.24
+                AM.draw(img, spr, x, yy, scale=max(0.02, s), alpha=min(1.0, k * 2) * fade, glow=self.glow, shadows=self.shadow)
+            elif self.style == "popup":
+                k2 = E.progress(t, t0, t0 + p.get("hold", 1.2))
+                if k2 < 0.35:
+                    m = E.out_cubic(k2 / 0.35)
+                    yy = y + (1 - m) * self.h * 0.2 - m * self.h * 0.04
+                else:
+                    m = E.out_elastic((k2 - 0.35) / 0.65)
+                    yy = y - self.h * 0.04 * m
+                drop = self.slide_out(E.progress(t, t1 - 0.3, t1))
+                AM.draw(img, spr, x, yy + drop * self.h * 0.3, alpha=min(1.0, k2 * 4) * (1 - drop) * fade, glow=self.glow, shadows=self.shadow)
+            elif self.style == "wave":
+                k_in = E.am_ease("cubicBezier 0.0 0.72548985 0.03225279 1.0")(k)
+                chars = AM.char_sprites(self, w["w"].upper(), self.fnt)
+                total = sum(sp.w for sp, _ in chars)
+                x0 = x - total / 2 + (1 - k_in) * self.w * 0.6
+                for j, (sp, adv) in enumerate(chars):
+                    ph = (t * p.get("wave_speed", 7.0) - j * 0.7)
+                    dy = math.sin(ph) * self.h * p.get("wave_amp", 0.012)
+                    AM.draw(img, sp, x0 + adv, y, dy=dy, alpha=min(1.0, k_in * 3) * fade,
+                            shadows=((269.5, (255, 255, 255), self.w * 0.008, 1.0),), glow=self.glow)
+
+

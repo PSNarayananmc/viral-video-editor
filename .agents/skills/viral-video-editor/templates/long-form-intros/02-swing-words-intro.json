@@ -1,0 +1,113 @@
+{
+ "schema_version": 1,
+ "id": "li-02",
+ "name": "Swing Words Intro",
+ "category": "long-form-intros",
+ "version": "1.0.0",
+ "description": "Up to three words swing in one after another \u2014 big rotation settling elastic from below \u2014 the last word also scaling up; white long shadow, warm glow.",
+ "reference": {
+  "site": "Alight Motion pack (owner-provided)",
+  "titles": [
+   "Intro Smooth Animation"
+  ],
+  "urls": [],
+  "observations": "Rebuilt from the preset's exported XML (keyframes, gradients, long-shadow angles, glow). OFL stand-in fonts replace the pack's imported fonts."
+ },
+ "research": {
+  "classification": "E",
+  "date": "2026-12-30",
+  "source": "third-party/alight-motion-pack/Intro Smooth Animation.xml"
+ },
+ "niches": [
+  "long-form intros",
+  "vlogs",
+  "gaming"
+ ],
+ "aspects": [
+  "16:9",
+  "9:16",
+  "1:1"
+ ],
+ "typography": {
+  "family": "Anton",
+  "weight": "regular",
+  "case": "upper"
+ },
+ "palette": {
+  "text": "#F4F6FA",
+  "glow_rgb": "#AA0000"
+ },
+ "animation": {
+  "stagger": 0.6,
+  "enter": 0.45,
+  "rot0": 80.0,
+  "glow": 0.5,
+  "portrait_scale": 1.0
+ },
+ "timing": {
+  "fps": 30,
+  "default_duration": 4.0
+ },
+ "easing": {
+  "from_pack": "Alight Motion cubic-bezier / elastic strings, evaluated by vve.easing.am_ease"
+ },
+ "transition": {
+  "in": "cut",
+  "out": "cut"
+ },
+ "layers": {
+  "graphics": "AM-styled text: gradient fill, long shadows, deep glow (Pillow)",
+  "ass": null,
+  "video": "none (over footage)"
+ },
+ "sound_effects": [
+  "whoosh on entry (name suggestion only)"
+ ],
+ "rendering": {
+  "renderer": "li02_swing_words"
+ },
+ "customization": [
+  {
+   "slot": "text",
+   "type": "string",
+   "description": "up to three words separated by | (SO HEY|GUYS|WELCOME)"
+  }
+ ],
+ "storyboard": [
+  {
+   "t": 0.0,
+   "beat": "entry from the preset"
+  },
+  {
+   "t": 0.5,
+   "beat": "settle"
+  },
+  {
+   "t": 0.85,
+   "beat": "exit"
+  }
+ ],
+ "preview": {
+  "reference_preview": null
+ },
+ "content_schema": {
+  "type": "object",
+  "required": [
+   "text"
+  ],
+  "properties": {
+   "template_id": {
+    "type": "string"
+   },
+   "topic": {
+    "type": "string"
+   },
+   "text": {
+    "type": "string",
+    "minLength": 1,
+    "description": "words separated by |"
+   }
+  },
+  "additionalProperties": false
+ }
+}

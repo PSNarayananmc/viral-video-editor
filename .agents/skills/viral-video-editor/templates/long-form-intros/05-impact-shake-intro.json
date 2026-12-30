@@ -1,0 +1,116 @@
+{
+ "schema_version": 1,
+ "id": "li-05",
+ "name": "Impact Shake Intro",
+ "category": "long-form-intros",
+ "version": "1.0.0",
+ "description": "Two lines slam in from left and right and wobble on impact; long white shadow and a red glow. Loud, energy intro.",
+ "reference": {
+  "site": "Alight Motion pack (owner-provided)",
+  "titles": [
+   "Intro Text Animation 3"
+  ],
+  "urls": [],
+  "observations": "Rebuilt from the preset's exported XML (keyframes, gradients, long-shadow angles, glow). OFL stand-in fonts replace the pack's imported fonts."
+ },
+ "research": {
+  "classification": "E",
+  "date": "2026-12-30",
+  "source": "third-party/alight-motion-pack/Intro Text Animation 3.xml"
+ },
+ "niches": [
+  "long-form intros",
+  "gaming",
+  "sports"
+ ],
+ "aspects": [
+  "16:9",
+  "9:16",
+  "1:1"
+ ],
+ "typography": {
+  "family": "Poppins",
+  "weight": "extrabold",
+  "case": "upper"
+ },
+ "palette": {
+  "text": "#F4F6FA",
+  "glow_rgb": "#AA0000"
+ },
+ "animation": {
+  "text_w": 0.5,
+  "stagger": 0.35,
+  "enter": 0.35,
+  "rot": 62.5,
+  "shake": 14.0,
+  "shake_t": 0.45,
+  "glow": 0.4,
+  "portrait_scale": 1.0
+ },
+ "timing": {
+  "fps": 30,
+  "default_duration": 3.5
+ },
+ "easing": {
+  "from_pack": "Alight Motion cubic-bezier / elastic strings, evaluated by vve.easing.am_ease"
+ },
+ "transition": {
+  "in": "cut",
+  "out": "cut"
+ },
+ "layers": {
+  "graphics": "AM-styled text: gradient fill, long shadows, deep glow (Pillow)",
+  "ass": null,
+  "video": "none (over footage)"
+ },
+ "sound_effects": [
+  "whoosh on entry (name suggestion only)"
+ ],
+ "rendering": {
+  "renderer": "li05_impact_shake"
+ },
+ "customization": [
+  {
+   "slot": "text",
+   "type": "string",
+   "description": "two lines separated by | (YOUR|TEXT)"
+  }
+ ],
+ "storyboard": [
+  {
+   "t": 0.0,
+   "beat": "entry from the preset"
+  },
+  {
+   "t": 0.5,
+   "beat": "settle"
+  },
+  {
+   "t": 0.85,
+   "beat": "exit"
+  }
+ ],
+ "preview": {
+  "reference_preview": null
+ },
+ "content_schema": {
+  "type": "object",
+  "required": [
+   "text"
+  ],
+  "properties": {
+   "template_id": {
+    "type": "string"
+   },
+   "topic": {
+    "type": "string"
+   },
+   "text": {
+    "type": "string",
+    "minLength": 1,
+    "description": "two lines separated by |"
+   }
+  },
+  "additionalProperties": false
+ }
+}

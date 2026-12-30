@@ -1,0 +1,185 @@
+<?xml version='1.0' encoding='UTF-8' ?><!--
+Created by Alight Motion (http://alightmotion.com)
+Exported: 2026-12-24 01:17 PM
+5.0.273.1028417 (1028417)
+e3844be (Mar 6, 2026 3:14:40 PM)
+-->
+<scene title="Smooth PopUp Subtitles" width="1920" height="1080" exportWidth="1920" exportHeight="1080" precompose="dynamicResolution" bgcolor="#00000000" totalTime="1427" fps="60" modifiedTime="1798098441418" amver="1028417" ffver="106" am="com.alightcreative.motion/5.0.273.1028417" amplatform="android" retime="freeze" retimeAdaptFPS="false">
+  <text id="1400000047651" label="text popup" startTime="0" endTime="761" fillType="color" speed="2.650000" mediaFillMode="fill" presetId="4ddc5d23-20c3-4f5c-b388-eb6815bd8382" size="18.000000" font="imported?name=Hey Comic.otf" wrapWidth="512" align="center">
+    <transform>
+      <location>
+        <kf t="1.859396" v="925.258911,502.560028,0.000000" e="cubicBezier 0.23 0.0 1.0 0.75" />
+        <kf t="3.897503" v="925.258911,491.877411,0.000000" e="cubicBezier 0.24333334 0.0 1.0 0.73071146" />
+        <kf t="2.959264" v="925.258911,565.365234,0.000000" e="cubicBezier 0.0 0.28088236 0.7266667 1.0" />
+        <kf t="0.973719" v="924.202515,1174.642090,0.000000" e="cubicBezier 0.69353235 0.0 0.33014923 1.0" />
+        <kf t="0.448095" v="924.202515,914.922302,0.000000" e="cubicBezier 0.0 0.31176472 0.75666666 1.0" />
+        <kf t="0.015769" v="925.258911,812.393005,0.000000" />
+      </location>
+      <scale>
+        <kf t="0.448095" v="3.232182,3.232182" e="elastic 0.5 1.0 0.0 0.080735445" />
+        <kf t="2.927727" v="3.232182,3.232182" />
+        <kf t="0.026281" v="0.526217,0.526217" />
+        <kf t="3.897503" v="0.259568,0.259568" e="elastic 0.5 1.0 0.0 0.07382369" />
+      </scale>
+      <rotation>
+        <kf t="1.859396" v="0.000000" e="cubicBezier 0.26999998 0.0 1.0 0.6970588" />
+        <kf t="2.959264" v="7.682927" e="cubicBezier 0.0 0.28970587 0.75 1.0" />
+        <kf t="0.015769" v="-2.195129" />
+        <kf t="3.897503" v="3.292683" e="cubicBezier 1.0 0.0 1.0 1.0" />
+        <kf t="0.985545" v="-1.097565" />
+      </rotation>
+    </transform>
+    <effect id="com.alightcreative.effects.dropshadow" locallyApplied="true">
+      <property name="colorshadow" type="color" value="#ff000000" />
+      <property name="position" type="vec2" value="0.000000,15.000000" />
+      <property name="strength" type="float" value="0.000000" />
+      <property name="alpha" type="float" value="1.000000" />
+      <property name="alphac" type="float" value="1.000000" />
+    </effect>
+    <effect id="com.alightcreative.effects.deepglow2" locallyApplied="true">
+      <property name="bmode" type="int" value="2" />
+      <property name="overd" type="bool" value="false" />
+      <property name="strength" type="float" value="0.230000" />
+      <property name="oalpha" type="float" value="1.020000" />
+      <property name="lowThreshold" type="float" value="0.100000" />
+      <property name="highThreshold" type="float" value="1.000000" />
+      <property name="feather" type="float" value="0.300000" />
+      <property name="satvib" type="vec2" value="0.000000,1.000000" />
+      <property name="hue" type="float" value="360.000000" />
+      <property name="calpha" type="float" value="1.000000" />
+      <property name="GCE" type="bool" value="false" />
+      <property name="CHROM" type="bool" value="false" />
+      <property name="strengthhh" type="float" value="0.150000" />
+      <property name="angleee" type="float" value="0.000000" />
+      <property name="centerChannel" type="int" value="1" />
+      <property name="cblend" type="bool" value="false" />
+      <property name="cmode" type="int" value="0" />
+      <property name="colblend" type="color" value="#ffffa800" />
+      <property name="alpb" type="float" value="0.500000" />
+      <property name="iter" type="float" value="1.000000" />
+    </effect>
+    <shadow direction="outside" enabled="false">
+      <opacity value="0.370000" />
+      <size value="240.000000" />
+    </shadow>
+    <content>Hello</content>
+  </text>
+  <text id="1400000047654" label="text popup Copy" startTime="333" endTime="1094" fillType="color" speed="2.650000" mediaFillMode="fill" presetId="4ddc5d23-20c3-4f5c-b388-eb6815bd8382" size="18.000000" font="imported?name=Hey Comic.otf" wrapWidth="512" align="center">
+    <transform>
+      <location>
+        <kf t="1.859396" v="925.258911,502.560028,0.000000" e="cubicBezier 0.23 0.0 1.0 0.75" />
+        <kf t="3.897503" v="925.258911,491.877411,0.000000" e="cubicBezier 0.24333334 0.0 1.0 0.73071146" />
+        <kf t="2.959264" v="925.258911,565.365234,0.000000" e="cubicBezier 0.0 0.28088236 0.7266667 1.0" />
+        <kf t="0.973719" v="924.202515,1174.642090,0.000000" e="cubicBezier 0.69353235 0.0 0.33014923 1.0" />
+        <kf t="0.448095" v="924.202515,914.922302,0.000000" e="cubicBezier 0.0 0.31176472 0.75666666 1.0" />
+        <kf t="0.015769" v="925.258911,812.706482,0.000000" />
+      </location>
+      <scale>
+        <kf t="0.448095" v="3.232182,3.232182" e="elastic 0.5 1.0 0.0 0.080735445" />
+        <kf t="2.927727" v="3.232182,3.232182" />
+        <kf t="0.026281" v="0.526217,0.526217" />
+        <kf t="3.897503" v="0.259568,0.259568" e="elastic 0.5 1.0 0.0 0.07382369" />
+      </scale>
+      <rotation>
+        <kf t="1.859396" v="0.000000" e="cubicBezier 0.26999998 0.0 1.0 0.6970588" />
+        <kf t="2.959264" v="7.682927" e="cubicBezier 0.0 0.28970587 0.75 1.0" />
+        <kf t="0.015769" v="-2.195129" />
+        <kf t="3.897503" v="3.292683" e="cubicBezier 1.0 0.0 1.0 1.0" />
+        <kf t="0.985545" v="-1.097565" />
+      </rotation>
+    </transform>
+    <effect id="com.alightcreative.effects.dropshadow" locallyApplied="true">
+      <property name="colorshadow" type="color" value="#ff000000" />
+      <property name="position" type="vec2" value="0.000000,15.000000" />
+      <property name="strength" type="float" value="0.000000" />
+      <property name="alpha" type="float" value="1.000000" />
+      <property name="alphac" type="float" value="1.000000" />
+    </effect>
+    <effect id="com.alightcreative.effects.deepglow2" locallyApplied="true">
+      <property name="bmode" type="int" value="2" />
+      <property name="overd" type="bool" value="false" />
+      <property name="strength" type="float" value="0.230000" />
+      <property name="oalpha" type="float" value="1.020000" />
+      <property name="lowThreshold" type="float" value="0.100000" />
+      <property name="highThreshold" type="float" value="1.000000" />
+      <property name="feather" type="float" value="0.300000" />
+      <property name="satvib" type="vec2" value="0.000000,1.000000" />
+      <property name="hue" type="float" value="360.000000" />
+      <property name="calpha" type="float" value="1.000000" />
+      <property name="GCE" type="bool" value="false" />
+      <property name="CHROM" type="bool" value="false" />
+      <property name="strengthhh" type="float" value="0.150000" />
+      <property name="angleee" type="float" value="0.000000" />
+      <property name="centerChannel" type="int" value="1" />
+      <property name="cblend" type="bool" value="false" />
+      <property name="cmode" type="int" value="0" />
+      <property name="colblend" type="color" value="#ffffa800" />
+      <property name="alpb" type="float" value="0.500000" />
+      <property name="iter" type="float" value="1.000000" />
+    </effect>
+    <shadow direction="outside" enabled="false">
+      <opacity value="0.370000" />
+      <size value="240.000000" />
+    </shadow>
+    <content>Friends</content>
+  </text>
+  <text id="1400000047655" label="text popup Copy 2" startTime="666" endTime="1427" fillType="color" speed="2.650000" mediaFillMode="fill" presetId="4ddc5d23-20c3-4f5c-b388-eb6815bd8382" size="18.000000" font="imported?name=Hey Comic.otf" wrapWidth="512" align="center">
+    <transform>
+      <location>
+        <kf t="1.859396" v="925.258911,502.560028,0.000000" e="cubicBezier 0.23 0.0 1.0 0.75" />
+        <kf t="3.897503" v="925.258911,491.877411,0.000000" e="cubicBezier 0.24333334 0.0 1.0 0.73071146" />
+        <kf t="2.959264" v="925.258911,565.365234,0.000000" e="cubicBezier 0.0 0.28088236 0.7266667 1.0" />
+        <kf t="0.973719" v="924.202515,1174.642090,0.000000" e="cubicBezier 0.69353235 0.0 0.33014923 1.0" />
+        <kf t="0.448095" v="924.202515,914.922302,0.000000" e="cubicBezier 0.0 0.31176472 0.75666666 1.0" />
+        <kf t="0.015769" v="925.258911,812.706482,0.000000" />
+      </location>
+      <scale>
+        <kf t="0.448095" v="3.232182,3.232182" e="elastic 0.5 1.0 0.0 0.080735445" />
+        <kf t="2.927727" v="3.232182,3.232182" />
+        <kf t="0.026281" v="0.526217,0.526217" />
+        <kf t="3.897503" v="0.259568,0.259568" e="elastic 0.5 1.0 0.0 0.07382369" />
+      </scale>
+      <rotation>
+        <kf t="1.859396" v="0.000000" e="cubicBezier 0.26999998 0.0 1.0 0.6970588" />
+        <kf t="2.959264" v="7.682927" e="cubicBezier 0.0 0.28970587 0.75 1.0" />
+        <kf t="0.015769" v="-2.195129" />
+        <kf t="3.897503" v="3.292683" e="cubicBezier 1.0 0.0 1.0 1.0" />
+        <kf t="0.985545" v="-1.097565" />
+      </rotation>
+    </transform>
+    <effect id="com.alightcreative.effects.dropshadow" locallyApplied="true">
+      <property name="colorshadow" type="color" value="#ff000000" />
+      <property name="position" type="vec2" value="0.000000,15.000000" />
+      <property name="strength" type="float" value="0.000000" />
+      <property name="alpha" type="float" value="1.000000" />
+      <property name="alphac" type="float" value="1.000000" />
+    </effect>
+    <effect id="com.alightcreative.effects.deepglow2" locallyApplied="true">
+      <property name="bmode" type="int" value="2" />
+      <property name="overd" type="bool" value="false" />
+      <property name="strength" type="float" value="0.230000" />
+      <property name="oalpha" type="float" value="1.020000" />
+      <property name="lowThreshold" type="float" value="0.100000" />
+      <property name="highThreshold" type="float" value="1.000000" />
+      <property name="feather" type="float" value="0.300000" />
+      <property name="satvib" type="vec2" value="0.000000,1.000000" />
+      <property name="hue" type="float" value="360.000000" />
+      <property name="calpha" type="float" value="1.000000" />
+      <property name="GCE" type="bool" value="false" />
+      <property name="CHROM" type="bool" value="false" />
+      <property name="strengthhh" type="float" value="0.150000" />
+      <property name="angleee" type="float" value="0.000000" />
+      <property name="centerChannel" type="int" value="1" />
+      <property name="cblend" type="bool" value="false" />
+      <property name="cmode" type="int" value="0" />
+      <property name="colblend" type="color" value="#ffffa800" />
+      <property name="alpb" type="float" value="0.500000" />
+      <property name="iter" type="float" value="1.000000" />
+    </effect>
+    <shadow direction="outside" enabled="false">
+      <opacity value="0.370000" />
+      <size value="240.000000" />
+    </shadow>
+    <content>Kaise Ho</content>
+  </text>
+</scene>

@@ -170,3 +170,28 @@ looks for dc-01, and face-aware caption placement inside platform safe zones
 
 **Still different:** OFL stand-in fonts rather than the originals; footage-backed tints instead of
 stock footage; procedural paper, brick and newspaper textures; transitions are overlays only.
+
+
+---
+
+## Alight Motion pack — li-01…li-06 and dc-11 (2026-12-30)
+
+The owner supplied twelve Alight Motion preset XMLs (`third-party/alight-motion-pack/`). They were
+parsed (`vve/amxml.py` → `docs/research/amxml_measurements.json`) and the seven new templates are
+independent re-implementations in this repository's engine, not AM renders:
+
+| Preset | Template | What was taken from the XML |
+|---|---|---|
+| Cinematic Animation | li-01 | bar heights and slide-in/out (cubic-bezier 0,0,0,1 and 0.77,0.46,0.39,0.82), blue gradient (007FFF→008DFF), white + navy long shadows at 270°/90°, warm glow (fae965), per-character slide distance 0.42 W |
+| Intro Smooth Animation | li-02 | staggered words, ~80° rotation settling elastic, white long shadow 223°, later words larger |
+| Intro Text Animation 1 | li-03 | top/bottom entry with rotation rocking (28.5→9.9→-15.4), side exits, gradient fill, long white shadow 248.5° |
+| Intro Text Animation 2 | li-04 | ±106° spin settling elastic (elastic 0.47 1 0 0.29), opposite-side entry, second line delayed |
+| Intro Text Animation 3 | li-05 | fast slam (cubic 0.11,0.42,0.08,0.89), rotation -62.6°, shake + swing on impact, white shadow 225°, red glow |
+| Text Rise Animation | li-06 | per-character rise 0.18 H with 60° tilt, radial cyan gradient (43ffff→00b7ff), white 229° + navy 45° long shadows, red glow |
+| the six subtitle presets | dc-11 | per-word patterns: elastic pop 0→0.94 with baseline pivot; vertical char open; rise 0.2 H + drop-out; rise + zoom (cubic 0.4,0.1,0.04,0.92); overshoot popup (up, settle, drop); slide-in + per-character wave |
+
+**Differences:** the pack's imported fonts (KOMIKAX, Super Waffles, Burbank Big Condensed, Hey
+Comic, Wicked Mouse, Dinosaur, Minecraft) are not bundled — OFL stand-ins are used (Anton, Poppins
+ExtraBold, VT323). AM's ~1 s keyframe patterns are re-timed onto each template's duration; motion
+blur is approximated (no per-frame multi-sampling); wavewarp/shake are simplified to per-character
+sine and rotation jitter. Each dc-11 word runs the pattern on its transcript timestamp.

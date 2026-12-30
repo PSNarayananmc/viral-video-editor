@@ -14,7 +14,7 @@ for d in "$SK"/templates/*/*.json; do
   [ -f "$ex" ] || { echo "SKIP $id (no example content)"; continue; }
   if "$R" --template "$d" --content "$ex" --input "$FIX" --output "$OUT/preview/$id.mp4" --preview --stats "$OUT/stats/$id.json" >/dev/null 2>"$OUT/stats/$id.err"; then pass=$((pass+1)); else fail=$((fail+1)); echo "FAIL $id: $(tail -1 "$OUT/stats/$id.err")"; fi
 done
-for id in kt-03 dc-02 ci-07 st-06 gm-05 pc-03 ed-05 sm-05 in-04 mi-03 ex-01 tr-08; do
+for id in kt-03 dc-02 dc-11 ci-07 st-06 gm-05 pc-03 ed-05 sm-05 in-04 mi-03 ex-01 tr-08 li-01; do
   d=$(grep -l "\"id\": \"$id\"" "$SK"/templates/*/*.json | head -1); ex="$SK/templates/examples/$id.content.json"
   "$R" --template "$d" --content "$ex" --input "$FIX" --output "$OUT/final/$id.mp4" --stats "$OUT/stats/final_$id.json" >/dev/null 2>&1 || echo "FAIL final $id"
   "$V" --input "$OUT/final/$id.mp4" --out "$OUT/verify/$id.json" >/dev/null 2>&1 || echo "VERIFY FAIL $id"
