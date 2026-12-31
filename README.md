@@ -22,6 +22,8 @@ https://github.com/user-attachments/assets/f13ff207-74cb-41b9-91e3-c4e53a0918d1
 
 #here i have only gave it the voice over
 
+https://drive.google.com/file/d/177FweJ_Fhn-cKwriI8ljnZLIGmsRy096/view?usp=drive_link
+
 ## How it works
 
 ![Pipeline: transcribe, analyse, faces, pick templates, storyboard, approve, render, verify, deliver](assets/pipeline.svg)
