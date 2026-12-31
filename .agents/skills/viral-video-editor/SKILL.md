@@ -8,9 +8,10 @@ description: >-
   transitions, face-centred zoom punch, LUT grade, and kit SFX + music. Also kinetic typography,
   word-timed dynamic captions (English, Hindi, Hinglish), cinematic chapter cards and lower
   thirds, transitions, documentary lists and quotes, gaming HUD overlays, podcast audiograms,
-  educational explainers, social CTAs, charts, minimal titles and experimental titles, plus the
-  owner's Edit Kit as 11 style presets (Gadzhi, Vox, Bold Impact, Real Estate, Construction, …)
-  with a footage-based theme designer and client brand kits. Use when the user asks to "make
+  educational explainers, social CTAs, charts, minimal titles and experimental titles. The
+  owner's Edit Kit styles are the priority path: pick one of its 11 presets (Gadzhi, Vox, Bold
+  Impact, Real Estate, Construction, …) before templates, with a footage-based theme designer
+  and client brand kits. Use when the user asks to "make
   this video viral", "add captions", "edit this for Reels/Shorts", wants a
   MotionVid-style template applied, or asks for a storyboarded edit plan. Fully local: FFmpeg +
   libass + Pillow + faster-whisper on Python 3.11; no external AI APIs.
@@ -39,7 +40,7 @@ bash .agents/skills/viral-video-editor/scripts/doctor   # exit 0 = ready, 3 = en
 | 2 Transcribe | `scripts/transcribe --input in.mp4 --out output/<name>/` | `transcript.json` (word timings, confidence, language), `transcript.txt`, `uncertain-words.md` |
 | 2b Faces (optional) | `scripts/faces --input in.mp4 --out output/<name>/faces.json` | face boxes over time → captions go under the chin, else above the head, else as low as the platform safe zone allows (experimental) |
 | 3 Analyse | `scripts/analyze --transcript … --out output/<name>/` | `analysis.md`: pace, pauses, silences, repeated words, keywords, hook candidates |
-| 4 Select templates | **look at the pictures**: `templates/index.json` → open `templates/previews/<id>.jpg` (or `.gif`) of each candidate; `scripts/plan --action recommend --niche gaming` shortlists | the chosen template ids; show the user the stills of your picks (1–3 templates per video) |
+| 4 Select style + templates | **style first**: `scripts/plan --action recommend --niche <niche>` lists the 11 Edit Kit styles, then the templates — **look at the pictures**: `templates/index.json` → open `templates/previews/<id>.jpg` (or `.gif`) of each candidate | the chosen style + template ids; show the user the stills of your picks (1–3 templates per video) |
 | 5 Storyboard | `scripts/plan --action build --input in.mp4 --transcript … --selections selections.json --out output/<name>/edit-plan.json [--faces …] [--platform instagram\|tiktok\|shorts\|all]` | `edit-plan.json` + `edit-plan.md` (table: time, template, layout, content, why) |
 | 6 **Approval** | show `edit-plan.md` and **stop** | the user's explicit approval (or changes) |
 | 7 Preview | `scripts/render --plan … --output preview.mp4 --preview` | half-resolution preview (allowed before approval) |
@@ -47,15 +48,18 @@ bash .agents/skills/viral-video-editor/scripts/doctor   # exit 0 = ready, 3 = en
 | 9 Verify | automatic after a plan render, or `scripts/verify --input final.mp4` | codec, resolution, drift, loudness, black segments |
 | 10 Deliver | `scripts/plan --action deliver --plan … --final final.mp4 --output output` | `output/<video-name>/` with `<name>.mp4`, `cover.jpg`, `edit-plan.json`, `suggestions.md` |
 
-### Edit Kit styles, theme and brands
+### Edit Kit styles — the PRIORITY path (choose this first)
 
-The owner's **Edit Kit** (MIT, vendored at `third-party/edit-kit/`) contributes 11 named style
-presets and three workflow pieces (`docs/EDIT_KIT.md`):
+The owner's **Edit Kit** (MIT, vendored at `third-party/edit-kit/`) is the skill's priority
+resource: pick a STYLE before picking templates (`plan --action recommend` lists them). `plan
+--action build` applies a style even when none is given (its own `talking-head` default). It
+contributes the 11 style presets and three workflow pieces (`docs/EDIT_KIT.md`):
 
 - `plan --action build --style gadzhi|vox|bold-impact|real-estate|construction|…` — the style
   sets palette, grade, zoom amount, cut-flash policy, SFX density and pacing on top of the kit
   treatment (styles whose rule is "smooth zooms, no flash cuts" drop the white flash);
-- `scripts/theme --input <video> --style <id>` — colours and fonts designed from the footage
+- `scripts/theme --input <video> --style <id>` — colours and fonts designed from the footage;
+  `plan --theme theme.json` applies them (the theme beats the preset palette; a brand still wins)
   (light, temperature, dominant hues, emptiest regions; the accent contrasts the frame);
 - `plan --action build --brand <client>` — a client brand kit (`references/brand-template.json`
   in `$VVE_HOME/brands/<client>/brand.json`) overrides every preset colour: one video = one brand;
@@ -66,7 +70,7 @@ New looks ported from its style presets: **kt-11 Backdrop Word** (giant word pla
 the face), **tr-12 Before/After Wipe** (yellow handle + hazard stripes), **ed-09 Measurement
 Lines** (dimension callouts in the mono face).
 
-### The Creator Edit Kit — use this first
+### The Creator Edit Kit (treatment inside the style)
 
 The owner's Creator Edit Kit is vendored inside this skill at `kit/` and defines the **default
 look** (`docs/CREATOR_KIT.md` has the full guide; `kit/README.md` maps every asset). Reach for it

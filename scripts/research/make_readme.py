@@ -17,15 +17,40 @@ CATS = [("kinetic-typography", "Kinetic typography", "Big words that move: impac
         ("minimalist", "Minimalist", "Centred type, line lower thirds, paper quotes"),
         ("experimental", "Experimental", "Neon signs, blob titles, text cylinders"),
         ("long-form-intros", "Long-form intros", "16:9 channel intros rebuilt from the owner's Alight Motion preset pack: cinematic bars, swinging words, split entry, elastic spin, impact shake and character rise; dc-11 adds the pack's AM subtitle styles")]
+DEMO_SECTION = """## DEMO VIDEO
+
+https://github.com/user-attachments/assets/ad5498a7-d8a7-451a-aec0-ad2bd7b4de43
+
+*THE VIDEO CLIPS WERE CUT BY ME NOT THE AGENT*
+
+
+https://github.com/user-attachments/assets/f13ff207-74cb-41b9-91e3-c4e53a0918d1
+
+#here i have only gave it the voice over
+
+"""
+# the owner's demo-video section is theirs: carry any existing "## DEMO VIDEO" block from the
+# repo README across regenerations, and keep ours if there is none yet
+USER_DEMO_LINKS = ""
+_prev = Path(REPO) / "README.md"
+if _prev.is_file():
+    import re as _re
+    _src = open(_prev, encoding="utf-8").read()
+    _m = _re.search(r"(## DEMO VIDEO.*?)(?=\n## )", _src, _re.S)
+    if _m:
+        DEMO_SECTION = _m.group(1).rstrip() + "\n\n"
+    _d = _re.search(r"## Demos\n\n((?:https://\S+\n\n?)+)", _src)  # links the owner added under Demos
+    if _d:
+        USER_DEMO_LINKS = _d.group(1) + ("\n" if not _d.group(1).endswith("\n\n") else "")
 by = {}
 for t in idx:
     by.setdefault(t["category"], []).append(t)
 demos = [("demo-kit-captions", "dc-12 Creator Kit captions (the default)"), ("demo-white-flash", "tr-09 White flash on a cut"), ("demo-word-impact", "kt-01 Word impact"), ("demo-captions", "dc-01 Highlight captions"), ("demo-chapter-card", "ci-02 Chapter card"), ("demo-flight-card", "gm-02 Flight card"), ("demo-map", "st-03 Map spotlight")]
 out = []
 out.append('''<h1 align="center">Viral Video Editor</h1>
-<p align="center"><b>91 motion-graphics templates — 80 modelled on the public MotionVid catalogue, 7 on the owner's Alight Motion preset pack, 4 on the owner's Creator Edit Kit — that an agent applies to your video. Fully local.</b></p>
+<p align="center"><b>94 motion-graphics templates — 80 modelled on the public MotionVid catalogue, 7 from the owner's Alight Motion preset pack, 4 from the Creator Edit Kit, 3 from the owner's Edit Kit styles — that an agent applies to your video. Fully local.</b></p>
 
-![Viral Video Editor — 91 motion-graphics templates](assets/hero.png)
+![Viral Video Editor — 94 motion-graphics templates](assets/hero.png)
 
 Two agent skills. **viral-video-editor** edits an uploaded video into a viral-ready short:
 transcribe → analyse → storyboard → **your approval** → render → verify → deliver.
@@ -35,7 +60,7 @@ no web app, no external AI APIs, no system packages replaced, the original video
 
 <p align="center"><sub>Antigravity · Claude Code · Codex — skills live in <code>.agents/skills/</code></sub></p>
 
-## How it works
+''' + DEMO_SECTION + '''## How it works
 
 ![Pipeline: transcribe, analyse, faces, pick templates, storyboard, approve, render, verify, deliver](assets/pipeline.svg)
 
@@ -51,7 +76,7 @@ no web app, no external AI APIs, no system packages replaced, the original video
 
 ## Demos
 
-Every frame below is rendered by this skill from its example content over a test clip.''')
+''' + USER_DEMO_LINKS + '''Every frame below is rendered by this skill from its example content over a test clip.''')
 out.append("")
 out.append("| " + " | ".join(n for _, n in demos) + " |")
 out.append("|" + "---|" * len(demos))
@@ -84,12 +109,12 @@ Exit codes: `0` ok · `1` runtime failure · `2` invalid arguments · `3` enviro
 
 | Skill | Path | What it does |
 |---|---|---|
-| **viral-video-editor** | [`.agents/skills/viral-video-editor/`](.agents/skills/viral-video-editor/SKILL.md) | the 91-template library + the editing pipeline |
+| **viral-video-editor** | [`.agents/skills/viral-video-editor/`](.agents/skills/viral-video-editor/SKILL.md) | the 94-template library + the editing pipeline |
 | **motion-prompt-creator** | [`.agents/skills/motion-prompt-creator/`](.agents/skills/motion-prompt-creator/SKILL.md) | a designer-style video brief (scene table, narration, on-screen text, API-shaped request, edit-plan selections) from any request |
 
 ## The template library
 
-![All 91 templates](assets/gallery-all.jpg)
+![All 94 templates](assets/gallery-all.jpg)
 
 Click a thumbnail to see the animation. Each preview was rendered with the example content in
 `templates/examples/<id>.content.json`.
@@ -107,6 +132,14 @@ for key, title, blurb in CATS:
         out.append(f'<td width="25%" align="center"><a href=".agents/skills/viral-video-editor/{t["gif"]}"><img src=".agents/skills/viral-video-editor/{t["still"]}" alt="{t["id"]} {t["name"]}" width="180"></a><br/><sub><b>{t["id"]}</b> {t["name"]}<br/>modelled on: {", ".join(ref) if ref else "independent design"}</sub></td>')
     out.append('</tr></table>\n')
 out.append('''
+### Edit Kit styles
+
+The owner's Edit Kit (MIT) adds 11 named style presets — Gadzhi, Vox, Bold Impact, Real Estate,
+Construction, Podcast, Finance, SaaS, Ali Abdaal Clean, Creator Explainer, Motion Graphics —
+applied with `plan --style <id>`: palette, grade, zoom and cut policy per style, plus a
+footage-based theme designer (`scripts/theme`) and client brand kits (`plan --brand`).
+Details: [`docs/EDIT_KIT.md`](.agents/skills/viral-video-editor/docs/EDIT_KIT.md).
+
 ### The Creator Edit Kit — used first
 
 The owner's Creator Edit Kit is vendored inside the skill and drives the defaults:
@@ -128,7 +161,7 @@ they sit under the chin, else above the head, else as low as the platform safe z
 
 ## Documentation
 
-[Template catalogue (91)](.agents/skills/viral-video-editor/docs/TEMPLATE_CATALOG.md) ·
+[Template catalogue (94)](.agents/skills/viral-video-editor/docs/TEMPLATE_CATALOG.md) ·
 [Template fidelity report](.agents/skills/viral-video-editor/docs/TEMPLATE_FIDELITY_REPORT.md) ·
 [Caption styles](.agents/skills/viral-video-editor/references/caption-styles.md) ·
 [Template format](.agents/skills/viral-video-editor/references/template-format.md) ·

@@ -65,6 +65,7 @@ def _parser() -> argparse.ArgumentParser:
     pl.add_argument("--no-kit", action="store_true", help="build: skip the Creator Edit Kit treatment (grade, zoom punch, white-flash cuts, kit music)")
     pl.add_argument("--style", help="build: an Edit Kit style id from config/styles.json (gadzhi, bold-impact, vox, real-estate, …) — palette, grade, zoom and cut policy")
     pl.add_argument("--brand", help="build: a client brand kit name (brands/<name>/brand.json in VVE_HOME) or a path to brand.json — overrides the style colours")
+    pl.add_argument("--theme", help="build: theme.json from `scripts/theme` (colours designed from the footage); overrides the style palette, brand still wins")
     pl.add_argument("--plan", help="approve/render/deliver: edit-plan JSON")
     pl.add_argument("--out", help="build: edit-plan path · render/deliver: output MP4 (deliver: output directory)")
     pl.add_argument("--final", help="deliver: final MP4 to package")
@@ -162,7 +163,7 @@ def main(argv=None) -> int:
             if args.action == "build":
                 sels = json.load(open(args.selections, encoding="utf-8"))
                 plan.build(args.input, args.transcript, sels, args.out or "edit-plan.json", args.aspect, 30, args.faces, args.platform,
-                           kit=not args.no_kit, style=args.style, brand=args.brand)
+                           kit=not args.no_kit, style=args.style, brand=args.brand, theme_path=args.theme)
                 return env.EXIT_OK
             if args.action == "approve":
                 plan.approve(args.plan)

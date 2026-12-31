@@ -7,6 +7,13 @@ editing styles, the footage-based theme designer, client brand kits and the soun
 What is NOT ported: the HyperFrames runtime, the /fx build engine, and anything that needs a
 browser.
 
+**This is the priority resource: choose a style before choosing templates.**
+`plan --action recommend` lists the styles first; `plan --action build` applies a style even
+when none is given (its `talking-head` default). Colour priority inside a style:
+**brand > theme (from the footage) > preset** — the Creator Kit treatment (captions, zoom,
+music, SFX, grade) runs inside whatever style is chosen, and the style's own rules
+(e.g. Gadzhi's "smooth zooms, no flash cuts") override the kit's cut-flash default.
+
 ## The 11 styles (`config/styles.json`)
 
 `plan --action build --style <id>` applies a style's policy on top of (or instead of) the kit

@@ -72,9 +72,13 @@ def _apply_palette(content: dict, design: dict, palette: dict, log=print) -> Non
 
 
 def recommend(niche: str = "", log=print) -> list[dict]:
-    log("  kit-first: captions default to dc-12 (Creator Kit Captions); plans get the kit grade, a face-centred\n"
-        "  zoom punch on the hook, tr-09 white flashes on the cuts and a kit music bed — `plan build` adds them\n"
-        "  automatically, `--no-kit` opts out. Everything below is the wider catalogue.")
+    log("  PRIORITY — pick an Edit Kit style first (plan --action build --style <id>);\n"
+        "  colours come from --brand <client> or scripts/theme (footage). The style sets palette,\n"
+        "  grade, zoom, cut and SFX policy on top of the Creator Kit treatment:\n")
+    for sid, st in styles().items():
+        log(f"    {st['name']:22s} --style {sid:20s} {st['use']}")
+    log("\n  captions default to dc-12 (Creator Kit Captions); `--no-kit` drops the kit treatment.\n"
+        "  Templates for everything the styles don't cover (pick by looking at the previews):\n")
     kws = [k for k in niche.lower().replace("-", " ").split() if k]
     rows = []
     for tid, (p, d) in sorted(_all_templates().items()):
@@ -131,7 +135,7 @@ def _auto_content(design: dict, words: list[dict], provided: dict, t0: float, t1
 
 def build(source: str, transcript_path: str, selections: list[dict], out: str, aspect: str = "9:16", fps: float = 30,
           faces_path: str | None = None, platform: str = "all", kit: bool = True, style: str | None = None,
-          brand: str | None = None, log=print) -> dict:
+          brand: str | None = None, theme_path: str | None = None, log=print) -> dict:
     tr = json.load(open(transcript_path, encoding="utf-8"))
     words = tr.get("words", [])
     from . import analyze
@@ -154,16 +158,26 @@ def build(source: str, transcript_path: str, selections: list[dict], out: str, a
                        "content": content, "reason": sel.get("reason", ""), "caption_anchor": anchor})
     plan = {"version": 1, "source": str(source), "aspect": aspect, "fps": fps, "scenes": scenes,
             "approval": {"approved": False, "hash": _hash(scenes)}}
+    # Edit Kit first: a style policy always applies (its own default when none was chosen)
+    if kit and not style and not theme_path and not brand:
+        style = "talking-head"
+        log("[plan] no --style given — using the Edit Kit default 'talking-head' "
+            "(pick one: `plan --action recommend` lists all 11)")
     st = styles().get(style) if style else None
     if style and not st:
         raise ValueError(f"unknown style '{style}' (see config/styles.json: {', '.join(styles())})")
     bd = load_brand(brand) if brand else None
+    th = json.load(open(theme_path, encoding="utf-8")) if theme_path else None
     palette = dict((st or {}).get("palette", {}))
-    if bd:  # the client's brand overrides every preset colour (Edit Kit rule: one video = one brand)
+    if th:  # theme from the footage (scripts/theme) overrides the preset colours…
+        palette.update({k: v for k, v in (("text", th.get("theme", {}).get("text")),
+                                          ("accent", th.get("theme", {}).get("accent")),
+                                          ("negative", th.get("theme", {}).get("negative"))) if v})
+    if bd:  # …and the client's brand overrides every preset colour (one video = one brand)
         palette.update({k: v for k, v in (bd.get("colors") or {}).items() if v})
-    if st or bd:
-        plan["style"] = {"id": style, "name": (st or {}).get("name", bd.get("name", brand)),
-                         "brand": bd.get("name") if bd else None}
+    if st or bd or th:
+        name = (st or {}).get("name") or (bd or {}).get("name") or (th or {}).get("style") or brand or "from the footage"
+        plan["style"] = {"id": style, "name": name, "brand": (bd or {}).get("name"), "theme": bool(th)}
     if kit:  # the Creator Edit Kit treatment — use this first; style/brand and selections override any part
         grade_default = (st or {}).get("grade") or "clean-natural"
         transition_default = (st or {}).get("transition", "flash-quick")  # None style -> no flash (smooth zooms instead)
@@ -206,7 +220,12 @@ def _markdown(plan: dict, path: str) -> None:
         f.write(f"# Storyboard — {os.path.basename(plan['source'])} ({plan['aspect']})\n\n")
         if plan.get("style"):
             s = plan["style"]
-            f.write(f"**Style: {s['name']}**" + (f" · brand: **{s['brand']}**" if s.get("brand") else "") + "\n\n")
+            bits = [f"**Style: {s['name']}**"]
+            if s.get("brand"):
+                bits.append(f"brand: **{s['brand']}**")
+            if s.get("theme"):
+                bits.append("theme: from the footage")
+            f.write(" · ".join(bits) + "\n\n")
         f.write("| # | Time | Template | Layout | Kit treatment | Content | Why |\n|---|---|---|---|---|---|---|\n")
         for s in plan["scenes"]:
             c = s["content"]
