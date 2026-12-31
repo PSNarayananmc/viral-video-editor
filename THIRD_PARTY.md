@@ -15,6 +15,17 @@ files in `kit/03 Fonts & Captions/Fonts/`). `kit/Get These Too.txt` lists third-
 that are **not** part of the kit and must never be added to this repository. The kit drives the
 skill's defaults — see `.agents/skills/viral-video-editor/docs/CREATOR_KIT.md`.
 
+## The minecraft skill (owner-provided, 2026-12-31) — installed as `.agents/skills/minecraft/`
+
+The owner's 3D Minecraft viral Shorts production spec (`/minecraft`): voxel-grid geometry rules,
+golden-hour UnrealBloomPass lighting, flying-camera grammar, 60 fps RMS lip-sync and the
+4K 60 fps vertical export pipeline. It ships with the owner's reference render scripts
+(`refs/` — Playwright headless-Chromium frame capture piped to FFmpeg; they keep their original
+Windows paths and are reference recipes, not a turnkey installer) and the companion tutorial +
+act script (`references/minecraft-3d-tutorial-act-script.pdf`). The spec was distilled from public
+tutorial videos; their transcripts are kept in `refs/yt_research/` with uploader metadata trimmed.
+MIT — see `.agents/skills/minecraft/LICENSE`.
+
 ## The Edit Kit (MIT; Drive, 2026-12-31)
 
 `third-party/edit-kit/` (124 MB, 2 205 files): a Claude-Code skills collection built on

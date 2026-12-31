@@ -3,9 +3,11 @@
 
 ![Viral Video Editor — 94 motion-graphics templates](assets/hero.png)
 
-Two agent skills. **viral-video-editor** edits an uploaded video into a viral-ready short:
+Three agent skills. **viral-video-editor** edits an uploaded video into a viral-ready short:
 transcribe → analyse → storyboard → **your approval** → render → verify → deliver.
 **motion-prompt-creator** writes a MotionVid-style video brief from any idea.
+**minecraft** (`/minecraft`) is a 3D Minecraft viral Shorts production spec — grid-locked voxel
+geometry, golden-hour bloom, flying cameras, 60 fps RMS lip-sync, 4K 60 fps vertical export.
 Everything runs on your machine (Python 3.11, static FFmpeg + libass, Pillow, faster-whisper, OpenCV):
 no web app, no external AI APIs, no system packages replaced, the original video is never touched.
 
@@ -77,6 +79,7 @@ Exit codes: `0` ok · `1` runtime failure · `2` invalid arguments · `3` enviro
 |---|---|---|
 | **viral-video-editor** | [`.agents/skills/viral-video-editor/`](.agents/skills/viral-video-editor/SKILL.md) | the 94-template library + the editing pipeline |
 | **motion-prompt-creator** | [`.agents/skills/motion-prompt-creator/`](.agents/skills/motion-prompt-creator/SKILL.md) | a designer-style video brief (scene table, narration, on-screen text, API-shaped request, edit-plan selections) from any request |
+| **minecraft** (`/minecraft`) | [`.agents/skills/minecraft/`](.agents/skills/minecraft/SKILL.md) | 3D Minecraft animated Shorts production spec: voxel geometry, golden-hour bloom, flying cameras, RMS lip-sync, 4K 60 fps vertical export — with the reference render pipeline in `refs/` |
 
 ## The template library
 

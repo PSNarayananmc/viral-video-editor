@@ -1,0 +1,632 @@
+[00:00] Take a look at these two shorts. Both
+[00:01] Take a look at these two shorts. Both are mine, and I made both of them with
+[00:03] are mine, and I made both of them with
+[00:03] are mine, and I made both of them with Claude. No video generator, no Blender,
+[00:06] Claude. No video generator, no Blender,
+[00:06] Claude. No video generator, no Blender, no team. The one on the left is version
+[00:09] no team. The one on the left is version
+[00:09] no team. The one on the left is version one, which is the old look. I'm giving
+[00:11] one, which is the old look. I'm giving
+[00:11] one, which is the old look. I'm giving that one away for free, but more on that
+[00:14] that one away for free, but more on that
+[00:14] that one away for free, but more on that on the end. The one on the right is
+[00:15] on the end. The one on the right is
+[00:15] on the end. The one on the right is version two. In this version, there are
+[00:18] version two. In this version, there are
+[00:18] version two. In this version, there are houses built block by block, a new world
+[00:20] houses built block by block, a new world
+[00:20] houses built block by block, a new world for every story, cows, villagers, mobs,
+[00:24] for every story, cows, villagers, mobs,
+[00:24] for every story, cows, villagers, mobs, shaders, lighting, and a camera that
+[00:26] shaders, lighting, and a camera that
+[00:26] shaders, lighting, and a camera that shoots like an actual movie. So today,
+[00:29] shoots like an actual movie. So today,
+[00:29] shoots like an actual movie. So today, I'll show you how I came up with this
+[00:32] I'll show you how I came up with this
+[00:32] I'll show you how I came up with this look, what I changed, what I used, and
+[00:35] look, what I changed, what I used, and
+[00:35] look, what I changed, what I used, and the prompts. And at the end, I'll show
+[00:37] the prompts. And at the end, I'll show
+[00:37] the prompts. And at the end, I'll show you the easy way. Let's get into it.
+[00:40] you the easy way. Let's get into it.
+[00:40] you the easy way. Let's get into it. Version one was a copy, and I'm proud of
+[00:42] Version one was a copy, and I'm proud of
+[00:42] Version one was a copy, and I'm proud of it. I had Claude measure element
+[00:44] it. I had Claude measure element
+[00:44] it. I had Claude measure element animations frame by frame, which has
+[00:47] animations frame by frame, which has
+[00:47] animations frame by frame, which has over 5 million subscribers, 1.7 billion
+[00:50] over 5 million subscribers, 1.7 billion
+[00:50] over 5 million subscribers, 1.7 billion views, and ultimately a proven concept
+[00:52] views, and ultimately a proven concept
+[00:52] views, and ultimately a proven concept that has consistently gone viral. Then I
+[00:55] that has consistently gone viral. Then I
+[00:55] that has consistently gone viral. Then I rebuilt their look, and it worked, but
+[00:58] rebuilt their look, and it worked, but
+[00:58] rebuilt their look, and it worked, but it was their look, [music] and it looked
+[01:00] it was their look, [music] and it looked
+[01:00] it was their look, [music] and it looked like an animation, smooth, clean, and a
+[01:03] like an animation, smooth, clean, and a
+[01:03] like an animation, smooth, clean, and a little too perfect. But I wanted
+[01:05] little too perfect. But I wanted
+[01:05] little too perfect. But I wanted something else, a short that looks like
+[01:08] something else, a short that looks like
+[01:08] something else, a short that looks like someone actually recorded from inside of
+[01:11] someone actually recorded from inside of
+[01:11] someone actually recorded from inside of Minecraft [music] with shaders on and a
+[01:14] Minecraft [music] with shaders on and a
+[01:14] Minecraft [music] with shaders on and a film crew right behind it. So I gave
+[01:17] film crew right behind it. So I gave
+[01:17] film crew right behind it. So I gave Claude one line. The still should look
+[01:19] Claude one line. The still should look
+[01:19] Claude one line. The still should look like it was recorded inside of
+[01:21] like it was recorded inside of
+[01:21] like it was recorded inside of Minecraft, but obviously hella good
+[01:24] Minecraft, but obviously hella good
+[01:24] Minecraft, but obviously hella good quality recorded inside Minecraft. Just
+[01:27] quality recorded inside Minecraft. Just
+[01:28] quality recorded inside Minecraft. Just really good Minecraft. That one line
+[01:30] really good Minecraft. That one line
+[01:30] really good Minecraft. That one line decided everything after it. Here's what
+[01:32] decided everything after it. Here's what
+[01:32] decided everything after it. Here's what I used. Four things. [music] One,
+[01:35] I used. Four things. [music] One,
+[01:35] I used. Four things. [music] One, Claude. With Claude code, it writes
+[01:37] Claude. With Claude code, it writes
+[01:37] Claude. With Claude code, it writes every scene as code. Two, Blender. It's
+[01:40] every scene as code. Two, Blender. It's
+[01:40] every scene as code. Two, Blender. It's free, and I never open it. Claude runs
+[01:42] free, and I never open it. Claude runs
+[01:42] free, and I never open it. Claude runs it in the background. And three, my copy
+[01:45] it in the background. And three, my copy
+[01:45] it in the background. And three, my copy of Minecraft, which has the textures and
+[01:48] of Minecraft, which has the textures and
+[01:48] of Minecraft, which has the textures and blocks and the mobs, which come from the
+[01:50] blocks and the mobs, which come from the
+[01:50] blocks and the mobs, which come from the game's own files. And finally, four, a
+[01:53] game's own files. And finally, four, a
+[01:53] game's own files. And finally, four, a shader pack, which is a mod that makes
+[01:55] shader pack, which is a mod that makes
+[01:55] shader pack, which is a mod that makes the game look ultra realistic. And one
+[01:59] the game look ultra realistic. And one
+[01:59] the game look ultra realistic. And one habit.
+[02:00] habit. first. Claude never renders a video
+[02:03] first. Claude never renders a video
+[02:03] first. Claude never renders a video until I until I've approved a still
+[02:05] until I until I've approved a still
+[02:05] until I until I've approved a still picture. A picture is cheap to change,
+[02:08] picture. A picture is cheap to change,
+[02:08] picture. A picture is cheap to change, but a video is not. I started with the
+[02:10] but a video is not. I started with the
+[02:10] but a video is not. I started with the houses. I asked Claude for a villa, and
+[02:13] houses. I asked Claude for a villa, and
+[02:13] houses. I asked Claude for a villa, and the first one looked great, but
+[02:15] the first one looked great, but
+[02:15] the first one looked great, but something was off. So I screenshot one
+[02:18] something was off. So I screenshot one
+[02:18] something was off. So I screenshot one pillar and sent it back. The pillar I
+[02:20] pillar and sent it back. The pillar I
+[02:20] pillar and sent it back. The pillar I screenshot looks like 1.5 blocks of a
+[02:22] screenshot looks like 1.5 blocks of a
+[02:22] screenshot looks like 1.5 blocks of a Minecraft block.
+[02:24] Minecraft block.
+[02:24] Minecraft block. In Minecraft, nothing is one and a half
+[02:26] In Minecraft, nothing is one and a half
+[02:26] In Minecraft, nothing is one and a half blocks wide. Claude was building it in
+[02:28] blocks wide. Claude was building it in
+[02:28] blocks wide. Claude was building it in meters, thin window frames, smooth
+[02:30] meters, thin window frames, smooth
+[02:30] meters, thin window frames, smooth columns, parts the game doesn't even
+[02:33] columns, parts the game doesn't even
+[02:33] columns, parts the game doesn't even have. So Claude built up a new builder.
+[02:36] have. So Claude built up a new builder.
+[02:36] have. So Claude built up a new builder. Every part is a shape the game really
+[02:38] Every part is a shape the game really
+[02:38] Every part is a shape the game really has, a full block, a slab, stairs, a
+[02:42] has, a full block, a slab, stairs, a
+[02:42] has, a full block, a slab, stairs, a fence, a glass pane, a trapdoor, and
+[02:44] fence, a glass pane, a trapdoor, and
+[02:44] fence, a glass pane, a trapdoor, and every block is 16 pixels wide, locked to
+[02:48] every block is 16 pixels wide, locked to
+[02:48] every block is 16 pixels wide, locked to the grid.
+[02:49] the grid. The same villa came back 21,600
+[02:53] The same villa came back 21,600
+[02:53] The same villa came back 21,600 blocks. Then four more houses, then
+[02:56] blocks. Then four more houses, then
+[02:56] blocks. Then four more houses, then skyscrapers. The tallest is 88 blocks,
+[02:59] skyscrapers. The tallest is 88 blocks,
+[02:59] skyscrapers. The tallest is 88 blocks, but I didn't want houses I designed. I
+[03:02] but I didn't want houses I designed. I
+[03:02] but I didn't want houses I designed. I wanted houses nobody designed. [music]
+[03:04] wanted houses nobody designed. [music]
+[03:04] wanted houses nobody designed. [music] So now a house starts from one number
+[03:07] So now a house starts from one number
+[03:07] So now a house starts from one number called a seed. New number, new house,
+[03:10] called a seed. New number, new house,
+[03:10] called a seed. New number, new house, foundation, walls, windows, roof,
+[03:14] foundation, walls, windows, roof,
+[03:14] foundation, walls, windows, roof, details, and everything. One street, 40
+[03:17] details, and everything. One street, 40
+[03:17] details, and everything. One street, 40 houses, no two are the same. So here's
+[03:20] houses, no two are the same. So here's
+[03:20] houses, no two are the same. So here's the tip. Beautiful is an opinion. Only
+[03:23] the tip. Beautiful is an opinion. Only
+[03:23] the tip. Beautiful is an opinion. Only shapes from the game is a test.
+[03:26] shapes from the game is a test.
+[03:26] shapes from the game is a test. Give Claude the test. Before I show you
+[03:29] Give Claude the test. Before I show you
+[03:29] Give Claude the test. Before I show you the town, version two is inside my app
+[03:31] the town, version two is inside my app
+[03:31] the town, version two is inside my app called Viewcraft. Version one is free
+[03:34] called Viewcraft. Version one is free
+[03:34] called Viewcraft. Version one is free inside my community. Both links are
+[03:36] inside my community. Both links are
+[03:36] inside my community. Both links are below.
+[03:36] below. Okay, here it is.
+[03:38] Okay, here it is.
+[03:38] Okay, here it is. >> In this world, there's a door at the
+[03:40] >> In this world, there's a door at the
+[03:40] >> In this world, there's a door at the edge of the world, and every year one
+[03:42] edge of the world, and every year one
+[03:42] edge of the world, and every year one person walks through it and never comes
+[03:43] person walks through it and never comes
+[03:43] person walks through it and never comes back. You see, on Walking Day, a name
+[03:46] back. You see, on Walking Day, a name
+[03:46] back. You see, on Walking Day, a name shows up in the frost on the door, and
+[03:47] shows up in the frost on the door, and
+[03:47] shows up in the frost on the door, and at sunset, that person walks through.
+[03:50] at sunset, that person walks through.
+[03:50] at sunset, that person walks through. Nobody knows who picks. The door only
+[03:52] Nobody knows who picks. The door only
+[03:52] Nobody knows who picks. The door only ever lets one person through a year,
+[03:53] ever lets one person through a year,
+[03:53] ever lets one person through a year, just one. This morning, the frost
+[03:56] just one. This morning, the frost
+[03:56] just one. This morning, the frost spelled Otto. Otto is five. He's my
+[03:58] spelled Otto. Otto is five. He's my
+[03:58] spelled Otto. Otto is five. He's my brother.
+[03:59] brother. >> That was just the houses.
+[04:00] >> That was just the houses.
+[04:00] >> That was just the houses. The land was actually way
+[04:03] The land was actually way
+[04:03] The land was actually way Version one, every story happened in the
+[04:05] Version one, every story happened in the
+[04:05] Version one, every story happened in the same town, the same street, the same
+[04:07] same town, the same street, the same
+[04:07] same town, the same street, the same bedroom. Essentially the the whole
+[04:09] bedroom. Essentially the the whole
+[04:09] bedroom. Essentially the the whole background was the same. But a story
+[04:11] background was the same. But a story
+[04:11] background was the same. But a story about a miner needs a different level of
+[04:13] about a miner needs a different level of
+[04:13] about a miner needs a different level of detail. A story about a farmer needs a
+[04:16] detail. A story about a farmer needs a
+[04:16] detail. A story about a farmer needs a field. So now Claude reads the script
+[04:18] field. So now Claude reads the script
+[04:18] field. So now Claude reads the script first and picks a town, the wild, or a
+[04:22] first and picks a town, the wild, or a
+[04:22] first and picks a town, the wild, or a cave. Then the land, plains, desert,
+[04:25] cave. Then the land, plains, desert,
+[04:25] cave. Then the land, plains, desert, snow, whatever.
+[04:26] snow, whatever.
+[04:26] snow, whatever. And I and I made Claude picture the
+[04:29] And I and I made Claude picture the
+[04:29] And I and I made Claude picture the world builder like this. Think of it
+[04:31] world builder like this. Think of it
+[04:31] world builder like this. Think of it like a furnace. The script would be the
+[04:34] like a furnace. The script would be the
+[04:34] like a furnace. The script would be the coal which goes inside the furnace and a
+[04:36] coal which goes inside the furnace and a
+[04:36] coal which goes inside the furnace and a new world comes out. I looked at the
+[04:38] new world comes out. I looked at the
+[04:38] new world comes out. I looked at the first planes and sent this back. The
+[04:40] first planes and sent this back. The
+[04:40] first planes and sent this back. The planes biome lacks different block
+[04:43] planes biome lacks different block
+[04:43] planes biome lacks different block levels, layers, hills, and also grass
+[04:46] levels, layers, hills, and also grass
+[04:46] levels, layers, hills, and also grass blocks across. It was a flat green
+[04:48] blocks across. It was a flat green
+[04:48] blocks across. It was a flat green carpet. So now the land steps up one
+[04:51] carpet. So now the land steps up one
+[04:51] carpet. So now the land steps up one block at a time, like the game, with
+[04:53] block at a time, like the game, with
+[04:53] block at a time, like the game, with hills, tall grass, and flowers. But the
+[04:56] hills, tall grass, and flowers. But the
+[04:56] hills, tall grass, and flowers. But the grass still looked cheap. So Claude
+[04:58] grass still looked cheap. So Claude
+[04:58] grass still looked cheap. So Claude measured it. The green sat at 98%
+[05:01] measured it. The green sat at 98%
+[05:01] measured it. The green sat at 98% saturation. That's nearly neon. Claude
+[05:04] saturation. That's nearly neon. Claude
+[05:04] saturation. That's nearly neon. Claude pulled it down to 72, and the grass
+[05:06] pulled it down to 72, and the grass
+[05:06] pulled it down to 72, and the grass block had no side, no green hedge
+[05:09] block had no side, no green hedge
+[05:09] block had no side, no green hedge hanging over the dirt.
+[05:10] hanging over the dirt.
+[05:10] hanging over the dirt. So every hill looked like an orange
+[05:12] So every hill looked like an orange
+[05:12] So every hill looked like an orange wall. And a world needs animals. So
+[05:15] wall. And a world needs animals. So
+[05:15] wall. And a world needs animals. So Claude built real mobs like cows, pigs,
+[05:20] Claude built real mobs like cows, pigs,
+[05:20] Claude built real mobs like cows, pigs, sheeps, chickens out of the game's own
+[05:23] sheeps, chickens out of the game's own
+[05:23] sheeps, chickens out of the game's own shapes.
+[05:23] shapes. >> [music]
+[05:23] >> [music] >> The first cow had its own udder on its
+[05:26] >> The first cow had its own udder on its
+[05:26] >> The first cow had its own udder on its back. One number was flipped. Then I
+[05:29] back. One number was flipped. Then I
+[05:29] back. One number was flipped. Then I sent a screenshot. This chicken is way
+[05:32] sent a screenshot. This chicken is way
+[05:32] sent a screenshot. This chicken is way too large. Claude checked. The chicken
+[05:35] too large. Claude checked. The chicken
+[05:35] too large. Claude checked. The chicken was the exact same [music] size from the
+[05:37] was the exact same [music] size from the
+[05:37] was the exact same [music] size from the game, but that's what Claude saw. So I
+[05:40] game, but that's what Claude saw. So I
+[05:40] game, but that's what Claude saw. So I instructed Claude to make it smaller.
+[05:42] instructed Claude to make it smaller.
+[05:42] instructed Claude to make it smaller. The world was right. The lighting
+[05:44] The world was right. The lighting
+[05:44] The world was right. The lighting wasn't. So I did what every Minecraft
+[05:46] wasn't. So I did what every Minecraft
+[05:46] wasn't. So I did what every Minecraft player does. I reached for shaders. I
+[05:49] player does. I reached for shaders. I
+[05:49] player does. I reached for shaders. I gave it the photon shaders pack. Claude
+[05:52] gave it the photon shaders pack. Claude
+[05:52] gave it the photon shaders pack. Claude studied how it lights the game and
+[05:54] studied how it lights the game and
+[05:54] studied how it lights the game and rebuilt that look into ours.
+[05:56] rebuilt that look into ours.
+[05:56] rebuilt that look into ours. Not its code, its numbers. The color of
+[05:59] Not its code, its numbers. The color of
+[05:59] Not its code, its numbers. The color of the sun, the color of the shade, and the
+[06:02] the sun, the color of the shade, and the
+[06:02] the sun, the color of the shade, and the glow of the moon. Then Claude stills,
+[06:06] glow of the moon. Then Claude stills,
+[06:06] glow of the moon. Then Claude stills, and I picked for the strength, punchy.
+[06:08] and I picked for the strength, punchy.
+[06:08] and I picked for the strength, punchy. For the night, moonlit. For the far
+[06:10] For the night, moonlit. For the far
+[06:10] For the night, moonlit. For the far mountains, dark navy. Then the day came
+[06:13] mountains, dark navy. Then the day came
+[06:13] mountains, dark navy. Then the day came out too blue, so Claude pulled the blues
+[06:15] out too blue, so Claude pulled the blues
+[06:15] out too blue, so Claude pulled the blues 40% toward gray. Same blocks, different
+[06:18] 40% toward gray. Same blocks, different
+[06:18] 40% toward gray. Same blocks, different light, and it finally looked like the
+[06:19] light, and it finally looked like the
+[06:19] light, and it finally looked like the game on its best day. The outside looked
+[06:22] game on its best day. The outside looked
+[06:22] game on its best day. The outside looked like Minecraft now. Then I looked
+[06:24] like Minecraft now. Then I looked
+[06:24] like Minecraft now. Then I looked through a door. In a one shot, a
+[06:26] through a door. In a one shot, a
+[06:26] through a door. In a one shot, a character walks up to a clinic, and
+[06:28] character walks up to a clinic, and
+[06:28] character walks up to a clinic, and through the open door, you could see a
+[06:30] through the open door, you could see a
+[06:30] through the open door, you could see a wall. This is a doorway, but it also
+[06:32] wall. This is a doorway, but it also
+[06:32] wall. This is a doorway, but it also legit is just a wall inside a doorway.
+[06:34] legit is just a wall inside a doorway.
+[06:34] legit is just a wall inside a doorway. Makes no sense. So now every doorway the
+[06:37] Makes no sense. So now every doorway the
+[06:37] Makes no sense. So now every doorway the camera can now see into has a real room
+[06:40] camera can now see into has a real room
+[06:40] camera can now see into has a real room behind it. The rooms were too small as
+[06:42] behind it. The rooms were too small as
+[06:42] behind it. The rooms were too small as well. The old ones were five to nine
+[06:45] well. The old ones were five to nine
+[06:45] well. The old ones were five to nine blocks across, and the new hall is 31 by
+[06:48] blocks across, and the new hall is 31 by
+[06:48] blocks across, and the new hall is 31 by 26 with 120 seats.
+[06:51] 26 with 120 seats.
+[06:51] 26 with 120 seats. And the people inside looked the wrong
+[06:53] And the people inside looked the wrong
+[06:53] And the people inside looked the wrong size. So I told Claude, figure out how
+[06:56] size. So I told Claude, figure out how
+[06:56] size. So I told Claude, figure out how big player models look inside of
+[06:57] big player models look inside of
+[06:57] big player models look inside of Minecraft and cross-reference it. In the
+[07:00] Minecraft and cross-reference it. In the
+[07:00] Minecraft and cross-reference it. In the game, a player is just under two blocks
+[07:02] game, a player is just under two blocks
+[07:02] game, a player is just under two blocks tall. Now every character is measured
+[07:04] tall. Now every character is measured
+[07:04] tall. Now every character is measured against the blocks. Then the colors. The
+[07:07] against the blocks. Then the colors. The
+[07:07] against the blocks. Then the colors. The old rooms looked dull, so I told Claude,
+[07:10] old rooms looked dull, so I told Claude,
+[07:10] old rooms looked dull, so I told Claude, use simple colors like white, gray,
+[07:12] use simple colors like white, gray,
+[07:12] use simple colors like white, gray, black, so characters stand out. Claude
+[07:14] black, so characters stand out. Claude
+[07:14] black, so characters stand out. Claude found the cause. The walls, the floor,
+[07:16] found the cause. The walls, the floor,
+[07:16] found the cause. The walls, the floor, and the frames all sat at the same
+[07:18] and the frames all sat at the same
+[07:18] and the frames all sat at the same brightness, so the characters melted
+[07:20] brightness, so the characters melted
+[07:20] brightness, so the characters melted into the room. Now a room gets a small
+[07:22] into the room. Now a room gets a small
+[07:22] into the room. Now a room gets a small palette, charcoal walls, pale stone
+[07:25] palette, charcoal walls, pale stone
+[07:25] palette, charcoal walls, pale stone floor, white trim, one accent color, and
+[07:28] floor, white trim, one accent color, and
+[07:28] floor, white trim, one accent color, and the signs. One sign had 37 words on it
+[07:31] the signs. One sign had 37 words on it
+[07:31] the signs. One sign had 37 words on it in a shot one second long. Now a shop
+[07:34] in a shot one second long. Now a shop
+[07:34] in a shot one second long. Now a shop sign gets four words at most, a clean
+[07:36] sign gets four words at most, a clean
+[07:36] sign gets four words at most, a clean font and dark letters on a light board.
+[07:39] font and dark letters on a light board.
+[07:39] font and dark letters on a light board. Then I looked at the people, and one
+[07:41] Then I looked at the people, and one
+[07:41] Then I looked at the people, and one thing bothered me in every shot. It
+[07:43] thing bothered me in every shot. It
+[07:43] thing bothered me in every shot. It looks like there is a shade of light
+[07:44] looks like there is a shade of light
+[07:44] looks like there is a shade of light that follows the player everywhere,
+[07:45] that follows the player everywhere,
+[07:45] that follows the player everywhere, [music]
+[07:46] [music] like a lamp on the face of our
+[07:47] like a lamp on the face of our
+[07:47] like a lamp on the face of our characters. Why even is that?
+[07:49] characters. Why even is that?
+[07:49] characters. Why even is that? So Claude looked, and there it was, a
+[07:51] So Claude looked, and there it was, a
+[07:51] So Claude looked, and there it was, a spotlight attached to every character's
+[07:54] spotlight attached to every character's
+[07:54] spotlight attached to every character's head, 62 centimeters in front of the
+[07:56] head, 62 centimeters in front of the
+[07:56] head, 62 centimeters in front of the face. Remember the element study? One
+[07:58] face. Remember the element study? One
+[07:58] face. Remember the element study? One rule said the face is the brightest
+[08:00] rule said the face is the brightest
+[08:00] rule said the face is the brightest thing on screen. Claude took that
+[08:02] thing on screen. Claude took that
+[08:02] thing on screen. Claude took that seriously, strapped a lamp to every
+[08:04] seriously, strapped a lamp to every
+[08:04] seriously, strapped a lamp to every head. Now it's film light, a key light
+[08:06] head. Now it's film light, a key light
+[08:06] head. Now it's film light, a key light from the side, a fill from the camera,
+[08:09] from the side, a fill from the camera,
+[08:09] from the side, a fill from the camera, and two rims from behind. And they only
+[08:11] and two rims from behind. And they only
+[08:11] and two rims from behind. And they only touch the characters, never the walls.
+[08:13] touch the characters, never the walls.
+[08:13] touch the characters, never the walls. Claude showed me two versions. A, which
+[08:16] Claude showed me two versions. A, which
+[08:16] Claude showed me two versions. A, which is natural, and B, dramatic. I said go
+[08:19] is natural, and B, dramatic. I said go
+[08:19] is natural, and B, dramatic. I said go with A. Then the arms. An arm was a box
+[08:22] with A. Then the arms. An arm was a box
+[08:22] with A. Then the arms. An arm was a box floating beside the chest. Now the
+[08:24] floating beside the chest. Now the
+[08:24] floating beside the chest. Now the shoulder stays on the body and the arm
+[08:26] shoulder stays on the body and the arm
+[08:26] shoulder stays on the body and the arm folds out of it. On the walk, I wrote, I
+[08:28] folds out of it. On the walk, I wrote, I
+[08:28] folds out of it. On the walk, I wrote, I want the movements to feel smooth and
+[08:30] want the movements to feel smooth and
+[08:30] want the movements to feel smooth and buttery, but at the same time,
+[08:32] buttery, but at the same time,
+[08:32] buttery, but at the same time, Minecrafty. So Claude measured the old
+[08:34] Minecrafty. So Claude measured the old
+[08:34] Minecrafty. So Claude measured the old walk, and it found something nobody had
+[08:36] walk, and it found something nobody had
+[08:36] walk, and it found something nobody had noticed. The left arm swung forward with
+[08:38] noticed. The left arm swung forward with
+[08:38] noticed. The left arm swung forward with the left leg, same side. Nobody walks
+[08:41] the left leg, same side. Nobody walks
+[08:41] the left leg, same side. Nobody walks like that. And the bounce was 7
+[08:42] like that. And the bounce was 7
+[08:42] like that. And the bounce was 7 centimeters, four times a second. Then
+[08:45] centimeters, four times a second. Then
+[08:45] centimeters, four times a second. Then the eyes. There are two kinds now, the
+[08:47] the eyes. There are two kinds now, the
+[08:47] the eyes. There are two kinds now, the original wide ones and tall ones like
+[08:49] original wide ones and tall ones like
+[08:49] original wide ones and tall ones like the game's default skin. Mix in one
+[08:52] the game's default skin. Mix in one
+[08:52] the game's default skin. Mix in one scene so a crowd stops looking like
+[08:54] scene so a crowd stops looking like
+[08:54] scene so a crowd stops looking like clones. And the mouths. I asked for
+[08:56] clones. And the mouths. I asked for
+[08:56] clones. And the mouths. I asked for better ones. Claude drew three options.
+[08:59] better ones. Claude drew three options.
+[08:59] better ones. Claude drew three options. My answer was short. I don't like the
+[09:01] My answer was short. I don't like the
+[09:01] My answer was short. I don't like the new mouth shapes. Revert.
+[09:03] new mouth shapes. Revert.
+[09:03] new mouth shapes. Revert. Revert now. So the mouth stayed. Not
+[09:06] Revert now. So the mouth stayed. Not
+[09:06] Revert now. So the mouth stayed. Not everything in version two is new. In my
+[09:08] everything in version two is new. In my
+[09:08] everything in version two is new. In my last Minecraft video, I told you to turn
+[09:10] last Minecraft video, I told you to turn
+[09:10] last Minecraft video, I told you to turn the background blur off. That was right
+[09:12] the background blur off. That was right
+[09:12] the background blur off. That was right for Element's look. Their shorts are
+[09:14] for Element's look. Their shorts are
+[09:14] for Element's look. Their shorts are sharp all the way to the back. But this
+[09:16] sharp all the way to the back. But this
+[09:16] sharp all the way to the back. But this isn't Element's look anymore. Sure, I
+[09:18] isn't Element's look anymore. Sure, I
+[09:18] isn't Element's look anymore. Sure, I wrote a slight focus on the main subject
+[09:20] wrote a slight focus on the main subject
+[09:20] wrote a slight focus on the main subject so it feels kind of movielike, and the
+[09:23] so it feels kind of movielike, and the
+[09:23] so it feels kind of movielike, and the background a bit blurry. Claude found
+[09:25] background a bit blurry. Claude found
+[09:25] background a bit blurry. Claude found the old rule. It kept the lens almost
+[09:27] the old rule. It kept the lens almost
+[09:27] the old rule. It kept the lens almost shut, an opening of 2 and 1/2
+[09:29] shut, an opening of 2 and 1/2
+[09:29] shut, an opening of 2 and 1/2 millimeters. Now the lens opens to 20.
+[09:32] millimeters. Now the lens opens to 20.
+[09:32] millimeters. Now the lens opens to 20. The face stays sharp. Everything behind
+[09:34] The face stays sharp. Everything behind
+[09:34] The face stays sharp. Everything behind it melts, about 28 pixels of blur on a
+[09:37] it melts, about 28 pixels of blur on a
+[09:37] it melts, about 28 pixels of blur on a close-up. But a blurred background looks
+[09:40] close-up. But a blurred background looks
+[09:40] close-up. But a blurred background looks dead. So I asked for air, a ray of
+[09:42] dead. So I asked for air, a ray of
+[09:42] dead. So I asked for air, a ray of sunshine, leaves flying, something alive
+[09:45] sunshine, leaves flying, something alive
+[09:45] sunshine, leaves flying, something alive in the background. The first try came
+[09:48] in the background. The first try came
+[09:48] in the background. The first try came back. Don't always put fireflies, and
+[09:50] back. Don't always put fireflies, and
+[09:50] back. Don't always put fireflies, and these rays of sunshine look weird. There
+[09:52] these rays of sunshine look weird. There
+[09:52] these rays of sunshine look weird. There are multiple of them with a small width.
+[09:55] are multiple of them with a small width.
+[09:55] are multiple of them with a small width. Looks weirdly cheap. Improve it. So now
+[09:57] Looks weirdly cheap. Improve it. So now
+[09:57] Looks weirdly cheap. Improve it. So now Claude looks for a real gap between two
+[09:59] Claude looks for a real gap between two
+[09:59] Claude looks for a real gap between two shadows. A beam stands only there. Two
+[10:02] shadows. A beam stands only there. Two
+[10:02] shadows. A beam stands only there. Two at most. Fireflies come out only at
+[10:05] at most. Fireflies come out only at
+[10:05] at most. Fireflies come out only at night in open green land away from
+[10:07] night in open green land away from
+[10:07] night in open green land away from buildings. And indoors, there's no air
+[10:10] buildings. And indoors, there's no air
+[10:10] buildings. And indoors, there's no air at all. here's the tip. Don't add an
+[10:12] at all. here's the tip. Don't add an
+[10:12] at all. here's the tip. Don't add an effect. Add the rule for where it
+[10:14] effect. Add the rule for where it
+[10:14] effect. Add the rule for where it belongs. And the cut. Version one
+[10:17] belongs. And the cut. Version one
+[10:17] belongs. And the cut. Version one changed pictures six to eight times
+[10:18] changed pictures six to eight times
+[10:18] changed pictures six to eight times every 10 seconds. I already had a flying
+[10:21] every 10 seconds. I already had a flying
+[10:21] every 10 seconds. I already had a flying camera for my 3D Roblox animation style
+[10:24] camera for my 3D Roblox animation style
+[10:24] camera for my 3D Roblox animation style videos. So I told Claude to bring that
+[10:26] videos. So I told Claude to bring that
+[10:26] videos. So I told Claude to bring that one over. Now the camera can travel,
+[10:28] one over. Now the camera can travel,
+[10:28] one over. Now the camera can travel, flies from one picture to the next, like
+[10:30] flies from one picture to the next, like
+[10:30] flies from one picture to the next, like one long take.
+[10:32] one long take.
+[10:32] one long take. It only cuts when the story changes
+[10:33] It only cuts when the story changes
+[10:33] It only cuts when the story changes place. Remember the same town, the same
+[10:35] place. Remember the same town, the same
+[10:35] place. Remember the same town, the same street? Here's a full short. Watch the
+[10:38] street? Here's a full short. Watch the
+[10:38] street? Here's a full short. Watch the world.
+[10:38] world. >> In this town, every minute you're late
+[10:40] >> In this town, every minute you're late
+[10:40] >> In this town, every minute you're late for school, your house moves one block
+[10:42] for school, your house moves one block
+[10:42] for school, your house moves one block further away. You see the house goes,
+[10:44] further away. You see the house goes,
+[10:44] further away. You see the house goes, the door stays. Nora's house is in the
+[10:47] the door stays. Nora's house is in the
+[10:47] the door stays. Nora's house is in the lake. The principal teaches from the
+[10:48] lake. The principal teaches from the
+[10:48] lake. The principal teaches from the next county. Me, I sleep through 11
+[10:51] next county. Me, I sleep through 11
+[10:51] next county. Me, I sleep through 11 alarms. Gil's my next door neighbor.
+[10:53] alarms. Gil's my next door neighbor.
+[10:53] alarms. Gil's my next door neighbor. Doorwise, then one Friday, the last day
+[10:56] Doorwise, then one Friday, the last day
+[10:56] Doorwise, then one Friday, the last day of school, I slept through all 11. And
+[10:58] of school, I slept through all 11. And
+[10:58] of school, I slept through all 11. And is your house? I know. Every block I
+[11:01] is your house? I know. Every block I
+[11:01] is your house? I know. Every block I ran, it slid one back. That's when I saw
+[11:03] ran, it slid one back. That's when I saw
+[11:03] ran, it slid one back. That's when I saw Gil's door. No house. Six years of being
+[11:06] Gil's door. No house. Six years of being
+[11:06] Gil's door. No house. Six years of being late, waiting for me. Late moves your
+[11:08] late, waiting for me. Late moves your
+[11:08] late, waiting for me. Late moves your house further away. Just not from each
+[11:10] house further away. Just not from each
+[11:10] house further away. Just not from each other.
+[11:11] other. >> Now, that's the hard way. Here's the
+[11:13] >> Now, that's the hard way. Here's the
+[11:13] >> Now, that's the hard way. Here's the easy way. This is Viewcraft, the app
+[11:15] easy way. This is Viewcraft, the app
+[11:15] easy way. This is Viewcraft, the app that I built. Version two is in the
+[11:18] that I built. Version two is in the
+[11:18] that I built. Version two is in the style list. It's called Minecraft
+[11:19] style list. It's called Minecraft
+[11:19] style list. It's called Minecraft Animations V2. Everything in this video
+[11:22] Animations V2. Everything in this video
+[11:22] Animations V2. Everything in this video is already inside of it. The block
+[11:24] is already inside of it. The block
+[11:24] is already inside of it. The block houses, the worlds, the animals, the
+[11:26] houses, the worlds, the animals, the
+[11:26] houses, the worlds, the animals, the shader lighting, the film light on the
+[11:28] shader lighting, the film light on the
+[11:28] shader lighting, the film light on the faces, everything. You never have to
+[11:30] faces, everything. You never have to
+[11:30] faces, everything. You never have to teach it any of that. I get it a script
+[11:33] teach it any of that. I get it a script
+[11:33] teach it any of that. I get it a script and a voiceover and it builds a world
+[11:35] and a voiceover and it builds a world
+[11:35] and a voiceover and it builds a world for that story and nobody else's. And it
+[11:37] for that story and nobody else's. And it
+[11:37] for that story and nobody else's. And it only takes a couple of hours depending
+[11:39] only takes a couple of hours depending
+[11:39] only takes a couple of hours depending on your PC to make the video. And it
+[11:42] on your PC to make the video. And it
+[11:42] on your PC to make the video. And it runs on your own Claude. So there's
+[11:43] runs on your own Claude. So there's
+[11:43] runs on your own Claude. So there's nothing extra to pay per video. Premium
+[11:46] nothing extra to pay per video. Premium
+[11:46] nothing extra to pay per video. Premium is $49 a month with up to 15 videos. VIP
+[11:49] is $49 a month with up to 15 videos. VIP
+[11:49] is $49 a month with up to 15 videos. VIP is 89 with unlimited videos and
+[11:52] is 89 with unlimited videos and
+[11:52] is 89 with unlimited videos and cinematic rendering in 4K.
+[11:54] cinematic rendering in 4K.
+[11:54] cinematic rendering in 4K. In version one, the old look, I'm giving
+[11:56] In version one, the old look, I'm giving
+[11:56] In version one, the old look, I'm giving it away for free. It's inside my
+[11:58] it away for free. It's inside my
+[11:58] it away for free. It's inside my community. So version one is free.
+[12:00] community. So version one is free.
+[12:00] community. So version one is free. Version two is inside of Viewcraft. Both
+[12:02] Version two is inside of Viewcraft. Both
+[12:02] Version two is inside of Viewcraft. Both links are in the description. [music]
+[12:04] links are in the description. [music]
+[12:04] links are in the description. [music] Now, you can take version one of this
+[12:06] Now, you can take version one of this
+[12:06] Now, you can take version one of this Minecraft animation style and improve it
+[12:07] Minecraft animation style and improve it
+[12:07] Minecraft animation style and improve it to make it look similar to V2.
+[12:10] to make it look similar to V2.
+[12:10] to make it look similar to V2. And you you do that by essentially like,
+[12:11] And you you do that by essentially like,
+[12:11] And you you do that by essentially like, you know, watching the video and change
+[12:14] you know, watching the video and change
+[12:14] you know, watching the video and change uh what I, you know, changed with V1.
+[12:16] uh what I, you know, changed with V1.
+[12:16] uh what I, you know, changed with V1. However, you can skip all of that by
+[12:18] However, you can skip all of that by
+[12:18] However, you can skip all of that by simply, you know, buying Viewscraft and
+[12:22] simply, you know, buying Viewscraft and
+[12:22] simply, you know, buying Viewscraft and getting the animation style that you're
+[12:24] getting the animation style that you're
+[12:24] getting the animation style that you're looking for.
+[12:25] looking for. But yeah, that's pretty much it. The
+[12:26] But yeah, that's pretty much it. The
+[12:26] But yeah, that's pretty much it. The free skill is inside the link inside my
+[12:28] free skill is inside the link inside my
+[12:28] free skill is inside the link inside my community. I'll see you guys in the next
+[12:30] community. I'll see you guys in the next
+[12:30] community. I'll see you guys in the next one.

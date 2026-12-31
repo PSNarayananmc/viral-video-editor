@@ -1,0 +1,667 @@
+[00:00] Take a look at these two shorts. The one
+[00:01] Take a look at these two shorts. The one on the left is from Element Animations,
+[00:03] on the left is from Element Animations,
+[00:03] on the left is from Element Animations, a channel with over 5 million
+[00:05] a channel with over 5 million
+[00:05] a channel with over 5 million subscribers. And this one short got over
+[00:07] subscribers. And this one short got over
+[00:07] subscribers. And this one short got over 32 million views. And the whole channel
+[00:09] 32 million views. And the whole channel
+[00:09] 32 million views. And the whole channel has about 1.7 billion views combined.
+[00:12] has about 1.7 billion views combined.
+[00:12] has about 1.7 billion views combined. The one on the right, that's mine. I
+[00:14] The one on the right, that's mine. I
+[00:14] The one on the right, that's mine. I took what they're doing, their animation
+[00:16] took what they're doing, their animation
+[00:16] took what they're doing, their animation style, and I trained Claude to make it
+[00:17] style, and I trained Claude to make it
+[00:17] style, and I trained Claude to make it in 1 hour. And this didn't come from an
+[00:19] in 1 hour. And this didn't come from an
+[00:19] in 1 hour. And this didn't come from an AI video generator. This is actual 3D
+[00:22] AI video generator. This is actual 3D
+[00:22] AI video generator. This is actual 3D rendered in Blender, every single frame.
+[00:25] rendered in Blender, every single frame.
+[00:25] rendered in Blender, every single frame. And I didn't even have to open Blender
+[00:26] And I didn't even have to open Blender
+[00:26] And I didn't even have to open Blender once. I've gotten billions of views
+[00:28] once. I've gotten billions of views
+[00:28] once. I've gotten billions of views across my faces YouTube short channels.
+[00:30] across my faces YouTube short channels.
+[00:30] across my faces YouTube short channels. And right now, AI is taking over the
+[00:32] And right now, AI is taking over the
+[00:32] And right now, AI is taking over the whole space. And a lot of people have
+[00:34] whole space. And a lot of people have
+[00:34] whole space. And a lot of people have yet to catch on. So, in this video, I'll
+[00:35] yet to catch on. So, in this video, I'll
+[00:35] yet to catch on. So, in this video, I'll show you why this style gets so many
+[00:37] show you why this style gets so many
+[00:37] show you why this style gets so many views, how I train Claude to make it,
+[00:39] views, how I train Claude to make it,
+[00:39] views, how I train Claude to make it, and a few fixes that made mine stop
+[00:41] and a few fixes that made mine stop
+[00:41] and a few fixes that made mine stop looking like AI, so you can make one,
+[00:43] looking like AI, so you can make one,
+[00:43] looking like AI, so you can make one, too. All right, let's get into workflow.
+[00:45] too. All right, let's get into workflow.
+[00:45] too. All right, let's get into workflow. Now, if you're a big Minecraft fan,
+[00:46] Now, if you're a big Minecraft fan,
+[00:46] Now, if you're a big Minecraft fan, you've probably seen these animations
+[00:48] you've probably seen these animations
+[00:48] you've probably seen these animations all over your feed. And here's the
+[00:49] all over your feed. And here's the
+[00:49] all over your feed. And here's the problem. It normally takes a whole
+[00:50] problem. It normally takes a whole
+[00:50] problem. It normally takes a whole studio. Element Animations says it
+[00:53] studio. Element Animations says it
+[00:53] studio. Element Animations says it themselves. These videos take a lot of
+[00:55] themselves. These videos take a lot of
+[00:55] themselves. These videos take a lot of time and a huge amount of money. And
+[00:56] time and a huge amount of money. And
+[00:56] time and a huge amount of money. And most AI versions look like trash,
+[00:58] most AI versions look like trash,
+[00:58] most AI versions look like trash, because everyone asks AI to be creative,
+[01:01] because everyone asks AI to be creative,
+[01:01] because everyone asks AI to be creative, so everyone gets the same defaults. But,
+[01:03] so everyone gets the same defaults. But,
+[01:03] so everyone gets the same defaults. But, I went the other way. I made Claude
+[01:05] I went the other way. I made Claude
+[01:05] I went the other way. I made Claude study the best. First, Claude needed
+[01:07] study the best. First, Claude needed
+[01:07] study the best. First, Claude needed their videos. I actually tried a paid
+[01:09] their videos. I actually tried a paid
+[01:09] their videos. I actually tried a paid download site. Its files said 1080p.
+[01:11] download site. Its files said 1080p.
+[01:11] download site. Its files said 1080p. Claude checked them, and they were
+[01:12] Claude checked them, and they were
+[01:12] Claude checked them, and they were actually 480p. So, you don't need a paid
+[01:14] actually 480p. So, you don't need a paid
+[01:14] actually 480p. So, you don't need a paid site. I pasted the channel link into
+[01:16] site. I pasted the channel link into
+[01:16] site. I pasted the channel link into Claude code and asked it to download the
+[01:18] Claude code and asked it to download the
+[01:18] Claude code and asked it to download the top 20 shorts and the top 20 videos at
+[01:21] top 20 shorts and the top 20 videos at
+[01:21] top 20 shorts and the top 20 videos at the highest possible quality. And it
+[01:22] the highest possible quality. And it
+[01:22] the highest possible quality. And it installed a free tool called yt-dlp.
+[01:26] installed a free tool called yt-dlp.
+[01:26] installed a free tool called yt-dlp. And everything landed in one single
+[01:28] And everything landed in one single
+[01:28] And everything landed in one single folder. Look at these numbers. 32
+[01:30] folder. Look at these numbers. 32
+[01:30] folder. Look at these numbers. 32 million views, 23 million, 16 million.
+[01:33] million views, 23 million, 16 million.
+[01:33] million views, 23 million, 16 million. And that's just the shorts. Now, here's
+[01:34] And that's just the shorts. Now, here's
+[01:34] And that's just the shorts. Now, here's the thing. If you just tell Claude to
+[01:36] the thing. If you just tell Claude to
+[01:36] the thing. If you just tell Claude to analyze a video, it checks a few frames
+[01:39] analyze a video, it checks a few frames
+[01:39] analyze a video, it checks a few frames and probably gives you an opinion. And
+[01:41] and probably gives you an opinion. And
+[01:41] and probably gives you an opinion. And you can't really build from an opinion.
+[01:42] you can't really build from an opinion.
+[01:42] you can't really build from an opinion. So, here's what I told it. Go through
+[01:44] So, here's what I told it. Go through
+[01:44] So, here's what I told it. Go through every video frame by frame, measure
+[01:46] every video frame by frame, measure
+[01:46] every video frame by frame, measure everything you can, and give me numbers.
+[01:49] everything you can, and give me numbers.
+[01:49] everything you can, and give me numbers. And it wrote its own measuring tool. 37
+[01:52] And it wrote its own measuring tool. 37
+[01:52] And it wrote its own measuring tool. 37 videos, 51 minutes of footage, and over
+[01:54] videos, 51 minutes of footage, and over
+[01:54] videos, 51 minutes of footage, and over 83,000 frames. Every single frame
+[01:56] 83,000 frames. Every single frame
+[01:57] 83,000 frames. Every single frame measured for cuts, brightness, and
+[01:58] measured for cuts, brightness, and
+[01:58] measured for cuts, brightness, and camera movement in about 2 and 1/2
+[02:00] camera movement in about 2 and 1/2
+[02:00] camera movement in about 2 and 1/2 minutes. Then it laid out almost 900
+[02:02] minutes. Then it laid out almost 900
+[02:02] minutes. Then it laid out almost 900 frames on contact sheets and read them
+[02:04] frames on contact sheets and read them
+[02:04] frames on contact sheets and read them by eye. And here is what came back. The
+[02:06] by eye. And here is what came back. The
+[02:06] by eye. And here is what came back. The camera almost never stops. Only about 7%
+[02:09] camera almost never stops. Only about 7%
+[02:09] camera almost never stops. Only about 7% of their shots stay still. Everything
+[02:11] of their shots stay still. Everything
+[02:11] of their shots stay still. Everything else is pushing, pulling, or panning,
+[02:13] else is pushing, pulling, or panning,
+[02:13] else is pushing, pulling, or panning, and it's fast. About 8% of the frame
+[02:15] and it's fast. About 8% of the frame
+[02:15] and it's fast. About 8% of the frame every second. A still creep at 2 or 3%
+[02:18] every second. A still creep at 2 or 3%
+[02:18] every second. A still creep at 2 or 3% just looks like a still image on a
+[02:19] just looks like a still image on a
+[02:19] just looks like a still image on a phone. The shots run about 2 seconds,
+[02:21] phone. The shots run about 2 seconds,
+[02:21] phone. The shots run about 2 seconds, but they're not even. The shortest are
+[02:23] but they're not even. The shortest are
+[02:23] but they're not even. The shortest are under half a second, and the longest go
+[02:25] under half a second, and the longest go
+[02:25] under half a second, and the longest go past five. That rhythm is why it doesn't
+[02:28] past five. That rhythm is why it doesn't
+[02:28] past five. That rhythm is why it doesn't feel robotic. The heads are huge, about
+[02:30] feel robotic. The heads are huge, about
+[02:30] feel robotic. The heads are huge, about third of the body on an adult and half
+[02:33] third of the body on an adult and half
+[02:33] third of the body on an adult and half on a kid. Warm light on front of the
+[02:34] on a kid. Warm light on front of the
+[02:34] on a kid. Warm light on front of the character and a second light behind the
+[02:36] character and a second light behind the
+[02:36] character and a second light behind the head in a different color. That's what
+[02:38] head in a different color. That's what
+[02:38] head in a different color. That's what lifts them off a dark room. Moving
+[02:40] lifts them off a dark room. Moving
+[02:40] lifts them off a dark room. Moving camera, fast shots, big faces, and a
+[02:42] camera, fast shots, big faces, and a
+[02:42] camera, fast shots, big faces, and a warm light. That's the formula, and it
+[02:44] warm light. That's the formula, and it
+[02:44] warm light. That's the formula, and it works on any story. So, here's the tip.
+[02:47] works on any story. So, here's the tip.
+[02:47] works on any story. So, here's the tip. Never ask AI to describe a video. You
+[02:49] Never ask AI to describe a video. You
+[02:49] Never ask AI to describe a video. You need to make it measure one. So, now I
+[02:51] need to make it measure one. So, now I
+[02:51] need to make it measure one. So, now I had the blueprint. Claude wrote all of
+[02:53] had the blueprint. Claude wrote all of
+[02:53] had the blueprint. Claude wrote all of it into a rule book. Exact colors,
+[02:55] it into a rule book. Exact colors,
+[02:55] it into a rule book. Exact colors, proportions, camera timing, what this
+[02:57] proportions, camera timing, what this
+[02:57] proportions, camera timing, what this channel always does and never does. And
+[02:59] channel always does and never does. And
+[02:59] channel always does and never does. And here's what runs it. Claude code runs
+[03:01] here's what runs it. Claude code runs
+[03:01] here's what runs it. Claude code runs everything. Blender does the 3D. Python,
+[03:03] everything. Blender does the 3D. Python,
+[03:03] everything. Blender does the 3D. Python, FFmpeg, Node, and Git are all free,
+[03:06] FFmpeg, Node, and Git are all free,
+[03:06] FFmpeg, Node, and Git are all free, which Claude installs for you. And a
+[03:07] which Claude installs for you. And a
+[03:07] which Claude installs for you. And a transcription tool times every word. And
+[03:10] transcription tool times every word. And
+[03:10] transcription tool times every word. And finally, Epidemic Sound for the sound
+[03:11] finally, Epidemic Sound for the sound
+[03:11] finally, Epidemic Sound for the sound design. The idea was simple. I take
+[03:13] design. The idea was simple. I take
+[03:13] design. The idea was simple. I take their animation style instead of making
+[03:15] their animation style instead of making
+[03:15] their animation style instead of making funny Minecraft videos, I make horror
+[03:17] funny Minecraft videos, I make horror
+[03:17] funny Minecraft videos, I make horror Minecraft videos. The first video is a
+[03:19] Minecraft videos. The first video is a
+[03:19] Minecraft videos. The first video is a horror story about a guy and his dad.
+[03:21] horror story about a guy and his dad.
+[03:21] horror story about a guy and his dad. And I told Claude exactly what I want. I
+[03:23] And I told Claude exactly what I want. I
+[03:23] And I told Claude exactly what I want. I want to have the best videos in the
+[03:24] want to have the best videos in the
+[03:24] want to have the best videos in the YouTube short space. I don't care how
+[03:26] YouTube short space. I don't care how
+[03:26] YouTube short space. I don't care how long it takes. It built 14 shots with
+[03:28] long it takes. It built 14 shots with
+[03:28] long it takes. It built 14 shots with five helper agents in about 50 minutes.
+[03:31] five helper agents in about 50 minutes.
+[03:31] five helper agents in about 50 minutes. And it looked close, but it still looked
+[03:33] And it looked close, but it still looked
+[03:33] And it looked close, but it still looked fake. So, that's where the real work
+[03:35] fake. So, that's where the real work
+[03:35] fake. So, that's where the real work started, where I started breaking
+[03:37] started, where I started breaking
+[03:37] started, where I started breaking everything down. First come the faces. I
+[03:39] everything down. First come the faces. I
+[03:39] everything down. First come the faces. I asked Claude for 600 facial expressions,
+[03:41] asked Claude for 600 facial expressions,
+[03:41] asked Claude for 600 facial expressions, which was insane. So, it pushed back a
+[03:43] which was insane. So, it pushed back a
+[03:43] which was insane. So, it pushed back a bit and recommended only 120 well-made
+[03:46] bit and recommended only 120 well-made
+[03:46] bit and recommended only 120 well-made ones. But the faces didn't look like
+[03:48] ones. But the faces didn't look like
+[03:48] ones. But the faces didn't look like Minecraft. I kept telling it, "It
+[03:50] Minecraft. I kept telling it, "It
+[03:50] Minecraft. I kept telling it, "It doesn't look like Minecraft. It does not
+[03:51] doesn't look like Minecraft. It does not
+[03:51] doesn't look like Minecraft. It does not have that Minecraft feel." And it gave
+[03:53] have that Minecraft feel." And it gave
+[03:53] have that Minecraft feel." And it gave me four redraws in an hour. Then I asked
+[03:56] me four redraws in an hour. Then I asked
+[03:56] me four redraws in an hour. Then I asked one simple question. What size is a
+[03:59] one simple question. What size is a
+[03:59] one simple question. What size is a Minecraft skin? 64 by 64 with an 8 by 8
+[04:02] Minecraft skin? 64 by 64 with an 8 by 8
+[04:02] Minecraft skin? 64 by 64 with an 8 by 8 face. Claude had been working at 128 and
+[04:05] face. Claude had been working at 128 and
+[04:05] face. Claude had been working at 128 and 16. Every pixel was half the size it
+[04:07] 16. Every pixel was half the size it
+[04:07] 16. Every pixel was half the size it should have been. One number beat an
+[04:10] should have been. One number beat an
+[04:10] should have been. One number beat an hour of me continuously asking, "Make it
+[04:13] hour of me continuously asking, "Make it
+[04:13] hour of me continuously asking, "Make it more Minecraft." So, here's a tip. Don't
+[04:15] more Minecraft." So, here's a tip. Don't
+[04:15] more Minecraft." So, here's a tip. Don't describe the feeling. You need to ask
+[04:17] describe the feeling. You need to ask
+[04:17] describe the feeling. You need to ask for the spec. And then, video two
+[04:19] for the spec. And then, video two
+[04:19] for the spec. And then, video two happened. And in this video, it's
+[04:21] happened. And in this video, it's
+[04:21] happened. And in this video, it's essentially about a kid who wakes up to
+[04:23] essentially about a kid who wakes up to
+[04:23] essentially about a kid who wakes up to an intruder that robs his house. And the
+[04:26] an intruder that robs his house. And the
+[04:26] an intruder that robs his house. And the kid had to look terrified. And those
+[04:28] kid had to look terrified. And those
+[04:28] kid had to look terrified. And those same faces fell apart. I told Claude,
+[04:31] same faces fell apart. I told Claude,
+[04:31] same faces fell apart. I told Claude, "It just feels so fake." I said the eyes
+[04:33] "It just feels so fake." I said the eyes
+[04:33] "It just feels so fake." I said the eyes were too small. Mate, it tried making it
+[04:35] were too small. Mate, it tried making it
+[04:35] were too small. Mate, it tried making it bigger, but it got worse. So, I gave it
+[04:38] bigger, but it got worse. So, I gave it
+[04:38] bigger, but it got worse. So, I gave it 20 Minecraft animations and told it to
+[04:40] 20 Minecraft animations and told it to
+[04:40] 20 Minecraft animations and told it to break them down frame by frame. Five
+[04:42] break them down frame by frame. Five
+[04:42] break them down frame by frame. Five agents went through them, and they came
+[04:44] agents went through them, and they came
+[04:44] agents went through them, and they came back with the opposite of what we both
+[04:46] back with the opposite of what we both
+[04:46] back with the opposite of what we both thought. When these characters get
+[04:48] thought. When these characters get
+[04:48] thought. When these characters get scared, the eyes barely grow. One cell
+[04:51] scared, the eyes barely grow. One cell
+[04:51] scared, the eyes barely grow. One cell tall goes to 1.1. The brow and the head
+[04:53] tall goes to 1.1. The brow and the head
+[04:53] tall goes to 1.1. The brow and the head do all the acting. So, Claude wrote a
+[04:56] do all the acting. So, Claude wrote a
+[04:56] do all the acting. So, Claude wrote a whole new acting system. The head dips
+[04:58] whole new acting system. The head dips
+[04:58] whole new acting system. The head dips for three frames, whips for three, and
+[05:00] for three frames, whips for three, and
+[05:00] for three frames, whips for three, and settles for 10. And the face changes
+[05:02] settles for 10. And the face changes
+[05:02] settles for 10. And the face changes hide inside the blinks. I also asked for
+[05:04] hide inside the blinks. I also asked for
+[05:04] hide inside the blinks. I also asked for more frames because I wanted it to be
+[05:06] more frames because I wanted it to be
+[05:06] more frames because I wanted it to be butter smooth. Turns out, they're run at
+[05:09] butter smooth. Turns out, they're run at
+[05:09] butter smooth. Turns out, they're run at 24 frames a second, and we were already
+[05:11] 24 frames a second, and we were already
+[05:11] 24 frames a second, and we were already at 30. So, it wasn't the frame count. It
+[05:13] at 30. So, it wasn't the frame count. It
+[05:13] at 30. So, it wasn't the frame count. It looked smooth because something is
+[05:15] looked smooth because something is
+[05:15] looked smooth because something is always moving. Real quick, if you do
+[05:17] always moving. Real quick, if you do
+[05:17] always moving. Real quick, if you do want my help making videos like this,
+[05:20] want my help making videos like this,
+[05:20] want my help making videos like this, the file for this skill is in the link
+[05:22] the file for this skill is in the link
+[05:22] the file for this skill is in the link to my community, which is the first
+[05:24] to my community, which is the first
+[05:24] to my community, which is the first thing in the description. And there,
+[05:25] thing in the description. And there,
+[05:25] thing in the description. And there, I'll be able to help you break down your
+[05:27] I'll be able to help you break down your
+[05:27] I'll be able to help you break down your scripts, as well, because this can get
+[05:28] scripts, as well, because this can get
+[05:28] scripts, as well, because this can get you the visuals, but the script part is
+[05:30] you the visuals, but the script part is
+[05:30] you the visuals, but the script part is what's actually going to help you get
+[05:32] what's actually going to help you get
+[05:32] what's actually going to help you get the views. Anyways, back to the video.
+[05:34] the views. Anyways, back to the video.
+[05:34] the views. Anyways, back to the video. The second fix was the world. The
+[05:36] The second fix was the world. The
+[05:36] The second fix was the world. The characters looked like Minecraft, and
+[05:38] characters looked like Minecraft, and
+[05:38] characters looked like Minecraft, and the rooms didn't. So, I told Claude,
+[05:40] the rooms didn't. So, I told Claude,
+[05:40] the rooms didn't. So, I told Claude, "Make this feel like the premium shaders
+[05:42] "Make this feel like the premium shaders
+[05:42] "Make this feel like the premium shaders version of Minecraft." Every surface in
+[05:44] version of Minecraft." Every surface in
+[05:44] version of Minecraft." Every surface in every room got pixelated. Then came the
+[05:47] every room got pixelated. Then came the
+[05:47] every room got pixelated. Then came the walls. I wanted black walls, so the dad
+[05:49] walls. I wanted black walls, so the dad
+[05:49] walls. I wanted black walls, so the dad would pop in his blue gown. But pure
+[05:52] would pop in his blue gown. But pure
+[05:52] would pop in his blue gown. But pure black rendered as a dead flat surface.
+[05:54] black rendered as a dead flat surface.
+[05:54] black rendered as a dead flat surface. So, Claude painted charcoal brick, and I
+[05:56] So, Claude painted charcoal brick, and I
+[05:56] So, Claude painted charcoal brick, and I told it, "It feels like he's in one of
+[05:58] told it, "It feels like he's in one of
+[05:58] told it, "It feels like he's in one of the bathrooms in Minecraft. Make it look
+[06:00] the bathrooms in Minecraft. Make it look
+[06:00] the bathrooms in Minecraft. Make it look like he's in a hospital." The bed was
+[06:02] like he's in a hospital." The bed was
+[06:02] like he's in a hospital." The bed was also white. Claude measured the pillow
+[06:04] also white. Claude measured the pillow
+[06:04] also white. Claude measured the pillow at 254 out of 255. Then I made a rule.
+[06:07] at 254 out of 255. Then I made a rule.
+[06:07] at 254 out of 255. Then I made a rule. Minecraft has no circles. So, no circles
+[06:09] Minecraft has no circles. So, no circles
+[06:09] Minecraft has no circles. So, no circles anywhere. Clocks, armrests, even the
+[06:12] anywhere. Clocks, armrests, even the
+[06:12] anywhere. Clocks, armrests, even the moon. In one kitchen, Claude replaced
+[06:14] moon. In one kitchen, Claude replaced
+[06:14] moon. In one kitchen, Claude replaced 359 round objects, and it broke things.
+[06:17] 359 round objects, and it broke things.
+[06:17] 359 round objects, and it broke things. The moon turned into a hollow frame, and
+[06:19] The moon turned into a hollow frame, and
+[06:19] The moon turned into a hollow frame, and even one character floated above his
+[06:21] even one character floated above his
+[06:21] even one character floated above his chair. And the dad's arm went straight
+[06:24] chair. And the dad's arm went straight
+[06:24] chair. And the dad's arm went straight through his glasses. But once it was
+[06:26] through his glasses. But once it was
+[06:26] through his glasses. But once it was fixed, everything on screen felt like
+[06:28] fixed, everything on screen felt like
+[06:28] fixed, everything on screen felt like Minecraft. The third fix was the
+[06:29] Minecraft. The third fix was the
+[06:29] Minecraft. The third fix was the lighting. When Claude measured the first
+[06:31] lighting. When Claude measured the first
+[06:31] lighting. When Claude measured the first version, not one frame had a true black
+[06:34] version, not one frame had a true black
+[06:34] version, not one frame had a true black in it. Everything looked washed out. Its
+[06:36] in it. Everything looked washed out. Its
+[06:36] in it. Everything looked washed out. Its first fix was so bright, I called it too
+[06:39] first fix was so bright, I called it too
+[06:39] first fix was so bright, I called it too brighty, and it looks too brain rotty.
+[06:41] brighty, and it looks too brain rotty.
+[06:41] brighty, and it looks too brain rotty. And the next one was too gloomy. But
+[06:43] And the next one was too gloomy. But
+[06:43] And the next one was too gloomy. But finally, the final look sat right in the
+[06:46] finally, the final look sat right in the
+[06:46] finally, the final look sat right in the middle. Then in [snorts] video two, I
+[06:47] middle. Then in [snorts] video two, I
+[06:47] middle. Then in [snorts] video two, I wanted a heavenly sunrise. Rays,
+[06:49] wanted a heavenly sunrise. Rays,
+[06:49] wanted a heavenly sunrise. Rays, particles in the air, like the sun on
+[06:51] particles in the air, like the sun on
+[06:51] particles in the air, like the sun on your face at the beach. Claude tried
+[06:54] your face at the beach. Claude tried
+[06:54] your face at the beach. Claude tried fog, and he couldn't see the rays at
+[06:55] fog, and he couldn't see the rays at
+[06:55] fog, and he couldn't see the rays at all. So, it built them by hand, drawing
+[06:58] all. So, it built them by hand, drawing
+[06:58] all. So, it built them by hand, drawing shafts along the sun, plus squared dust.
+[07:01] shafts along the sun, plus squared dust.
+[07:01] shafts along the sun, plus squared dust. The fourth fix was the sound. And here's
+[07:03] The fourth fix was the sound. And here's
+[07:03] The fourth fix was the sound. And here's the thing. Claude can't really hear
+[07:05] the thing. Claude can't really hear
+[07:05] the thing. Claude can't really hear anything. My first mix was my own fault.
+[07:08] anything. My first mix was my own fault.
+[07:08] anything. My first mix was my own fault. I told it every camera pan should have a
+[07:10] I told it every camera pan should have a
+[07:10] I told it every camera pan should have a whoosh. So, I got 75 sounds, a whoosh on
+[07:12] whoosh. So, I got 75 sounds, a whoosh on
+[07:12] whoosh. So, I got 75 sounds, a whoosh on every single move, and it was loud. So,
+[07:15] every single move, and it was loud. So,
+[07:15] every single move, and it was loud. So, I pointed it at the 20 biggest shots
+[07:17] I pointed it at the 20 biggest shots
+[07:17] I pointed it at the 20 biggest shots from a top channel, and its sound design
+[07:20] from a top channel, and its sound design
+[07:20] from a top channel, and its sound design was top tier. It was called Rick's
+[07:22] was top tier. It was called Rick's
+[07:22] was top tier. It was called Rick's Clips. The biggest one has 31 million
+[07:24] Clips. The biggest one has 31 million
+[07:24] Clips. The biggest one has 31 million views. And at first, it told me they had
+[07:26] views. And at first, it told me they had
+[07:26] views. And at first, it told me they had a bass drop, an orchestra boom, and a
+[07:29] a bass drop, an orchestra boom, and a
+[07:29] a bass drop, an orchestra boom, and a boat horn. There was no boat horn. So, I
+[07:31] boat horn. There was no boat horn. So, I
+[07:31] boat horn. There was no boat horn. So, I made it separate the audio and measure
+[07:33] made it separate the audio and measure
+[07:33] made it separate the audio and measure the actual track. And even then, the
+[07:35] the actual track. And even then, the
+[07:35] the actual track. And even then, the narrator's S sounds were leaking into
+[07:37] narrator's S sounds were leaking into
+[07:37] narrator's S sounds were leaking into the effects track. So, the whooshes
+[07:39] the effects track. So, the whooshes
+[07:39] the effects track. So, the whooshes looked twice as common as they were. One
+[07:41] looked twice as common as they were. One
+[07:41] looked twice as common as they were. One of the agents caught that with its own
+[07:43] of the agents caught that with its own
+[07:43] of the agents caught that with its own test. The real number was a whoosh on
+[07:45] test. The real number was a whoosh on
+[07:45] test. The real number was a whoosh on about one in every four camera moves. No
+[07:48] about one in every four camera moves. No
+[07:48] about one in every four camera moves. No hits, no risers. 75 sounds went down to
+[07:51] hits, no risers. 75 sounds went down to
+[07:51] hits, no risers. 75 sounds went down to 45. Because here's my rule. If you
+[07:54] 45. Because here's my rule. If you
+[07:54] 45. Because here's my rule. If you notice a sound, it's too loud. In video
+[07:56] notice a sound, it's too loud. In video
+[07:56] notice a sound, it's too loud. In video two, I banned risers, and then asked for
+[07:59] two, I banned risers, and then asked for
+[07:59] two, I banned risers, and then asked for a Stranger Things bass that goes up. I
+[08:02] a Stranger Things bass that goes up. I
+[08:02] a Stranger Things bass that goes up. I know. Obviously, Claude's first version
+[08:04] know. Obviously, Claude's first version
+[08:04] know. Obviously, Claude's first version measured completely flat. So, it rebuilt
+[08:06] measured completely flat. So, it rebuilt
+[08:06] measured completely flat. So, it rebuilt it from my own sound pack and proved it
+[08:09] it from my own sound pack and proved it
+[08:09] it from my own sound pack and proved it with numbers, minus 25 decibels climbing
+[08:11] with numbers, minus 25 decibels climbing
+[08:11] with numbers, minus 25 decibels climbing to minus nine. Now, Claude still can't
+[08:14] to minus nine. Now, Claude still can't
+[08:14] to minus nine. Now, Claude still can't really hear it, so that's why it
+[08:15] really hear it, so that's why it
+[08:15] really hear it, so that's why it measures it and you review it. And it's
+[08:18] measures it and you review it. And it's
+[08:18] measures it and you review it. And it's the same with the captions as well. I
+[08:19] the same with the captions as well. I
+[08:19] the same with the captions as well. I trained Claude on my style once, one or
+[08:21] trained Claude on my style once, one or
+[08:21] trained Claude on my style once, one or two words at a time, on hard cuts. It
+[08:24] two words at a time, on hard cuts. It
+[08:24] two words at a time, on hard cuts. It measured the font, the size, and the
+[08:26] measured the font, the size, and the
+[08:26] measured the font, the size, and the position and matched 199 out of 200
+[08:28] position and matched 199 out of 200
+[08:28] position and matched 199 out of 200 words. Now, for the captions, I gave it
+[08:31] words. Now, for the captions, I gave it
+[08:31] words. Now, for the captions, I gave it a font and I also played around with the
+[08:33] a font and I also played around with the
+[08:33] a font and I also played around with the caption settings in Premiere Pro and
+[08:35] caption settings in Premiere Pro and
+[08:35] caption settings in Premiere Pro and gave it a screenshot of the type of
+[08:37] gave it a screenshot of the type of
+[08:37] gave it a screenshot of the type of caption that I'm actually looking for.
+[08:38] caption that I'm actually looking for.
+[08:38] caption that I'm actually looking for. Now, every video's captions comes out
+[08:41] Now, every video's captions comes out
+[08:41] Now, every video's captions comes out like that. Here's how it all sounds now.
+[08:43] like that. Here's how it all sounds now.
+[08:43] like that. Here's how it all sounds now. >> My dad was in the hospital with a
+[08:44] >> My dad was in the hospital with a
+[08:44] >> My dad was in the hospital with a serious brain tumor. The hospital was
+[08:46] serious brain tumor. The hospital was
+[08:46] serious brain tumor. The hospital was about 40 miles from me and he was in no
+[08:48] about 40 miles from me and he was in no
+[08:48] about 40 miles from me and he was in no shape to even stay awake.
+[08:50] shape to even stay awake.
+[08:50] shape to even stay awake. One night, I was chatting to a friend on
+[08:52] One night, I was chatting to a friend on
+[08:52] One night, I was chatting to a friend on MSN and he asked how my
+[08:54] MSN and he asked how my
+[08:54] MSN and he asked how my >> The last fix has nothing to do with how
+[08:56] >> The last fix has nothing to do with how
+[08:56] >> The last fix has nothing to do with how it looks. Claude's first build of video
+[08:58] it looks. Claude's first build of video
+[08:58] it looks. Claude's first build of video number two gave away the ending. It was
+[09:00] number two gave away the ending. It was
+[09:00] number two gave away the ending. It was showing you the creature or intruder
+[09:02] showing you the creature or intruder
+[09:02] showing you the creature or intruder visually in the first five seconds of
+[09:04] visually in the first five seconds of
+[09:04] visually in the first five seconds of the video, but that intruder or like
+[09:06] the video, but that intruder or like
+[09:06] the video, but that intruder or like that creature is the whole reason you
+[09:08] that creature is the whole reason you
+[09:08] that creature is the whole reason you keep watching. The second you see him,
+[09:10] keep watching. The second you see him,
+[09:10] keep watching. The second you see him, there's no reason for the viewer to say.
+[09:12] there's no reason for the viewer to say.
+[09:12] there's no reason for the viewer to say. Now, I've been doing shorts for years
+[09:14] Now, I've been doing shorts for years
+[09:14] Now, I've been doing shorts for years and this kills more videos than bad
+[09:15] and this kills more videos than bad
+[09:15] and this kills more videos than bad visuals ever will because it's the
+[09:17] visuals ever will because it's the
+[09:17] visuals ever will because it's the payoff. You have to keep the payoff till
+[09:20] payoff. You have to keep the payoff till
+[09:20] payoff. You have to keep the payoff till the very end of the video. So, I told
+[09:22] the very end of the video. So, I told
+[09:22] the very end of the video. So, I told Claude, "The viewer should be thinking,
+[09:24] Claude, "The viewer should be thinking,
+[09:24] Claude, "The viewer should be thinking, 'Who is this? You know, is it a ghost?
+[09:26] 'Who is this? You know, is it a ghost?
+[09:26] 'Who is this? You know, is it a ghost? Is it an alien? Is it a robber?'" The
+[09:28] Is it an alien? Is it a robber?'" The
+[09:28] Is it an alien? Is it a robber?'" The crew had just finished polishing that
+[09:30] crew had just finished polishing that
+[09:30] crew had just finished polishing that mask and that torch. Five minutes later,
+[09:32] mask and that torch. Five minutes later,
+[09:32] mask and that torch. Five minutes later, both were deleted. Now, he's a near
+[09:34] both were deleted. Now, he's a near
+[09:34] both were deleted. Now, he's a near black shape, no mask, no hands, no eyes
+[09:38] black shape, no mask, no hands, no eyes
+[09:38] black shape, no mask, no hands, no eyes and you don't know what it is until the
+[09:40] and you don't know what it is until the
+[09:40] and you don't know what it is until the very last word. So, here's a tip. Find
+[09:42] very last word. So, here's a tip. Find
+[09:42] very last word. So, here's a tip. Find your payoff first, then remove every
+[09:44] your payoff first, then remove every
+[09:44] your payoff first, then remove every prop that answers it. Now, the reason
+[09:47] prop that answers it. Now, the reason
+[09:47] prop that answers it. Now, the reason why this gets easier is because every
+[09:49] why this gets easier is because every
+[09:49] why this gets easier is because every one of those fixes becomes a saved rule.
+[09:52] one of those fixes becomes a saved rule.
+[09:52] one of those fixes becomes a saved rule. Video one took me about 70 props and
+[09:55] Video one took me about 70 props and
+[09:55] Video one took me about 70 props and video two, the whole look carried over
+[09:57] video two, the whole look carried over
+[09:57] video two, the whole look carried over in four minutes and it took 18. I never
+[10:00] in four minutes and it took 18. I never
+[10:00] in four minutes and it took 18. I never had the circle argument again. Never
+[10:02] had the circle argument again. Never
+[10:02] had the circle argument again. Never argued about pixel size, outlines, or
+[10:04] argued about pixel size, outlines, or
+[10:04] argued about pixel size, outlines, or captions, or anything like that. You're
+[10:07] captions, or anything like that. You're
+[10:07] captions, or anything like that. You're not making one video, you're training
+[10:08] not making one video, you're training
+[10:08] not making one video, you're training Claude to make all of them. So, let me
+[10:10] Claude to make all of them. So, let me
+[10:10] Claude to make all of them. So, let me show you video two. What's the shape in
+[10:12] show you video two. What's the shape in
+[10:12] show you video two. What's the shape in the hallway? Here it is.
+[10:14] the hallway? Here it is.
+[10:14] the hallway? Here it is. >> One random night in middle school, I
+[10:15] >> One random night in middle school, I
+[10:15] >> One random night in middle school, I woke up and had the odd feeling that
+[10:17] woke up and had the odd feeling that
+[10:17] woke up and had the odd feeling that something or someone was present in the
+[10:19] something or someone was present in the
+[10:19] something or someone was present in the house and coming towards my room. I was
+[10:21] house and coming towards my room. I was
+[10:21] house and coming towards my room. I was scared, so I closed my eyes to pretend
+[10:23] scared, so I closed my eyes to pretend
+[10:23] scared, so I closed my eyes to pretend to be asleep. I could faintly hear
+[10:25] to be asleep. I could faintly hear
+[10:25] to be asleep. I could faintly hear something come in my room, and it felt
+[10:26] something come in my room, and it felt
+[10:26] something come in my room, and it felt like someone was standing over me
+[10:28] like someone was standing over me
+[10:28] like someone was standing over me looking to make sure I was asleep. I
+[10:29] looking to make sure I was asleep. I
+[10:29] looking to make sure I was asleep. I laid on my back, eyes [music] shut,
+[10:31] laid on my back, eyes [music] shut,
+[10:31] laid on my back, eyes [music] shut, until the feeling passed and ended up
+[10:33] until the feeling passed and ended up
+[10:33] until the feeling passed and ended up falling asleep. The next morning, I woke
+[10:34] falling asleep. The next morning, I woke
+[10:34] falling asleep. The next morning, I woke up only to find out that our house was
+[10:36] up only to find out that our house was
+[10:36] up only to find out that our house was robbed.
+[10:36] robbed. >> Now, I was going to make this a paid
+[10:38] >> Now, I was going to make this a paid
+[10:38] >> Now, I was going to make this a paid thing, but toward the end of the
+[10:39] thing, but toward the end of the
+[10:39] thing, but toward the end of the recording, I actually changed my mind. I
+[10:42] recording, I actually changed my mind. I
+[10:42] recording, I actually changed my mind. I found legit no other tutorials on this
+[10:44] found legit no other tutorials on this
+[10:44] found legit no other tutorials on this style. Some styles are hidden behind
+[10:46] style. Some styles are hidden behind
+[10:46] style. Some styles are hidden behind absurd paywalls for up to $100 a month,
+[10:48] absurd paywalls for up to $100 a month,
+[10:48] absurd paywalls for up to $100 a month, the others give you a style that
+[10:49] the others give you a style that
+[10:49] the others give you a style that everyone and their mom is doing. So,
+[10:51] everyone and their mom is doing. So,
+[10:51] everyone and their mom is doing. So, here's how you can get mine for
+[10:52] here's how you can get mine for
+[10:52] here's how you can get mine for absolutely free. I save everything from
+[10:54] absolutely free. I save everything from
+[10:54] absolutely free. I save everything from this video, every rule and every fix as
+[10:57] this video, every rule and every fix as
+[10:57] this video, every rule and every fix as one skill for Claude, and I'm giving it
+[10:59] one skill for Claude, and I'm giving it
+[10:59] one skill for Claude, and I'm giving it away for free inside my school
+[11:01] away for free inside my school
+[11:01] away for free inside my school community. You get all the assets you
+[11:02] community. You get all the assets you
+[11:02] community. You get all the assets you need to get started. Link is in the
+[11:04] need to get started. Link is in the
+[11:04] need to get started. Link is in the description. So, you don't really have
+[11:05] description. So, you don't really have
+[11:05] description. So, you don't really have to do anything. You have to plug it into
+[11:07] to do anything. You have to plug it into
+[11:07] to do anything. You have to plug it into Claude and start giving it your stories
+[11:09] Claude and start giving it your stories
+[11:09] Claude and start giving it your stories and voiceover and make your own videos.
+[11:11] and voiceover and make your own videos.
+[11:11] and voiceover and make your own videos. The community is free for now, but since
+[11:13] The community is free for now, but since
+[11:13] The community is free for now, but since I'll be updating it regularly and adding
+[11:14] I'll be updating it regularly and adding
+[11:14] I'll be updating it regularly and adding new things, I'll make it paid someday.
+[11:16] new things, I'll make it paid someday.
+[11:16] new things, I'll make it paid someday. But for now, it's available to the
+[11:17] But for now, it's available to the
+[11:17] But for now, it's available to the public. Just so you know, I've never
+[11:19] public. Just so you know, I've never
+[11:19] public. Just so you know, I've never seen anything like this made with AI,
+[11:21] seen anything like this made with AI,
+[11:21] seen anything like this made with AI, and I'm the first in the space to
+[11:22] and I'm the first in the space to
+[11:22] and I'm the first in the space to actually make anything remotely close to
+[11:24] actually make anything remotely close to
+[11:24] actually make anything remotely close to this. You can even take the workflow I
+[11:25] this. You can even take the workflow I
+[11:25] this. You can even take the workflow I used to create your own style of videos
+[11:27] used to create your own style of videos
+[11:27] used to create your own style of videos as well and start making your first
+[11:29] as well and start making your first
+[11:29] as well and start making your first $10,000 online. That's all for today.
+[11:31] $10,000 online. That's all for today.
+[11:31] $10,000 online. That's all for today. Feel free to subscribe if you like the
+[11:33] Feel free to subscribe if you like the
+[11:33] Feel free to subscribe if you like the video, and I'll see you guys inside of
+[11:34] video, and I'll see you guys inside of
+[11:34] video, and I'll see you guys inside of the
