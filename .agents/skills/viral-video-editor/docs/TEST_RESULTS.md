@@ -1,5 +1,28 @@
 # Test results
 
+## Real speech: transcription end to end (2026-12-31)
+
+faster-whisper **small** (int8, CPU, 2 vCPU) run on a real public-domain speech clip through the
+skill's own pipeline — no hand-timed samples involved:
+
+- Clip: the 11 s JFK inaugural excerpt (public domain, US-government work), fetched from
+  `raw.githubusercontent.com/openai/whisper/main/tests/jfk.flac`.
+- `scripts/transcribe --input … --out …`: **22 words, 1 segment, language `en` auto-detected at
+  0.94, 0 uncertain words, 4.1 s**. The transcript is the correct famous line ("And so, my
+  fellow Americans, ask not what your country can do for you, ask what you can do for your
+  country."); word timestamps are monotonic and plausible (0.00–10.34 s) and
+  `uncertain-words.md` came out empty (all probabilities ≥ 0.51).
+- Full chain on the same clip: transcript → `plan --action build --style bold-impact` →
+  dc-12 captions rendered over the clip. The caption groups follow the real word timings
+  ("and so" · "my fellow" · "americans," · "ask not what" · …), and the characters enter
+  blurred and sharpen on schedule.
+- Dependency finding: the requirements pin `av>=14,<16` is load-bearing — **av 19 removes the
+  `metadata_errors` argument faster-whisper passes** (the sandbox had av 19 outside the pin and
+  failed; installing the pinned av 15 fixed it). A clean `install.sh` install never sees this.
+
+Still untested on real speech: Hindi and Hinglish ASR (the language path is code-reviewed and
+the detector reports `en` correctly here, but no real Hindi/Hinglish recording has been run).
+
 ## With the Edit Kit styles (2026-12-31, evening)
 
 The library is now **94 templates** (91 + kt-11 Backdrop Word, tr-12 Before/After Wipe,

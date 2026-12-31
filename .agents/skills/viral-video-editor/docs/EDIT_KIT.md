@@ -1,6 +1,6 @@
 # Edit Kit styles, theme and brands (from the owner's Edit Kit)
 
-The owner's **Edit Kit** (Sahil Sharma, MIT; vendored at `third-party/edit-kit/` in the
+The owner's **Edit Kit** (MIT; vendored at `third-party/edit-kit/` in the
 repository) is a Claude-Code skills collection built on HyperFrames. This skill keeps its own
 local engine (no Chrome, no Node) but ports the parts that make it strong: the 11 named
 editing styles, the footage-based theme designer, client brand kits and the sound doctrine.
@@ -93,5 +93,5 @@ on the cut, not when the animation starts.
 
 ## Licence
 
-The Edit Kit core is MIT (Sahil Sharma); the extra skills keep their original licences
+The Edit Kit core is MIT; the extra skills keep their original licences
 (`third-party/edit-kit/licenses/`). Vendored as reference; nothing from it executes here.

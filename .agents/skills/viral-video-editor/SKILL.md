@@ -155,7 +155,7 @@ template are in `docs/TEMPLATE_FIDELITY_REPORT.md`.
 ## Layout
 
 ```
-install.sh · requirements.txt · config/settings.json · styles.json (the 11 Edit Kit styles) · SKILL.md · README.md
+install.sh · requirements.txt · config/settings.json · styles.json (the 11 Edit Kit styles) · SKILL.md · README.md · LICENSE (MIT, (c) 2026 PSNarayananmc)
 scripts/  _vve · doctor · render · proof · transcribe · analyze · faces · theme · plan · verify · refresh_templates · amxml
           tests/run_all.sh (91-template matrix) · dev/ (design generators, smoke sheets)
 scripts/vve/  env · easing · textlayout · graphics · shapes · sprites · asswriter · calib · templates · render · captions · amxml
@@ -173,3 +173,9 @@ docs/ PLAN · RESEARCH · MOTIONVID_RESEARCH · TEMPLATE_MAP · SYSTEM_COMPATIBI
 
 Companion skill: **motion-prompt-creator** writes MotionVid-style video briefs (prompt, scene
 table, API-shaped request, edit-plan selections) from any request.
+
+**Licence:** MIT, (c) 2026 PSNarayananmc — `LICENSE` in this folder and at the repository root;
+third-party packs and their licences: `THIRD_PARTY.md` and `docs/LICENSES.md`.
+**Systems:** Linux x86-64 supported (tested on Debian 13, Ubuntu 20.04+ baseline); macOS and
+Windows are not automated — `install.sh` prints the manual steps; see
+`docs/SYSTEM_COMPATIBILITY.md`.

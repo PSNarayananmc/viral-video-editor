@@ -24,6 +24,12 @@ bash scripts/plan --action deliver --plan output/name/edit-plan.json --final out
 Exit codes: `0` ok · `1` runtime failure · `2` invalid arguments/template · `3` environment not ready ·
 `4` plan not approved. `--help` works on every script.
 
+**Systems:** Linux x86-64 supported and automated by `install.sh` (tested on Debian 13,
+Ubuntu 20.04+ baseline, CPU only); macOS and Windows are not automated — `install.sh` prints
+the manual steps (`docs/SYSTEM_COMPATIBILITY.md`).
+**Licence:** MIT, (c) 2026 PSNarayananmc (`LICENSE`); third-party packs and fonts keep their
+own licences (`docs/LICENSES.md`).
+
 Pick a template by looking: `templates/index.json` lists all 91 with their own preview still and
 GIF in `templates/previews/<id>.jpg|gif` (never from memory). Use the Creator Edit Kit first
 (`docs/CREATOR_KIT.md`): dc-12 kit captions are the default, plans get the kit grade, zoom punch,

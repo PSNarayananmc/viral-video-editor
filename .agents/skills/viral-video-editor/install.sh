@@ -29,6 +29,26 @@ die() { printf '[vve] ERROR: %s\n' "$*" >&2; exit 1; }
 
 log "VVE_HOME=$VVE_HOME"
 if $DRY; then log "dry run: no changes made"; exit 0; fi
+
+# ---- Supported systems --------------------------------------------------------
+# Linux x86-64 is the supported and automated path (tested on Debian 13; Ubuntu 20.04+ is the
+# designed baseline). macOS and Windows are NOT automated yet — the engine itself (Python 3.11,
+# FFmpeg with libass, Pillow, faster-whisper) runs on all three, but this installer only
+# automates Linux, so on macOS/Windows install the tools by hand and let the scripts use them:
+case "$(uname -s)" in
+  Linux*) : ;;
+  Darwin*)
+    die "macOS is not automated yet. Manual setup: 'brew install ffmpeg' (needs libass), then
+     install Python 3.11 (brew or uv), 'pip install -r requirements.txt', and copy the skill's
+     fonts/ into \$VVE_HOME/fonts. The scripts pick up system ffmpeg via PATH or VVE_FFMPEG.
+     See docs/SYSTEM_COMPATIBILITY.md — untested, expect path handling to need fixes." ;;
+  *)
+    die "Windows is not automated yet. Use WSL2 with Ubuntu 20.04+ (then run this installer
+     inside it), or install manually: 'winget install ffmpeg', Python 3.11 from python.org,
+     'pip install -r requirements.txt', copy fonts/ into %LOCALAPPDATA%/viral-video-editor/fonts
+     and set VVE_FFMPEG/VVE_FFPROBE. See docs/SYSTEM_COMPATIBILITY.md — untested." ;;
+esac
+
 mkdir -p "$VVE_HOME"/{bin,fonts,tmp,cache}
 
 # ---- Python 3.11 via uv -----------------------------------------------------

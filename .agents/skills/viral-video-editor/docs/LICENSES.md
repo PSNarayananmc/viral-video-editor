@@ -1,5 +1,9 @@
 # Licences
 
+**This repository's own code, template designs and documentation are MIT, (c) 2026
+PSNarayananmc** — see `LICENSE` at the repository root and `LICENSE` in each skill folder
+(`.agents/skills/viral-video-editor/`, `.agents/skills/motion-prompt-creator/`).
+
 The skill ships only original code, original template designs and open-licensed fonts/data. It
 contains **no** MotionVid assets, previews, fonts, music or logos.
 
@@ -73,7 +77,7 @@ be added to this repository or to renders.
 ## The Edit Kit (vendored at `third-party/edit-kit/` in the repository, not inside the skill)
 
 Core (`edit`, `director`, `reels`, `youtube`, `saas`, `fx`, `theme`, `sound`, `qa`,
-installers, self-test, theme/scripts/analyze.py) — MIT, Sahil Sharma (`LICENSE`). The extra
+installers, self-test, theme/scripts/analyze.py) — MIT (`LICENSE`, notice kept in that folder). The extra
 skills keep their original licences (`licenses/` folder: HyperFrames Apache-2.0, ReelMimic MIT,
 webgl-animation-skills MIT, claude-code-video-toolkit MIT, frontend-design Apache-2.0,
 painted-animation MIT, video-shotcraft Apache-2.0, vox-director MIT). Adapted code in this

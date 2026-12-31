@@ -3,7 +3,7 @@ CREATOR EDIT KIT
 
 01 SFX
   Original Synth SFX  - 63 original sounds: whooshes, white-flash hits, caption air swells, risers, impacts, UI clicks/pops, drums (WAV 48 kHz / 24-bit)
-  UI SFX (CC0)        - 936 UI sounds in 12 styles (public domain, from uisfx by Romain Simon)
+  UI SFX (CC0)        - 936 UI sounds in 12 styles (public domain, CC0)
 
 02 Music (original, royalty-free)
   Late Night Build (90 BPM) and Launch Day (120 BPM, drop at 0:16). Free to use in your videos.

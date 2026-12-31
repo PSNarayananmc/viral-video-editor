@@ -31,7 +31,7 @@ Every template = validated design file + example content + renderer. 'Reference'
 | dc-08 | Caption Stack | E | independent | Last three caption lines stacked; the newest line is largest, older lines shrink and dim | `templates/dynamic-captions/08-caption-stack.json` |
 | dc-09 | Sentiment Colour Captions | X | independent | Word colour follows a per-word emphasis score (no emojis): calm white, important accent, emotional warm | `templates/dynamic-captions/09-sentiment-colour-captions.json` |
 | dc-10 | Bilingual Captions | X | independent | Two-line captions: Hindi/Devanagari or Hinglish line over an English line, current word highlighted on both | `templates/dynamic-captions/10-bilingual-captions.json` |
-| kt-11 | Backdrop Word | E | Edit Kit (Sahil Sharma, MIT) — Real Estate preset | A giant condensed word slams in behind the speaker, placed AWAY from the face, with a small mono label chip; dark ink or accent | `templates/kinetic-typography/11-backdrop-word.json` |
+| kt-11 | Backdrop Word | E | Edit Kit (owner-provided, MIT) — Real Estate preset | A giant condensed word slams in behind the speaker, placed AWAY from the face, with a small mono label chip; dark ink or accent | `templates/kinetic-typography/11-backdrop-word.json` |
 
 ## Cinematic (8)
 
@@ -63,7 +63,7 @@ Every template = validated design file + example content + renderer. 'Reference'
 | tr-09 | White Flash | E | Creator Edit Kit (owner-provided) — kit/05 Transitions | The kit's white flash across a cut, screen-blended: quick (0.5 s) or soft (1 s) | `templates/transitions/09-white-flash.json` |
 | tr-10 | White Sheet Pass | E | Creator Edit Kit (owner-provided) — kit/05 Transitions | The kit's white sheet sweeps across the frame (up/down/left/right), covering the cut and passing on | `templates/transitions/10-white-sheet-pass.json` |
 | tr-11 | White Dip / Rise | E | Creator Edit Kit (owner-provided) — kit/05 Transitions | Held white moments: a 1.5 s white dip or the sheet rise + hold for full-screen graphics | `templates/transitions/11-white-dip.json` |
-| tr-12 | Before/After Wipe | E | Edit Kit (Sahil Sharma, MIT) — Construction preset | Off-white panel with a safety-yellow handle and hazard-stripe edge sweeps across the cut, BEFORE / AFTER labels riding it | `templates/transitions/12-before-after-wipe.json` |
+| tr-12 | Before/After Wipe | E | Edit Kit (owner-provided, MIT) — Construction preset | Off-white panel with a safety-yellow handle and hazard-stripe edge sweeps across the cut, BEFORE / AFTER labels riding it | `templates/transitions/12-before-after-wipe.json` |
 
 ## Documentary Storytelling (9)
 
@@ -77,7 +77,7 @@ Every template = validated design file + example content + renderer. 'Reference'
 | st-06 | Reveal List | X | [Who Gets Rich Off the Poor](https://motionvid.ai/templates/redacted-list-reveal-animation-Z2IWLuyMFXMITqG8GFgp) | Numbered list where items are hidden by black bars that slide away in turn | `templates/documentary-storytelling/06-reveal-list.json` |
 | st-07 | Clipping Zoom | E | [Marker Callouts](https://motionvid.ai/templates/newspaper-clipping-red-circle-callout-Ll6no8E0Xp1jlZjfu2Mw); [Breaking News Story](https://motionvid.ai/templates/breaking-news-article-card-BJ2Ot7tUd1Wrz3zvC6pc) | Newspaper clipping pushes in while hand-drawn circles mark key phrases | `templates/documentary-storytelling/07-clipping-zoom.json` |
 | st-08 | Contrast Arrow | E | [Contrast Arrow](https://motionvid.ai/templates/arrow-text-animation-gyGbb0b4eSPzU4sAMFnm); [Arrow Fan Checklist](https://motionvid.ai/templates/hand-drawn-arrow-animation-ZBqYy04CRHWhd133nBXe) | Two labels joined by a hand-drawn arrow that draws itself | `templates/documentary-storytelling/08-contrast-arrow.json` |
-| ed-09 | Measurement Lines | E | Edit Kit (Sahil Sharma, MIT) — Construction preset | Arrowed measure line draws on, end ticks snap, the measurement chip pops in the mono face ('24 ft'); one or two stacked | `templates/documentary-storytelling/09-measurement-lines.json` |
+| ed-09 | Measurement Lines | E | Edit Kit (owner-provided, MIT) — Construction preset | Arrowed measure line draws on, end ticks snap, the measurement chip pops in the mono face ('24 ft'); one or two stacked | `templates/documentary-storytelling/09-measurement-lines.json` |
 
 ## Gaming Esports (8)
 

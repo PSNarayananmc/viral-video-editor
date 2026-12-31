@@ -1,7 +1,7 @@
 """Generate the design + example files for the Edit Kit port templates
 (kt-11 Backdrop Word, tr-12 Before/After Wipe, ed-09 Measurement Lines).
 
-Specs come from the Edit Kit presets (third-party/edit-kit, MIT by Sahil Sharma; see
+Specs come from the Edit Kit presets (third-party/edit-kit, MIT; see
 docs/EDIT_KIT.md): Real Estate "giant word behind the agent", Construction "before/after wipe
 slider with a yellow handle" + hazard-stripe wipes, "measurement lines with dimensions snapping
 onto walls" in JetBrains Mono. Run once:
@@ -25,7 +25,7 @@ def design(tid, name, renderer, description, niches, animation, content_schema, 
     return {
         "schema_version": 1, "id": tid, "name": name, "category": cat, "version": "1.0.0",
         "description": description,
-        "reference": {"site": "Edit Kit (Sahil Sharma, MIT)", "titles": [], "urls": [],
+        "reference": {"site": "Edit Kit (owner-provided, MIT)", "titles": [], "urls": [],
                       "observations": ref_obs},
         "research": {"classification": "E", "date": "2026-12-31",
                      "source": "third-party/edit-kit — skills/{reels,youtube}/references/presets.md"},

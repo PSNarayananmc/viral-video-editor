@@ -1,5 +1,15 @@
 # System compatibility, dependency and renderer feasibility report
 
+## Which systems does this skill support?
+
+| System | Status |
+|---|---|
+| **Linux x86-64** | **Supported.** `install.sh` automates everything (Python 3.11 per-user via uv, per-user static FFmpeg with libass, fonts). Tested on Debian 13 in this project's sandbox; Ubuntu 20.04+ is the designed baseline. Nothing touches system packages. |
+| **macOS** | **Not automated, untested.** The engine (Python 3.11, FFmpeg+libass, Pillow, faster-whisper) runs on macOS, but `install.sh` refuses politely: install FFmpeg (`brew install ffmpeg`) and Python 3.11 yourself, `pip install -r requirements.txt`, copy the skill's `fonts/` into `$VVE_HOME/fonts`, and point `VVE_FFMPEG`/`VVE_FFPROBE` at your binaries (or leave them on PATH). Expect some path handling to need fixes — reports welcome. |
+| **Windows** | **Not automated, untested.** Use WSL2 with Ubuntu 20.04+ (then the installer works inside it), or install manually: `winget install ffmpeg`, Python 3.11 from python.org, `pip install -r requirements.txt`, set `VVE_HOME`/`VVE_FFMPEG`/`VVE_FFPROBE`. |
+
+Everything renders on the CPU; no GPU is assumed.
+
 Phase 1 report, 2026-12-28. Everything marked **observed** was measured on the development
 sandbox on that date. Nothing has been tested on Ubuntu 20.04 yet (see section 6).
 

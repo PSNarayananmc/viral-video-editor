@@ -1,6 +1,7 @@
 """Caption grouping and keyword selection for word-timed captions (dc-01 and friends).
 
-Rules adapted from ghost-editor (MIT, (c) 2026 kurbaitaev, scripts/lib/caption-templates.mjs);
+Rules adapted from the open-source ghost-editor skill (MIT; studied, not vendored — see
+THIRD_PARTY.md and docs/OTHER_REFERENCES.md);
 this is an independent Python implementation:
   * paginate — split the transcript into caption groups: at most `max_words` words / `max_chars`
     characters, always at a sentence end, at a clause comma once the group is long enough, at a

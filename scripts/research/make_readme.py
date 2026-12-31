@@ -159,6 +159,22 @@ they sit under the chin, else above the head, else as low as the platform safe z
 (`--platform instagram|tiktok|shorts|all`). Details:
 [`references/caption-styles.md`](.agents/skills/viral-video-editor/references/caption-styles.md).
 
+## Systems
+
+| System | Status |
+|---|---|
+| **Linux x86-64** | **Supported and automated** — `install.sh` installs per-user Python 3.11 (uv), a per-user static FFmpeg (libass included) and the fonts; nothing touches system packages. Tested on Debian 13; Ubuntu 20.04+ is the designed baseline. CPU only. |
+| **macOS** | Not automated, untested — `install.sh` prints the manual steps (brew FFmpeg + Python 3.11); point `VVE_FFMPEG`/`VVE_FFPROBE` at your binaries. |
+| **Windows** | Not automated, untested — use WSL2 with Ubuntu 20.04+, or follow the manual steps (`winget install ffmpeg`, Python 3.11). |
+
+Details: [`docs/SYSTEM_COMPATIBILITY.md`](.agents/skills/viral-video-editor/docs/SYSTEM_COMPATIBILITY.md).
+
+## Licence
+
+MIT, (c) 2026 PSNarayananmc — [`LICENSE`](LICENSE) (also in each skill folder). The vendored
+third-party packs keep their own licences (`THIRD_PARTY.md`); fonts are SIL OFL; UI SFX CC0;
+the Creator Edit Kit inside the skill is the owner's and may not be resold.
+
 ## Documentation
 
 [Template catalogue (94)](.agents/skills/viral-video-editor/docs/TEMPLATE_CATALOG.md) ·
@@ -179,7 +195,7 @@ they sit under the chin, else above the head, else as low as the platform safe z
   (geometry, colour, timing); no MotionVid asset, frame, font or file is in this repository.
   Fonts are SIL OFL; map data Natural Earth (public domain); face model YuNet (Apache-2.0).
 - Caption grouping rules, four caption looks and the face-aware placement rule were re-implemented
-  from ideas in [ghost-editor](https://github.com/kurbaitaev/ghost-editor) (MIT) — see
+  from ideas in the open-source ghost-editor skill (MIT) — see
   [`docs/OTHER_REFERENCES.md`](.agents/skills/viral-video-editor/docs/OTHER_REFERENCES.md).
 - Ubuntu 20.04 is the designed target; tests so far ran on Debian 13 in a sandbox without a
   downloadable whisper model — see the known issues before relying on it.

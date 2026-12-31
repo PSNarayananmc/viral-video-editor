@@ -1,7 +1,8 @@
 """Theme from footage — colours and fonts designed from the video itself.
 
-Adapted from the Edit Kit's `theme/scripts/analyze.py` (Sahil Sharma, MIT — see
-`third-party/edit-kit` and docs/EDIT_KIT.md) for this skill's engine: samples frames with
+Adapted from the Edit Kit's MIT-licensed `theme/scripts/analyze.py` (vendored at
+`third-party/edit-kit` — its copyright notice and MIT licence text are in that folder; see
+docs/EDIT_KIT.md) for this skill's engine: samples frames with
 FFmpeg, measures light / colour temperature / busyness / dominant colours / the emptiest
 3×3 regions, then picks text colour, an accent that contrasts the frame (hue distance plus a
 ≥ 3:1 contrast check), a lifted caption colour (≥ 4.5:1 on the dark scrim) and a serif + bold
