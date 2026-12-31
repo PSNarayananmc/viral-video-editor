@@ -27,6 +27,8 @@ no web app, no external AI APIs, no system packages replaced, the original video
 
 ## Demos
 
+https://github.com/user-attachments/assets/3baaf69b-e548-4b5b-b394-1727ece69ffd
+
 Every frame below is rendered by this skill from its example content over a test clip.
 
 | dc-12 Creator Kit captions (the default) | tr-09 White flash on a cut | kt-01 Word impact | dc-01 Highlight captions | ci-02 Chapter card | gm-02 Flight card | st-03 Map spotlight |
