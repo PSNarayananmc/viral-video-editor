@@ -44,12 +44,6 @@ https://github.com/user-attachments/assets/2edafb08-cd51-4652-936b-c41124a91f5c
 | 6 Render | ASS/libass captions, Pillow graphics, FFmpeg filters; audio normalised to −14 LUFS | local |
 | 7 Verify & deliver | codec, resolution, drift, loudness, black segments → `output/<video>/` with cover, SRT and plan | local |
 
-## Demos
-
-https://github.com/user-attachments/assets/3baaf69b-e548-4b5b-b394-1727ece69ffd
-
-Every frame below is rendered by this skill from its example content over a test clip.
-
 | dc-12 Creator Kit captions (the default) | tr-09 White flash on a cut | kt-01 Word impact | dc-01 Highlight captions | ci-02 Chapter card | gm-02 Flight card | st-03 Map spotlight |
 |---|---|---|---|---|---|---|
 | <img src="assets/demo-kit-captions.gif" width="220" alt="dc-12 Creator Kit captions (the default)"> | <img src="assets/demo-white-flash.gif" width="220" alt="tr-09 White flash on a cut"> | <img src="assets/demo-word-impact.gif" width="220" alt="kt-01 Word impact"> | <img src="assets/demo-captions.gif" width="220" alt="dc-01 Highlight captions"> | <img src="assets/demo-chapter-card.gif" width="220" alt="ci-02 Chapter card"> | <img src="assets/demo-flight-card.gif" width="220" alt="gm-02 Flight card"> | <img src="assets/demo-map.gif" width="220" alt="st-03 Map spotlight"> |
